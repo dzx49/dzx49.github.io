@@ -895,9 +895,11 @@
       `;
     }
 
-    // 跨天持久化错题本、已掌握集合 & 智能分流艾宾浩斯遗忘曲线（电脑 & 手机通过 Supabase 实时双向同步）
+    // 跨天持久化错题本、已背过集合(seenSet)、已掌握集合(doneSet) & 智能分流艾宾浩斯遗忘曲线
     const WRONG_BANK_KEY = 'studyos_abcd_wrong_bank';
     const DONE_KEYS_KEY = 'studyos_abcd_done_keys';
+    const SEEN_KEYS_KEY = 'studyos_abcd_seen_keys';
+    const CUR_ITEM_MAP_KEY = 'studyos_abcd_cur_item_v1';
     const SRS_MAP_KEY = 'studyos_abcd_srs_v1';
     const SRS_INTERVALS = [1, 2, 4, 7]; // 错题/蒙对走 1→2→4→7 天密集通道；一次秒对直接跳到第7天轻度抽查一次后毕业
     let wrongFilter = 'all'; // 'all' | 'today' | 'prev'
@@ -981,6 +983,44 @@
       localStorage.setItem(DONE_KEYS_KEY, JSON.stringify(Array.from(doneSet)));
     }
 
+    function loadSeenSet() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(SEEN_KEYS_KEY) || '[]');
+        const s = new Set(Array.isArray(arr) ? arr : []);
+        // 兼容老进度：历史已答对的题自动计入已背过集合
+        doneSet.forEach(k => s.add(k));
+        return s;
+      } catch (e) {
+        return new Set(doneSet);
+      }
+    }
+
+    let seenSet = loadSeenSet();
+
+    function saveSeenSet() {
+      localStorage.setItem(SEEN_KEYS_KEY, JSON.stringify(Array.from(seenSet)));
+    }
+
+    function loadCurItemMap() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(CUR_ITEM_MAP_KEY) || '{}');
+        return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    let curItemMap = loadCurItemMap();
+
+    function saveCurItemKey(m, key) {
+      if (!m) return;
+      if (key) curItemMap[m] = key;
+      else delete curItemMap[m];
+      try {
+        localStorage.setItem(CUR_ITEM_MAP_KEY, JSON.stringify(curItemMap));
+      } catch (e) {}
+    }
+
     function loadWrongBank() {
       try {
         const arr = JSON.parse(localStorage.getItem(WRONG_BANK_KEY) || '[]');
@@ -990,13 +1030,14 @@
       }
     }
 
-    // 手机 & 电脑通过 Supabase 云端数据库实时同步（同步：总答对数 + 已做对题目列表 + 错题本 + 智能遗忘队列）
+    // 手机 & 电脑通过 Supabase 云端数据库实时同步（同步：总答对数 + 已背过题目 + 已掌握题目 + 错题本 + 智能遗忘队列）
     let syncTimer = null;
     function pushQuizSync() {
       clearTimeout(syncTimer);
       syncTimer = setTimeout(() => {
         const payload = {
           mastered,
+          seenKeys: Array.from(seenSet),
           doneKeys: Array.from(doneSet),
           wrongBank: loadWrongBank(),
           srsMap,
@@ -1039,9 +1080,18 @@
       }
       if (Array.isArray(qs.doneKeys)) {
         const beforeSize = doneSet.size;
-        qs.doneKeys.forEach(k => doneSet.add(k));
+        qs.doneKeys.forEach(k => { doneSet.add(k); seenSet.add(k); });
         if (doneSet.size !== beforeSize) {
           saveDoneSet();
+          saveSeenSet();
+          changed = true;
+        }
+      }
+      if (Array.isArray(qs.seenKeys)) {
+        const beforeSeen = seenSet.size;
+        qs.seenKeys.forEach(k => seenSet.add(k));
+        if (seenSet.size !== beforeSeen) {
+          saveSeenSet();
           changed = true;
         }
       }
@@ -1065,11 +1115,12 @@
         if (changed) saveSrsMap();
       }
       updateSfxUi();
-    updateComboBadge();
-    updateDueTabBadge();
-    updateWrongTabBadge();
-      if (rerender && changed && !answered) {
-        startRound(false);
+      updateComboBadge();
+      updateDueTabBadge();
+      updateWrongTabBadge();
+      // 同步回来只更新顶部统计数字，绝不强行打断/刷新正在做的当前题目！
+      if (changed) {
+        updateHeaderStatsOnly();
       }
     }
 
@@ -1147,9 +1198,13 @@
     let modeBankTotal = 0;
     let currentIndex = 0;
     let answered = false;
+    let pickedIdx = -1;
+    let lastFeedbackHtml = '';
     let score = 0;
     let wrongList = [];
     let autoAdvanceTimer = null;
+    // 按学科独立保存当前题目队列与作答状态，切换语文/数学再切回英语时原样恢复，绝不刷新！
+    const modeSessions = {};
     let mastered = parseInt(localStorage.getItem('studyos_abcd_mastered') || '0', 10);
     let comboStreak = 0;
     let sfxEnabled = localStorage.getItem('studyos_sfx_enabled') !== 'false';
@@ -1244,10 +1299,40 @@
       return n;
     }
 
+    function getModeSeenCount(bank) {
+      if (mode === 'wrong' || mode === 'ebbinghaus') return 0;
+      let n = 0;
+      for (const item of bank) {
+        if (seenSet.has(itemKey(item))) n++;
+      }
+      return n;
+    }
+
+    function updateHeaderStatsOnly() {
+      const mc = document.getElementById('masteredCount');
+      if (mc) mc.textContent = `总答对：${mastered}`;
+      if (mode !== 'wrong' && mode !== 'ebbinghaus') {
+        const bank = (MODE_META[mode] || MODE_META.english).bank();
+        const seenInMode = getModeSeenCount(bank);
+        const doneInMode = getModeDoneCount(bank);
+        const rs = document.getElementById('roundStat');
+        if (rs) rs.textContent = `已背 ${seenInMode}/${bank.length} · 掌握 ${doneInMode}`;
+        const pf = document.getElementById('progressFill');
+        if (pf) pf.style.width = `${Math.max(4, bank.length ? Math.round((seenInMode / bank.length) * 100) : 0)}%`;
+      }
+    }
+
     function resetCurrentModeProgress() {
       const bank = (MODE_META[mode] || MODE_META.english).bank();
-      bank.forEach(item => doneSet.delete(itemKey(item)));
+      bank.forEach(item => {
+        const k = itemKey(item);
+        doneSet.delete(k);
+        seenSet.delete(k);
+      });
       saveDoneSet();
+      saveSeenSet();
+      saveCurItemKey(mode, '');
+      delete modeSessions[mode];
       pushQuizSync();
       startRound(false);
     }
@@ -1261,16 +1346,34 @@
       return a;
     }
 
+    function saveCurrentSessionSnapshot() {
+      if (!mode) return;
+      modeSessions[mode] = {
+        roundQuestions: roundQuestions.slice(),
+        currentIndex,
+        answered,
+        pickedIdx,
+        lastFeedbackHtml,
+        score,
+        wrongList: wrongList.slice()
+      };
+    }
+
     function switchMode(newMode) {
+      if (newMode === mode && roundQuestions.length > 0) return;
+      // 切换前先保存当前学科的现场状态
+      if (roundQuestions.length > 0) {
+        saveCurrentSessionSnapshot();
+      }
       mode = newMode;
       Object.entries(MODE_META).forEach(([k, meta]) => {
         const el = document.getElementById(meta.tabId);
         if (el) el.className = 'tab-btn' + (mode === k ? ' ' + meta.activeCls : '');
       });
       updateSfxUi();
-    updateComboBadge();
-    updateDueTabBadge();
-    updateWrongTabBadge();
+      updateComboBadge();
+      updateDueTabBadge();
+      updateWrongTabBadge();
       document.getElementById('progressFill').style.background = (MODE_META[mode] || MODE_META.english).color;
       const enBar = document.getElementById('enSubBar');
       if (enBar) enBar.style.display = mode === 'english' ? 'flex' : 'none';
@@ -1289,6 +1392,20 @@
         const p = document.getElementById('passagePanel');
         if (p) p.style.display = 'none';
       }
+
+      // 优先恢复该学科上次停住的现场（不刷新当前题！）；错题/到期抽查若队列为空则重新拉取
+      const saved = modeSessions[mode];
+      if (saved && saved.roundQuestions && saved.roundQuestions.length > 0 && saved.currentIndex < saved.roundQuestions.length) {
+        roundQuestions = saved.roundQuestions.slice();
+        currentIndex = saved.currentIndex;
+        answered = saved.answered;
+        pickedIdx = saved.pickedIdx;
+        lastFeedbackHtml = saved.lastFeedbackHtml || '';
+        score = saved.score;
+        wrongList = saved.wrongList.slice();
+        renderQuestion(true);
+        return;
+      }
       startRound(false);
     }
 
@@ -1296,11 +1413,20 @@
       if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
       const bank = (MODE_META[mode] || MODE_META.english).bank();
       modeBankTotal = bank.length;
-      // 非错题/防遗忘模式下，自动过滤掉已经做对过的题（跨设备/切标签均持久保留，不重复刷）
+      // 非错题/防遗忘模式下，过滤掉已背过的题(seenSet)，确保进度从 1 一路永久累积到 325 不清零
       const pending = (mode === 'wrong' || mode === 'ebbinghaus')
         ? bank
-        : bank.filter(item => !doneSet.has(itemKey(item)));
-      const source = (retryWrong && wrongList.length > 0) ? wrongList.slice() : shuffle(pending);
+        : bank.filter(item => !seenSet.has(itemKey(item)));
+      let source = (retryWrong && wrongList.length > 0) ? wrongList.slice() : shuffle(pending);
+      // 若本地记录了上次页面刷新前正停着的那道未答完的题，把它置顶恢复，不丢题！
+      const lastKey = curItemMap[mode];
+      if (!retryWrong && lastKey && source.length > 1) {
+        const idx = source.findIndex(item => itemKey(item) === lastKey);
+        if (idx > 0) {
+          const [pinned] = source.splice(idx, 1);
+          source.unshift(pinned);
+        }
+      }
       roundQuestions = source.map(item => {
         const opts = shuffle([
           { text: item.a, ok: true },
@@ -1309,15 +1435,20 @@
         return { ...item, opts };
       });
       currentIndex = 0;
+      answered = false;
+      pickedIdx = -1;
+      lastFeedbackHtml = '';
       score = 0;
       wrongList = [];
-      renderQuestion();
+      saveCurrentSessionSnapshot();
+      renderQuestion(false);
     }
 
-    function renderQuestion() {
+    function renderQuestion(isRestore = false) {
       document.getElementById('masteredCount').textContent = `总答对：${mastered}`;
       const bank = (MODE_META[mode] || MODE_META.english).bank();
       modeBankTotal = bank.length;
+      const seenInMode = getModeSeenCount(bank);
       const doneInMode = getModeDoneCount(bank);
       const total = roundQuestions.length;
 
@@ -1361,20 +1492,25 @@
         return;
       }
 
-      answered = false;
-      document.getElementById('nextBtn').style.display = 'none';
+      if (!isRestore) {
+        answered = false;
+        pickedIdx = -1;
+        lastFeedbackHtml = '';
+      }
+      document.getElementById('nextBtn').style.display = answered ? 'inline-block' : 'none';
 
       if (mode === 'wrong' || mode === 'ebbinghaus') {
         const pct = total ? Math.round((currentIndex / total) * 100) : 0;
         document.getElementById('roundStat').textContent = `${mode === 'ebbinghaus' ? '抽查进度' : '错题进度'} ${currentIndex + 1} / ${total}`;
         document.getElementById('progressFill').style.width = `${Math.max(4, pct)}%`;
       } else {
-        const pct = modeBankTotal ? Math.round((doneInMode / modeBankTotal) * 100) : 0;
-        document.getElementById('roundStat').textContent = `本科已掌握 ${doneInMode} / ${modeBankTotal}`;
+        const pct = modeBankTotal ? Math.round((seenInMode / modeBankTotal) * 100) : 0;
+        document.getElementById('roundStat').textContent = `已背 ${seenInMode}/${modeBankTotal} · 掌握 ${doneInMode}`;
         document.getElementById('progressFill').style.width = `${Math.max(4, pct)}%`;
       }
 
       const item = roundQuestions[currentIndex];
+      saveCurItemKey(mode, itemKey(item));
       const keys = ['A', 'B', 'C', 'D'];
       const meta = MODE_META[mode] || MODE_META.english;
       const ipaId = `ipa_${currentIndex}`;
@@ -1383,7 +1519,7 @@
       card.innerHTML = `
         <div class="q-header">
           <span class="badge" style="background:${meta.color}22; color:${meta.color};">${meta.label}</span>
-          <span>${(mode === 'wrong' || mode === 'ebbinghaus') ? `本轮已清 ${score} 题` : `本科已对 ${doneInMode} / ${modeBankTotal} 题`}</span>
+          <span>${(mode === 'wrong' || mode === 'ebbinghaus') ? `本轮已清 ${score} 题` : `累计已背 ${seenInMode} / ${modeBankTotal} 题（掌握 ${doneInMode}）`}</span>
         </div>
         <div>
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -1406,16 +1542,38 @@
         <div id="fbBox" class="feedback"></div>
       `;
 
+      // 如果是从其他学科切回来且这道题刚才已经选过答案，原样恢复选项高亮与解析
+      if (isRestore && answered) {
+        const btns = document.querySelectorAll('#optsBox .opt-btn');
+        btns.forEach((b, i) => {
+          b.disabled = true;
+          if (item.opts[i].ok) b.classList.add('correct');
+          else if (i === pickedIdx) b.classList.add('wrong');
+        });
+        const fb = document.getElementById('fbBox');
+        if (fb && lastFeedbackHtml) {
+          fb.innerHTML = lastFeedbackHtml;
+          fb.classList.add('show');
+        }
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) {
+          nextBtn.style.display = 'inline-block';
+          nextBtn.textContent = currentIndex === roundQuestions.length - 1 ? '查看本轮结果 →' : '下一题 →';
+        }
+      }
+
       if (item.isEnWord) {
         loadIpa(item.q, ipaId);
         const autoChk = document.getElementById('chkAutoSpeak');
-        if (autoChk && autoChk.checked) speakWord(item.q);
+        if (!isRestore && autoChk && autoChk.checked) speakWord(item.q);
       }
+      saveCurrentSessionSnapshot();
     }
 
     function choose(idx) {
       if (answered) return;
       answered = true;
+      pickedIdx = idx;
       const item = roundQuestions[currentIndex];
       const btns = document.querySelectorAll('#optsBox .opt-btn');
       const picked = item.opts[idx];
@@ -1429,6 +1587,13 @@
       const fb = document.getElementById('fbBox');
       const k = itemKey(item);
       const today = todayDateStr();
+
+      // 无论答对还是答错，都永久计入「已背过(seenSet)」，永不清零，稳步推进到 325/325
+      if (mode !== 'wrong' && mode !== 'ebbinghaus') {
+        seenSet.add(k);
+        saveSeenSet();
+      }
+
       if (picked.ok) {
         comboStreak++;
         updateComboBadge();
@@ -1436,7 +1601,9 @@
         score++;
         mastered++;
         doneSet.add(k);
+        seenSet.add(k);
         saveDoneSet();
+        saveSeenSet();
         localStorage.setItem('studyos_abcd_mastered', String(mastered));
 
         const prevSrs = srsMap[k];
@@ -1452,10 +1619,9 @@
             srsMsg = `✓ 记忆巩固成功！下次抽查：${nextDate}`;
           }
         } else {
-          // 首次秒对直接跳过 1/2/4 天，第 7 天轻度抽查一次后再对即永久毕业
           const nextDate = addDaysDateStr(today, 7);
           srsMap[k] = cleanSrsEntry(item, 3, nextDate, false);
-          srsMsg = '✓ 答对了！已同步云端（第7天自动轻度抽查一次，再对永久免检）';
+          srsMsg = '✓ 答对了！进度已永久累积并同步云端';
         }
         saveSrsMap();
 
@@ -1469,15 +1635,7 @@
             : `<div><button class="btn" id="btnUncertain" onclick="markUncertainCurrent()" style="margin-top:6px; padding:3px 9px; font-size:12px;">🤔 刚才蒙对的 · 明天优先再测</button></div>`;
           fb.innerHTML = `<div class="fb-status ok">${srsMsg}</div><div>${item.tip}</div>${uncertainBtn}`;
         }
-        document.getElementById('masteredCount').textContent = `总答对：${mastered}`;
-        if (mode !== 'wrong' && mode !== 'ebbinghaus') {
-          const bank = (MODE_META[mode] || MODE_META.english).bank();
-          const doneInMode = getModeDoneCount(bank);
-          document.getElementById('roundStat').textContent = `本科已掌握 ${doneInMode} / ${bank.length}`;
-          document.getElementById('progressFill').style.width = `${Math.max(4, Math.round((doneInMode / bank.length) * 100))}%`;
-        }
       } else {
-        // 答错直接过，不塞回本轮队列；同时走密集遗忘通道（明天第1天优先复测：1→2→4→7天）
         comboStreak = 0;
         updateComboBadge();
         playQuizSfx(false, 0);
@@ -1485,12 +1643,16 @@
         saveSrsMap();
         wrongList.push(item);
         recordWrongItem(item);
-        fb.innerHTML = `<div class="fb-status bad">✕ 选错了（已收入「🔥 错题本」并设明天重测，1→2→4→7天巩固）· 正确答案：${item.a}</div><div>${item.tip}</div>`;
+        pushQuizSync();
+        fb.innerHTML = `<div class="fb-status bad">✕ 选错了（已计入已背进度，并收入「🔥 错题本」明天重测）· 正确答案：${item.a}</div><div>${item.tip}</div>`;
       }
+      lastFeedbackHtml = fb.innerHTML;
+      updateHeaderStatsOnly();
       fb.classList.add('show');
       const nextBtn = document.getElementById('nextBtn');
       nextBtn.style.display = 'inline-block';
       nextBtn.textContent = currentIndex === roundQuestions.length - 1 ? '查看本轮结果 →' : '下一题 →';
+      saveCurrentSessionSnapshot();
     }
 
     function markUncertainCurrent() {
@@ -1521,11 +1683,12 @@
       const nextLabel = (MODE_META[nextMode] || MODE_META.english).label;
       const meta = MODE_META[mode] || MODE_META.english;
       const bank = meta.bank();
+      const seenInMode = getModeSeenCount(bank);
       const doneInMode = getModeDoneCount(bank);
-      const pct = bank.length ? Math.round((doneInMode / bank.length) * 100) : 100;
+      const pct = bank.length ? Math.round((seenInMode / bank.length) * 100) : 100;
       document.getElementById('roundStat').textContent = mode === 'wrong'
         ? '本轮错题已刷完'
-        : (mode === 'ebbinghaus' ? '今日到期抽查已完成' : `本科已掌握 ${doneInMode} / ${bank.length}`);
+        : (mode === 'ebbinghaus' ? '今日到期抽查已完成' : `已背 ${seenInMode}/${bank.length} · 掌握 ${doneInMode}`);
       document.getElementById('progressFill').style.width = `${(mode === 'wrong' || mode === 'ebbinghaus') ? 100 : pct}%`;
 
       if (mode === 'ebbinghaus') {

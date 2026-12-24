@@ -744,29 +744,637 @@
     }
   ],
   "quizSync": {
-    "mastered": 1,
+    "mastered": 110,
     "doneKeys": [
-      "protect||保护"
+      "travel||旅行",
+      "generous||慷慨的，大方的",
+      "afraid||害怕的",
+      "deal||处理(with)；n. 交易",
+      "while||当…时候；然而",
+      "illness||疾病",
+      "task||任务",
+      "regular||有规律的，定期的",
+      "responsibility||责任",
+      "amazed||惊讶的",
+      "《劝学》中表示“借助船桨并不擅长游泳，却能横渡江河”的正确默写是？||假舟楫者，非能水也，而绝江河",
+      "although||尽管，虽然",
+      "plan||计划",
+      "harm||伤害，危害",
+      "improve||提高，改善"
     ],
-    "wrongBank": [],
-    "srsMap": {
-      "protect||保护": {
-        "q": "protect",
-        "sub": "核心300词 · 家庭与沟通",
-        "a": "保护",
+    "wrongBank": [
+      {
+        "q": "view",
+        "sub": "核心300词 · 观点与选择",
+        "a": "看法；风景",
         "d": [
-          "抚养；举起；提高",
-          "承诺，答应",
-          "争吵，争论"
+          "价值；v. 重视",
+          "原因，理由",
+          "目的"
         ],
-        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 保护</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">protect the family</span> <span style=\"color:var(--muted);\">（保护家人）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>核心搭配：protect ... from/against（保护……免受……）；名词 protection。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：protection (n. 保护) / protective (adj.)</div>",
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 看法；风景</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">point of view</span> <span style=\"color:var(--muted);\">（观点、看法）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>一词多义：① 观点（in view of 鉴于）；② 风景/视野（come into view 进入视野）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "q": "meanwhile",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "与此同时",
+        "d": [
+          "因此，所以",
+          "最终，终于",
+          "尤其，特别"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adv. 与此同时</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">Meanwhile, he read</span> <span style=\"color:var(--muted);\">（与此同时，他在读书）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>时间并列词（= at the same time），阅读叙事题用来理清两条并行时间线。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "q": "danger",
+        "sub": "核心300词 · 问题与解决",
+        "a": "危险",
+        "d": [
+          "风险，冒险",
+          "机会，时机",
+          "机会，可能性"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 危险</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">in danger</span> <span style=\"color:var(--muted);\">（处于危险中）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：in danger（处于危险中）；out of danger（脱离危险）；adj. dangerous。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：dangerous (adj. 危险的)</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "q": "Reading every day is of great ______ to high school students. (important)",
+        "sub": "语法填空·词性秒杀",
+        "a": "importance",
+        "d": [
+          "important",
+          "importantly",
+          "unimportant"
+        ],
+        "tip": "口诀：be of + 形容词 + [名词]（= be very important），-ant 变名词 -ance → importance。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "n. 任务",
+        "d": [
+          "n. 选择",
+          "v. 恢复，康复",
+          "v. 要紧；n. 事情"
+        ],
+        "q": "task",
+        "sub": "核心300词 · 计划与努力",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">finish the task</span> <span style=\"color:var(--muted);\">（完成任务）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>同义词：assignment / mission；搭配 carry out a task（执行任务）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "n. 方向",
+        "d": [
+          "n. 进步",
+          "v. 准备",
+          "adj. 醒着的"
+        ],
+        "q": "direction",
+        "sub": "核心300词 · 交通与出行",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">wrong direction</span> <span style=\"color:var(--muted);\">（走错方向）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：in the direction of（朝……方向）；directions 复数常指“使用说明/指路”。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "construction",
+        "d": [
+          "construct",
+          "constructive",
+          "constructed"
+        ],
+        "q": "The ______ of the new library took nearly two years. (construct)",
+        "sub": "语法填空·词性秒杀",
+        "tip": "口诀：The + [名词] + of，动词 construct 加 -ion 变名词 → construction。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "n. 品牌",
+        "d": [
+          "v. 发明",
+          "n. 技能，技巧",
+          "adj. 美味的"
+        ],
+        "q": "brand",
+        "sub": "核心300词 · 购物与饮食",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">famous brand</span> <span style=\"color:var(--muted);\">（著名品牌）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：brand new（全新的）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "n. 地铁",
+        "d": [
+          "v. 庆祝",
+          "n. 错误",
+          "v. 解释，讲解"
+        ],
+        "q": "subway",
+        "sub": "核心300词 · 交通与出行",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">take the subway</span> <span style=\"color:var(--muted);\">（坐地铁）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>英式表达 underground / tube；坐交通工具用 take the subway / by subway。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "adj. 国家的，民族的",
+        "d": [
+          "v./n. 尊重",
+          "n. 电脑",
+          "v. 讨论"
+        ],
+        "q": "national",
+        "sub": "核心300词 · 文化与活动",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">national treasure</span> <span style=\"color:var(--muted);\">（国宝）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>名词 nation（国家/民族）；international（国际的）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "patience",
+        "d": [
+          "patient",
+          "patiently",
+          "impatient"
+        ],
+        "q": "Without ______, it is hard to stick to a long-term plan. (patient)",
+        "sub": "语法填空·词性秒杀",
+        "tip": "口诀：介词 Without 后接 [名词]，-ent 变 -ence → patience（耐心）。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "n. 观众，听众",
+        "d": [
+          "adj. 外国的",
+          "v./n. 控制",
+          "v. 接受"
+        ],
+        "q": "audience",
+        "sub": "核心300词 · 文化与活动",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">the whole audience</span> <span style=\"color:var(--muted);\">（全体观众）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>集合名词，强调整体用单数，强调成员用复数；target audience（目标受众）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "v. 表演；表现",
+        "d": [
+          "v. 买得起，承担得起",
+          "adj. 感动的",
+          "adj. 勇敢的"
+        ],
+        "q": "perform",
+        "sub": "核心300词 · 文化与活动",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">perform on stage</span> <span style=\"color:var(--muted);\">（登台表演）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>一词多义：① 表演；② 表现（perform well）；③ 执行（手术/任务）；名词 performance。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：performance (n. 表现；演出) / performer (n.)</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "n. 行李(不可数)",
+        "d": [
+          "v. 依靠，取决于",
+          "n. 地图",
+          "adv. 最终，终于"
+        ],
+        "q": "luggage",
+        "sub": "核心300词 · 交通与出行",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">carry luggage</span> <span style=\"color:var(--muted);\">（搬运行李）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>不可数名词！（美式 baggage）；一件行李要说 a piece of luggage。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "adj. 惊讶的",
+        "d": [
+          "conj. 除非，如果不",
+          "n. 地铁",
+          "conj. 既然；自从"
+        ],
+        "q": "amazed",
+        "sub": "核心300词 · 情绪与心态",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be amazed at</span> <span style=\"color:var(--muted);\">（对……感到惊讶）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>近义词：astonished / surprised；搭配 be amazed at/by（对……惊奇）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "n. 结果，成绩",
+        "d": [
+          "n. 笔记；便条",
+          "v. 种植；n. 植物",
+          "v. 假设，猜想"
+        ],
+        "q": "result",
+        "sub": "核心300词 · 变化与结果",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">final result</span> <span style=\"color:var(--muted);\">（最终成绩）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>核心搭配：as a result（因此）；result in（导致结果）；result from（起因于）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "v. 种植；n. 植物",
+        "d": [
+          "adj. 便宜的",
+          "n. 森林",
+          "v. 出现"
+        ],
+        "q": "plant",
+        "sub": "核心300词 · 自然与环保",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">plant trees</span> <span style=\"color:var(--muted);\">（种树）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>熟词生义：① 植物/种植；② 工厂（a power plant 发电厂）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "果酒：酵母菌(兼性厌氧)；果醋：醋酸菌(需氧)；泡菜：乳酸菌(厌氧)",
+        "d": [
+          "果酒：酵母菌(严格厌氧)；果醋：醋酸菌(兼性厌氧)；泡菜：乳酸菌(厌氧)",
+          "果酒：酵母菌(兼性厌氧)；果醋：醋酸菌(厌氧)；泡菜：乳酸菌(需氧)",
+          "果酒：乳酸菌(厌氧)；果醋：醋酸菌(需氧)；泡菜：酵母菌(兼性厌氧)"
+        ],
+        "q": "果酒、果醋、泡菜制作对应的菌种与氧气需求分别是？",
+        "sub": "选必3·发酵工程",
+        "tip": "酵母菌先通气大量繁殖，再密封发酵产酒精；醋酸菌是好氧菌。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "机器",
+        "d": [
+          "科技，技术",
+          "工具",
+          "数据"
+        ],
+        "q": "machine",
+        "sub": "核心300词 · 科技与网络",
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 机器</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">a smart machine</span> <span style=\"color:var(--muted);\">（一台智能机器）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：washing machine（洗衣机）；vending machine（自动售货机）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "波速由介质决定，频率由波源决定，质点不随波迁移",
+        "d": [
+          "波速由波源决定，频率由介质决定，质点不随波迁移",
+          "波从空气进入水中时，频率和波长都会发生改变",
+          "波速由波长和频率共同决定，质点振动速度等于波速"
+        ],
+        "q": "关于机械波的波速 v = λf，下列说法正确的是？",
+        "sub": "独立块·机械波",
+        "tip": "波速看介质，频率看波源；跨越介质时频率 f 不变，波长 λ 随波速 v 变。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "累的",
+        "d": [
+          "自豪的",
+          "沮丧的，心烦的",
+          "感激的"
+        ],
+        "q": "tired",
+        "sub": "核心300词 · 情绪与心态",
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 累的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">feel tired</span> <span style=\"color:var(--muted);\">（感到疲惫）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>核心搭配：be tired of（厌倦……）；be tired from/with（因……而累）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "现代的",
+        "d": [
+          "数字的，电子的",
+          "方便的",
+          "智能的；聪明的"
+        ],
+        "q": "modern",
+        "sub": "核心300词 · 科技与网络",
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 现代的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">modern life</span> <span style=\"color:var(--muted);\">（现代生活）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>反义词：ancient（古代的）/ traditional（传统的）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "n. 观点，意见",
+        "d": [
+          "v./n. 关心，照顾",
+          "adj. 昂贵的",
+          "n. 记忆力，记忆"
+        ],
+        "q": "opinion",
+        "sub": "核心300词 · 观点与选择",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">in my opinion</span> <span style=\"color:var(--muted);\">（在我看来）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>写作必背：in my opinion = from my point of view（在我看来）；public opinion（舆论）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "beauty",
+        "d": [
+          "beautiful",
+          "beautifully",
+          "beautify"
+        ],
+        "q": "The ______ of this ancient temple attracts thousands of visitors. (beautiful)",
+        "sub": "语法填空·词性秒杀",
+        "tip": "口诀：the + [名词] + of 是高考头号名词位置结构 → beauty。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "CO₂ 固定/利用量、O₂ 产生量、有机物制造/合成量",
+        "d": [
+          "CO₂ 吸收量、O₂ 释放量、有机物积累量",
+          "黑暗中 CO₂ 释放量、O₂ 吸收量",
+          "净光合速率减去呼吸速率"
+        ],
+        "q": "以下题干词眼中，哪一组全部代表【总（真正）光合速率】？",
+        "sub": "必修1·光合计算",
+        "tip": "核心关系：总光合 = 净光合（吸收/释放/积累）+ 呼吸速率。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "n. 压力",
+        "d": [
+          "n. 地球；泥土",
+          "n. 错误",
+          "v./n. 下降，掉落"
+        ],
+        "q": "stress",
+        "sub": "核心300词 · 健康与习惯",
+        "tip": "<div><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">reduce stress</span> <span style=\"color:var(--muted);\">（减轻压力）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>一词多义：n. 压力 / 重音；v. 强调（= emphasize）；under stress（处于压力下）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：stressful (adj. 有压力的) / stressed (感到焦虑的)</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      }
+    ],
+    "srsMap": {
+      "generous||慷慨的，大方的": {
+        "q": "generous",
+        "sub": "核心300词 · 朋友与帮助",
+        "a": "慷慨的，大方的",
+        "d": [
+          "有礼貌的",
+          "友好的",
+          "有帮助的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 慷慨的，大方的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be generous with</span> <span style=\"color:var(--muted);\">（对……很大方）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：be generous with sth / be generous to sb；名词 generosity。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "afraid||害怕的": {
+        "q": "afraid",
+        "sub": "核心300词 · 情绪与心态",
+        "a": "害怕的",
+        "d": [
+          "自信的",
+          "失望的",
+          "有耐心的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 害怕的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be afraid of</span> <span style=\"color:var(--muted);\">（害怕……）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：be afraid of（害怕）、be afraid to do（不敢做）、I'm afraid（恐怕）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "Reading every day is of great ______ to high school students. (important)||importance": {
+        "q": "Reading every day is of great ______ to high school students. (important)",
+        "sub": "语法填空·词性秒杀",
+        "a": "importance",
+        "d": [
+          "important",
+          "importantly",
+          "unimportant"
+        ],
+        "tip": "口诀：be of + 形容词 + [名词]（= be very important），-ant 变名词 -ance → importance。",
+        "isEnWord": false,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "danger||危险": {
+        "q": "danger",
+        "sub": "核心300词 · 问题与解决",
+        "a": "危险",
+        "d": [
+          "风险，冒险",
+          "机会，时机",
+          "机会，可能性"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 危险</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">in danger</span> <span style=\"color:var(--muted);\">（处于危险中）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：in danger（处于危险中）；out of danger（脱离危险）；adj. dangerous。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：dangerous (adj. 危险的)</div>",
         "isEnWord": true,
         "stage": 0,
         "nextDate": "2026-12-25",
         "lastWrong": true
+      },
+      "meanwhile||与此同时": {
+        "q": "meanwhile",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "与此同时",
+        "d": [
+          "因此，所以",
+          "最终，终于",
+          "尤其，特别"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adv. 与此同时</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">Meanwhile, he read</span> <span style=\"color:var(--muted);\">（与此同时，他在读书）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>时间并列词（= at the same time），阅读叙事题用来理清两条并行时间线。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "deal||处理(with)；n. 交易": {
+        "q": "deal",
+        "sub": "核心300词 · 问题与解决",
+        "a": "处理(with)；n. 交易",
+        "d": [
+          "限制，限度",
+          "控制",
+          "修理，修复"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 处理(with)；n. 交易</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">deal with</span> <span style=\"color:var(--muted);\">（处理、应对）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>核心搭配：deal with（处理，常与 how 连用；区分 do with 常与 what 连用）；a great deal of（大量）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "while||当…时候；然而": {
+        "q": "while",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "当…时候；然而",
+        "d": [
+          "除非，如果不",
+          "既然；自从",
+          "既不…也不"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>conj. 当…时候；然而</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">while I was reading</span> <span style=\"color:var(--muted);\">（当我在阅读时）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>三大高频义：① 当……时；② 然而（表对比，阅读高频）；③ 尽管（放句首）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "illness||疾病": {
+        "q": "illness",
+        "sub": "核心300词 · 健康与习惯",
+        "a": "疾病",
+        "d": [
+          "饮食",
+          "健康",
+          "精力，能量"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 疾病</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">prevent illness</span> <span style=\"color:var(--muted);\">（预防疾病）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>同义词：disease / sickness；形容词 ill。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "task||任务": {
+        "q": "task",
+        "sub": "核心300词 · 计划与努力",
+        "a": "任务",
+        "d": [
+          "方法",
+          "计划",
+          "目标"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 任务</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">finish the task</span> <span style=\"color:var(--muted);\">（完成任务）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>同义词：assignment / mission；搭配 carry out a task（执行任务）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "regular||有规律的，定期的": {
+        "q": "regular",
+        "sub": "核心300词 · 健康与习惯",
+        "a": "有规律的，定期的",
+        "d": [
+          "醒着的",
+          "新鲜的",
+          "健康的；合身的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 有规律的，定期的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">regular exercise</span> <span style=\"color:var(--muted);\">（有规律的锻炼）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：on a regular basis = regularly（定期地、有规律地）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "responsibility||责任": {
+        "q": "responsibility",
+        "sub": "核心300词 · 家庭与沟通",
+        "a": "责任",
+        "d": [
+          "温暖",
+          "父母之一",
+          "经历，经验"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 责任</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">take responsibility</span> <span style=\"color:var(--muted);\">（承担责任）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：take responsibility for = be responsible for（对……负责）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "amazed||惊讶的": {
+        "q": "amazed",
+        "sub": "核心300词 · 情绪与心态",
+        "a": "惊讶的",
+        "d": [
+          "自豪的",
+          "平静的；v. 使平静",
+          "害怕的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 惊讶的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be amazed at</span> <span style=\"color:var(--muted);\">（对……感到惊讶）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>近义词：astonished / surprised；搭配 be amazed at/by（对……惊奇）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "view||看法；风景": {
+        "q": "view",
+        "sub": "核心300词 · 观点与选择",
+        "a": "看法；风景",
+        "d": [
+          "价值；v. 重视",
+          "原因，理由",
+          "目的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 看法；风景</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">point of view</span> <span style=\"color:var(--muted);\">（观点、看法）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>一词多义：① 观点（in view of 鉴于）；② 风景/视野（come into view 进入视野）。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "《劝学》中表示“借助船桨并不擅长游泳，却能横渡江河”的正确默写是？||假舟楫者，非能水也，而绝江河": {
+        "q": "《劝学》中表示“借助船桨并不擅长游泳，却能横渡江河”的正确默写是？",
+        "sub": "语文·高频情景默写",
+        "a": "假舟楫者，非能水也，而绝江河",
+        "d": [
+          "假舟辑者，非能水也，而绝江河",
+          "假舟楫者，非能水也，而决江河",
+          "借舟楫者，非能水也，而绝江河"
+        ],
+        "tip": "易错三点：假（不是借）、楫（木字旁，不是辑）、绝（横渡，不是决）。",
+        "isEnWord": false,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "although||尽管，虽然": {
+        "q": "although",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "尽管，虽然",
+        "d": [
+          "当…时候；然而",
+          "要么；也(否定)",
+          "除非，如果不"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>conj. 尽管，虽然</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">although it is hard</span> <span style=\"color:var(--muted);\">（尽管这很难）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>铁律：英语里 although 不能与 but 连用！阅读见到 although，重点在后半句。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "plan||计划": {
+        "q": "plan",
+        "sub": "核心300词 · 计划与努力",
+        "a": "计划",
+        "d": [
+          "方法",
+          "能力",
+          "目标"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n./v. 计划</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">make a plan</span> <span style=\"color:var(--muted);\">（制定计划）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：plan to do（计划做某事）、make a plan for（为……定计划）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "harm||伤害，危害": {
+        "q": "harm",
+        "sub": "核心300词 · 健康与习惯",
+        "a": "伤害，危害",
+        "d": [
+          "锻炼，运动",
+          "检查",
+          "睡眠，睡觉"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v./n. 伤害，危害</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">do harm to</span> <span style=\"color:var(--muted);\">（对……造成伤害）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：do harm to = be harmful to（对……有害）；反义 harmless。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：harmful (adj. 有害的) / harmless (adj. 无害的)</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "improve||提高，改善": {
+        "q": "improve",
+        "sub": "核心300词 · 计划与努力",
+        "a": "提高，改善",
+        "d": [
+          "准备",
+          "培养，发展",
+          "成功"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 提高，改善</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">improve my English</span> <span style=\"color:var(--muted);\">（提高我的英语）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>同义替换：enhance / boost / make ... better；名词 improvement。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：improvement (n. 改善，进步)</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
       }
     },
-    "updatedAt": "2026-12-24T11:17:43.005Z"
+    "updatedAt": "2026-12-24T11:51:45.967Z"
   },
   "subjects": [
     {
@@ -1055,7 +1663,7 @@
       "completed": []
     }
   },
-  "updatedAt": "2026-12-24 19:17:43",
+  "updatedAt": "2026-12-24 19:51:45",
   "examScores": [
     {
       "id": "sc_baseline",
