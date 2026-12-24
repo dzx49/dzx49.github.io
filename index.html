@@ -117,8 +117,8 @@
       </div>
 
       <div class="sidebar-footer">
-        <button class="quick-link-btn" onclick="forceRefreshApp(true)" style="margin-bottom:6px;">
-          <span>🔄 刷新同步最新版</span>
+        <button class="quick-link-btn" onclick="forceRefreshApp()" style="margin-bottom:6px;">
+          <span id="sidebarSyncBtn">☁️ 云端自动同步中</span>
         </button>
         <button class="quick-link-btn" id="btnTheme">
           <span id="themeLabel">☀️ 切换浅色模式</span>
@@ -139,8 +139,8 @@
             <h1 class="page-title" id="dashGreeting">今日作战台</h1>
             <p class="page-desc" id="dashSub"></p>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn" id="btnManualRefresh" onclick="forceRefreshApp(true)">🔄 刷新同步</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn" id="btnManualRefresh" onclick="forceRefreshApp()" style="font-size:12px; opacity:0.85;">☁️ 已同步</button>
             <button class="btn" onclick="switchView('flashcards')">⚡ 四科抽默</button>
             <button class="btn" id="btnQuickMistake">+ 录入错题</button>
             <button class="btn btn-primary" id="btnGoReview">开始今日复习</button>
@@ -587,12 +587,12 @@
     </button>
   </nav>
 
-  <script src="/cloud_sync.js?v=fast2"></script>
-  <script src="/app.js?v=fast2"></script>
+  <script src="/cloud_sync.js?v=fast3"></script>
+  <script src="/app.js?v=fast3"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js?v=15').then(function(reg) {
+        navigator.serviceWorker.register('/sw.js?v=16').then(function(reg) {
           reg.update().catch(function() {});
         }).catch(function() {});
       });

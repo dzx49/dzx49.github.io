@@ -425,94 +425,103 @@ async function loadData() {
   setSyncText('⚡ 已秒开 · 后台同步云端中...');
 }
 
-// 阶段二：首屏渲染完成后在后台静默拉取最新数据（有更新才无感刷新，绝不白屏卡顿）
+// 轻量化无感同步（绝不白屏、绝不清缓存重载，只局部拉最新云端数据并即时重绘）
+let _bgSyncRunning = false;
 async function syncDataInBackground(forceApply = false) {
-  let localApiData = null;
-  let cloudData = null;
-  const tasks = [];
+  if (_bgSyncRunning) return false;
+  _bgSyncRunning = true;
+  const pill = document.getElementById('btnManualRefresh');
+  if (pill && forceApply) pill.textContent = '☁️ 同步中...';
 
-  if (isLocalServerHost()) {
-    tasks.push(
-      fetch('/api/data', { cache: 'no-store' })
-        .then(r => (r.ok ? r.json() : null))
-        .then(d => { if (d) { localApiData = d; isOfflineMode = false; } })
-        .catch(() => { isOfflineMode = true; })
-    );
-  }
-  if (window.StudyCloud) {
-    tasks.push(
-      window.StudyCloud.pull('main_store')
-        .then(row => { if (row && row.payload && typeof row.payload === 'object') cloudData = row.payload; })
-        .catch(() => {})
-    );
-  }
+  try {
+    let localApiData = null;
+    let cloudData = null;
+    const tasks = [];
 
-  await Promise.all(tasks);
-
-  const curStamp = String((store && store.updatedAt) || '');
-  const candidates = [localApiData, cloudData].filter(Boolean);
-  if (candidates.length > 0) {
-    candidates.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
-    const newest = candidates[0];
-    if (forceApply || String(newest.updatedAt || '') > curStamp) {
-      store = newest;
-      try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(store)); } catch (_) {}
-      renderCurrentView();
+    if (isLocalServerHost()) {
+      tasks.push(
+        fetch('/api/data', { cache: 'no-store' })
+          .then(r => (r.ok ? r.json() : null))
+          .then(d => { if (d) { localApiData = d; isOfflineMode = false; } })
+          .catch(() => { isOfflineMode = true; })
+      );
     }
-  }
+    if (window.StudyCloud) {
+      tasks.push(
+        window.StudyCloud.pull('main_store')
+          .then(row => { if (row && row.payload && typeof row.payload === 'object') cloudData = row.payload; })
+          .catch(() => {})
+      );
+    }
 
-  if (!isOfflineMode && cloudData && localApiData && String(cloudData.updatedAt || '') > String(localApiData.updatedAt || '')) {
-    fetch('/api/data', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(store)
-    }).catch(() => {});
-  }
+    await Promise.race([
+      Promise.all(tasks),
+      new Promise(resolve => setTimeout(resolve, 4200))
+    ]);
 
-  setSyncText(cloudData ? '☁️ Supabase 云端已同步' : (isOfflineMode ? '📱 离线模式 · 本机缓存' : '本地已同步 · AI 可直写'));
-  return Boolean(cloudData || localApiData);
+    const curStamp = String((store && store.updatedAt) || '');
+    const candidates = [localApiData, cloudData].filter(Boolean);
+    let updated = false;
+    if (candidates.length > 0) {
+      candidates.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+      const newest = candidates[0];
+      if (forceApply || String(newest.updatedAt || '') > curStamp) {
+        store = newest;
+        try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(store)); } catch (_) {}
+        renderCurrentView();
+        updated = true;
+      }
+    }
+
+    if (!isOfflineMode && cloudData && localApiData && String(cloudData.updatedAt || '') > String(localApiData.updatedAt || '')) {
+      fetch('/api/data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(store)
+      }).catch(() => {});
+    }
+
+    const ok = Boolean(cloudData || localApiData);
+    setSyncText(cloudData ? '☁️ 云端已同步' : (isOfflineMode ? '📱 离线缓存' : '本地已同步'));
+    if (pill) pill.textContent = ok ? '☁️ 已同步' : '📱 离线';
+    return ok || updated;
+  } finally {
+    _bgSyncRunning = false;
+  }
 }
 
-// 一键强制刷新（专门解决 iPhone 主屏幕图标没有浏览器刷新按钮、卡旧版的问题）
-window.forceRefreshApp = async function(reloadPage = true) {
-  const btn = document.getElementById('btnManualRefresh');
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = '⏳ 刷新中...';
+// 点状态胶囊即可瞬时无感同步（不重载页面、不卡转圈，最多 4 秒自动收口）
+window.forceRefreshApp = async function() {
+  const pill = document.getElementById('btnManualRefresh');
+  if (pill) pill.textContent = '☁️ 同步中...';
+  const ok = await syncDataInBackground(true);
+  // 顺带在后台悄悄检查是否有新版本代码（不打断当前页面）
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations()
+      .then(regs => regs.forEach(r => r.update().catch(() => {})))
+      .catch(() => {});
   }
-  showToast('正在拉取最新云端数据与版本...');
-  try {
-    await syncDataInBackground(true);
-    if ('caches' in window) {
-      const keys = await caches.keys();
-      await Promise.all(keys.map(k => caches.delete(k)));
-    }
-    if ('serviceWorker' in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map(r => r.update().catch(() => {})));
-    }
-    if (reloadPage) {
-      const sep = location.search ? '&' : '?';
-      location.replace(location.pathname + sep + '_r=' + Date.now() + location.hash);
-      return;
-    }
-    showToast('✅ 已同步至最新数据');
-  } catch (_) {
-    showToast('⚠️ 网络波动，已保留当前本地数据');
-  } finally {
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = '🔄 刷新同步';
-    }
-  }
+  if (pill) pill.textContent = ok ? '✅ 已最新' : '📱 离线';
+  setTimeout(() => {
+    const p = document.getElementById('btnManualRefresh');
+    if (p && p.textContent === '✅ 已最新') p.textContent = '☁️ 已同步';
+  }, 1500);
 };
 
-// 从手机桌面/其他 App 切回「三年之约」时自动静默拉取最新云端数据
+// 全自动无感同步：切回 App 立刻同步 + 前台每 35 秒静默同步一次，平时完全不用手动点
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && appInitialized) {
     syncDataInBackground(false);
   }
 });
+window.addEventListener('focus', () => {
+  if (appInitialized) syncDataInBackground(false);
+});
+setInterval(() => {
+  if (document.visibilityState === 'visible' && appInitialized) {
+    syncDataInBackground(false);
+  }
+}, 35000);
 
 async function saveData(toastMsg) {
   store.updatedAt = nowStamp();
