@@ -10,9 +10,10 @@
   <link rel="manifest" href="/studyos.webmanifest?v=hand2" />
   <link rel="icon" type="image/png" href="/icon-xiaoyan-192.png?v=hand2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-xiaoyan-180.png?v=hand2" />
-  <title>三年之约 · 290 → 450 高考作战台</title>
-  <link rel="stylesheet" href="/styles.css?v=ios3" />
+  <title>三年之约 · 冲 500 保 450 高考作战台</title>
+  <link rel="stylesheet" href="/styles.css?v=ios4" />
   <style>
+    #nl-badge-frame, iframe[id*="nl-badge"], iframe[src*=".netlify/scripts"] { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -86,7 +87,7 @@
             <span>三年之约</span>
           </div>
           <div class="brand-sub">
-            <span>290 → 450 冲刺</span>
+            <span>冲 500 保 450</span>
             <span class="countdown-pill" id="navCountdown">-- 天</span>
           </div>
         </div>
@@ -116,6 +117,9 @@
       </div>
 
       <div class="sidebar-footer">
+        <button class="quick-link-btn" onclick="forceRefreshApp(true)" style="margin-bottom:6px;">
+          <span>🔄 刷新同步最新版</span>
+        </button>
         <button class="quick-link-btn" id="btnTheme">
           <span id="themeLabel">☀️ 切换浅色模式</span>
         </button>
@@ -135,7 +139,8 @@
             <h1 class="page-title" id="dashGreeting">今日作战台</h1>
             <p class="page-desc" id="dashSub"></p>
           </div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="btnManualRefresh" onclick="forceRefreshApp(true)">🔄 刷新同步</button>
             <button class="btn" onclick="switchView('flashcards')">⚡ 四科抽默</button>
             <button class="btn" id="btnQuickMistake">+ 录入错题</button>
             <button class="btn btn-primary" id="btnGoReview">开始今日复习</button>
@@ -582,12 +587,14 @@
     </button>
   </nav>
 
-  <script src="/cloud_sync.js?v=fast1"></script>
-  <script src="/app.js?v=fast1"></script>
+  <script src="/cloud_sync.js?v=fast2"></script>
+  <script src="/app.js?v=fast2"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js').catch(function() {});
+        navigator.serviceWorker.register('/sw.js?v=15').then(function(reg) {
+          reg.update().catch(function() {});
+        }).catch(function() {});
       });
     }
   </script>

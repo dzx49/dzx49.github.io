@@ -426,7 +426,7 @@ async function loadData() {
 }
 
 // 阶段二：首屏渲染完成后在后台静默拉取最新数据（有更新才无感刷新，绝不白屏卡顿）
-async function syncDataInBackground() {
+async function syncDataInBackground(forceApply = false) {
   let localApiData = null;
   let cloudData = null;
   const tasks = [];
@@ -454,7 +454,7 @@ async function syncDataInBackground() {
   if (candidates.length > 0) {
     candidates.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
     const newest = candidates[0];
-    if (String(newest.updatedAt || '') > curStamp) {
+    if (forceApply || String(newest.updatedAt || '') > curStamp) {
       store = newest;
       try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(store)); } catch (_) {}
       renderCurrentView();
@@ -470,7 +470,49 @@ async function syncDataInBackground() {
   }
 
   setSyncText(cloudData ? '☁️ Supabase 云端已同步' : (isOfflineMode ? '📱 离线模式 · 本机缓存' : '本地已同步 · AI 可直写'));
+  return Boolean(cloudData || localApiData);
 }
+
+// 一键强制刷新（专门解决 iPhone 主屏幕图标没有浏览器刷新按钮、卡旧版的问题）
+window.forceRefreshApp = async function(reloadPage = true) {
+  const btn = document.getElementById('btnManualRefresh');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ 刷新中...';
+  }
+  showToast('正在拉取最新云端数据与版本...');
+  try {
+    await syncDataInBackground(true);
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.update().catch(() => {})));
+    }
+    if (reloadPage) {
+      const sep = location.search ? '&' : '?';
+      location.replace(location.pathname + sep + '_r=' + Date.now() + location.hash);
+      return;
+    }
+    showToast('✅ 已同步至最新数据');
+  } catch (_) {
+    showToast('⚠️ 网络波动，已保留当前本地数据');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '🔄 刷新同步';
+    }
+  }
+};
+
+// 从手机桌面/其他 App 切回「三年之约」时自动静默拉取最新云端数据
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && appInitialized) {
+    syncDataInBackground(false);
+  }
+});
 
 async function saveData(toastMsg) {
   store.updatedAt = nowStamp();

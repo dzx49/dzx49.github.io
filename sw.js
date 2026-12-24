@@ -1,11 +1,11 @@
-// 三年之约 PWA 离线缓存服务（HTTPS 环境下自动开启，断网/电脑关机照常秒开）
-const CACHE_NAME = 'sannian-zhiyue-v9';
+// 三年之约 PWA 离线缓存服务（核心代码网络优先防卡旧版，断网秒回退缓存）
+const CACHE_NAME = 'sannian-zhiyue-v15';
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/styles.css?v=ios3',
-  '/cloud_sync.js?v=fast1',
-  '/app.js?v=fast1',
+  '/styles.css?v=ios4',
+  '/cloud_sync.js?v=fast2',
+  '/app.js?v=fast2',
   '/studyos.webmanifest?v=hand2',
   '/manifest.json?v=hand2',
   '/icon-xiaoyan-180.png?v=hand2',
@@ -48,21 +48,62 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  event.respondWith(
-    fetch(event.request)
-      .then((resp) => {
-        if (resp && resp.status === 200) {
-          const clone = resp.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
-        }
-        return resp;
+  const isDocOrCode =
+    event.request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.json');
+
+  if (isDocOrCode) {
+    // 核心页面/脚本/样式/数据：网络优先（带 3.5 秒超时），保证主屏幕图标随时自动拿到最新版，断网秒回退缓存
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) => {
+        const netPromise = fetch(event.request, { cache: 'no-cache' })
+          .then((resp) => {
+            if (resp && resp.status === 200) {
+              cache.put(event.request, resp.clone());
+            }
+            return resp;
+          });
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('sw-timeout')), 3500)
+        );
+        return Promise.race([netPromise, timeoutPromise]).catch(() =>
+          cache.match(event.request).then((cached) => cached || caches.match('/index.html'))
+        );
       })
-      .catch(() => caches.match(event.request).then((m) => m || caches.match('/index.html')))
+    );
+    return;
+  }
+
+  // 图片/图标等静态资源：缓存优先 + 后台更新，保证 0ms 秒开
+  event.respondWith(
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(event.request).then((cached) => {
+        const netFetch = fetch(event.request)
+          .then((resp) => {
+            if (resp && resp.status === 200) {
+              cache.put(event.request, resp.clone());
+            }
+            return resp;
+          })
+          .catch(() => cached);
+        return cached || netFetch;
+      })
+    )
   );
 });
