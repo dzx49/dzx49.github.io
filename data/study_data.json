@@ -744,7 +744,7 @@
     }
   ],
   "quizSync": {
-    "mastered": 110,
+    "mastered": 120,
     "doneKeys": [
       "travel||旅行",
       "generous||慷慨的，大方的",
@@ -760,57 +760,93 @@
       "although||尽管，虽然",
       "plan||计划",
       "harm||伤害，危害",
-      "improve||提高，改善"
+      "improve||提高，改善",
+      "goal||目标",
+      "raise||抚养；举起；提高",
+      "climate||气候",
+      "succeed||成功",
+      "focus||集中注意力",
+      "useful||有用的",
+      "cause||引起；n. 原因",
+      "increase||增加，增长",
+      "prevent||阻止，预防",
+      "rise||上升，升高"
     ],
     "wrongBank": [
       {
-        "q": "view",
-        "sub": "核心300词 · 观点与选择",
+        "q": "whether",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "是否",
+        "d": [
+          "要么；也(否定)",
+          "除非，如果不",
+          "尽管，虽然"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>conj. 是否</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">whether to go or stay</span> <span style=\"color:var(--muted);\">（是去还是留）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>常见搭配 whether ... or not（是否……）；介词后和不定式前只用 whether 不用 if。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "q": "journey",
+        "sub": "核心300词 · 交通与出行",
+        "a": "旅程",
+        "d": [
+          "短途旅行",
+          "距离",
+          "行李(不可数)"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 旅程</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">a long journey</span> <span style=\"color:var(--muted);\">（长途旅程）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>辨析：journey 常指长途陆路旅行；trip 指短途出行；voyage 指航海/航天。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
         "a": "看法；风景",
         "d": [
           "价值；v. 重视",
           "原因，理由",
           "目的"
         ],
+        "q": "view",
+        "sub": "核心300词 · 观点与选择",
         "tip": "<div><strong>📖 词性与完整释义：</strong>n. 看法；风景</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">point of view</span> <span style=\"color:var(--muted);\">（观点、看法）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>一词多义：① 观点（in view of 鉴于）；② 风景/视野（come into view 进入视野）。</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
       },
       {
-        "q": "meanwhile",
-        "sub": "核心300词 · 逻辑连词与骨架词",
         "a": "与此同时",
         "d": [
           "因此，所以",
           "最终，终于",
           "尤其，特别"
         ],
+        "q": "meanwhile",
+        "sub": "核心300词 · 逻辑连词与骨架词",
         "tip": "<div><strong>📖 词性与完整释义：</strong>adv. 与此同时</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">Meanwhile, he read</span> <span style=\"color:var(--muted);\">（与此同时，他在读书）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>时间并列词（= at the same time），阅读叙事题用来理清两条并行时间线。</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
       },
       {
-        "q": "danger",
-        "sub": "核心300词 · 问题与解决",
         "a": "危险",
         "d": [
           "风险，冒险",
           "机会，时机",
           "机会，可能性"
         ],
+        "q": "danger",
+        "sub": "核心300词 · 问题与解决",
         "tip": "<div><strong>📖 词性与完整释义：</strong>n. 危险</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">in danger</span> <span style=\"color:var(--muted);\">（处于危险中）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：in danger（处于危险中）；out of danger（脱离危险）；adj. dangerous。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：dangerous (adj. 危险的)</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
       },
       {
-        "q": "Reading every day is of great ______ to high school students. (important)",
-        "sub": "语法填空·词性秒杀",
         "a": "importance",
         "d": [
           "important",
           "importantly",
           "unimportant"
         ],
+        "q": "Reading every day is of great ______ to high school students. (important)",
+        "sub": "语法填空·词性秒杀",
         "tip": "口诀：be of + 形容词 + [名词]（= be very important），-ant 变名词 -ance → importance。",
         "isEnWord": false,
         "wrongDate": "2026-12-24"
@@ -1372,9 +1408,204 @@
         "stage": 3,
         "nextDate": "2026-12-31",
         "lastWrong": false
+      },
+      "You should check your answers ______ before handing in the paper. (care)||carefully": {
+        "q": "You should check your answers ______ before handing in the paper. (care)",
+        "sub": "语法填空·词性秒杀",
+        "a": "carefully",
+        "d": [
+          "care",
+          "careful",
+          "careless"
+        ],
+        "tip": "口诀：修饰动词 check（检查），用 [副词] → carefully。",
+        "isEnWord": false,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "goal||目标": {
+        "q": "goal",
+        "sub": "核心300词 · 计划与努力",
+        "a": "目标",
+        "d": [
+          "计划",
+          "技能，技巧",
+          "努力"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 目标</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">set a goal</span> <span style=\"color:var(--muted);\">（设定一个目标）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>同义词：aim / target / objective；搭配 achieve/reach a goal（达成目标）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "journey||旅程": {
+        "q": "journey",
+        "sub": "核心300词 · 交通与出行",
+        "a": "旅程",
+        "d": [
+          "短途旅行",
+          "距离",
+          "行李(不可数)"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 旅程</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">a long journey</span> <span style=\"color:var(--muted);\">（长途旅程）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>辨析：journey 常指长途陆路旅行；trip 指短途出行；voyage 指航海/航天。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "raise||抚养；举起；提高": {
+        "q": "raise",
+        "sub": "核心300词 · 家庭与沟通",
+        "a": "抚养；举起；提高",
+        "d": [
+          "道歉",
+          "信任",
+          "尊重"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 抚养；举起；提高</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">raise a child</span> <span style=\"color:var(--muted);\">（抚养孩子）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>一词多义：① 抚养/饲养；② 举起/提高；③ 筹集（资金 raise money）；④ 提出（问题）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "climate||气候": {
+        "q": "climate",
+        "sub": "核心300词 · 自然与环保",
+        "a": "气候",
+        "d": [
+          "地球；泥土",
+          "温度",
+          "动物"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 气候</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">climate change</span> <span style=\"color:var(--muted);\">（气候变化）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>辨析：climate（长期气候）；weather（短期天气）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "succeed||成功": {
+        "q": "succeed",
+        "sub": "核心300词 · 计划与努力",
+        "a": "成功",
+        "d": [
+          "设法做到；管理",
+          "继续",
+          "实现，取得"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 成功</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">succeed in doing</span> <span style=\"color:var(--muted);\">（成功做到某事）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>核心搭配：succeed in doing sth（成功做某事）；n. success / adj. successful。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：success (n. 成功) / successful (adj. 成功的) / successfully (adv.)</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "focus||集中注意力": {
+        "q": "focus",
+        "sub": "核心300词 · 校园与课堂",
+        "a": "集中注意力",
+        "d": [
+          "注意到；n. 通知",
+          "重复",
+          "抄写；复制"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 集中注意力</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">focus on study</span> <span style=\"color:var(--muted);\">（专注于学习）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>核心搭配：focus on = concentrate on（专注于）；n. 焦点。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "useful||有用的": {
+        "q": "useful",
+        "sub": "核心300词 · 观点与选择",
+        "a": "有用的",
+        "d": [
+          "可能的",
+          "公平的",
+          "必要的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 有用的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">very useful</span> <span style=\"color:var(--muted);\">（非常有用）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>反义 useless；近义 helpful / practical。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "cause||引起；n. 原因": {
+        "q": "cause",
+        "sub": "核心300词 · 问题与解决",
+        "a": "引起；n. 原因",
+        "d": [
+          "阻止，预防",
+          "修理，修复",
+          "处理(with)；n. 交易"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 引起；n. 原因</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">cause trouble</span> <span style=\"color:var(--muted);\">（引起麻烦）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：cause sb to do（导致某人做）；n. 原因（the cause of）、事业。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "increase||增加，增长": {
+        "q": "increase",
+        "sub": "核心300词 · 变化与结果",
+        "a": "增加，增长",
+        "d": [
+          "消失",
+          "产生，生产",
+          "减少，下降"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v./n. 增加，增长</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">increase by 20</span> <span style=\"color:var(--muted);\">（增加了20）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>必考区分：increase by（增加了多少幅度/百分比）；increase to（增加到了多少）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "prevent||阻止，预防": {
+        "q": "prevent",
+        "sub": "核心300词 · 问题与解决",
+        "a": "阻止，预防",
+        "d": [
+          "处理(with)；n. 交易",
+          "要紧；n. 事情",
+          "控制"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 阻止，预防</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">prevent mistakes</span> <span style=\"color:var(--muted);\">（防止错误）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>必考句型：prevent/stop/keep sb from doing sth（阻止某人做某事）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "rise||上升，升高": {
+        "q": "rise",
+        "sub": "核心300词 · 变化与结果",
+        "a": "上升，升高",
+        "d": [
+          "保持，仍然是",
+          "增加，增长",
+          "影响"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v./n. 上升，升高</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">rise steadily</span> <span style=\"color:var(--muted);\">（稳步上升）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>不及物动词（过去式 rose，过去分词 risen），主语自己上升；区分 raise（及物，举起/提高）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "whether||是否": {
+        "q": "whether",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "是否",
+        "d": [
+          "要么；也(否定)",
+          "除非，如果不",
+          "尽管，虽然"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>conj. 是否</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">whether to go or stay</span> <span style=\"color:var(--muted);\">（是去还是留）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>常见搭配 whether ... or not（是否……）；介词后和不定式前只用 whether 不用 if。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
       }
     },
-    "updatedAt": "2026-12-24T11:51:45.967Z"
+    "updatedAt": "2026-12-24T11:53:03.173Z"
   },
   "subjects": [
     {
@@ -1663,7 +1894,7 @@
       "completed": []
     }
   },
-  "updatedAt": "2026-12-24 19:51:45",
+  "updatedAt": "2026-12-24 19:53:03",
   "examScores": [
     {
       "id": "sc_baseline",

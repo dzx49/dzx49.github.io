@@ -87,6 +87,11 @@
       border-color: var(--primary);
       color: var(--primary);
     }
+    .tab-btn.active-gr {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: #f59e0b;
+      color: #f59e0b;
+    }
     .tab-btn.active-ch {
       background: var(--chem-soft);
       border-color: var(--chem);
@@ -344,6 +349,7 @@
     <div class="topbar">
       <div class="tabs">
         <button id="tabEn" class="tab-btn active-en" onclick="switchMode('english')">英语300词</button>
+        <button id="tabGr" class="tab-btn" onclick="switchMode('grammar')">✍️ 语法填空</button>
         <button id="tabCn" class="tab-btn" onclick="switchMode('chinese')">语文核心</button>
         <button id="tabCh" class="tab-btn" onclick="switchMode('chemistry')">化学方程</button>
         <button id="tabPh" class="tab-btn" onclick="switchMode('physics')">物理公式</button>
@@ -518,6 +524,62 @@
       { q: "经验回归直线 ŷ = b̂x + â 必然经过哪个定点，且截距 â 等于？", sub: "回归分析", a: "样本中心点 (x̄, ȳ)，且 â = ȳ - b̂·x̄", d: ["样本中心点 (x̄, ȳ)，且 â = ȳ + b̂·x̄", "样本中心点 (x̄, ȳ)，且 â = x̄ - b̂·ȳ", "中位数点 (xm, ym)，且 â = ym - b̂·xm"], tip: "选择题高频秒杀点：把样本中心 (x̄, ȳ) 代入回归方程两边一定相等！" },
       { q: "已知随机变量 X 满足方差 D(X) = 4，则 D(3X + 5) 等于？", sub: "期望与方差", a: "36", d: ["17", "12", "41"], tip: "口诀：E(aX+b) = aE(X)+b；D(aX+b) = a²D(X)，加减常数方差不变，3² × 4 = 36！" },
       { q: "在 (A + B)^n 展开式中，“各项系数之和”与“二项式系数之和”的求法分别是？", sub: "二项式定理", a: "各项系数之和令变量 x = 1 代入；二项式系数之和恒为 2^n", d: ["各项系数之和恒为 2^n；二项式系数之和令 x = 1 代入", "各项系数之和与二项式系数之和均恒等于 2^n", "各项系数之和令 x = 1 代入；二项式系数之和令 x = 0 代入"], tip: "审题一定看清问的是“项的系数”还是“二项式系数”！" }
+    ];
+
+    const GRAMMAR_BANK = [
+      // 一、非谓语动词（10题）
+      { q: "He got up early ______ (catch) the first train to Beijing.", sub: "非谓语 · 表目的", a: "to catch", d: ["catching", "caught", "catches"], tip: "口诀：句中已有谓语 got up，这里表示“为了赶火车”（表目的），闭眼选 to do！" },
+      { q: "______ (see) from the top of the hill, the city looks very beautiful.", sub: "非谓语 · 句首被动", a: "Seen", d: ["Seeing", "To see", "Saw"], tip: "口诀：看后面主语 the city，城市是“被看”不是自己看，被动填 -ed（Seen）！" },
+      { q: "______ (walk) along the street, I met an old friend of mine.", sub: "非谓语 · 句首主动", a: "Walking", d: ["Walked", "To walk", "Walk"], tip: "口诀：看后面主语 I，是我“主动走”在街上，且句中已有谓语 met，主动填 -ing（Walking）！" },
+      { q: "The bridge ______ (build) in 1998 is still in good condition.", sub: "非谓语 · 后置定语被动", a: "built", d: ["building", "to build", "was built"], tip: "口诀：句中已有谓语 is！不能再填 was built，桥是“被建的”，被动直接填 -ed（built）！" },
+      { q: "Students should avoid ______ (make) the same mistake twice.", sub: "非谓语 · 固定搭配", a: "making", d: ["to make", "made", "make"], tip: "口诀：avoid / enjoy / finish / suggest / practice 后面一律接 -ing！" },
+      { q: "Thank you for ______ (help) me with my English homework.", sub: "非谓语 · 介词后必用 -ing", a: "helping", d: ["help", "to help", "helped"], tip: "口诀：介词（for / in / on / by / of / without）后面跟动词，闭眼加 -ing！" },
+      { q: "She decided ______ (study) harder to enter her dream university.", sub: "非谓语 · 固定搭配", a: "to study", d: ["studying", "studied", "study"], tip: "口诀：decide / want / plan / hope / manage / refuse 后面一律接 to do！" },
+      { q: "______ (locate) in the center of the city, the museum attracts millions of visitors.", sub: "非谓语 · 高考超高频词", a: "Located", d: ["Locating", "To locate", "Locate"], tip: "口诀：be located in（位于），去掉 be 放句首直接填 Located，高考考烂了！" },
+      { q: "With all the work ______ (finish), they went home happily.", sub: "非谓语 · with 复合结构", a: "finished", d: ["finishing", "to finish", "finish"], tip: "口诀：with + 名词 + 动词，工作是“被完成”，被动直接填 -ed（finished）！" },
+      { q: "The boy stood there, ______ (look) at the blackboard carefully.", sub: "非谓语 · 伴随状语", a: "looking", d: ["looked", "to look", "looks"], tip: "口诀：句中已有谓语 stood，男孩是“主动看”黑板（伴随动作），主动填 -ing（looking）！" },
+
+      // 二、谓语动词时态与语态（7题）
+      { q: "Great changes ______ (take) place in my hometown over the past ten years.", sub: "谓语 · 现在完成时标志", a: "have taken", d: ["took", "were taken", "taking"], tip: "口诀：看到 over/in the past + 一段时间、since、so far，闭眼用现在完成时 have/has done；且 take place 无被动！" },
+      { q: "The ancient temple ______ (build) more than 500 years ago.", sub: "谓语 · 一般过去时被动", a: "was built", d: ["built", "is built", "has built"], tip: "口诀：句中没有别的动词，必须填谓语！500 years ago 是过去，寺庙是“被建”，填 was built！" },
+      { q: "Playing basketball ______ (be) one of his favorite hobbies.", sub: "谓语 · 主谓一致", a: "is", d: ["are", "were", "be"], tip: "口诀：动名词短语（Playing...）作主语当成“一件事”，谓语动词一律用单数 is！" },
+      { q: "When I entered the room, he ______ (read) a newspaper.", sub: "谓语 · 过去进行时", a: "was reading", d: ["reads", "read", "is reading"], tip: "口诀：When + 过去瞬间动作（entered），主句表示当时“正在做某事”，用 was/were doing！" },
+      { q: "One of the most famous writers in China ______ (live) in this town now.", sub: "谓语 · one of 主谓一致", a: "lives", d: ["live", "living", "lived"], tip: "口诀：one of + 复数名词 作主语时，核心主语是“one（一个）”，所以现在时谓语用单数三单 lives！" },
+      { q: "English ______ (speak) by people all over the world today.", sub: "谓语 · 一般现在时被动", a: "is spoken", d: ["speaks", "spoke", "was spoken"], tip: "口诀：英语是“被说”的，且是客观事实（today），一般现在时被动填 is spoken！" },
+      { q: "Last Sunday, we ______ (visit) the science museum and learned a lot.", sub: "谓语 · 一般过去时", a: "visited", d: ["visit", "visiting", "have visited"], tip: "口诀：看到明确的过去时间 Last Sunday 且后面 and learned 是过去式，并列谓语直接填过去式 visited！" },
+
+      // 三、词性转换：副词 / 形容词 / 名词 / 复数（8题）
+      { q: "______ (lucky), nobody was hurt in the car accident.", sub: "词性转换 · 句首逗号变副词", a: "Luckily", d: ["Lucky", "Luck", "Unlucky"], tip: "口诀：放句首且后面紧跟逗号，修饰一整句话，闭眼变副词（-ly）！" },
+      { q: "The old man spoke so ______ (clear) that everyone could understand him.", sub: "词性转换 · 修饰动词变副词", a: "clearly", d: ["clear", "clarity", "clearer"], tip: "口诀：修饰动词 spoke（说得清楚），形容词必须加 -ly 变副词 clearly！" },
+      { q: "Paper-cutting is a ______ (tradition) Chinese folk art.", sub: "词性转换 · 名词前变形容词", a: "traditional", d: ["tradition", "traditionally", "traditions"], tip: "口诀：放在名词（Chinese folk art）前面修饰它，名词变形容词 traditional！" },
+      { q: "With the rapid ______ (develop) of AI, our life is changing fast.", sub: "词性转换 · 冠词+形容词后变名词", a: "development", d: ["develop", "developing", "developed"], tip: "口诀：前面有 the + 形容词 rapid，后面有 of，中间必须填名词 development！" },
+      { q: "There are many ______ (different) between British English and American English.", sub: "词性转换 · 名词复数", a: "differences", d: ["different", "difference", "differently"], tip: "口诀：many 后面必须跟可数名词复数！先把 different 变名词 difference，再加 s！" },
+      { q: "It is very ______ (help) to review your mistakes before an exam.", sub: "词性转换 · be动词后变形容词", a: "helpful", d: ["help", "helpfully", "helpless"], tip: "口诀：It is + (very) + 形容词 + to do，填形容词 helpful（有帮助的）！" },
+      { q: "He made a wise ______ (decide) to focus on basic questions first.", sub: "词性转换 · 冠词+形容词后变名词", a: "decision", d: ["decide", "decisive", "decided"], tip: "口诀：make a + 形容词 + 名词，decide 变名词是 decision！" },
+      { q: "China is one of the oldest ______ (country) in the world.", sub: "词性转换 · one of + 复数", a: "countries", d: ["country", "country's", "countryside"], tip: "口诀：看到 one of the + 形容词，后面的名词 100% 变复数（y 变 i 加 es → countries）！" },
+
+      // 四、比较级与最高级（3题）
+      { q: "This method is much ______ (easy) than the one we used yesterday.", sub: "比较级 · than 标志", a: "easier", d: ["easy", "easiest", "more easy"], tip: "口诀：看到 than 或 much/even，闭眼填比较级！easy 变 easier（不加 more）！" },
+      { q: "The Yellow River is the second ______ (long) river in China.", sub: "最高级 · 序数词+最高级", a: "longest", d: ["long", "longer", "length"], tip: "口诀：the + 序数词（first/second/third）+ 最高级，直接填 longest！" },
+      { q: "The ______ (hard) you work, the luckier you will be.", sub: "比较级 · 越…越…句型", a: "harder", d: ["hard", "hardest", "hardly"], tip: "口诀：The + 比较级..., the + 比较级...（越……越……），填 harder！（注意 hardly 是“几乎不”！）" },
+
+      // 五、纯空题：冠词（3题）
+      { q: "He is ______ honest boy, so all his classmates trust him. （无提示词）", sub: "无提示词 · 冠词 a/an", a: "an", d: ["a", "the", "/"], tip: "口诀：泛指“一个诚实的男孩”，honest 的 h 不发音，以元音音素开头，必须填 an！（同款高频：an hour）" },
+      { q: "This is ______ most interesting movie I have ever seen. （无提示词）", sub: "无提示词 · 最高级前用 the", a: "the", d: ["a", "an", "that"], tip: "口诀：形容词最高级（most interesting）前面必须加定冠词 the！" },
+      { q: "Reading books plays ______ important role in improving our writing. （无提示词）", sub: "无提示词 · 固定短语冠词", a: "an", d: ["a", "the", "one"], tip: "口诀：play an important role in（起重要作用），important 元音开头用 an！" },
+
+      // 六、纯空题：介词与固定搭配（4题）
+      { q: "We should focus ______ understanding the basic concepts first. （无提示词）", sub: "无提示词 · 高频介词搭配", a: "on", d: ["in", "at", "to"], tip: "口诀：focus on / concentrate on 专注于，高考超高频搭配！" },
+      { q: "Hangzhou is well known ______ its beautiful West Lake. （无提示词）", sub: "无提示词 · 高频介词搭配", a: "for", d: ["as", "to", "with"], tip: "口诀：be known/famous for（因……闻名，后接特色）；be known as（作为……闻名，后接身份）！" },
+      { q: "______ the help of my teacher, I finally solved the math problem. （无提示词）", sub: "无提示词 · 高频介词短语", a: "With", d: ["Under", "In", "By"], tip: "口诀：with the help of（在……的帮助下），固定用 with，千万别受中文影响填 under！" },
+      { q: "I am looking forward ______ hearing from you soon. （无提示词）", sub: "无提示词 · 高频介词搭配", a: "to", d: ["for", "at", "in"], tip: "口诀：look forward to doing（期待做某事），这里的 to 是介词！" },
+
+      // 七、纯空题：连词与三大从句（5题）
+      { q: "He won the first prize, ______ made his parents very proud. （无提示词）", sub: "无提示词 · 非限制性定语从句", a: "which", d: ["that", "what", "who"], tip: "口诀：逗号后面指代前面一件事或物，闭眼填 which，绝不能填 that！" },
+      { q: "The girl ______ is standing under the tree is my sister. （无提示词）", sub: "无提示词 · 定语从句指人", a: "who", d: ["which", "what", "whom"], tip: "口诀：先行词是人（The girl），且从句缺主语（is standing），填 who（或 that）！" },
+      { q: "This is the small village ______ I spent my childhood. （无提示词）", sub: "无提示词 · 地点定语从句", a: "where", d: ["which", "that", "what"], tip: "口诀：先行词是地点 village，把 village 代进从句是“in the village”（缺状语），填 where！" },
+      { q: "I don't know ______ he will come to the party tomorrow. （无提示词）", sub: "无提示词 · 宾语从句", a: "whether", d: ["that", "what", "which"], tip: "口诀：表示“不知道他明天是否会来”，表“是否”填 whether / if！" },
+      { q: "______ he said at the meeting surprised everyone present. （无提示词）", sub: "无提示词 · 主语从句 what", a: "What", d: ["That", "Which", "Who"], tip: "口诀：从句 he said 缺宾语（“他说了什么”），指“……的东西/话”闭眼填 What！" }
     ];
 
     const BIOLOGY_BANK = [
@@ -1183,12 +1245,13 @@
 
     const MODE_META = {
       english:   { label: '英语(300词+词性)', tabId: 'tabEn', activeCls: 'active-en', color: 'var(--primary)', bank: () => getEnVocabBank() },
+      grammar:   { label: '✍️ 语法填空',     tabId: 'tabGr', activeCls: 'active-gr', color: '#f59e0b',        bank: () => GRAMMAR_BANK },
       chinese:   { label: '语文核心',        tabId: 'tabCn', activeCls: 'active-cn', color: '#ec4899',        bank: () => CHINESE_BANK },
       chemistry: { label: '化学方程式',      tabId: 'tabCh', activeCls: 'active-ch', color: 'var(--chem)',    bank: () => CHEM_BANK },
       physics:   { label: '物理公式',        tabId: 'tabPh', activeCls: 'active-ph', color: '#f97316',        bank: () => PHYSICS_BANK },
       math:      { label: '数学公式',        tabId: 'tabMa', activeCls: 'active-ma', color: '#8b5cf6',        bank: () => MATH_BANK },
       biology:   { label: '生物核心',        tabId: 'tabBi', activeCls: 'active-bi', color: '#06b6d4',        bank: () => BIOLOGY_BANK },
-      all:       { label: '六科全混',        tabId: 'tabAll', activeCls: 'active-all', color: 'var(--primary)', bank: () => [...getEnVocabBank(), ...CHINESE_BANK, ...CHEM_BANK, ...PHYSICS_BANK, ...MATH_BANK, ...BIOLOGY_BANK] },
+      all:       { label: '六科全混',        tabId: 'tabAll', activeCls: 'active-all', color: 'var(--primary)', bank: () => [...getEnVocabBank(), ...GRAMMAR_BANK, ...CHINESE_BANK, ...CHEM_BANK, ...PHYSICS_BANK, ...MATH_BANK, ...BIOLOGY_BANK] },
       ebbinghaus:{ label: '到期防遗忘抽查',  tabId: 'tabEbbinghaus', activeCls: 'active-ebbinghaus', color: '#10b981', bank: () => getDueEbbinghausBank() },
       wrong:     { label: '错题自由复习',    tabId: 'tabWrong', activeCls: 'active-wrong', color: 'var(--error)', bank: () => getFilteredWrongBank() }
     };
@@ -1678,7 +1741,7 @@
     function renderSummary(allMasteredAlready) {
       document.getElementById('nextBtn').style.display = 'none';
       const card = document.getElementById('quizCard');
-      const order = ['english', 'chinese', 'chemistry', 'physics', 'math', 'biology', 'all'];
+      const order = ['english', 'grammar', 'chinese', 'chemistry', 'physics', 'math', 'biology', 'all'];
       const nextMode = order[(order.indexOf(mode) + 1) % order.length];
       const nextLabel = (MODE_META[nextMode] || MODE_META.english).label;
       const meta = MODE_META[mode] || MODE_META.english;
