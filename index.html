@@ -198,6 +198,7 @@
                 <button class="btn btn-sm" id="btnModeFallback">崩盘日保底</button>
               </div>
             </div>
+            <div id="weekdayTaskBar" class="pill-bar" style="margin-bottom:10px; gap:6px;"></div>
             <div id="dailyTaskList"></div>
             <div style="margin-top:12px;">
               <label class="form-label">今晚复盘一句话（自动保存）</label>
@@ -582,7 +583,7 @@
   </nav>
 
   <script src="/cloud_sync.js?v=sb1"></script>
-  <script src="/app.js?v=sb1"></script>
+  <script src="/app.js?v=sb2"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', function() {

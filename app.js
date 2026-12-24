@@ -718,13 +718,39 @@ window.switchReviewSubTab = function(tab) {
   renderReview();
 };
 
+let selectedTaskWeekday = null; // null 表示默认跟随今天星期几，也可手动切 1~6,0
+
+function getEffectiveWeekday() {
+  if (selectedTaskWeekday !== null) return selectedTaskWeekday;
+  const today = todayStr();
+  return new Date(today + 'T00:00:00').getDay();
+}
+
+window.selectTaskWeekday = function(wd) {
+  selectedTaskWeekday = wd;
+  renderDashboard();
+  renderSidebarBadges();
+};
+
+function getActiveDailyTasks(log) {
+  if (log.mode === 'fallback') {
+    return (store.dailyTaskTemplates && store.dailyTaskTemplates.fallback) || [];
+  }
+  const wd = String(getEffectiveWeekday());
+  const byWd = store.dailyTaskTemplates && store.dailyTaskTemplates.byWeekday;
+  if (byWd && Array.isArray(byWd[wd]) && byWd[wd].length > 0) {
+    return byWd[wd];
+  }
+  return (store.dailyTaskTemplates && store.dailyTaskTemplates.normal) || [];
+}
+
 function renderSidebarBadges() {
   const today = todayStr();
   const daysLeft = Math.max(0, daysBetween(today, store.profile.examDate));
   document.getElementById('navCountdown').textContent = `${daysLeft} 天`;
 
   const log = getTodayLog();
-  const tasks = store.dailyTaskTemplates[log.mode] || [];
+  const tasks = getActiveDailyTasks(log);
   const doneCount = tasks.filter(t => log.completed.includes(t.id)).length;
   document.getElementById('badgeDaily').textContent = `${doneCount}/${tasks.length}`;
 
@@ -764,17 +790,18 @@ function renderDashboard() {
   const today = todayStr();
   const dObj = new Date(today + 'T00:00:00');
   const weekNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-  const wd = dObj.getDay();
+  const realWd = dObj.getDay();
+  const wd = getEffectiveWeekday();
   const daysLeft = Math.max(0, daysBetween(today, store.profile.examDate));
   const dayIndex = Math.max(1, daysBetween(store.profile.planStartDate, today) + 1);
   const weekNum = Math.ceil(dayIndex / 7);
 
-  document.getElementById('dashGreeting').textContent = `今日作战台 · ${today}（${weekNames[wd]}）`;
-  document.getElementById('dashSub').textContent = `192 天计划第 ${dayIndex} 天（W${weekNum}）｜稳住节奏，先抓确定能拿的 160 分。`;
+  document.getElementById('dashGreeting').textContent = `今日作战台 · ${today}（${weekNames[realWd]}）`;
+  document.getElementById('dashSub').textContent = `192 天计划第 ${dayIndex} 天（W${weekNum}）｜当前执行：${weekNames[wd]}专属计划（可随时切换周一~周日）`;
 
   const sched = store.profile.weeklySchedule[String(wd)] || { tutor: '今日自主复习', special: '' };
   document.getElementById('heroStage').textContent = store.profile.currentStage;
-  document.getElementById('heroTutor').textContent = `今日核心安排：${sched.tutor}`;
+  document.getElementById('heroTutor').textContent = `${weekNames[wd]}核心安排：${sched.tutor}`;
   document.getElementById('heroSpecial').textContent = sched.special;
   document.getElementById('heroDays').textContent = `${daysLeft} 天`;
 
@@ -790,12 +817,24 @@ function renderDashboard() {
   document.getElementById('statDue').style.color = due.length > 0 ? 'var(--danger)' : 'var(--success)';
 
   const log = getTodayLog();
-  const tasks = store.dailyTaskTemplates[log.mode] || [];
+  const tasks = getActiveDailyTasks(log);
   const doneCount = tasks.filter(t => log.completed.includes(t.id)).length;
   const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
   document.getElementById('statDaily').textContent = `${pct}%`;
   document.getElementById('statDailySub').textContent = `${doneCount} / ${tasks.length} 项已完成`;
   document.getElementById('statModels').textContent = `${(store.models || []).length} 个`;
+
+  // 渲染周一~周日任务切换胶囊条
+  const wdBar = document.getElementById('weekdayTaskBar');
+  if (wdBar) {
+    const order = [1, 2, 3, 4, 5, 6, 0];
+    wdBar.style.display = log.mode === 'fallback' ? 'none' : 'flex';
+    wdBar.innerHTML = order.map(d => {
+      const isToday = d === realWd;
+      const active = d === wd;
+      return `<button class="pill ${active ? 'active' : ''}" style="padding:4px 10px; font-size:12px;" onclick="selectTaskWeekday(${d})">${weekNames[d]}${isToday ? '·今' : ''}</button>`;
+    }).join('');
+  }
 
   // 模式按钮高亮
   document.getElementById('btnModeNormal').className = `btn btn-sm ${log.mode === 'normal' ? 'btn-primary' : ''}`;
