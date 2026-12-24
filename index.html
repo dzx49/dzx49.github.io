@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="三年之约" />
+  <meta name="theme-color" content="#f2f2f7" />
+  <link rel="manifest" href="/studyos.webmanifest?v=hand2" />
+  <link rel="icon" type="image/png" href="/icon-xiaoyan-192.png?v=hand2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-xiaoyan-180.png?v=hand2" />
+  <title>三年之约 · 290 → 450 高考作战台</title>
+  <link rel="stylesheet" href="/styles.css?v=ios3" />
+  <style>
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      transition: opacity 0.48s cubic-bezier(0.32, 0.72, 0, 1),
+                  transform 0.48s cubic-bezier(0.32, 0.72, 0, 1),
+                  visibility 0.48s ease;
+      cursor: pointer;
+    }
+    #splashScreen.hide {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-img {
+      width: min(260px, 66vw);
+      height: min(260px, 66vw);
+      object-fit: contain;
+      border-radius: 28px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+      animation: splashPop 0.65s cubic-bezier(0.32, 0.72, 0, 1) both;
+    }
+    .splash-title {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: #1c1c1e;
+      margin-top: 6px;
+      animation: splashPop 0.72s cubic-bezier(0.32, 0.72, 0, 1) 0.08s both;
+    }
+    .splash-sub {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      color: #8e8e93;
+      animation: splashPop 0.72s cubic-bezier(0.32, 0.72, 0, 1) 0.16s both;
+    }
+    @keyframes splashPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.92); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 微信风启动画面（点任意处可秒进，1.4秒后自动平滑淡出） -->
+  <div id="splashScreen" onclick="this.classList.add('hide')">
+    <img class="splash-img" src="/splash-xiaoyan.png?v=hand2" alt="三年之约" />
+    <div class="splash-title">三年之约</div>
+    <div class="splash-sub">人生没有如果，也没有重来</div>
+  </div>
+  <script>
+    setTimeout(function() {
+      var s = document.getElementById('splashScreen');
+      if (s) s.classList.add('hide');
+    }, 1450);
+  </script>
+  <div class="app-shell">
+    <!-- 左侧导航 -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-title">
+            <img src="/icon-xiaoyan-192.png?v=hand2" alt="萧炎" style="width:28px; height:28px; border-radius:7px; object-fit:cover; border:1px solid var(--primary); background:#fff;" />
+            <span>三年之约</span>
+          </div>
+          <div class="brand-sub">
+            <span>290 → 450 冲刺</span>
+            <span class="countdown-pill" id="navCountdown">-- 天</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-btn active" data-view="dashboard">
+            <span class="nav-left">🎯 今日作战台</span>
+            <span class="badge" id="badgeDaily">0/0</span>
+          </button>
+          <button class="nav-btn" data-view="review">
+            <span class="nav-left">🔁 错题与遗忘复习</span>
+            <span class="badge alert" id="badgeDue">0</span>
+          </button>
+          <button class="nav-btn" data-view="flashcards">
+            <span class="nav-left">⚡ 背诵与刷卡中心</span>
+            <span class="badge" id="badgeCards">0/68</span>
+          </button>
+          <button class="nav-btn" data-view="models">
+            <span class="nav-left">🔬 模型实验室</span>
+            <span class="badge" id="badgeModels">0</span>
+          </button>
+          <button class="nav-btn" data-view="progress">
+            <span class="nav-left">📊 六科进度与周测</span>
+            <span class="badge" id="badgeScore">290</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="quick-link-btn" id="btnTheme">
+          <span id="themeLabel">☀️ 切换浅色模式</span>
+        </button>
+        <div class="sync-status">
+          <span class="sync-dot"></span>
+          <span id="syncText">本地已同步 · AI 可直写</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <main class="main">
+      <!-- 1. 今日作战台 -->
+      <section id="view-dashboard" class="view-section">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="dashGreeting">今日作战台</h1>
+            <p class="page-desc" id="dashSub"></p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="switchView('flashcards')">⚡ 四科抽默</button>
+            <button class="btn" id="btnQuickMistake">+ 录入错题</button>
+            <button class="btn btn-primary" id="btnGoReview">开始今日复习</button>
+          </div>
+        </div>
+
+        <!-- 手机端专用子分页切换条（电脑端隐藏） -->
+        <div class="dash-mobile-tabs" id="dashMobileTabs">
+          <button class="dash-mtab active" data-dp="tasks" onclick="switchDashPage('tasks')">✅ 今日打卡</button>
+          <button class="dash-mtab" data-dp="overview" onclick="switchDashPage('overview')">📊 状态概览</button>
+          <button class="dash-mtab" data-dp="tools" onclick="switchDashPage('tools')">🔥 今日错题</button>
+        </div>
+
+        <!-- 今日安排横幅 -->
+        <div class="hero-banner dash-block" data-dash-page="overview">
+          <div>
+            <span class="hero-tag" id="heroStage">阶段一 · 筑底破零</span>
+            <div class="hero-tutor" id="heroTutor">--</div>
+            <div class="hero-special" id="heroSpecial">--</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px; color:var(--text-muted);">距离 2027 高考</div>
+            <div style="font-size:28px; font-weight:800; color:var(--primary); font-variant-numeric:tabular-nums;" id="heroDays">-- 天</div>
+          </div>
+        </div>
+
+        <!-- 四大核心指标 -->
+        <div class="grid-4 dash-block" data-dash-page="overview">
+          <div class="card">
+            <div class="stat-label">当前总分 / 目标线</div>
+            <div class="stat-value" id="statScore">290 / 450</div>
+            <div class="progress-track" style="margin-top:8px;">
+              <div class="progress-fill" id="statScoreBar" style="background:var(--primary); width:0%;"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="stat-label">今日到期错题</div>
+            <div class="stat-value" id="statDue" style="color:var(--danger);">0 道</div>
+            <div class="stat-sub">按艾宾浩斯遗忘曲线排期</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">今日打卡进度</div>
+            <div class="stat-value" id="statDaily" style="color:var(--success);">0%</div>
+            <div class="stat-sub" id="statDailySub">0 / 8 项已完成</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">已沉淀交互模型</div>
+            <div class="stat-value" id="statModels">0 个</div>
+            <div class="stat-sub">物理动图 + 英语自测工具</div>
+          </div>
+        </div>
+
+        <!-- 打卡清单 + 右侧复习与专注钟 -->
+        <div class="grid-main-aside">
+          <div class="card dash-block dash-active" data-dash-page="tasks">
+            <div class="card-title">
+              <span>✅ 今日执行打卡卡（23:00 必关灯睡）</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm" id="btnModeNormal">常规作战</button>
+                <button class="btn btn-sm" id="btnModeFallback">崩盘日保底</button>
+              </div>
+            </div>
+            <div id="dailyTaskList"></div>
+            <div style="margin-top:12px;">
+              <label class="form-label">今晚复盘一句话（自动保存）</label>
+              <input class="input" id="dailyNoteInput" placeholder="记录今天最卡的一个知识点或明日一对一要问的问题..." />
+            </div>
+          </div>
+
+          <div class="dash-block" data-dash-page="tools" style="display:flex; flex-direction:column; gap:16px;">
+            <!-- 今日待复习错题速览 -->
+            <div class="card">
+              <div class="card-title">
+                <span>🔥 今日必刷错题</span>
+                <button class="btn btn-sm" onclick="switchView('review')">去闭卷重做 →</button>
+              </div>
+              <div id="dashDueList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 手机端底部翻页按钮（电脑端隐藏） -->
+        <div class="dash-pager">
+          <button class="btn btn-sm" onclick="stepDashPage(-1)">← 上一页</button>
+          <span id="dashPagerLabel" style="font-size:12px; color:var(--text-muted);">第 1 / 3 页</span>
+          <button class="btn btn-primary btn-sm" onclick="stepDashPage(1)">下一页 →</button>
+        </div>
+      </section>
+
+      <!-- 2. 交互模型实验室（点哪个模型就在当前位置原地向下展开） -->
+      <section id="view-models" class="view-section hidden">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">交互模型实验室</h1>
+            <p class="page-desc">点击任意模型卡片，直接在当前位置往下展开交互动画（再点可收起），绝不跳回顶部。</p>
+          </div>
+          <div class="pill-bar" id="modelFilterPills"></div>
+        </div>
+
+        <div id="modelCardGrid" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+      <!-- 3. 错题与遗忘曲线复习（二合一） -->
+      <section id="view-review" class="view-section hidden">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">错题与遗忘曲线复习</h1>
+            <p class="page-desc">默认每天固定定额复习、绝不叠加堆积；需要查历史错题时一键切换「查看全部错题库」。</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div style="display:inline-flex; gap:4px; background:var(--card); padding:3px; border-radius:9px; border:1px solid var(--border);">
+              <button class="btn btn-sm btn-primary" id="btnReviewTabDue" onclick="switchReviewSubTab('due')">🔥 今日定额复习</button>
+              <button class="btn btn-sm" id="btnReviewTabAll" style="border:none;" onclick="switchReviewSubTab('all')">📕 查看全部错题库 (<span id="badgeMistakes">0</span>)</button>
+            </div>
+            <button class="btn btn-primary" id="btnNewMistake">+ 录入新错题</button>
+          </div>
+        </div>
+
+        <!-- 子面板 A：今日定额复习 -->
+        <div id="reviewPanelDue" class="grid-main-aside">
+          <div>
+            <h2 style="font-size:15px; font-weight:700; margin-bottom:10px;" id="reviewDueHeading">今日必刷队列</h2>
+            <div id="reviewDueContainer"></div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card">
+              <div class="card-title"><span>📅 未来 7 天复习预告</span></div>
+              <div id="reviewUpcomingList"></div>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>🏆 已彻底攻克</span></div>
+              <div id="reviewMasteredList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 子面板 B：全部错题库 -->
+        <div id="reviewPanelAll" class="hidden">
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+              <div class="pill-bar" id="mistakeSubjectPills"></div>
+              <div style="display:flex; gap:8px; flex:1; max-width:340px;">
+                <input class="input" id="mistakeSearch" placeholder="搜索题干 / 错因 / 避坑关键词..." />
+              </div>
+            </div>
+          </div>
+          <div id="mistakeList"></div>
+        </div>
+      </section>
+
+      <!-- 4. 背诵与刷卡中心（全科 ABCD 极速单选 + 全科速查表） -->
+      <section id="view-flashcards" class="view-section hidden">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">背诵与刷卡中心</h1>
+            <p class="page-desc">英语核心 300 词（含音标、真人发音与15篇短文）+ 化学/物理/数学/生物全科 ABCD 极速单选，彻底合二为一。</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div style="display:inline-flex; gap:4px; background:var(--card); padding:3px; border-radius:9px; border:1px solid var(--border); flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" id="btnFcModeAbcd">🎯 全科 ABCD 单选</button>
+              <button class="btn btn-sm" id="btnFcModeCheat" style="border:none;">📖 全科速查一览表</button>
+            </div>
+            <button class="btn btn-primary" id="btnNewCard">+ 自定义新卡</button>
+          </div>
+        </div>
+
+        <!-- 内嵌舞台：ABCD 极速单选 / 英语核心 300 词（无缝融合） -->
+        <div id="fcEmbedStage" class="hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding:0 2px;">
+            <span id="fcEmbedDesc" style="font-size:12.5px; color:var(--text-muted);">纯点选零打字，每局 10 题</span>
+            <a class="btn btn-sm" id="fcEmbedNewTab" href="/models/model_vocab_chem_quiz.html" target="_blank" style="text-decoration:none;">新窗口全屏 ↗</a>
+          </div>
+          <iframe id="fcEmbedIframe" scrolling="no" style="width:100%; min-height:620px; border:none; border-radius:12px; background:transparent; overflow:hidden;" src="about:blank"></iframe>
+        </div>
+
+        <!-- 四科公式区（挖空填空 + 速查一览共用顶部筛选） -->
+        <div id="fcCardsWorkspace">
+          <!-- 四科掌握度概览条 -->
+          <div class="grid-4" id="fcStatsGrid" style="margin-bottom:14px;"></div>
+
+          <!-- 筛选与控制栏 -->
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+              <div class="pill-bar" id="fcSubjectPills"></div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <select class="select" id="fcScopeSelect" style="width:auto; min-width:140px;">
+                  <option value="all">全部卡片</option>
+                  <option value="unmastered">只看未熟 + 打叉</option>
+                  <option value="missed">只看打叉红卡</option>
+                  <option value="known">只看已秒默</option>
+                </select>
+                <input class="input" id="fcSearchInput" placeholder="搜公式/方程式/关键词..." style="width:190px;" />
+                <button class="btn btn-sm" id="btnFcShuffle">🔀 重新乱序</button>
+                <button class="btn btn-sm hidden" id="btnFcMaskToggle">🙈 遮挡答案</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 关键词挖空填空舞台 -->
+          <div id="fcDrillStage"></div>
+
+          <!-- 速查一览模式舞台 -->
+          <div id="fcCheatStage" class="hidden"></div>
+        </div>
+      </section>
+
+      <!-- 6. 六科进度与周测成绩看板 -->
+      <section id="view-progress" class="view-section hidden">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">六科一轮进度 &amp; 周测成绩看板</h1>
+            <p class="page-desc">河南物理类本科线 419–427 分，安全目标 450 分。每周日下午真题限时周测后录入真实卷面分。</p>
+          </div>
+          <button class="btn btn-primary" id="btnNewScore">+ 录入周测 / 模考成绩</button>
+        </div>
+
+        <!-- 趋势图 + 历次记录 -->
+        <div class="grid-main-aside" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-title">
+              <span>📈 总分提分曲线（目标 450 · 本科线 427）</span>
+              <span style="font-size:12px; color:var(--text-muted);" id="scoreGapSummary"></span>
+            </div>
+            <div style="height:230px; position:relative;">
+              <canvas id="scoreChartCanvas" style="width:100%; height:100%; display:block;"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>🧾 历次周测 / 模考明细</span></div>
+            <div style="max-height:230px; overflow-y:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr><th>日期</th><th>考试</th><th>总分</th><th>操作</th></tr>
+                </thead>
+                <tbody id="scoreTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 六科详细章节进度 -->
+        <div class="grid-2" id="subjectProgressGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 弹窗：录入/编辑错题 -->
+  <div class="modal-backdrop" id="mistakeModal">
+    <div class="modal">
+      <div class="card-title">
+        <span id="mistakeModalTitle">录入新错题</span>
+        <button class="btn btn-sm" onclick="closeModal('mistakeModal')">✕</button>
+      </div>
+      <input type="hidden" id="fMistakeId" />
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">学科</label>
+          <select class="select" id="fSubject">
+            <option value="physics">物理</option>
+            <option value="math">数学</option>
+            <option value="english">英语</option>
+            <option value="chemistry">化学</option>
+            <option value="biology">生物</option>
+            <option value="chinese">语文</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">章节 / 模型标签</label>
+          <input class="input" id="fChapter" placeholder="如：动量与能量 · 多次碰撞" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">错题标题</label>
+          <input class="input" id="fTitle" placeholder="简明概括这道题的模型或核心考点" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">题目出处</label>
+          <input class="input" id="fSource" placeholder="如：金考卷·一轮复习 第15题" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">完整题干 / 英语原文段落</label>
+        <textarea class="textarea" id="fQuestion" style="min-height:86px;" placeholder="贴完整题干或英语原文段落，方便复习时直接看题重做..."></textarea>
+      </div>
+      <div class="form-field">
+        <label class="form-label">📷 原题图片 / 几何图 / 实验图（支持拍照选图，或直接按 Ctrl+V 粘贴截图）</label>
+        <div class="img-upload-zone" id="mistakeImgZone">
+          <input type="file" id="fImageInput" accept="image/*" multiple style="display:none;" />
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('fImageInput').click()">📷 选择/拍摄原题图</button>
+            <span style="font-size:12px; color:var(--text-muted);">电脑端可直接 Ctrl+V 粘贴截图（支持多图）</span>
+          </div>
+          <div id="fImagePreviewList" class="mistake-img-grid" style="margin-top:8px;"></div>
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">我的真实错因（红牌警示）</label>
+        <textarea class="textarea" id="fMistake" style="min-height:56px;" placeholder="写清当时为什么错（概念漏掉？符号写反？审题漏条件？）"></textarea>
+      </div>
+      <div class="form-field">
+        <label class="form-label">规范解法与核心步骤</label>
+        <textarea class="textarea" id="fSolution" placeholder="分步写下核心方程与关键结论..."></textarea>
+      </div>
+      <div class="form-field">
+        <label class="form-label">避坑口诀 / 二级结论</label>
+        <input class="input" id="fPitfall" placeholder="一句下次遇到能秒杀或防踩坑的口诀" />
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">同类变式思考题（选填）</label>
+          <input class="input" id="fVariant" placeholder="如果改一个条件会怎样？" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">关联交互模型（选填）</label>
+          <select class="select" id="fModelId">
+            <option value="">不关联模型</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="btn" onclick="closeModal('mistakeModal')">取消</button>
+        <button class="btn btn-primary" id="btnSaveMistake">保存到错题本</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：录入周测/模考成绩 -->
+  <div class="modal-backdrop" id="scoreModal">
+    <div class="modal">
+      <div class="card-title">
+        <span>录入周测 / 模考成绩</span>
+        <button class="btn btn-sm" onclick="closeModal('scoreModal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">日期</label>
+          <input class="input" type="date" id="sDate" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">测试名称</label>
+          <input class="input" id="sName" placeholder="如：第2周周日真题限时测" />
+        </div>
+      </div>
+      <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="form-field"><label class="form-label">语文 (150)</label><input class="input" type="number" id="sChinese" value="87" /></div>
+        <div class="form-field"><label class="form-label">数学 (150)</label><input class="input" type="number" id="sMath" value="65" /></div>
+        <div class="form-field"><label class="form-label">英语 (150)</label><input class="input" type="number" id="sEnglish" value="21" /></div>
+        <div class="form-field"><label class="form-label">物理 (100)</label><input class="input" type="number" id="sPhysics" value="21" /></div>
+        <div class="form-field"><label class="form-label">化学赋分 (100)</label><input class="input" type="number" id="sChemistry" value="47" /></div>
+        <div class="form-field"><label class="form-label">生物赋分 (100)</label><input class="input" type="number" id="sBiology" value="49" /></div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">本轮复盘备注</label>
+        <input class="input" id="sNote" placeholder="记录本次最大失分点与下周一对一主攻目标..." />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+        <button class="btn" onclick="closeModal('scoreModal')">取消</button>
+        <button class="btn btn-primary" id="btnSaveScore">保存成绩并更新趋势</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：自定义记忆/抽默卡 -->
+  <div class="modal-backdrop" id="cardModal">
+    <div class="modal">
+      <div class="card-title">
+        <span>新增核心公式 / 方程式 / 记忆卡</span>
+        <button class="btn btn-sm" onclick="closeModal('cardModal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">学科</label>
+          <select class="select" id="cSubject">
+            <option value="physics">物理</option>
+            <option value="chemistry">化学</option>
+            <option value="math">数学</option>
+            <option value="biology">生物</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">分类标签</label>
+          <input class="input" id="cCategory" placeholder="如：新教材方程式 / 实验读数 / 导数" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">正面提问（抽默时看到的内容）</label>
+        <textarea class="textarea" id="cPrompt" style="min-height:60px;" placeholder="例如：写出金属铝与氢氧化钠溶液反应的化学方程式（新教材）"></textarea>
+      </div>
+      <div class="form-field">
+        <label class="form-label">背面标准答案</label>
+        <textarea class="textarea" id="cAnswer" placeholder="例如：2Al + 2NaOH + 6H₂O = 2Na[Al(OH)₄] + 3H₂↑"></textarea>
+      </div>
+      <div class="form-field">
+        <label class="form-label">阅卷扣分红线 / 避坑提示（选填）</label>
+        <input class="input" id="cTip" placeholder="例如：不要写旧教材 NaAlO₂，注意水分子系数为 6" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+        <button class="btn" onclick="closeModal('cardModal')">取消</button>
+        <button class="btn btn-primary" id="btnSaveCard">保存到抽默库</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：快速预览关联模型 -->
+  <div class="modal-backdrop" id="modelPreviewModal">
+    <div class="modal modal-wide">
+      <div class="card-title">
+        <span id="previewModelTitle">交互模型预览</span>
+        <div style="display:flex; gap:8px;">
+          <a class="btn btn-sm" id="previewModelLink" href="#" target="_blank" style="text-decoration:none;">新窗口打开 ↗</a>
+          <button class="btn btn-sm" onclick="closeModal('modelPreviewModal')">✕</button>
+        </div>
+      </div>
+      <iframe id="previewModelIframe" class="model-iframe" style="height:500px; border-radius:8px; border:1px solid var(--border);" src="about:blank"></iframe>
+    </div>
+  </div>
+
+<div class="toast" id="toast"></div>
+
+  <!-- 全屏原题图片放大灯箱 -->
+  <div id="imgLightbox" class="img-lightbox" onclick="closeImgLightbox()">
+    <img id="imgLightboxPic" src="" alt="原题放大图" />
+    <div style="color:#fff; font-size:12.5px; margin-top:10px; opacity:0.85;">点击任意位置关闭</div>
+  </div>
+
+  <!-- 手机端底部固定 App 导航栏（电脑端隐藏） -->
+  <nav class="mobile-tabbar" id="mobileTabbar">
+    <button class="mobile-tab-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+      <span class="mt-ico">🎯</span><span>作战</span>
+    </button>
+    <button class="mobile-tab-btn" data-view="review" onclick="switchView('review')">
+      <span class="mt-ico">🔁</span><span>错题</span>
+    </button>
+    <button class="mobile-tab-btn" data-view="flashcards" onclick="switchView('flashcards')">
+      <span class="mt-ico">⚡</span><span>单选</span>
+    </button>
+    <button class="mobile-tab-btn" data-view="models" onclick="switchView('models')">
+      <span class="mt-ico">🔬</span><span>模型</span>
+    </button>
+    <button class="mobile-tab-btn" data-view="progress" onclick="switchView('progress')">
+      <span class="mt-ico">📊</span><span>进度</span>
+    </button>
+  </nav>
+
+  <script src="/cloud_sync.js?v=sb1"></script>
+  <script src="/app.js?v=sb1"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').catch(function() {});
+      });
+    }
+  </script>
+</body>
+</html>
