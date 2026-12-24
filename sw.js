@@ -1,5 +1,5 @@
 // 三年之约 PWA 离线缓存服务（0ms 秒开 + 后台无感静默更新）
-const CACHE_NAME = 'sannian-zhiyue-v16';
+const CACHE_NAME = 'sannian-zhiyue-v17';
 const CORE_ASSETS = [
   '/',
   '/index.html',
