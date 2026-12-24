@@ -1423,9 +1423,66 @@ window.revealReview = function(id) {
   renderReview();
 };
 
+let fcComboStreak = 0;
+let studySfxCtx = null;
+const STUDY_COMBO_SCALE_HZ = [
+  523.25, 587.33, 659.25, 698.46, 783.99,
+  880.00, 987.77, 1046.50, 1174.66, 1318.51,
+  1396.91, 1567.98, 1760.00, 1975.53, 2093.00
+];
+
+function playStudySfx(isCorrect, streak) {
+  if (localStorage.getItem('studyos_sfx_enabled') === 'false') return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  if (!studySfxCtx) studySfxCtx = new Ctx();
+  if (studySfxCtx.state === 'suspended') studySfxCtx.resume().catch(() => {});
+
+  const playNote = (freq, offset, dur, type, peak, lowpassHz) => {
+    const now = studySfxCtx.currentTime + offset;
+    const osc = studySfxCtx.createOscillator();
+    const gain = studySfxCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (lowpassHz) {
+      const f = studySfxCtx.createBiquadFilter();
+      f.type = 'lowpass';
+      f.frequency.setValueAtTime(lowpassHz, now);
+      osc.connect(f);
+      f.connect(gain);
+    } else {
+      osc.connect(gain);
+    }
+    gain.connect(studySfxCtx.destination);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(peak, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  };
+
+  if (isCorrect) {
+    const idx = Math.min(Math.max(0, (streak || 1) - 1), STUDY_COMBO_SCALE_HZ.length - 1);
+    const base = STUDY_COMBO_SCALE_HZ[idx];
+    playNote(base, 0, 0.14, 'triangle', 0.15);
+    playNote(base * 1.25, 0.06, 0.18, 'sine', 0.13);
+    if (streak >= 3) playNote(base * 1.5, 0.12, 0.22, 'sine', 0.10);
+  } else {
+    playNote(220, 0, 0.12, 'triangle', 0.15, 700);
+    playNote(165, 0.09, 0.19, 'sawtooth', 0.09, 650);
+  }
+}
+
 window.gradeReview = async function(id, passed) {
   const m = store.mistakes.find(x => x.id === id);
   if (!m) return;
+  if (passed) {
+    fcComboStreak++;
+    playStudySfx(true, fcComboStreak);
+  } else {
+    fcComboStreak = 0;
+    playStudySfx(false, 0);
+  }
   const today = todayStr();
   if (!m.history) m.history = [];
   m.history.push({ date: today, passed });
@@ -1527,7 +1584,7 @@ function renderFlashcards() {
   if (isEmbed) {
     const iframe = document.getElementById('fcEmbedIframe');
     const targetUrl = fcMode === 'abcd'
-      ? '/models/model_vocab_chem_quiz.html'
+      ? '/models/model_vocab_chem_quiz.html?v=sfx2'
       : '/workspace/英语词汇作战包/单词短文与乱序自测_互动网页.html';
     document.getElementById('fcEmbedDesc').textContent = fcMode === 'abcd'
       ? '🎯 全科 ABCD 极速单选（英语50 / 化学25 / 物理15 / 数学15 / 生物15，共120题，每局10题，错题一键重刷）'
@@ -1904,7 +1961,15 @@ window.gradeFcCard = async function(passed) {
   if (card) {
     card.status = passed ? 'known' : 'missed';
   }
-  if (passed) fcSessionPassed++; else fcSessionMissed++;
+  if (passed) {
+    fcSessionPassed++;
+    fcComboStreak++;
+    playStudySfx(true, fcComboStreak);
+  } else {
+    fcSessionMissed++;
+    fcComboStreak = 0;
+    playStudySfx(false, 0);
+  }
   fcIndex++;
   fcRevealed = false;
   renderFlashcards();

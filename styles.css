@@ -1459,3 +1459,7 @@ html.light .select:focus {
     animation: iosSheetUp 0.32s cubic-bezier(0.32, 0.72, 0, 1) both !important;
   }
 }
+
+/* 隐藏第三方托管平台注入的右下角黑色悬浮徽章 */
+#nl-badge-frame, iframe[id*="nl-badge"], iframe[src*=".netlify/scripts"], [class*="netlify-badge"] { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; width: 0 !important; height: 0 !important; }
+

@@ -316,7 +316,7 @@
         <div id="fcEmbedStage" class="hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding:0 2px;">
             <span id="fcEmbedDesc" style="font-size:12.5px; color:var(--text-muted);">纯点选零打字，每局 10 题</span>
-            <a class="btn btn-sm" id="fcEmbedNewTab" href="/models/model_vocab_chem_quiz.html" target="_blank" style="text-decoration:none;">新窗口全屏 ↗</a>
+            <a class="btn btn-sm" id="fcEmbedNewTab" href="/models/model_vocab_chem_quiz.html?v=sfx2" target="_blank" style="text-decoration:none;">新窗口全屏 ↗</a>
           </div>
           <iframe id="fcEmbedIframe" scrolling="no" style="width:100%; min-height:620px; border:none; border-radius:12px; background:transparent; overflow:hidden;" src="about:blank"></iframe>
         </div>
@@ -592,11 +592,11 @@
   </nav>
 
   <script src="/cloud_sync.js?v=fast3"></script>
-  <script src="/app.js?v=fast3"></script>
+  <script src="/app.js?v=fast4"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js?v=17').then(function(reg) {
+        navigator.serviceWorker.register('/sw.js?v=19').then(function(reg) {
           reg.update().catch(function() {});
         }).catch(function() {});
       });

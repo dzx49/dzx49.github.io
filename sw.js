@@ -1,11 +1,11 @@
 // 三年之约 PWA 离线缓存服务（0ms 秒开 + 后台无感静默更新）
-const CACHE_NAME = 'sannian-zhiyue-v17';
+const CACHE_NAME = 'sannian-zhiyue-v19';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/styles.css?v=ios4',
   '/cloud_sync.js?v=fast3',
-  '/app.js?v=fast3',
+  '/app.js?v=fast4',
   '/studyos.webmanifest?v=hand2',
   '/manifest.json?v=hand2',
   '/icon-xiaoyan-180.png?v=hand2',
@@ -13,7 +13,7 @@ const CORE_ASSETS = [
   '/icon-xiaoyan-512.png?v=hand2',
   '/splash-xiaoyan.png?v=hand2',
   '/data/study_data.json',
-  '/models/model_vocab_chem_quiz.html',
+  '/models/model_vocab_chem_quiz.html?v=sfx2',
   '/models/vocab300_data.js?v=rich1'
 ];
 

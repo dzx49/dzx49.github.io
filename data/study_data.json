@@ -1,1 +1,2411 @@
-{"version":"1.0","updatedAt":"2026-12-23 23:58:30","profile":{"name":"我的 290 → 450 作战台","examName":"2027 河南高考（物化生）","examDate":"2027-06-07","planStartDate":"2026-11-27","targetTotal":450,"baselineTotal":290,"undergradLine":427,"currentStage":"阶段一 · 筑底破零（W1–W6）","weeklySchedule":{"0":{"tutor":"早 08:30–10:30 化学一对一 (2h)","special":"★ 14:00–17:00 固定真题限时周测（单双周轮换，严禁翻书超时）"},"1":{"tutor":"晚 19:00–21:00 生物一对一 (2h)","special":"校内自控 + 晚间生物长题干与因果句复盘"},"2":{"tutor":"晚 19:00–21:00 英语一对一 (2h)","special":"★ 下午 3–4 节请假回家：英语整块（精听+AB篇+写作文，当晚直接批改）"},"3":{"tutor":"晚 19:00–21:00 物理一对一 (2h)","special":"★ 下午 3–4 节请假回家：数学选填限时40′+订正20′ + 化学方程式30′"},"4":{"tutor":"晚 19:00–21:00 数学一对一 (2h)","special":"拆解周三数学选填错题 + 专题狙击"},"5":{"tutor":"晚 19:00–21:00 物理一对一 (2h)","special":"物理独立模块真题当场闭卷写"},"6":{"tutor":"早 08:00–12:15 英语(2h)+数学(2h)连堂","special":"强制午休50′ + 下午英数复盘/整套听力 + 有氧健身60′ + 20:30自由放松"}}},"subjects":[{"id":"english","name":"英语","color":"#3b82f6","baseline":21,"current":72.5,"target":84,"tutorHours":"4h/周（周二晚+周六早）","strategy":"核心300词滚3轮 + 坐姿短对话精听 + 前6周专攻A/B篇与基础语法填空，不碰C篇","chapters":[{"id":"en-1","title":"第一层：救命核心 300 词（15篇极简短文）","stage":"W1-W6","status":"in_progress"},{"id":"en-2","title":"第二层：听力场景 + 词形转换 + 写作必拼 80 词","stage":"W1-W6","status":"todo"},{"id":"en-3","title":"短对话坐姿精听与跟读（1–5题稳拿分）","stage":"W1-W6","status":"in_progress"},{"id":"en-4","title":"阅读理解 A/B 篇细节定位精读","stage":"W1-W6","status":"todo"},{"id":"en-5","title":"应用文万能骨架模板与周二批改闭环","stage":"W1-W6","status":"todo"},{"id":"en-6","title":"扩至 900 高频词 + 语法填空真题 + 读后续写","stage":"W7-W14","status":"todo"}]},{"id":"physics","name":"物理","color":"#f97316","baseline":21,"current":29,"target":48,"tutorHours":"4h/周（周三/五晚）","strategy":"前10周专攻原子/光学/热学/机械波/天体5大独立块 + 7大常规实验，暂不硬刚压轴电磁","chapters":[{"id":"ph-1","title":"独立块 1：原子物理（光电效应/能级/核反应）","stage":"W1-W6","status":"todo"},{"id":"ph-2","title":"独立块 2：几何光学（折射/全反射/干涉衍射）","stage":"W1-W6","status":"todo"},{"id":"ph-3","title":"独立块 3：热学（气体实验定律/热力学第一定律）","stage":"W1-W6","status":"todo"},{"id":"ph-4","title":"独立块 4：机械振动与机械波","stage":"W1-W6","status":"todo"},{"id":"ph-5","title":"独立块 5：万有引力与天体运动","stage":"W1-W6","status":"todo"},{"id":"ph-6","title":"力学常规实验（读数/打点计时器/机械能守恒）","stage":"W7-W14","status":"in_progress"},{"id":"ph-7","title":"核心力学模型（圆锥摆/板块碰撞/单过程动能定理）","stage":"W7-W14","status":"in_progress"}]},{"id":"math","name":"数学","color":"#8b5cf6","baseline":65,"current":74,"target":92,"tutorHours":"4h/周（周四晚+周六早）","strategy":"月考失分体检清粗心 + 周三限时选填 + 单选1-7/填空12-13 + 立几/数列/概率大题","chapters":[{"id":"ma-1","title":"月考卷失分体检（排查会做算错与卡步点）","stage":"W1-W6","status":"in_progress"},{"id":"ma-2","title":"单选 1–5 零失误（集合/复数/向量/不等式/函数基础）","stage":"W1-W6","status":"in_progress"},{"id":"ma-3","title":"七组核心公式与单选 6–7 突破","stage":"W1-W6","status":"todo"},{"id":"ma-4","title":"解三角形与数列大题规范得分","stage":"W7-W14","status":"todo"},{"id":"ma-5","title":"立体几何建系与概率统计大题","stage":"W7-W14","status":"todo"}]},{"id":"chemistry","name":"化学","color":"#10b981","baseline":47,"current":56,"target":63,"tutorHours":"2h/周（周日早）","strategy":"新教材方程式(Na[Al(OH)4]) + 三张表 + 河南卷选择前8题与大题前两问","chapters":[{"id":"ch-1","title":"新教材高频方程式默写（含 Na[Al(OH)₄] 等）","stage":"W1-W6","status":"in_progress"},{"id":"ch-2","title":"元素周期律 / 离子共存 / 阿伏伽德罗常数三张表","stage":"W1-W6","status":"todo"},{"id":"ch-3","title":"河南卷选择题前 8 题专项刷题","stage":"W7-W14","status":"todo"},{"id":"ch-4","title":"工艺流程 / 实验 / 原理 / 有机大题前两问","stage":"W7-W14","status":"todo"}]},{"id":"biology","name":"生物","color":"#06b6d4","baseline":49,"current":63,"target":65,"tutorHours":"2h/周（周一晚）","strategy":"校内6节正课打底 + 一对一专攻长题干信息提取（三圈法）与规范因果长句表述","chapters":[{"id":"bi-1","title":"必修 1/2 核心教材填空清零","stage":"W1-W6","status":"in_progress"},{"id":"bi-2","title":"长题干信息提取三圈法训练","stage":"W1-W6","status":"todo"},{"id":"bi-3","title":"规范因果长句表述模板（稳态/生态/代谢）","stage":"W7-W14","status":"todo"},{"id":"bi-4","title":"遗传规律大题前两问稳拿分","stage":"W7-W14","status":"todo"}]},{"id":"chinese","name":"语文","color":"#ec4899","baseline":87,"current":80,"target":98,"tutorHours":"0h（靠每日微习惯+校内批作文）","strategy":"睡前5′手写默写 + 主观题强制①②③分点 + 每两周50′限时规范作文交校内批","chapters":[{"id":"cn-1","title":"24 篇高频情景默写一轮与易错字本","stage":"W1-W6","status":"in_progress"},{"id":"cn-2","title":"现代文主观题强制 ①②③ 分点规范","stage":"W1-W6","status":"in_progress"},{"id":"cn-3","title":"文言 18 虚词与翻译采分点","stage":"W7-W14","status":"todo"},{"id":"cn-4","title":"双周 50 分钟审题立意四步法作文","stage":"W7-W14","status":"todo"}]}],"dailyTaskTemplates":{"normal":[{"id":"t_am_abcd","period":"上午起步（20′ · 低阻力点火）","title":"「ABCD 极速单选」刷 1 局英语核心词（10题）+ 1 局化学方程式（10题）","subject":"英化"},{"id":"t_am_math","period":"上午核心（40′ · 数学薄弱点）","title":"专攻 1 个数学已知薄弱小专题：写 5 道基础~中档题并核对计算步骤","subject":"数学"},{"id":"t_pm_english","period":"下午模块一（30′ · 英语筑底）","title":"过 1 篇「英语核心 300 词」短文 + 精做 1 篇 A 篇或 B 篇阅读（不碰 C/D 篇）","subject":"英语"},{"id":"t_pm_science","period":"下午模块二（30′ · 理化生单点）","title":"二选一单点突破：物理 5 大独立块（原子/光学/热学等）或 生物核心概念 + 5 道基础选择","subject":"物生"},{"id":"t_pm_review","period":"下午模块三（15′ · 错题清零）","title":"完成「错题与遗忘复习」今日各科定额（绝不堆积，清完即停）","subject":"错题"},{"id":"t_pm_relax","period":"下午强制充电（30–60′）","title":"彻底放下手机：出门开车去河边兜风或散步吹风，给大脑换气","subject":"充电"},{"id":"t_eve_wrap","period":"晚间收尾（21:00–21:30 · 21:40 准时洗漱）","title":"把今天错的 1–2 道基础/中档题筛选入库 + 语文默写 1 句，21:40 准时停笔洗漱","subject":"收尾"},{"id":"t_sleep","period":"作息底线","title":"23:00 准时关灯睡觉、手机放客厅（不熬夜刷抖音）","subject":"作息"}],"fallback":[{"id":"f_abcd","period":"保底 1（5′ · 零阻力）","title":"① 刷 1 局「ABCD 极速单选」（英语或化学 10 题）","subject":"英化"},{"id":"f_review","period":"保底 2（5′ · 不断线）","title":"② 做 1 道「错题与遗忘复习」基础/中档题","subject":"错题"},{"id":"f_relax_sleep","period":"保底 3（彻底放空）","title":"③ 下午出门去河边转一圈透气 + 23:00 前手机放客厅睡觉","subject":"作息"}]},"dailyLogs":{"2026-12-01":{"mode":"normal","completed":["t_morning_words","t_morning_listen"],"note":"建立个人学习作战系统 StudyOS，整合全部物理模型与六科计划。"},"2026-12-14":{"mode":"normal","completed":[],"note":""},"2026-12-23":{"mode":"normal","completed":["t_am_abcd","t_am_math","t_pm_english","t_pm_science","t_pm_review","t_pm_relax","t_eve_wrap"],"note":""}},"mistakes":[{"id":"m_20261217_01","subject":"english","chapter":"阅读理解 · B 篇记叙文（推断题）","title":"Reisley 与赖特住宅 27 题（原词拼接干扰项 devoted + health）","source":"2026 全国Ⅱ卷 英语 阅读 B 篇（24–27 题）第 27 题","question":"27. What can be inferred about Reisley from the last paragraph?\nA. He is very attached to Wright buildings.\nB. He is devoted to health education.\nC. He is an expert in home decoration.\nD. He is passionate about tourism.\n（末段：tried his best to be a good steward not just of the Wright creation he lives in, but all others as well; co-founded the Frank Lloyd Wright Building Conservancy...preservation of all of Wright's remaining buildings; his devotion to the home and the community are what have kept him in such good health.）","myMistake":"误选 B：被原文中的 devotion 和 health 两个词吸引，把“对房子和社区的投入 → 身体健康（结果）”拼成了“致力于健康教育”；同时把 be attached to 理解成“连接/重视”，没认出它是“依恋、深爱”，因此不敢选 A。","solution":"选 A。末段三层意思：① 尽力当好自己住的及所有赖特建筑的“管家”(steward)；② 参与创办保护所有现存赖特建筑的组织(preservation)；③ 认为对房子和社区的投入让他保持健康。三层都指向“他深爱、珍视赖特建筑”= very attached to Wright buildings。B 中 devotion 的对象被偷换（原文是 home and community），health 是结果而非他从事的“教育”。","pitfall":"① 推断题先用一句话概括整段主旨，再对选项，不要拿选项单词回原文找词！\n② 警惕“原词复现 + 关系偷换”：选项里出现原文的词时，检查对象、因果是否和原文一致（本题 devotion 对象被换、health 由结果变成了事业）。\n③ be attached to = 依恋、深爱（≈ love / be fond of），不是“连接”。","variant":"【变式思考】若题目问 What has kept Reisley in good health according to the last paragraph? 应选什么？（答案：His devotion to the home and the community —— 这时 health 才是题干主角。）","modelId":"","createdAt":"2026-12-17","reviewStage":0,"nextReviewDate":"2026-12-18","status":"reviewing","history":[]},{"id":"m_20261203_14","subject":"math","chapter":"解三角形 · 正余弦定理与面积","title":"已知 sinC=√2cosB 与 a²+b²-c²=√2ab 求 B 与边 c","source":"2024 新课标Ⅰ卷 数学 第 15 题（13分）","question":"记 △ABC 的内角 A,B,C 的对边分别为 a,b,c。已知 sinC = √2cosB，a² + b² - c² = √2ab。(1) 求 B；(2) 若 △ABC 的面积为 3 + √3，求 c。","myMistake":"第 (1) 问 B = π/3 全对；但第 (2) 问误由 cosB = cos²C 直接推出 b = c²，踩了“把 cos 当 sin 角化边”和“两边次数不齐次”两大红线。","solution":"(1) 由余弦定理 cosC = (a²+b²-c²)/(2ab) = √2/2，因 C∈(0,π) 得 C = π/4，故 sinC = √2/2；代入 sinC = √2cosB 得 cosB = 1/2，因 B∈(0,π) 得 B = π/3。\n(2) 先算第三角：A = 180° - 60° - 45° = 75°，sinA = sin(45°+30°) = (√6+√2)/4；\n由正弦定理把 a 统一换成 c：a = c·sinA/sinC = [(√3+1)/2]c；\n代入面积 S = ½ac·sinB = ½·[(√3+1)/2]c·c·(√3/2) = [(3+√3)/8]c² = 3 + √3 ⇒ c² = 8 ⇒ c = 2√2。","pitfall":"① 只有 sin 且两边次数齐次才能角化边，绝对不能把 cos 直接换成边，更不能一次等于二次！\n② 触发器：已知两个角 + 面积求某条边 c → 先算第三角 sinA（75°/105° 拆 45°±30°）→ 正弦定理全换成 c → 代面积直接消元。","variant":"【变式思考】如果题目给的是 sinA·sinC = sin²B，能不能角化边得到 ac = b²？（答案：能！因为两边都是 sin 且都是二次齐次）","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_15","subject":"math","chapter":"立体几何 · 翻折与二面角","title":"平面四边形沿 EF 翻折证 EF⊥PD 及求二面角正弦值","source":"高考真题 立体几何 第 17 题（15分）","question":"平面四边形 ABCD 中，AB=8, CD=3, AD=5√3, ∠ADC=90°, ∠BAD=30°，AE=(2/5)AD, AF=(1/2)AB，将 △AEF 沿 EF 翻折至 △PEF，使得 PC=4√3。(1) 证明 EF⊥PD；(2) 求面 PCD 与面 PBF 所成二面角的正弦值。","myMistake":"① 第 (1) 问循环论证（没先用余弦定理算 EF=2 就直接用 ∠PEF=90°），且证 PE⊥面ABCD 时只写了 PE⊥EC 一条线，漏了由翻折不变量得到的第二条相交线 PE⊥EF；\n② 第 (2) 问点 B(4,2√3,0) 算对了，但求面 PBF 法向量时误拿了不在面内的向量 DB=(4,-√3,0) 当成 PB。","solution":"(1) AE=2√3, AF=4, ∠EAF=30°，由余弦定理得 EF² = 12+16-24 = 4 ⇒ EF=2；因 AE²+EF²=AF² 得 ∠AEF=90° 即 EF⊥AD。翻折后角度不变故 EF⊥PE，又 EF⊥ED 且 PE∩ED=E，故 EF⊥平面 PED ⇒ EF⊥PD。\n(2) Rt△EDC 中 ED=3√3, CD=3 ⇒ EC=6；又 PE=2√3, PC=4√3 满足 PE²+EC²=PC² ⇒ PE⊥EC；结合 PE⊥EF 且 EC∩EF=E ⇒ PE⊥平面 ABCD。\n以 E 为原点建系：P(0,0,2√3), D(0,3√3,0), C(3,3√3,0), F(2,0,0), B(4,2√3,0)。\n• 面 PCD：DC=(3,0,0), PD=(0,3√3,-2√3) ⇒ 法向量 n1=(0, 2, 3)，|n1|=√13；\n• 面 PBF：PF=(2,0,-2√3), FB=(2,2√3,0) ⇒ 法向量 n2=(√3, -1, 1)，|n2|=√5；\n• |cosθ| = |0-2+3|/(√13·√5) = 1/√65 ⇒ sinθ = √(1 - 1/65) = 8√65/65。","pitfall":"① 翻折铁律：翻折前后同一三角形边长与角度不变（AE⊥EF ⇒ PE⊥EF）；\n② 线面垂直必须写齐“两条相交直线”；\n③ 求法向量前先核对两个向量端点是否都在目标平面内，并把公因数（如 √3）约掉再算！","variant":"【变式提醒】最后千万看清题目问的是“余弦值”还是“正弦值”，本题问正弦值别漏算 √(1 - cos²θ)。","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_16","subject":"math","chapter":"立体几何 · 含参建系与法向量","title":"四棱锥 P-ABCD 已知二面角 A-CP-D 正弦值求边长 AD","source":"2024 新课标Ⅱ卷 数学 第 17 题（15分）","question":"四棱锥 P-ABCD 中，PA⊥底面 ABCD，PA=AC=2, BC=1, AB=√3。(1) 若 AD⊥PB，证明 AD∥平面 PBC；(2) 若 AD⊥DC，且二面角 A-CP-D 的正弦值为 √42/7，求 AD。","myMistake":"建系、点坐标、向量、cosθ=√7/7 全对！但在求面 ACP 法向量 n1 时，设了分数 y1=1/√(4-a²)，把 ax1 - 1 = 0 ⇒ x1 = 1/a 手滑算成 4/a，导致点乘算崩；且第 (1) 问线面平行漏写 AD⊄平面 PBC。","solution":"(1) PA⊥底面 ⇒ PA⊥AD，又 AD⊥PB 且 PA∩PB=P ⇒ AD⊥平面 PAB ⇒ AD⊥AB；又 AB²+BC²=AC² ⇒ BC⊥AB ⇒ AD∥BC，且 AD⊄平面 PBC, BC⊂平面 PBC ⇒ AD∥平面 PBC。\n(2) 以 D 为原点，DA 为 x 轴、DC 为 y 轴、竖直向上为 z 轴建系，设 AD=a(0<a<2)，则 DC=√(4-a²)：D(0,0,0), A(a,0,0), P(a,0,2), C(0,√(4-a²),0)。\n• 面 ACP：AP=(0,0,2), CP=(a,-√(4-a²),2) ⇒ z1=0, ax1=√(4-a²)y1 → 交叉取数设 n1 = (√(4-a²), a, 0)，模长 |n1| = √(4-a²+a²) = 2（无分数！）；\n• 面 CPD：DC=(0,√(4-a²),0), CP=(a,-√(4-a²),2) ⇒ y2=0, ax2+2z2=0 → 交叉取数设 n2 = (2, 0, -a)，|n2| = √(4+a²)；\n• |cosθ| = √(1 - 42/49) = √7/7 = |2√(4-a²)| / [2√(4+a²)] ⇒ (4-a²)/(4+a²) = 1/7 ⇒ 8a² = 24 ⇒ a = √3，即 AD = √3。","pitfall":"求法向量防算错神技：绝不设分母带根号和未知数的分数！直接“交叉互换系数”，例如 ax1 = √(4-a²)y1 直接设 x1 = √(4-a²), y1 = a，模长直接化简成常数 2！","variant":"【变式自查】以后证线面平行（a∥α），必须三条件写全：① a∥b；② b⊂α；③ a⊄α。","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_17","subject":"math","chapter":"圆锥曲线 · 椭圆与向量共线","title":"椭圆压轴第 18 题：点 R 在射线 AP 上且 |AP|·|AR|=3 求 R 坐标","source":"2025 新课标Ⅰ卷 数学 第 18 题（17分）","question":"椭圆 C: x²/a² + y²/b² = 1(a>b>0) 离心率为 2√2/3，下顶点 A，右顶点 B，|AB|=√10。(1) 求 C 方程；(2) 动点 P 不在 y 轴上，R 在射线 AP 上且 |AP|·|AR|=3：(i) 设 P(m,n)，用 m,n 表示 R 坐标；(ii) 若 k_OR = 3k_OP，Q 在 C 上，求 |PQ| 最大值。","myMistake":"第 (2)(i) 问没思路，不知道怎么把“点 R 在射线 AP 上”和“|AP|·|AR|=3”翻译成坐标方程。","solution":"(1) 由 e=2√2/3 ⇒ b²/a² = 1/9 ⇒ a=3b；|AB|=√(a²+b²)=√10·b=√10 ⇒ b=1, a=3，方程 x²/9 + y² = 1，A(0,-1)。\n(2)(i) 黄金翻译：点 R 在射线 AP 上 ⇒ AR = λ·AP（λ > 0），两边取模得 |AR| = λ|AP|；\n代入 |AP|·|AR| = 3 ⇒ λ|AP|² = 3 ⇒ λ = 3/|AP|² = 3/[m²+(n+1)²]；\n由 AR = (x_R, y_R+1) = λ(m, n+1) 直接得 R( 3m/[m²+(n+1)²], 3(n+1)/[m²+(n+1)²] - 1 )。\n(2)(ii) 属 130+ 压轴档：代入 y_R/x_R = 3n/m 化简得 P 的轨迹圆 m²+(n+4)²=18，|PQ|_max = 3√3 + 3√2（考场写完 (1)+(2)(i) 稳拿 8–9 分，(ii) 最多写斜率关系赚 2 分后战略撤退）。","pitfall":"万能触发器：看到“点 R 在射线 AP 上 / 三点共线”，第一行条件反射写 AR = λ·AP（射线加 λ > 0）！","variant":"【考场战略】目标 85–92 分时，圆锥曲线只吃：选填基础(5分) + 第 1 问求方程(4–6分) + 第 2 问(i)或联立韦达起手(2–4分)，不死磕压轴硬算。","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_18","subject":"math","chapter":"解三角形 · 钝角证明与周长","title":"已知 cosB=3/4 与 cos²(A+C)+sinAsinC=1 证钝角及求周长","source":"2026 全国Ⅱ卷 数学 第 17 题（15分）","question":"在 △ABC 中，cosB = 3/4，cos²(A+C) + sinA·sinC = 1。(1) 证明 △ABC 为钝角三角形；(2) 若面积为 √7/4，求 △ABC 周长。","myMistake":"第 (1) 问思路完全正确，但三处扣分点：① 第一行把 cosB 错写成 cos²B；② 通分 -3/4 + 7/16 错算成 -1/8（应为 -5/16）；③ 得出 cosA·cosC < 0 后没写“异号必有一角为钝角”的过渡推理；第 (2) 问算出 ac=2 和 a²+c²-b²=3 后卡在如何求 b。","solution":"(1) 因 A+B+C=π，cos(A+C) = -cosB = -3/4，故 cos²(A+C) = 9/16 ⇒ sinA·sinC = 1 - 9/16 = 7/16；\n展开 cos(A+C) = cosA·cosC - sinA·sinC = -3/4 ⇒ cosA·cosC = -3/4 + 7/16 = -5/16 < 0；\n因 cosA 与 cosC 异号，故 A, C 中必有一角余弦小于 0（为钝角），△ABC 为钝角三角形。\n(2) sinB = √(1 - 9/16) = √7/4，由 S = ½ac·sinB = √7/4 ⇒ ac = 2；\n关键连接：由 (1) 知 sinA·sinC = 7/16 = sin²B，正弦定理角化边得 ac = b² ⇒ b² = 2 ⇒ b = √2；\n由余弦定理 a²+c²-b² = 2ac·cosB = 3 ⇒ a²+c² = 5 ⇒ (a+c)² = 5 + 2×2 = 9 ⇒ a+c = 3；\n周长 = a + b + c = 3 + √2。","pitfall":"① 分数通分务必慢算检查（-3/4 = -12/16，-12+7 = -5）；\n② 看到 sinA·sinC = sin²B 立刻触发正弦定理角化边 ac = b²；\n③ 看到 a²+c² 与 ac 求周长立刻配完全平方 (a+c)² = a²+c²+2ac。","variant":"【变式检查】为什么这里 sinA·sinC = sin²B 可以直接写成 ac = b²？（因为两边都是 sin 且都是二次齐次！）","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_19","subject":"chemistry","chapter":"物质结构与化学用语","title":"NH₄B₄O₆F 晶体相关判断（共价键 / 核素 / 电子式 / BF₃ 空间结构）","source":"2026 河南高考 化学 第 2 题","question":"真空紫外非线性光学晶体材料 NH₄B₄O₆F，下列说法错误的是（ ）A. NH₄⁺ 中存在共价键  B. ¹⁴₇N 与 ¹⁵₇N 是同种核素  C. OH⁻ 电子式 [:Ö:H]⁻  D. BF₃ 空间结构为平面三角形","myMistake":"错选其他项，对 A（离子内部共价键）、B（元素/同位素/核素区别）、D（BF₃ 空间结构判断）都不熟。","solution":"• A 对：NH₄⁺ 内部只有非金属 N 与非金属 H，非金属之间靠共用电子形成共价键（同理 OH⁻、SO₄²⁻、CO₃²⁻ 内部都有共价键）；\n• B 错（正确答案）：¹⁴₇N（7质子7中子）与 ¹⁵₇N（7质子8中子）质子数同、中子数不同，属于同种元素、互为同位素，但属于“两种不同核素”；\n• C 对：OH⁻ 电子式有中括号与负号，O 满足 8 电子、H 满足 2 电子；\n• D 对：BF₃ 中 B 最外层 3 个电子，3 个 F 各吃 1 个，剩 0 对孤电子，总手数 3+0=3 → sp² 杂化、平面三角形。","pitfall":"① 元素看左下角（姓氏），核素看左下+左上完全相同（同一个人），同位素是左下同左上不同（亲兄弟）；\n② 3 步小学算术算杂化与形状：孤对=(老大总电子-小弟吃掉)/2，总手数=小弟数+孤对（2→sp，3→sp²，4→sp³）。","variant":"【变式秒杀】SO₃（sp² 平面三角形）vs SO₃²⁻（多 2 个电子 ⇒ 剩 1 对孤电子 ⇒ sp³ 三角锥形）；键角 CH₄ > NH₃ > H₂O。","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_20","subject":"chemistry","chapter":"化学实验基本操作","title":"实验操作看图规范判断（除水中氧气 / 塞橡胶塞 / 加热 / 转移溶液）","source":"2026 河南高考 化学 第 3 题","question":"下列图示中，实验操作符合规范的是（ ）A. 烧瓶塞瓶塞加热除去水中氧气  B. 试管抵在桌上硬塞橡胶塞  C. 拇指按在试管夹短柄上加热溶液  D. 玻璃棒引流向容量瓶中转移溶液","myMistake":"看图不够细致，漏掉了图 A 瓶口塞着塞子密闭加热、图 C 大拇指按在短柄上这两个隐蔽细节。","solution":"• A 错：圆底烧瓶顶口塞着塞子密闭加热煮沸，气压暴增既排不出氧气又会冲飞塞子/炸裂；\n• B 错：把试管底抵在桌面上硬按橡胶塞极易压碎试管扎伤手（应左手悬空拿试管，右手转动塞入）；\n• C 错：大拇指按在试管夹短柄上，一用力夹子张开会导致装热液体的试管滑落烫伤；\n• D 对（正确答案）：玻璃棒引流且下端靠在容量瓶刻度线以下内壁，操作完全规范。","pitfall":"实验看图题必查 4 大细节雷区：① 加热容器是否密闭塞塞子；② 塞塞子是否试管抵桌面；③ 试管夹拇指是否按短柄；④ 容量瓶转移是否玻璃棒引流且靠刻度线以下。","variant":"【变式提醒】容量瓶定容时，液面距刻度线 1–2 cm 改用胶头滴管滴加，视线与凹液面最低处相切。","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_21","subject":"chemistry","chapter":"元素性质与化学史","title":"化学史陈述正误判断（戴维制钠 / 碳酸钠热稳定性）","source":"2026 河南高考 化学 第 5 题","question":"化学史可以给人以智慧。下列陈述不合理的是（ ）A. 戴维电解熔融碳酸钠制得钠——碳酸钠受热易分解  B. 吴蕴初从蛋白质提炼谷氨酸——蛋白质能水解成氨基酸  C. 哈伯高压合成氨——加压加快速率且平衡正向移动  D. 阿伦尼乌斯发现 NaCl 溶液导电性强——NaCl 在水中电离","myMistake":"混淆了碳酸钠（纯碱）与碳酸氢钠（小苏打）的热稳定性。","solution":"• A 不合理（正确答案）：碳酸钠（Na₂CO₃）热稳定性很强、受热不分解！受热易分解的是碳酸氢钠（2NaHCO₃ ==Δ== Na₂CO₃ + H₂O + CO₂↑）；且戴维制钠是电解熔融氢氧化钠，与受热分解无关。\n• B、C、D 均表述科学正确。","pitfall":"铁律：Na₂CO₃（纯碱/苏打）受热不分解；NaHCO₃（小苏打）受热才分解；且纯碱是盐不是碱！","variant":"【变式】如何除去 Na₂CO₃ 固体中混有的少量 NaHCO₃？（答案：直接加热即可！）","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_22","subject":"english","chapter":"阅读理解 · A 篇应用文","title":"SoFi Stadium 体育场活动指南（跨页漏读 + 同义替换）","source":"2026 全国Ⅰ卷 英语 阅读 A 篇（21–23 题）","question":"21. 哪支球队本月比赛最多？(B 对)  22. 哪家酒店离体育场最近？(A)  23. 在体育场停车需要做什么？(C)","myMistake":"21 题全对；22 题漏看跨页上页末尾的 'Right across the street, Sonder Lüm Hotel'，误选第 3 页开头的 D；23 题明明划出了原文答案句 'Make sure to download your parking pass'，却被原词 staff 干扰误选 A（Call the parking staff）。","solution":"• 22 题选 A：Nearby Hotels 段从第 2 页末尾开始，Sonder Lüm Hotel 就在街对面（Right across the street），比 1 英里外、开车一小段都近；\n• 23 题选 C（Obtain a parking pass）：对应原文划出的 download your parking pass to your smartphone before arrival；A 项中原文是 staff will guide you（引导），不是 call（打电话）。","pitfall":"① 跨页小标题必须把上一页最后几行一并看完！\n② 同义替换必背：Right across the street ↔ nearest；download your parking pass ↔ obtain a parking pass。\n③ 警惕“原词重现 + 瞎编动作”干扰项（如原词 staff + 瞎编 call）。","variant":"【核心词汇】nearest 最近的 · obtain 获得 · pass 停车证/通行证 · assigned 指定的 · arrival 到达 · guide 引导","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_23","subject":"english","chapter":"阅读理解 · B 篇记叙文","title":"五年级儿子 Kevin 查纸质字典的故事（段落错位 + 跨段反转）","source":"2026 全国Ⅰ卷 英语 阅读 B 篇（24–27 题）","question":"24. Kevin 平时怎么查词？(A)  25. 查字典时 Kevin 的感受？(D)  26. 关于作者第一本字典可知？(C)  27. 作者对学习的感悟？(B 对)","myMistake":"27 题最难的主旨题全对（B. Motivation），24 题第一直觉 A 也对但犹豫改错；25 题错把第 1 段“查前叹气”当成第 2 段“查时感受”误选 B；26 题只看第 3 段“带去大学”误选 A，漏看第 4 段“大一结束就被偷了”的大反转。","solution":"• 24 题选 A（Use electronic devices）：第 1 段 screen time is off / use your phone，且根本不会用纸质字典；\n• 25 题选 D（Astonished）：定位第 2 段 while going through the pages, wide-eyed: 'How can there be this many words?'（瞪大眼睛惊呼）；\n• 26 题选 C（It bore witness to her efforts）：第 3 段多年用铅笔标记查过的词条见证努力；第 4 段明确说字典大一被偷，帮她读完大学并非字典（直接排除 A）；\n• 27 题选 B（Motivation is what really matters）：尾段 wanting to know them, curiosity and appetite。","pitfall":"① 问 while doing（做某事时）的感受，严格按题文同序盯对应段的表情动作和引号原话！\n② 看到前一段提了某事（如带去大学），往后多看 2 句防跨段反转！\n③ 必背高频短语：bear witness to 见证 · make it through 撑过/度过 · wide-eyed 瞪大眼睛的 · astonished 惊讶的。","variant":"【同义替换】screen time/phone ↔ electronic devices；wide-eyed ↔ astonished；curiosity/wanting to know ↔ motivation","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_24","subject":"physics","chapter":"动量与能量 · 双板碰撞与滑块","title":"光滑地面双长板 A、B 碰撞粘合 + 滑块 C 相对滑动（第八题）","source":"2025年1月浙江卷 物理 第 8 题","question":"光滑水平地面上两相同长板 A、B，滑块 C 在 B 右端，三者质量均 1kg，L_A=L_B=0.75m，μ=0.5。A 以 4m/s 向右，B、C 以 2m/s 向左，A、B 碰后粘合。判断碰瞬 C 速度、共速时间、摩擦生热与相对滑距。","myMistake":"本题已配交互动画模型（mod_dual_board），容易踩的两个经典坑：① 误以为碰撞瞬间 C 速度会改变；② 误把系统总机械能损失 12J 当成摩擦生热（实际碰损 9J，摩擦热仅 3J）。","solution":"取向右为正：\n① 碰瞬：时间极短，C 速度不变仍为 v_C = -2 m/s（A 错）；A、B 动量守恒 1×4 + 1×(-2) = 2v_AB ⇒ v_AB = +1 m/s，碰撞损失 Q_碰 = 10 - 1 = 9 J；\n② 碰后：系统总动量 P = 2×1 + 1×(-2) = 0 ⇒ 最终三者全停 v_共 = 0；f = μmg = 5 N，a_C = +5 m/s²，a_AB = -2.5 m/s²，停下时间 t = 2/5 = 0.4 s（B 错）；\n③ 摩擦生热 Q_f = ½×2×1² + ½×1×(-2)² = 3 J（C 错）；相对滑距 x_相 = Q_f / f = 3/5 = 0.6 m < L_B = 0.75 m，停在 B 板上未过缝（D 对）。","pitfall":"区分“碰撞生热 Q_碰 = 9 J”与“摩擦生热 Q_f = 3 J”，总损失 12 J ≠ 摩擦生热！另外必须检验相对滑距 0.6 m 是否超过板长 0.75 m。","variant":"【模型联动】点击下方“查看交互模型”直接拖动时间轴观察 t=0 碰瞬与 v-t 阴影面积 0.6 m。","modelId":"mod_dual_board","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_13","subject":"physics","chapter":"动量与能量 · 传送带与弹簧双滑块","title":"水平传送带顺时针转动 + 弹簧连 A、B 双滑块（第九题 多选）","source":"2025 福建卷 物理 第 9 题（多选）","question":"水平传送带顺时针 v=1m/s，轻弹簧连 A(1kg, μ=0.5)、B(2kg, μ=0.25)。t=0 时 v_A=2m/s 向右、v_B=0、弹簧原长。t=t₀ 时 A 与带首次共速，E_p=0.75J，判断加速度关系、v_B、压缩量与 A 留下的痕迹长度。","myMistake":"本题已配精确简谐运动交互模型（mod_conveyor_spring），难点在于发现 f_A = f_B = 5N 方向相反导致系统动量守恒，以及 D 项不用微积分证明痕迹 < 0.05m。","solution":"① 关键对称：0~t₀ 内 v_A>1、v_B<1，故 f_A = 5N(左)、f_B = 5N(右)，系统合外力 F_外 = 0 ⇒ 动量守恒！\n② A 错：|a_A| = (5+F_弹)/1 = 2|a_B|（A 加速度始终是 B 的 2 倍）；\n③ B 对：1×2 = 1×1 + 2v_B ⇒ v_B = 0.5 m/s；\n④ C 错：系统动能定理 -5x_A + 5x_B = -5Δx = (0.5 + 0.25 - 2) + 0.75 = -0.5 J ⇒ Δx = 0.1 m（顺带得 k = 150 N/m）；\n⑤ D 对：t₀ 时 F_弹 = 2E_p/Δx = 15N ⇒ |a_A|_max = 20 m/s² ⇒ t₀ > 1/20 = 0.05s；由质心匀速 x_A + 2(x_A - 0.1) = 2t₀ ⇒ x_A = (2t₀+0.2)/3 ⇒ 痕迹 s_痕 = x_A - t₀ = (0.2 - t₀)/3 < (0.2 - 0.05)/3 = 0.05 m（精确解 0.0426 m）。","pitfall":"看到传送带上双滑块，第一时间算两滑块摩擦力 f_A 与 f_B：只要大小相等、方向相反，系统立刻动量守恒，且摩擦力总功直接合并成 -f·Δx！","variant":"【模型联动】打开交互模型看 v_A(t) 上凸曲线与红色阴影痕迹面积 s_痕 = 0.0426 m。","modelId":"mod_conveyor_spring","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_01","subject":"math","chapter":"三角函数 · 奇偶与单调区间","title":"正弦型偶函数在 (0, π/2) 单调递增求 θ 与函数值（第13题）","source":"必刷卷·套卷 第13题","question":"已知 f(x) = 2sin(ax + θ)（a∈Z，0≤θ<2π）是偶函数，f(x) 在区间 (0, π/2) 单调递增，求 θ 和 f(2π/3)。","myMistake":"最初不熟悉“偶函数定 θ”以及“用单调区间整体代入卡整数 a 范围（|a|·π/2 ≤ π）”的思路；经三轨爬山图解与变式验收后已打通。","solution":"① 偶函数 ⇔ θ = kπ + π/2，在 [0, 2π) 内仅有 π/2 和 3π/2；\n② 若 θ=π/2 则 f(x)=2cos(ax) 在 x=0 为山顶，向右先递减（舍）；故 θ = 3π/2，f(x) = -2cos(|a|x)；\n③ 整体代入：x∈(0, π/2) 时括号 |a|x 须全落在 [0, π] 内 ⇒ |a|·(π/2) ≤ π ⇒ |a| ≤ 2，又 a∈Z 且 a≠0 ⇒ |a| = 1 或 2；\n④ 无论 |a|=1 还是 2：-2cos(2π/3) = -2cos(4π/3) = 1。故 θ = 3π/2，f(2π/3) = 1。","pitfall":"通用 3 步秒杀：① 奇偶定 θ（偶→kπ+π/2，奇→kπ）；② 看 x=0 是山顶还是谷底筛 θ；③ 整体代入卡 ω（±cos 看括号≤π，±sin 看括号≤π/2）。","variant":"【变式已验收】若 f(x)=sin(ωx+θ)（ω>0）为偶函数且在 (0, π/4) 递减，则 θ = π/2，ω最大值为 4。","modelId":"mod_trig_q13","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_02","subject":"math","chapter":"函数 · 奇偶性与周期对称","title":"偶函数 + f(x)+f(x-2)=0 结合局部抛物线求参数 a, b（第8题）","source":"必刷卷·套卷 第8题","question":"已知 f(x) 是定义域为 R 的偶函数，f(x) + f(x - 2) = 0，且当 x∈[3/2, 3] 时 f(x) = x² + ax + b，求 a、b 的值。","myMistake":"草稿算 f(3)=-f(1) 和 f(2)=-f(0) 时，直接把不在 [1.5, 3] 内的 x=1 和 x=0 代进了 x²+ax+b，导致算错成 a=-3, b=1！","solution":"① 推对称轴 x=2：由 f(2+t)=-f(t) 且 f(2-t)=-f(-t)，结合偶函数 f(t)=f(-t) 得 f(2+t)=f(2-t)，故对称轴为 x=2；在 [1.5, 2.5] 内抛物线对称轴 -a/2 = 2 ⇒ a = -4；\n② 求端点 f(3)：令 x=1 得 f(1)+f(-1)=0 ⇒ 2f(1)=0 ⇒ f(1)=0；再令 x=3 得 f(3) = -f(1) = 0；\n③ x=3 在 [1.5, 3] 内，代入得 9 + 3(-4) + b = 0 ⇒ b = 3。答案选 D。","pitfall":"⚠️ 防坑铁律：局部解析式只能在给定区间 [1.5, 3] 内代值！区间外的点必须先用奇偶性/周期/对称性折回区间内。","variant":"【变式思考】如何利用对称性直接代入 [1.5, 3] 内两个对称点求 a？（答：取 f(3/2) = f(5/2) 直接解出 a = -4）","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_03","subject":"math","chapter":"立体几何 · 直三棱柱建系与线面距","title":"直三棱柱线面角 45° 求平行线到平面的距离（第15题(2)）","source":"必刷卷·套卷 第15题","question":"直三棱柱 ABC-A₁B₁C₁ 中 ∠ACB=90°，AC=BC，D、E 为 AB、AC₁ 中点。(1) 证 DE∥面BCC₁B₁；(2) 设 CC₁=2，DE 与面 ACC₁A₁ 成角 45°，求 DE 到面 BCC₁B₁ 的距离。","myMistake":"第 (1) 问会做，卡在第 (2) 问以及不理解坐标平面法向量为何直接取 n=(0,1,0)。","solution":"① 以 C 为原点，CA、CB、CC₁ 为 x、y、z 轴，设 AC=BC=a，则 D(a/2,a/2,0)、E(a/2,0,1)，DE=(0, -a/2, 1)；\n② 平面 ACC₁A₁ 为 xOz 平面（缺 y 轴），法向量直接取 n₁=(0,1,0)；由线面角公式 sin45° = (a/2)/√(a²/4+1) = √2/2 解得 a = 2；\n③ 由 (1) 知 DE∥面BCC₁B₁（yOz 平面，法向量 n₂=(1,0,0)），线面距 = 点 E(1,0,1) 到 yOz 平面的距离 = 1。","pitfall":"① 坐标平面法向量“缺哪轴哪位写 1”；② 线面角必用 sinθ；③ 平行线到面的距离直接降维成线上一点到面的距离！","variant":"【几何速算】由中位线 DE∥BC₁ 得 ∠BC₁C=45° ⇒ AC=BC=CC₁=2，点 E 为 AC₁ 中点 ⇒ d = ½AC = 1。","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_04","subject":"math","chapter":"立体几何 · 三棱锥建系与斜平面法向量","title":"三棱锥 A-BCD 建系找点 C 坐标与线面角正弦值（第16题(2)）","source":"必刷卷·套卷 第16题","question":"三棱锥 A-BCD 中 E 在 BD 上，AE⊥CE，AE⊥DE，CD⊥AD。若 DE=2，BE=1，AE=√2，CD=2√3，求直线 AD 与平面 ABC 所成角的正弦值。","myMistake":"自己成功以 E 为原点建系并写对了 A、D 与 AD，但把共线的点 B 误写成了 (1,0,0)（写到了 x 轴），且没画出底面俯视图看清 C(2√3, 2, 0)。","solution":"① 由 (1) 得 AE⊥底面BCD 且 CD⊥面ABD ⇒ CD⊥BD（隐藏直角！）；\n② 以 E 为原点，Ex∥DC，ED 为 y 轴，EA 为 z 轴：A(0,0,√2)、D(0,2,0)、B(0,-1,0)、C(2√3,2,0)；\n③ 面 ABC 内取 AB=(0,-1,-√2)、BC=(2√3,3,0)，列点积=0 令 y=-2 得法向量 n=(√3,-2,√2)（|n|=3）；\n④ AD=(0,2,-√2)（|AD|=√6），sinθ = |AD·n|/(|AD|·|n|) = 6/(3√6) = √6/3。","pitfall":"① 共线点 B、E、D 必在同一根轴上（B 在 y 轴负半轴）；② 找底面点坐标一定先画 5 秒平面俯视图看直角走路径！","variant":"【等体积法验算】VA-BCD = √6，△ABC 满足 AB²+AC²=BC² 面积为 3√6/2 ⇒ hD = 2 ⇒ sinθ = 2/√6 = √6/3。","modelId":"mod_tetrahedron_q16","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_05","subject":"math","chapter":"立体几何 · 二面角与空间动点","title":"二面角 60° 动点 C、D 距定直线 AB 为 2 和 1（多选第10题）","source":"必刷卷·套卷 第10题","question":"空间中 A、B 为定点，动点 C、D 到直线 AB 距离分别为 2 和 1，二面角 C-AB-D 为 60°。判断：A.∠CAD≥60°；B.CD≥√3；C.AB⊥CD⇒CD⊥面ABD；D.AB⊥面ACD⇒AC⊥AD。","myMistake":"一开始混淆了“到直线 AB 的距离”与“到定点 A 的距离”，也不太明白为何可将 x 轴对齐 D 所在半平面并用 (2cos60°, 2sin60°) 写出 C 坐标。","solution":"以 A 为原点、直线 AB 为 z 轴，x 轴对齐 D 所在半平面：D(1,0,t)、C(2cos60°,2sin60°,s)=(1,√3,s)，故 DC=(0,√3,s-t)。\n• A 错：s、t 同向趋于很大时 ∠CAD→0°（如 s=2,t=1 时 cos∠CAD=3/4>1/2）；\n• B 对：|CD|=√[3+(s-t)²] ≥ √3；\n• C 对：AB⊥CD ⇔ s=t ⇒ DC=(0,√3,0) 沿 y 轴垂直于 xOz 面 ABD；\n• D 错：s=t=0 时为 1:√3:2 直角三角形，直角在 D(CD⊥AD)，∠CAD=60°≠90°。选 BC。","pitfall":"① 到直线 AB(z轴) 的距离只看水平 √(x²+y²)，与高度 s 无关；② 俯视截面藏着 1:√3:2 直角三角形（直角在短边端点 D）。","variant":"【直观辅助】配合模型库《方格纸转指针照影子》和《二面角60° 3D书页》两分钟复习一次空间直觉！","modelId":"mod_dihedral_q10","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_06","subject":"math","chapter":"解三角形 · 无图作图与正弦定理","title":"无图解三角形：平行线转角 + 垂线平角拆解求 CE（第16题）","source":"必刷卷·套卷 第16题","question":"△ABC 中 AB=3，BC=2√3，cosB=√3/3。(1) 求 cosA；(2) D 在 BA 延长线上，DE∥BC，AE⊥AC，DE=√6，求 CE。","myMistake":"第 (1) 问会做，但第 (2) 问因题干无图，没看出怎么在 △ADE 里把平行角和垂直角转化成第 (1) 问的已知角。","solution":"(1) 余弦定理得 AC²=9+12-12=9 ⇒ AC=3，再由余弦定理得 cosA = 1/3；\n(2) 画图知 CE 在 Rt△ACE 中（AC=3），只缺 AE；在 △ADE 中：\n  • DE∥BC ⇒ ∠ADE = π - B ⇒ sin∠ADE = sinB = √6/3；\n  • 点 A 处平角拆三块：∠A + 90° + ∠DAE = 180° ⇒ ∠DAE = 90° - A ⇒ sin∠DAE = cosA = 1/3；\n  • 正弦定理：AE/sin∠ADE = DE/sin∠DAE ⇒ AE = (√6 × √6/3)/(1/3) = 6；\n  • 勾股定理：CE = √(3² + 6²) = 3√5。","pitfall":"无图解三角形第 (2) 问三板斧：① 严格按延长线/平行/垂直画图；② 倒推目标边所在直角三角形；③ 用平行互补和平角减 90° 复用第 (1) 问结论！","variant":"【变式思考】如果把条件“D 在 BA 延长线上”改为“D 在 AB 延长线上”，∠ADE 与 ∠B 的关系会变吗？","modelId":"mod_triangle_q16","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_07","subject":"math","chapter":"概率 · 分布列与无记忆性","title":"至多投篮 N 次（中1次或全不中停）求分布列与条件概率证明（第17题）","source":"必刷卷·套卷 第17题","question":"整数 N≥2，至多投篮 N 次，投中 1 次或 N 次均未中则停止，每次命中率 p。X 为停止时投篮次数。(1) N=4, p=1/3 求分布列；(2)(i) k≤N-1 求 P(X>k)；(ii) k+m≤N-1 证 P(X>k+m|X>k)=P(X>m)。","myMistake":"第 (2) 问见到抽象字母 N、k、m 容易发怵，没把事件 {X>k} 翻译成“前 k 次全不中”。","solution":"(1) P(X=1)=1/3，P(X=2)=2/9，P(X=3)=4/27；P(X=4) 包含“前3次不中第4次中”与“4次全不中”，合计等于前3次全不中 = (2/3)³ = 8/27（总和=1）；\n(2)(i) 当 k≤N-1 时，{X>k} 等价于“前 k 次全未投中”，故 P(X>k) = (1-p)^k；\n(ii) 因 m≥0，{X>k+m}⊆{X>k}，套条件概率公式：P(X>k+m|X>k) = P(X>k+m)/P(X>k) = (1-p)^(k+m)/(1-p)^k = (1-p)^m = P(X>m)。","pitfall":"① 封顶次数 X=N 的概率别漏“全不中”；② 概率证明题先把抽象符号翻译成大白话，再套条件概率公式 3 行拿满分！","variant":"【验算习惯】列出分布列后必须立刻把所有概率相加检验是否等于 1。","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_08","subject":"math","chapter":"直线与圆 · 两圆位置关系","title":"两圆内切、外切及相交公共弦直线判断（多选第9题）","source":"必刷卷·套卷 第9题","question":"已知 ⊙O: x²+y²=1，⊙A: x²+y²-6x-8y+k=0。判断：A.A(-3,-4)；B.k=9时⊙A与x轴相切；C.k=-11时两圆相切；D.相交公共弦直线为 6x+8y-k-2=0。","myMistake":"配方正确，但一开始对 C 选项 k=-11 时两圆如何“内切”缺乏画面感。","solution":"配方得 ⊙A: (x-3)²+(y-4)² = 25-k，圆心 A(3,4)，rA=√(25-k)，圆心距 d=|OA|=5，rO=1。\n• A 错：圆心是 (3,4)；\n• B 对：k=9 ⇒ rA=4=|yA|，与 x 轴相切（同时也与 ⊙O 外切）；\n• C 对：k=-11 ⇒ rA=6，满足 rA - rO = 6 - 1 = 5 = d，两圆内切于 T(-0.6,-0.8)；\n• D 错：两圆方程相减得 6x+8y-k-1=0（不是 -2）。选 BC。","pitfall":"① 两圆相切分“外切 r₁+r₂=d”与“内切 |r₁-r₂|=d”，绝不能只算外切漏内切！② 两圆相减求公共弦前，先都化为“=0”形式再减。","variant":"【变式思考】若题目问“两圆恰有两条公切线”，参数 k 的取值范围是什么？（答：相交，-11 < k < 9）","modelId":"mod_two_circles_q9","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_09","subject":"math","chapter":"圆锥曲线 · 椭圆面积比与联立韦达","title":"椭圆面积 3 倍转化 yP=-2yQ 及反设直线 x=my-1 联立（第18题）","source":"必刷卷·套卷 第18题","question":"椭圆 x²/4+y²/3=1 左焦点 F(-1,0)，过 F 斜率 k>0 直线 l 交椭圆于 P、Q（Q 在第三象限），PO 交椭圆于 R。(i) 若 S△PQR = 3·S△PFO，求 l 方程；(ii) 求 tan∠PQR 最小值。","myMistake":"对过左焦点点斜式 y=k(x+1) 的“+1”、为何反设 x=my-1 以及联立椭圆写韦达定理不够熟练。","solution":"(i) O 为 PR 中点 ⇒ S△PQR = 2S△PQO ⇒ S△PQO = (3/2)S△PFO；共底 OF 得 ½|OF|(yP-yQ) = (3/2)·½|OF|yP ⇒ yP = -2yQ。\n反设 l: x = my - 1 (m>0) 代入 3x²+4y²=12 得 (3m²+4)y² - 6my - 9 = 0，韦达 yP+yQ = 6m/(3m²+4)，yPyQ = -9/(3m²+4)。\n代入 yP=-2yQ 消去 yQ 得 2·[6m/(3m²+4)]² = 9/(3m²+4) ⇒ 5m²=4 ⇒ m=2√5/5，故 l: √5x - 2y + √5 = 0。\n(ii) 椭圆第三定义 kQP·kQR = -b²/a² = -3/4 ⇒ tan∠PQR = 4k + 3/k ≥ 4√3。","pitfall":"① 点斜式过 (-1,0) 负负得正为 x+1，写完立刻代 (-1,0) 验算；② 条件全是 y 时反设 x=my-1 直接消 x 拿 y 的韦达！","variant":"【过焦点口诀】过左焦点 (-c,0) 反设 x = my - c；过右焦点 (c,0) 反设 x = my + c。","modelId":"mod_ellipse_q18","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_10","subject":"math","chapter":"圆锥曲线 · 椭圆通径与相关点法求轨迹","title":"椭圆通径求离心率 + 相关点法求轨迹方程与对称中心分类（第18题）","source":"必刷卷·套卷 第18题","question":"椭圆 x²/a²+y²=1(a>1) 过右焦点垂 x 轴弦长 √2。(1) 求离心率；(2) G(t,0)(t≠0)，A(x₀,y₀)(y₀≠0) 在 E 上，AB⊥y轴于B，OA 与 GB 交于 P，轨迹为 M：(i) 求 M 方程；(ii) 讨论 M 对称中心及平移后曲线 M' 类型。","myMistake":"对通径长 2b²/a = 2/a 的几何来源，以及用截距式 x/t + y/y₀ = 1 与 x = (x₀/y₀)y 写直线方程不熟。","solution":"(1) 通径 2b²/a = 2/a = √2 ⇒ a = √2，c = 1 ⇒ e = √2/2（椭圆 x²/2+y²=1）；\n(2)(i) B(0,y₀)，直线 GB: x/t + y/y₀ = 1，直线 OA: x = (x₀/y₀)y；反解得 y₀ = ty/(t-x)、x₀ = tx/(t-x)（y≠0）；代入 x₀²/2+y₀²=1 整理得 (t²-2)x² + 2t²y² + 4tx - 2t² = 0 (y≠0)；\n(ii) t=±√2 时为抛物线（无对称中心）；t≠0 且 t≠±√2 时配方得对称中心 (-2t/(t²-2), 0)，平移后：0<|t|<√2 为双曲线（去左右顶点）；|t|>√2 为椭圆（去左右顶点，且恒不为圆）。","pitfall":"① 相关点法口诀：用所求点 (x,y) 反表动点 (x₀,y₀) 代回原曲线；② 轨迹方程必检查挖点（本题 y≠0 即除去左右顶点）！","variant":"【二级结论】椭圆/双曲线通径长均为 2b²/a；过 (m,0) 与 (0,n) 的直线截距式为 x/m + y/n = 1。","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_11","subject":"math","chapter":"统计与概率 · 直方图与独立性检验","title":"频率分布直方图(Q₁/中位数/B(n,p)) 与 2×2 列联表独立性检验（双第15题）","source":"必刷卷·两套卷 第15题","question":"题一：8组直方图(组距10，面积0.05,0.10,0.20,0.25,0.15,0.15,0.05,0.05)求 Q₁、中位数、p̂ 及 X~B(100,p̂) 的期望与方差；题二：1000人列联表(20,180;780,20)求不正常者患病率及 α=0.001 独立性检验。","myMistake":"统计与概率整个板块基础较薄弱，容易漏乘组距、不熟百分位数插值公式和独立性检验规范话术。","solution":"题一：Q₁ = 365 + (0.25-0.15)/0.20×10 = 370；中位数 = 375 + (0.50-0.35)/0.25×10 = 381；p̂ = 0.05+0.10 = 0.15；E(X)=15，D(X)=100×0.15×0.85=12.75。\n题二：(1) 不正常列合计 200 人，p = 180/200 = 0.9；(2) 提零假设 H₀ → 算 χ² = 1000×(400-140400)²/(200×800×800×200) = 765.625 > 10.828 → 推断 H₀ 不成立，认为有关（犯错概率不超过 0.001）。","pitfall":"① 直方图纵轴是频率/组距，柱子面积才是频率；② 列联表条件概率分母只取限定行/列合计；③ 算 χ² 先消零防大数算错！","variant":"【配套刷卡】StudyOS 数学抽默卡已同步 6 张统计与概率核心卡，建议明天闭卷全过一遍！","modelId":"mod_histogram","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261203_12","subject":"chemistry","chapter":"化学反应与能量 · 热化学与盖斯定律","title":"热化学方程式正误判断 & 盖斯定律消元计算（高频易错合集）","source":"一轮复习·基础微点查清","question":"梳理燃烧热/中和热判断 4 题（如 CH₄ 燃烧热写 H₂O(g)、Ca(OH)₂+HCl 未写稀溶液、2H₂O 电解 ΔH 忘乘2）及盖斯定律 5 题（含乙烷氧化脱氢求 2CO+O₂=2CO₂ 的 ΔH₃ = -566 kJ·mol⁻¹）。","myMistake":"热化学 4 题全部判对，但对盖斯定律第 (5) 题如何一步步颠倒变号、乘倍数上下相加消元还不够熟练。","solution":"① 热化学 4 查：状态（燃烧热必液态水 l）、符号（放-吸+）、系数与 ΔH 同步缩放、单位 kJ·mol⁻¹；\n② 盖斯定律第 (5) 题：盯目标 2CO+O₂=2CO₂ —— O₂ 只在 ① 左边故保留 ①（-209.8）；CO 在 ② 右边且系数 1，故将 ② 颠倒并乘 2 得 ②'（-2×178.1 = -356.2）；① + ②' 消掉中间产物得目标方程，ΔH₃ = -209.8 - 356.2 = -566 kJ·mol⁻¹。","pitfall":"盖斯定律绝不凭空心算减法！固定 3 步：① 找唯一物质定方向倍数 → ② 颠倒变号+乘倍数写出新方程 → ③ 上下相加消干净再加 ΔH。","variant":"【提醒】白磷转红磷路径图中 4P(红磷) 燃烧对应 4ΔH₂，别漏乘系数 4（ΔH = ΔH₁ - 4ΔH₂）！","modelId":"","createdAt":"2026-12-03","reviewStage":0,"nextReviewDate":"2026-12-04","status":"reviewing","history":[]},{"id":"m_20261130_01","subject":"physics","chapter":"圆周运动 · 圆锥摆","title":"同绳双圆锥摆等角速度转动图样判断（mA < mB）","source":"金考卷·一轮复习（2026 山西太原检测 第4题）","question":"竖直细圆杆顶端附近有一小孔，光滑细绳穿过小孔，两端系有质量 mA < mB 的 A、B 两小球。两球与圆杆以相同角速度 ω 在水平面内匀速转动，判断两球高度、绳长与半径位置关系。","myMistake":"答案选对了（C），但一开始对 mA·LA = mB·LB 这一步的推导和物理直觉还不够熟练。","solution":"① 圆锥摆高度 h = g/ω²，只与角速度有关，故两球必在同一水平面（直接排除 A、B、D）；\n② 水平向心力 T·sinθ = mω²(L·sinθ) ⇒ T = mω²L；因同一光滑细绳 TA = TB 且 ω 相同，得 mA·LA = mB·LB；\n③ 因 mA < mB，故 LA > LB、θA > θB、rA > rB（轻球被甩得更远），对应选项 C。","pitfall":"口诀秒杀：① 同 ω 圆锥摆必同高（h = g/ω²）；② 同绳拔河，质量与绳长成反比（mA·LA = mB·LB），轻球绳长、角大、半径大。","variant":"【变式思考】如果把 ω 增大为原来的 2 倍，两球的新高度变为原来的几分之几？绳长比 LA : LB 会改变吗？（答案：h 变为 1/4；LA : LB = mB : mA 保持不变）","modelId":"mod_conical","createdAt":"2026-11-30","reviewStage":0,"nextReviewDate":"2026-12-01","status":"reviewing","history":[]},{"id":"m_20261130_02","subject":"physics","chapter":"动量与能量 · 多次碰撞","title":"双层凹槽（上光下粗）多次弹性碰撞与往复滑距求和","source":"金考卷·一轮复习（2025 山西名校模拟 第15题）","question":"光滑水平面上双层凹槽 A（长 L=2m，上层光滑、下层粗糙 μ=0.025），中点放 B、C（质量均为 1kg），给 B 初速度 v0=1m/s 向右。弹性碰撞不计时间，碰时 A、C 已共速。求：(1) 第1次碰后瞬间 A、B 速度；(2) 第1碰至第2碰前 C 相对下槽滑距；(3) 足够长时间后 C 距左壁距离。","myMistake":"第 (1) 问草稿把动能守恒右边的“+”误写成“-”（写成了 v2² - v1² = 1），导致解出 v1 = -1；第 (3) 问需要区分“总路程”与“净位移”。","solution":"(1) 碰撞瞬间 C 速度不变，仅 A、B 等质量弹性碰撞交换速度：vA1 = 1 m/s，vB1 = 0；\n(2) A、C 动量守恒得 v共1 = 0.5 m/s，由 f·Δx1 = ½m(1)² - ½(2m)(0.5)² = 0.25 J 得 Δx1 = 1 m（恰好贴上左壁且刚好共速，不反弹）；\n(3) 每次碰后相对速度变为 -½ 倍，由 |Δx| = (Δv)²/(4μg) 且 4μg=1，位移按首项 -1、公比 -¼ 交替衰减：Δx总 = -1/(1 - (-¼)) = -0.8 m，故最终距左壁 d = 1 - 0.8 = 0.2 m。","pitfall":"⚠️ 高频大坑：全系统能量守恒算得 s总 = Q/f = 4/3 ≈ 1.33 m 是“往复总路程”，不能直接用来减！求最终位置必须算带方向的净位移（交错等比数列求和得 -0.8 m）。","variant":"【变式思考】如果题目改问“经过足够长时间后，整个过程摩擦产生的总热量 Q 是多少？”需要用级数求和吗？（答案：不需要！直接整体动量守恒 v终 = v0/3，Q = ½mv0² - ½(3m)v终² = 1/3 J 秒出）","modelId":"mod_double_slot","createdAt":"2026-11-30","reviewStage":0,"nextReviewDate":"2026-12-01","status":"reviewing","history":[]},{"id":"m_20261130_03","subject":"physics","chapter":"力学实验 · 验证机械能守恒","title":"气垫导轨验证机械能守恒定律（误差规范表达 & 双质量动能）","source":"金考卷·一轮复习（2026 江苏扬州期中 第12题）","question":"利用气垫导轨、光电门与悬挂托盘砝码（m）拉动滑块（M）验证机械能守恒：(1) 滑块总向左滑应如何调右端；(2) 系统势能减少量与动能增加量；(3) ΔEp 略大于 ΔEk 及差值随 L 增大的原因；(4) L - 1/t² 图像斜率理论值。","myMistake":"(1) 问漏填；(3) 问只写了“转化为内能 / 内能增大”，未点明具体阻力来源和克服阻力做功机制，阅卷易扣分；另外对动能为何算 (m+M) 做了深化理解。","solution":"(1) 滑块向左滑说明右高左低，应“降低”右端；\n(2) 只有托盘下降，ΔEp = mgL；滑块和托盘一起加速且速率相同 v = d/t，ΔEk = ½(m+M)(d/t)²；\n(3) 第一空：存在空气阻力（或滑轮与细线摩擦阻力），需克服阻力做功；第二空：随距离 L 增大，系统克服阻力做功（Wf = fL）增多；\n(4) 由 mgL = ½(m+M)d²/t² 得 L = [(m+M)d²/(2mg)]·(1/t²)，故 k = (m+M)d²/(2mg)。","pitfall":"① 误差简答题切忌只写“转化为内能”，必须写“具体阻力来源 + 克服阻力做功”；\n② 本实验研究的是 (m+M) 整体系统，故算动能用 (m+M) 且不需要满足 m ≪ M。","variant":"【变式思考】如果实验中把气垫导轨换成了光滑斜面（倾角 θ，滑块沿斜面向上滑行 L），系统重力势能减少量 ΔEp 应写成什么？（答案：ΔEp = mgL - MgL·sinθ）","modelId":"","createdAt":"2026-11-30","reviewStage":0,"nextReviewDate":"2026-12-01","status":"reviewing","history":[]}],"models":[{"id":"mod_vocab_chem_abcd","subject":"english","title":"英语核心词 & 化学方程式 · ABCD 极速单选台","tags":["零打字ABCD","英语核心词","化学方程式"],"description":"免打字纯 ABCD 单选！涵盖 50 个高考超高频英语词与 25 个新教材必考化学方程式/性质，每局只出 10 题，点选即判对错+避坑提示，支持错题一键重刷。","url":"/models/model_vocab_chem_quiz.html","createdAt":"2026-12-23"},{"id":"mod_conical","subject":"physics","title":"双圆锥摆同绳等角速度模型","tags":["圆周运动","左右分屏联动","受力矢量"],"description":"实时调节 mA、mB 与角速度 ω，3D 旋转 / 正视剖面一键切换，直观验证 h = g/ω² 恒等与 mA·LA = mB·LB。","url":"/models/model_conical_pendulum.html","createdAt":"2026-11-30"},{"id":"mod_double_slot","subject":"physics","title":"双层凹槽多次弹性碰撞模型","tags":["动量能量","交错级数","参考系切换"],"description":"支持槽 A 系与地面系切换、时间轴自由拖动与第 1/2/3 碰快跳，完整可视化 C 往复衰减收敛至 0.20 m。","url":"/models/model_double_slot.html","createdAt":"2026-11-30"},{"id":"mod_dual_board","subject":"physics","title":"双板碰撞与滑块运动模型（第八题）","tags":["板块模型","动量守恒","力学经典"],"description":"已自动收拢自你的工作区，双板碰撞与滑块相对运动动态过程可视化。","url":"/models/model_dual_board.html","createdAt":"2026-11-27"},{"id":"mod_conveyor_spring","subject":"physics","title":"传送带弹簧双滑块模型（第九题）","tags":["传送带","弹簧振子","能量转化"],"description":"已自动收拢自你的工作区，传送带与弹簧双滑块综合动力学交互演示。","url":"/models/model_conveyor_spring.html","createdAt":"2026-11-27"},{"id":"mod_english_300","subject":"english","title":"英语救命核心 300 词 · 短文与乱序自测台","tags":["21→84核心","乱序抽测","每日早学"],"description":"直接联动你的《英语词汇作战包》，随时刷 15 篇极简短文与乱序自测打叉。","url":"/workspace/英语词汇作战包/单词短文与乱序自测_互动网页.html","createdAt":"2026-11-30"},{"id":"mod_trig_q13","subject":"math","title":"三角函数偶函数与单调区间模型（第13题）","tags":["三角函数","奇偶性","单调区间"],"description":"实时拖动整数 a 与相位 θ，自动标红下坡违背段，叠画 a=1 与 a=2 直观看到交汇点 (2π/3, 1)。","url":"/models/model_trig_q13.html","createdAt":"2026-12-01"},{"id":"mod_trig_climb","subject":"math","title":"a=1,2,3 三轨同步爬山对比图解","tags":["三角函数","整体代入","直观对比"],"description":"三条跑道同步从 0 爬到 π/2，亲眼看到 a=3 翻过山顶括号超 π 变红滚下山，彻底悟透 ω·x₀ ≤ π。","url":"/models/model_trig_climb.html","createdAt":"2026-12-01"},{"id":"mod_tetrahedron_q16","subject":"math","title":"三棱锥 A-BCD 3D建系与俯视找点C（第16题）","tags":["立体几何","3D建系","法向量"],"description":"可360°拖动旋转与一键90°俯视，直观演示沿 +y 走2、拐直角沿 +x 走 2√3 得出 C(2√3, 2, 0) 与面ABC法向量。","url":"/models/model_tetrahedron_q16.html","createdAt":"2026-12-01"},{"id":"mod_triangle_q16","subject":"math","title":"无图解三角形与正弦定理求CE（第16题）","tags":["解三角形","正弦定理","无图作图"],"description":"按真实比例绘制 DE∥BC 与 AE⊥AC，4步联动演示同旁内角互补、平角拆三块、正弦定理边角配对与勾股求CE。","url":"/models/model_triangle_q16.html","createdAt":"2026-12-02"},{"id":"mod_ellipse_q18","subject":"math","title":"椭圆面积3倍几何转化与动态验证（第18题）","tags":["椭圆","面积转化","韦达定理"],"description":"拖动斜率 k 实时观察 S△PQR / S△PFO 达到 3.00 倍，分步高亮中点 O 平分面积与共底 OF 转纵坐标比 yP = -2yQ。","url":"/models/model_ellipse_q18.html","createdAt":"2026-12-02"},{"id":"mod_dihedral_q10","subject":"math","title":"二面角60°动点3D立体书页模型（第10题）","tags":["立体几何","二面角","1:√3:2截面"],"description":"360°旋转两页60°书页 + 一键90°俯视压出 1:√3:2 直角三角形，拖动 s、t 逐项验证多选 A/B/C/D。","url":"/models/model_dihedral_q10.html","createdAt":"2026-12-02"},{"id":"mod_polar_coord","subject":"math","title":"方格纸转指针照影子找坐标（r·cosθ, r·sinθ）","tags":["基础直觉","坐标投影","三角函数"],"description":"极简方格纸演示长2指针从0°扫到60°，向下向左投影落到 x=1 与 y=√3，彻底建立极坐标转直角坐标画面。","url":"/models/model_polar_coord.html","createdAt":"2026-12-02"},{"id":"mod_two_circles_q9","subject":"math","title":"两圆内切/外切与公共弦动态模型（第9题）","tags":["直线与圆","内切外切","公共弦"],"description":"拖动参数 k 实时演示 ⊙A 半径缩放：k=-11 精准内切于 T(-0.6,-0.8)，k=9 外切且切 x 轴，中间画出公共弦。","url":"/models/model_two_circles_q9.html","createdAt":"2026-12-02"},{"id":"mod_histogram","subject":"math","title":"频率分布直方图“切面积”四宝速成模型","tags":["统计概率","百分位数","中位数"],"description":"拖动百分位切刀滑块把左侧涂绿，实时代入插值公式验证 Q₁=370、中位数=381，同时高亮众数与平均数。","url":"/models/model_histogram.html","createdAt":"2026-12-02"}],"examScores":[{"id":"sc_baseline","date":"2026-11-27","name":"起跑基线评估（一轮摸底）","scores":{"chinese":87,"math":65,"english":21,"physics":21,"chemistry":47,"biology":49},"total":290,"note":"起点锁定：物理21与英语21是两大核心提分引擎，目标450分。"},{"id":"sc_20261210_qtm","date":"2026-12-11","name":"12月10-11日青桐鸣联考（过程性作业评价）","scores":{"chinese":80,"math":74,"english":72.5,"physics":29,"chemistry":56,"biology":63},"total":374.5,"note":"赋分总分374.5（本科线388.5，仅差14分）；原始总分325.5（化学原始26/生物原始44）；班排20/校排305。数英物生四科均达或超本科单科线，主要缺口在语文(80)和化学(赋分56/原始26)。"}],"flashcards":[{"id":"fc_ph_01","subject":"physics","category":"独立块·原子物理","prompt":"写出爱因斯坦光电效应方程、逸出功与截止频率关系，以及玻尔能级跃迁公式。","answer":"光电效应：Ek = hν - W₀（W₀ = hνc，截止电压满足 eUc = Ek）\n能级跃迁：hν = Em - En（高→低辐射光子，低→高吸收特定频率光子）","tip":"入射光频率必须 ν > νc 才能发生光电效应；光强只影响饱和光电流，不影响最大初动能 Ek。","status":"unseen"},{"id":"fc_ph_02","subject":"physics","category":"独立块·原子物理","prompt":"核反应方程遵守哪两个守恒？半衰期剩余质量公式及影响因素是什么？","answer":"守恒：质量数守恒（上标之和相等）、电荷数守恒（下标之和相等）\n半衰期：m = m₀·(1/2)^(t/T)（或 N = N₀·(1/2)^(t/T)）","tip":"⚠️ 半衰期 T 由原子核内部因素决定，与温度、压强、化合态等外部条件完全无关！","status":"unseen"},{"id":"fc_ph_03","subject":"physics","category":"独立块·几何光学","prompt":"写出光的折射定律、折射率与光速/波长关系，以及发生全反射的两个条件与临界角公式。","answer":"折射定律：n = sin i / sin r = c / v = λ₀ / λ\n全反射条件：① 光从光密介质射向光疏介质；② 入射角 i ≥ 临界角 C\n临界角公式：sin C = 1 / n","tip":"红光折射率 n 最小、临界角 C 最大、在介质中速度最大；紫光相反。画光路重点找直角三角形。","status":"unseen"},{"id":"fc_ph_04","subject":"physics","category":"独立块·热学","prompt":"写出理想气体状态方程及摄氏温度与热力学温度的换算关系。","answer":"状态方程：p₁V₁ / T₁ = p₂V₂ / T₂（即 pV / T = C）\n温度换算：T = t + 273.15 K（粗算常取 T = t + 273 K）","tip":"⚠️ 千万不能把摄氏温度 t 直接代入比例！求封闭气体压强时，对活塞或液柱列受力平衡 pS。","status":"unseen"},{"id":"fc_ph_05","subject":"physics","category":"独立块·热学","prompt":"写出热力学第一定律，并说明 ΔU、Q、W 的正负号判定规则。","answer":"热力学第一定律：ΔU = Q + W\n• 理想气体内能 ΔU 只看温度：升温 ΔU > 0，降温 ΔU < 0\n• 吸热 Q > 0，放热 Q < 0\n• 体积减小（外界压缩做功）W > 0；体积膨胀（气体对外做功）W < 0","tip":"绝热过程 Q = 0；等容过程 W = 0；等温过程理想气体 ΔU = 0。","status":"unseen"},{"id":"fc_ph_06","subject":"physics","category":"独立块·机械波","prompt":"写出波速、波长、周期与频率关系式，以及判断波形图质点振动方向的方法。","answer":"波速公式：v = λ / T = λf（波速由介质决定，频率由波源决定）\n判方向：“同侧法”（波传播方向箭头与质点振动方向箭头在波形图同一侧）或“上下坡法”（顺波走，上坡下振，下坡上振）","tip":"质点只在平衡位置上下振动，绝不随波迁移！经 nT 波形复原，经 T/2 波形反相。","status":"unseen"},{"id":"fc_ph_07","subject":"physics","category":"独立块·万有引力","prompt":"写出万有引力提供向心力的核心连等式及“黄金代换”公式。","answer":"核心连等式：GMm / r² = m·v²/r = mω²r = m·(4π²/T²)·r = ma\n黄金代换（星球表面忽略自转）：GM = gR²","tip":"由上式直接推导：v = √(GM/r)，ω = √(GM/r³)，T = 2π√(r³/GM)，a = GM/r²。","status":"unseen"},{"id":"fc_ph_08","subject":"physics","category":"独立块·万有引力","prompt":"天体运动秒杀口诀是什么？第一宇宙速度数值是多少？卫星变轨如何加速/减速？","answer":"口诀：“高轨低速大周期”（轨道半径 r 越大，v、ω、a 越小，周期 T 越大）\n第一宇宙速度：v₁ = √(GM/R) = √(gR) = 7.9 km/s（最小发射速度，最大环绕速度）\n变轨：低轨→高轨需在切点点火加速做离心运动；高轨→低轨需减速做近心运动。","tip":"同步卫星周期固定 T = 24h，轨道必在赤道正上方且高度、速率唯一确定。","status":"unseen"},{"id":"fc_ph_09","subject":"physics","category":"实验·仪器读数","prompt":"螺旋测微器（千分尺）的读数公式与有效数字要求是什么？","answer":"读数 = 主尺固定刻度（⚠️先看 0.5 mm 半刻度线是否露出！）+ 可动刻度格数 × 0.01 mm\n必须估读到千分位（小数点后 3 位，单位 mm，如 3.745 mm）。","tip":"最易丢分坑：漏看主尺下方露出的 0.5 mm 半刻度线，或忘写末尾估读位（如 0 也要写）。","status":"unseen"},{"id":"fc_ph_10","subject":"physics","category":"实验·仪器读数","prompt":"游标卡尺的读数规则（10/20/50分度）与电压表/电流表的 1/2/5 估读规则是什么？","answer":"游标卡尺：主尺整毫米数 + 对齐格数 × 精度（10分度 0.1mm / 20分度 0.05mm / 50分度 0.02mm），不估读！\n电表 1/2/5 规则：分度值末位为 1（如 0.1/0.01）估读到下一位；分度值末位为 2 或 5（如 0.02/0.05/0.5）估读到本位。","tip":"例如 0~3V 电压表分度值 0.1V，读到 0.01V；0~15V 分度值 0.5V，读到 0.1V。","status":"unseen"},{"id":"fc_ph_11","subject":"physics","category":"实验·力学实验","prompt":"打点计时器纸带求某点瞬时速度和逐差法求加速度的公式是什么？","answer":"中间时刻瞬时速度：vn = (xn + x_{n+1}) / (2T)\n逐差法（6段位移）：a = [(x₄ + x₅ + x₆) - (x₁ + x₂ + x₃)] / (9T²)","tip":"⚠️ 注意题干给的是“每 5 个点取一个计数点”（相邻间隔 4 个点）还是“每打 4 个点”，此时 T = 5 × 0.02s = 0.1s！","status":"unseen"},{"id":"fc_ph_12","subject":"physics","category":"实验·电学实验","prompt":"伏安法测电阻的“内外接法”口诀是什么？何时必须用滑动变阻器的“分压接法”？","answer":"内外接口诀：“大内偏大，小外偏小”（Rx > √(RA·RV) 为大电阻用内接，测量值偏大；反之外接，测量值偏小）\n必须用分压接法：① 要求电压/电流从 0 开始连续调节；② 变阻器最大阻值远小于待测电阻；③ 限流会超电表量程。","tip":"电阻定律：R = ρ·L / S，其中圆截面 S = πd²/4。","status":"unseen"},{"id":"fc_ph_13","subject":"physics","category":"实验·电学实验","prompt":"测电源电动势 E 和内阻 r 的核心方程、U-I 图读法及纵轴陷阱是什么？","answer":"核心方程：U = E - Ir\nU-I 图像：纵轴截距 = 电动势 E；斜率绝对值 |k| = ΔU / ΔI = 内阻 r。","tip":"⚠️ 高频大坑：一定要看纵轴起点是不是 0！如果不是 0，内阻只能用 r = ΔU / ΔI 算，不能直接用“纵截距÷横截距”！","status":"unseen"},{"id":"fc_ph_14","subject":"physics","category":"实验·力学与电表","prompt":"单摆测重力加速度周期公式（注意摆长陷阱）与多用电表欧姆挡操作步骤是什么？","answer":"单摆：T = 2π√(l/g) ⇒ g = 4π²l / T²，摆长 l = L绳 + d/2（摆线长 + 小球半径）\n欧姆挡步骤：选挡 → 两表笔短接欧姆调零 → 测量（指针偏角太大换小倍率，偏角太小换大倍率，换挡必重新调零！）→ 读数×倍率 → 拨至 OFF 或交流电压最高挡。","tip":"测单摆周期应从平衡位置开始计时，测 30~50 次全振动总时间再除以次数。","status":"unseen"},{"id":"fc_ph_15","subject":"physics","category":"力学·基础公式","prompt":"写出匀变速直线运动三大基本公式、平均速度推论及 v-t 图像的斜率与面积含义。","answer":"三大公式：v = v₀ + at；x = v₀t + ½at²；v² - v₀² = 2ax\n平均速度：v̄ = (v₀ + v)/2 = v_{t/2}\nv-t 图像：斜率 = 加速度 a；图线与时间轴围成的面积 = 位移 x（时间轴下方为负）。","tip":"不涉及时间 t 时，优先选用速度位移公式 v² - v₀² = 2ax。","status":"unseen"},{"id":"fc_ph_16","subject":"physics","category":"力学·平抛与动能","prompt":"平抛运动的水平/竖直分解规律与动能定理表达式是什么？","answer":"平抛：水平匀速 x = v₀t；竖直自由落体 y = ½gt²，vy = gt；速度偏角正切 tanθ = vy/v₀ = 2·tanα（位移偏角正切的 2 倍）\n动能定理：W合 = ΔEk = ½mv² - ½mv₀²","tip":"遇到曲线运动、变力做功或不求时间的过程，首选动能定理，列式必写明“研究对象 + 初末状态”。","status":"unseen"},{"id":"fc_ph_17","subject":"physics","category":"力学·高频模型","prompt":"圆锥摆的悬点高度公式是什么？同绳穿过光滑小孔的双圆锥摆等角速度转动时满足什么关系？","answer":"悬点高度：h = g / ω²（只与 ω 有关，同角速度的圆锥摆必在同一水平面！）\n同绳双圆锥摆：T = mω²L 且 TA = TB ⇒ mA·LA = mB·LB（质量小的球绳更长、张角更大、半径更大）。","tip":"结合你的模型库《双圆锥摆同绳等角速度模型》可随时拖动参数验证！","status":"unseen"},{"id":"fc_ph_18","subject":"physics","category":"力学·高频模型","prompt":"两个等质量物体发生弹性正碰的结果是什么？板块相对滑动中摩擦生热公式的易错点是什么？","answer":"等质量弹性正碰：直接交换速度（v₁' = v₂，v₂' = v₁）\n摩擦生热：Q = f · s相对（必须是往复滑动的相对“总路程”，而非净位移！）","tip":"对应你刚刷的第 15 题双层凹槽：求总热量用整体能量守恒得总路程，求最终停靠位置必须用带方向的净位移（交错等比数列求和）。","status":"unseen"},{"id":"fc_ch_01","subject":"chemistry","category":"新教材金属方程式","prompt":"【人教版新教材必考】写出金属铝（Al）与氢氧化钠溶液反应的化学方程式（注意产物写法！）。","answer":"2Al + 2NaOH + 6H₂O = 2Na[Al(OH)₄] + 3H₂↑","tip":"⚠️ 严禁再写旧教材的 NaAlO₂！新教材已统一规范为四羟基合铝酸钠 Na[Al(OH)₄]，水分子系数为 6！","status":"unseen"},{"id":"fc_ch_02","subject":"chemistry","category":"新教材金属方程式","prompt":"【人教版新教材必考】写出氧化铝（Al₂O₃）和氢氧化铝（Al(OH)₃）分别与 NaOH 溶液反应的方程式。","answer":"Al₂O₃ + 2NaOH + 3H₂O = 2Na[Al(OH)₄]\nAl(OH)₃ + NaOH = Na[Al(OH)₄]","tip":"记配平技巧：Al₂O₃ 反应左边需要补 3H₂O；Al(OH)₃ 反应两边都不需要额外写水！","status":"unseen"},{"id":"fc_ch_03","subject":"chemistry","category":"新教材金属方程式","prompt":"写出过氧化钠（Na₂O₂）分别与水（H₂O）和二氧化碳（CO₂）反应的化学方程式。","answer":"2Na₂O₂ + 2H₂O = 4NaOH + O₂↑\n2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂","tip":"两个反应中 Na₂O₂ 既是氧化剂又是还原剂，每生成 1 mol O₂ 转移 2 mol 电子；Na₂O₂ 不是碱性氧化物！","status":"unseen"},{"id":"fc_ch_04","subject":"chemistry","category":"新教材金属方程式","prompt":"写出铁与氯气（点燃）以及铁与高温水蒸气反应的化学方程式（注意产物价态与气体符号）。","answer":"2Fe + 3Cl₂ ==点燃== 2FeCl₃\n3Fe + 4H₂O(g) ==高温== Fe₃O₄ + 4H₂","tip":"⚠️ 铁与高温水蒸气反应生成 Fe₃O₄（不是 Fe₂O₃），因反应物 H₂O(g) 本身是气体，右边 H₂ 不打“↑”！","status":"unseen"},{"id":"fc_ch_05","subject":"chemistry","category":"新教材金属方程式","prompt":"写出 Fe³⁺ 与 Fe、Fe³⁺ 与 Cu 的离子方程式，以及 Fe(OH)₂ 在空气中被氧化的化学方程式。","answer":"2Fe³⁺ + Fe = 3Fe²⁺\n2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺\n4Fe(OH)₂ + O₂ + 2H₂O = 4Fe(OH)₃","tip":"Fe(OH)₂ 氧化现象：白色沉淀迅速变为灰绿色，最终变为红褐色。","status":"unseen"},{"id":"fc_ch_06","subject":"chemistry","category":"新教材金属方程式","prompt":"写出铜与浓硫酸在加热条件下反应的化学方程式。","answer":"Cu + 2H₂SO₄(浓) ==Δ== CuSO₄ + SO₂↑ + 2H₂O","tip":"别漏写“(浓)”“Δ”和“↑”；浓硫酸在此既体现强氧化性（1 mol 还原为 SO₂）又体现酸性（1 mol 生成 CuSO₄）。","status":"unseen"},{"id":"fc_ch_07","subject":"chemistry","category":"非金属方程式","prompt":"写出实验室用 MnO₂ 与浓盐酸制取氯气，以及氯气通入 NaOH 溶液制漂白液的方程式。","answer":"MnO₂ + 4HCl(浓) ==Δ== MnCl₂ + Cl₂↑ + 2H₂O\nCl₂ + 2NaOH = NaCl + NaClO + H₂O","tip":"制氯气必须写“(浓)”和“Δ”，随着盐酸变稀反应停止；漂白液有效成分是 NaClO，漂白粉有效成分是 Ca(ClO)₂。","status":"unseen"},{"id":"fc_ch_08","subject":"chemistry","category":"非金属方程式","prompt":"写出 SO₂ 催化氧化生成 SO₃ 以及 SO₂ 与 H₂S 发生归中反应的化学方程式。","answer":"2SO₂ + O₂ ⇌(催化剂/Δ) 2SO₃\nSO₂ + 2H₂S = 3S↓ + 2H₂O","tip":"SO₂ 与 O₂ 是可逆反应，必须写可逆号“⇌”并注明催化剂、Δ；SO₂ + 2H₂S 体现 SO₂ 的氧化性。","status":"unseen"},{"id":"fc_ch_09","subject":"chemistry","category":"非金属方程式","prompt":"写出工业合成氨以及氨气催化氧化（工业制硝酸第一步）的化学方程式。","answer":"N₂ + 3H₂ ⇌(高温、高压、催化剂) 2NH₃\n4NH₃ + 5O₂ ==催化剂/Δ== 4NO + 6H₂O","tip":"氨催化氧化配平口诀“4、5、4、6”，生成物是 NO 而非 NO₂！","status":"unseen"},{"id":"fc_ch_10","subject":"chemistry","category":"非金属方程式","prompt":"写出 NO₂ 与水反应，以及铜分别与浓硝酸、稀硝酸反应的化学方程式。","answer":"3NO₂ + H₂O = 2HNO₃ + NO\nCu + 4HNO₃(浓) = Cu(NO₃)₂ + 2NO₂↑ + 2H₂O\n3Cu + 8HNO₃(稀) = 3Cu(NO₃)₂ + 2NO↑ + 4H₂O","tip":"配平口诀：浓硝酸“1、4、1、2、2”；稀硝酸“3、8、3、2、4”。常温即反应，不需要写 Δ。","status":"unseen"},{"id":"fc_ch_11","subject":"chemistry","category":"非金属方程式","prompt":"写出 SiO₂ 分别与氢氟酸（刻蚀玻璃）、NaOH 溶液及 CaCO₃ 高温反应的方程式。","answer":"SiO₂ + 4HF = SiF₄↑ + 2H₂O\nSiO₂ + 2NaOH = Na₂SiO₃ + H₂O\nSiO₂ + CaCO₃ ==高温== CaSiO₃ + CO₂↑","tip":"装 NaOH 溶液的试剂瓶用橡胶塞不用玻璃塞（防生成粘性 Na₂SiO₃）；HF 是唯一能和 SiO₂ 反应的酸。","status":"unseen"},{"id":"fc_ch_12","subject":"chemistry","category":"有机与电化学","prompt":"【高频配平坑】写出乙醇催化氧化，以及乙醛与新制 Cu(OH)₂ 悬浊液加热检验的方程式。","answer":"2CH₃CH₂OH + O₂ ==Cu/Δ== 2CH₃CHO + 2H₂O\nCH₃CHO + 2Cu(OH)₂ + NaOH ==Δ== CH₃COONa + Cu₂O↓ + 3H₂O","tip":"⚠️ 乙醛与新制 Cu(OH)₂ 反应必须在碱性（NaOH）条件下，产物是 CH₃COONa、砖红色 Cu₂O↓ 和 3H₂O！","status":"unseen"},{"id":"fc_ch_13","subject":"chemistry","category":"有机与电化学","prompt":"写出乙酸与乙醇的酯化反应，以及乙酸乙酯在 NaOH 溶液中碱性水解的方程式。","answer":"酯化：CH₃COOH + C₂H₅OH ⇌(浓硫酸/Δ) CH₃COOC₂H₅ + H₂O\n碱性水解：CH₃COOC₂H₅ + NaOH ==Δ== CH₃COONa + C₂H₅OH","tip":"注意区分：酯化是可逆号“⇌”（酸脱羟基醇脱氢）；碱性水解彻底进行，用等号/箭头，生成乙酸钠！","status":"unseen"},{"id":"fc_ch_14","subject":"chemistry","category":"有机与电化学","prompt":"写出碱性氢氧燃料电池的负极和正极电极反应式。","answer":"负极（氧化）：2H₂ - 4e⁻ + 4OH⁻ = 4H₂O（或 H₂ - 2e⁻ + 2OH⁻ = 2H₂O）\n正极（还原）：O₂ + 4e⁻ + 2H₂O = 4OH⁻","tip":"口诀：原电池“负失氧、正得还”；碱性环境用 OH⁻ 和 H₂O 配平电荷与氢氧原子，绝不能出现 H⁺！","status":"unseen"},{"id":"fc_ch_15","subject":"chemistry","category":"有机与电化学","prompt":"写出电解饱和食盐水（氯碱工业）的阳极、阴极电极式与总反应方程式。","answer":"阳极：2Cl⁻ - 2e⁻ = Cl₂↑\n阴极：2H₂O + 2e⁻ = H₂↑ + 2OH⁻\n总反应：2NaCl + 2H₂O ==电解== 2NaOH + H₂↑ + Cl₂↑","tip":"阴极区生成 OH⁻，滴酚酞最先变红；总方程式别漏写“电解”和两个“↑”！","status":"unseen"},{"id":"fc_ch_16","subject":"chemistry","category":"三张必背性质表","prompt":"默写常见溶液颜色（Cu²⁺、Fe³⁺、Fe²⁺、MnO₄⁻）和气体/单质颜色（Cl₂、NO₂、Br₂、I₂）。","answer":"溶液：Cu²⁺ 蓝色｜Fe³⁺ 黄色｜Fe²⁺ 浅绿色｜MnO₄⁻ 紫红色\n气体/单质：Cl₂ 黄绿色｜NO₂ 红棕色｜Br₂ 深红棕色液体｜I₂ 紫黑色固体","tip":"工业流程与推断题第一眼先找颜色突破口，紫红色固体单质常为 Cu。","status":"unseen"},{"id":"fc_ch_17","subject":"chemistry","category":"三张必背性质表","prompt":"默写常见固体与沉淀颜色：Fe₃O₄、Fe₂O₃、Cu₂O、AgCl、AgBr、AgI、Fe(OH)₃、CuSO₄·5H₂O。","answer":"Fe₃O₄ 黑色｜Fe₂O₃ 红棕色｜Cu₂O 砖红色｜Fe(OH)₃ 红褐色\nAgCl 白色｜AgBr 淡黄色｜AgI 黄色\nCuSO₄·5H₂O 蓝色｜无水 CuSO₄ 白色（吸水变蓝，用于检验水）","tip":"注意区分：Fe₂O₃ 是红棕色（铁锈），Fe(OH)₃ 是红褐色沉淀，Cu₂O 是砖红色沉淀！","status":"unseen"},{"id":"fc_ch_18","subject":"chemistry","category":"三张必背性质表","prompt":"默写五大特征现象：Na 与水、Fe³⁺ 遇 KSCN、SO₂ vs Cl₂ 通入品红、NH₃ 遇浓 HCl。","answer":"• Na 与水：浮、熔、游、响、红（滴酚酞）\n• Fe³⁺ + KSCN：溶液变血红色（检验 Fe³⁺ 最灵敏方法）\n• SO₂ 通入品红：褪色，加热恢复红色（可逆）；Cl₂ 通入品红：褪色，加热不恢复（不可逆）\n• NH₃ 遇浓 HCl：产生大量白烟（NH₄Cl 固体小颗粒）","tip":"⚠️ 必须写“褪色”（衣字旁），写错成“退色”阅卷可能直接扣分！","status":"unseen"},{"id":"fc_ch_19","subject":"chemistry","category":"三张必背性质表","prompt":"默写高频俗名对应的化学式：纯碱/苏打、小苏打、烧碱/苛性钠、生石灰、熟石灰、胆矾、磁性氧化铁。","answer":"纯碱/苏打：Na₂CO₃（它是盐，不是碱！）｜小苏打：NaHCO₃\n烧碱/火碱/苛性钠：NaOH｜生石灰：CaO｜熟石灰：Ca(OH)₂\n胆矾/蓝矾：CuSO₄·5H₂O｜磁性氧化铁：Fe₃O₄","tip":"选择题高频坑：纯碱不是碱（属于盐类，水解显碱性）；Na₂O₂ 不是碱性氧化物（是过氧化物）。","status":"unseen"},{"id":"fc_ch_20","subject":"chemistry","category":"防扣分红线","prompt":"离子方程式“五不拆”是哪五类？工业流程中“粉碎”和“调 pH”的标准答题词是什么？","answer":"五不拆：弱电解质（如弱酸/弱碱/水）、难溶物、气体、单质、氧化物一律写化学式不拆！\n• “粉碎/研磨”：增大反应物接触面积，加快反应速率，使浸出更充分。\n• “调 pH”：使某杂质金属离子转化为氢氧化物沉淀而除去。","tip":"易错化学字自查：褪色、酯化、坩埚、容量瓶、分液漏斗、羧基、碳碳双键。","status":"unseen"},{"id":"fc_ma_01","subject":"math","category":"七组核心公式","prompt":"默写两角和差正余弦公式，以及 sin2α、cos2α（全部三种形式）二倍角公式。","answer":"sin(α±β) = sinαcosβ ± cosαsinβ\ncos(α±β) = cosαcosβ ∓ sinαsinβ（⚠️余弦符号相反！）\nsin2α = 2sinαcosα\ncos2α = cos²α - sin²α = 2cos²α - 1 = 1 - 2sin²α","tip":"降幂公式由 cos2α 反推：cos²α = (1+cos2α)/2，sin²α = (1-cos2α)/2，大题极常用。","status":"unseen"},{"id":"fc_ma_02","subject":"math","category":"七组核心公式","prompt":"默写解三角形的正弦定理、余弦定理（边与角两种形式）和三角形面积公式。","answer":"正弦定理：a / sinA = b / sinB = c / sinC = 2R（R 为外接圆半径）\n余弦定理：a² = b² + c² - 2bc·cosA ⇔ cosA = (b² + c² - a²) / (2bc)\n面积公式：S = ½ab·sinC = ½bc·sinA = ½ac·sinB","tip":"策略：边角齐次互化优先用正弦定理，见到平方项优先用余弦定理，求周长/面积最值常联用基本不等式。","status":"unseen"},{"id":"fc_ma_03","subject":"math","category":"七组核心公式","prompt":"默写等差数列、等比数列的通项公式和前 n 项和公式（注意公比分类！）。","answer":"等差：an = a₁ + (n-1)d；Sn = n(a₁ + an)/2 = na₁ + n(n-1)d/2\n等比：an = a₁·q^(n-1)；\n  • 当 q = 1 时，Sn = na₁\n  • 当 q ≠ 1 时，Sn = a₁(1 - q^n) / (1 - q)","tip":"⚠️ 解答题用等比求和若公比含字母，不讨论 q = 1 直接套公式必扣 1~2 分！","status":"unseen"},{"id":"fc_ma_04","subject":"math","category":"七组核心公式","prompt":"已知前 n 项和 Sn 求通项公式 an 的标准步骤与必检易错点是什么？","answer":"① 当 n = 1 时，a₁ = S₁；\n② 当 n ≥ 2 时，an = Sn - S_{n-1}；\n③ 必须检验 n = 1 是否满足第 ② 步求出的表达式：若满足则合并写，不满足必须写成分段函数！","tip":"这是数学 65→90 最常白丢 2 分的地方，做完务必把 n = 1 代进去核对一下！","status":"unseen"},{"id":"fc_ma_05","subject":"math","category":"七组核心公式","prompt":"写出平面向量 a=(x₁,y₁)、b=(x₂,y₂) 的数量积公式、垂直条件与平行（共线）条件。","answer":"数量积：a·b = |a||b|cosθ = x₁x₂ + y₁y₂\n垂直：a ⊥ b ⇔ a·b = 0 ⇔ x₁x₂ + y₁y₂ = 0\n平行：a ∥ b ⇔ x₁y₂ - x₂y₁ = 0","tip":"口诀防混：垂直“对应乘积之和为 0”，平行“交叉相乘之差为 0”。","status":"unseen"},{"id":"fc_ma_06","subject":"math","category":"七组核心公式","prompt":"写出复数 z = a + bi 的虚数单位性质、模长、共轭复数及除法化简法则。","answer":"i² = -1；共轭复数 z̄ = a - bi；模长 |z| = √(a² + b²)\n除法化简：分子分母同乘分母的共轭复数（利用 (c+di)(c-di) = c² + d² 实数化）","tip":"单选前 2 题必考送分 5 分！注意“虚部是 b（实数），不是 bi”！","status":"unseen"},{"id":"fc_ma_07","subject":"math","category":"七组核心公式","prompt":"写出互斥事件、相互独立事件、条件概率公式，以及二项分布 B(n,p) 的期望与方差公式。","answer":"互斥：P(A∪B) = P(A) + P(B)\n独立：P(AB) = P(A)·P(B)\n条件概率：P(B|A) = P(AB) / P(A)\n二项分布 X~B(n,p)：E(X) = np，D(X) = np(1 - p)\n通用方差：D(X) = E(X²) - [E(X)]²","tip":"概率大题列完分布列，必须把所有概率相加检验是否等于 1！","status":"unseen"},{"id":"fc_ma_08","subject":"math","category":"七组核心公式","prompt":"写出点到直线距离公式、椭圆与双曲线中 a/b/c 关系，以及抛物线 y² = 2px 的焦点与准线。","answer":"点到直线距离：d = |Ax₀ + By₀ + C| / √(A² + B²)\n椭圆（a最大）：c² = a² - b²，离心率 e = c/a ∈ (0,1)\n双曲线（c最大）：c² = a² + b²，e = c/a > 1，渐近线 y = ±(b/a)x\n抛物线 y² = 2px (p>0)：焦点 (p/2, 0)，准线 x = -p/2","tip":"焦点位置看分母大小（椭圆）或正负号（双曲线）；抛物线开口看一次项字母与符号。","status":"unseen"},{"id":"fc_ma_09","subject":"math","category":"七组核心公式","prompt":"默写 6 个基本初等函数导数公式及乘除法求导法则。","answer":"(xⁿ)' = n·xⁿ⁻¹｜(sinx)' = cosx｜(cosx)' = -sinx｜(eˣ)' = eˣ｜(lnx)' = 1/x｜(aˣ)' = aˣ·lna\n乘法：(uv)' = u'v + uv'\n除法：(u/v)' = (u'v - uv') / v²","tip":"复合函数求导别漏乘内层导数：[f(g(x))]' = f'(g(x))·g'(x)！","status":"unseen"},{"id":"fc_ma_10","subject":"math","category":"大题稳分套路","prompt":"立体几何空间向量建系求“线面角”和“二面角”的核心公式是什么？最大防错动作是什么？","answer":"线面角 θ（方向向量 u，法向量 n）：sinθ = |u·n| / (|u|·|n|)（⚠️是 sin！）\n二面角 α（两法向量 n₁, n₂）：|cosα| = |n₁·n₂| / (|n₁|·|n₂|)（结合图形判锐钝角）","tip":"⚠️ 写完所有点坐标后必须回头逐点核对两遍正负号，错一个符号整道 15 分大题全崩！","status":"unseen"},{"id":"fc_ma_11","subject":"math","category":"大题稳分套路","prompt":"数列求和中“裂项相消”的常见模板与“错位相减”的必做验算动作是什么？","answer":"常见裂项：1/[n(n+1)] = 1/n - 1/(n+1)；1/[n(n+k)] = (1/k)·[1/n - 1/(n+k)]\n错位相减（等差×等比）：两边乘公比 q 错位对齐相减，算完最后结果必须代入 n = 1 和 n = 2 验算！","tip":"错位相减计算极易错在最后一项的符号与指数，花 20 秒代 n=1,2 验算可保住 100% 准确率。","status":"unseen"},{"id":"fc_ma_12","subject":"math","category":"大题稳分套路","prompt":"圆锥曲线大题第 1 问后如何拿固定“起手分”？怎样设直线方程可避免讨论斜率不存在？","answer":"设直线技巧：若过 x 轴定点 (t, 0) 且明确斜率不为 0，设 x = my + t（自动包含竖直直线斜率不存在的情况！）\n起手得分三步：① 联立直线与曲线方程消元成一元二次方程；② 写判别式 Δ > 0；③ 写出韦达定理 x₁+x₂、x₁x₂。","tip":"第 18 题只攻第 1 问 + 联立韦达起手，稳拿 5~7 分即可止损，不死磕后面复杂化简。","status":"unseen"},{"id":"fc_ma_13","subject":"math","category":"大题稳分套路","prompt":"导数解答题哪 3 个书写细节最容易被阅卷扣分？","answer":"① 落笔第一行必写定义域（尤其是含 lnx 必写 x > 0、分母不为 0）；\n② 单调递增/递减区间若有多个，必须用逗号“,”或“和”隔开，严禁用并集符号“∪”；\n③ 极值点是自变量 x 的值（一个数），不是坐标点！","tip":"求导后先通分再对分子因式分解，画穿针引线或列表标出 f'(x) 正负与 f(x) 增减。","status":"unseen"},{"id":"fc_ma_14","subject":"math","category":"考场得分铁律","prompt":"新课标Ⅰ卷数学多选题（每题 6 分）的真实给分规则与 90 分止损策略是什么？","answer":"给分规则：全对 6 分；错选 0 分；部分选对按比例给分——\n• 正确答案 2 个时：选对 1 个得 3 分\n• 正确答案 3 个时：选对 1 个得 2 分，选对 2 个得 4 分\n策略：逐项严格验证，只有 100% 确定才选，宁少选拿稳 2~4 分，绝不贪选导致归零！","tip":"3 道多选哪怕每题稳拿 3 分也能进账 9 分，比乱猜全错多赚一整道大题的分数。","status":"unseen"},{"id":"fc_ma_15","subject":"math","category":"考场得分铁律","prompt":"概率统计解答题的 3 条规范得分要求是什么？","answer":"① 先用文字定义随机变量 X 与事件 A（“设事件 A 表示……”）；\n② 写出每个取值对应的概率算式（不只是最终分数）；\n③ 列出完整分布列表格，且立刻心算检验 ∑P = 1 再算期望 E(X)。","tip":"注意区分“超几何分布”（不放回抽样）和“二项分布”（有放回或总体极大近似独立重复）。","status":"unseen"},{"id":"fc_bi_01","subject":"biology","category":"必修1·光合与呼吸","prompt":"默写光合作用“光反应”和“暗反应（碳反应）”的场所、物质变化与能量变化。","answer":"光反应（类囊体薄膜）：水的光解产生 O₂ 和 NADPH，同时合成 ATP；光能 → ATP 和 NADPH 中活跃化学能。\n暗反应（叶绿体基质）：CO₂ 固定（CO₂ + C₅ → 2C₃）与 C₃ 还原（消耗 ATP、NADPH 生成有机物和 C₅）；活跃化学能 → 有机物中稳定化学能。","tip":"⚠️ 别把“类囊体”写错字！突然停止光照：ATP/NADPH 减少 → C₃ 积累增多、C₅ 减少；突然降低 CO₂ 浓度则相反。","status":"unseen"},{"id":"fc_bi_02","subject":"biology","category":"必修1·光合与呼吸","prompt":"默写有氧呼吸三个阶段的场所、主要产物及产能多少，以及无氧呼吸的场所。","answer":"有氧呼吸：\n• 第一阶段（细胞质基质）：葡萄糖 → 丙酮酸 + [H] + 少量能量\n• 第二阶段（线粒体基质）：丙酮酸 + H₂O → CO₂ + [H] + 少量能量\n• 第三阶段（线粒体内膜）：[H] + O₂ → H₂O + 大量能量\n无氧呼吸：全过程都在细胞质基质，只在第一阶段释放少量能量。","tip":"牢记：线粒体不能直接分解葡萄糖（只能分解丙酮酸）；O₂ 只参与有氧呼吸第三阶段！","status":"unseen"},{"id":"fc_bi_03","subject":"biology","category":"必修1·光合与呼吸","prompt":"总（真正）光合速率、净（表观）光合速率与呼吸速率三者的关系公式是什么？如何从题干词眼分辨？","answer":"核心关系：总光合速率 = 净光合速率 + 呼吸速率\n题干词眼辨析：\n• 净光合：CO₂ 吸收量、O₂ 释放量、有机物积累量\n• 总光合：CO₂ 固定/利用量、O₂ 产生量、有机物制造/合成量\n• 呼吸速率：黑暗中 CO₂ 释放量或 O₂ 吸收量","tip":"光补偿点时：净光合 = 0（整株植物总光合 = 总呼吸，但叶肉细胞光合 > 自身呼吸）。","status":"unseen"},{"id":"fc_bi_04","subject":"biology","category":"必修2·遗传与进化","prompt":"对比 DNA 复制、转录、翻译的场所（真核）、模板、原料与延伸方向。","answer":"• DNA 复制：主要在细胞核｜模板：DNA 两条链｜原料：4 种脱氧核苷酸｜酶：解旋酶、DNA 聚合酶｜方向 5'→3'\n• 转录：主要在细胞核｜模板：DNA 一条链｜原料：4 种核糖核苷酸｜酶：RNA 聚合酶\n• 翻译：核糖体｜模板：mRNA｜原料：21 种氨基酸｜搬运工具：tRNA","tip":"DNA 复制是半保留复制；RNA 聚合酶自带解旋功能，不需要额外加解旋酶！","status":"unseen"},{"id":"fc_bi_05","subject":"biology","category":"必修2·遗传与进化","prompt":"自由组合定律（AaBb 自交）的标准分离比及常见和为 16 的变式有哪些？你的遗传大题止损铁律是什么？","answer":"标准比例：9:3:3:1（测交 1:1:1:1）\n常见变式：9:6:1、9:7、15:1、12:3:1、9:3:4（只要总份数为 16，就说明受两对独立遗传的等位基因控制！）\n止损铁律：稳拿“判断显隐性 + 写基因型 + 简单概率”前两问；复杂配子致死或第 3 问超 3 分钟立刻跳过！","tip":"“无中生有为隐性，有中生无为显性”；若显性性状判断伴 X：母病子必病（隐性），父病女必病（显性）。","status":"unseen"},{"id":"fc_bi_06","subject":"biology","category":"选必1·稳态与调节","prompt":"写出神经纤维静息电位、动作电位的形成机理，以及兴奋在突触处只能单向传递的原因。","answer":"• 静息电位（外正内负）：主要由 K⁺ 外流（协助扩散）形成\n• 动作电位（外负内正）：主要由 Na⁺ 内流（协助扩散）形成\n• 突触单向传递原因：神经递质只存在于突触小泡中，只能由突触前膜释放，然后作用于突触后膜上的特异性受体。","tip":"⚠️ 原因题必须答全三句话：“存在于突触小泡 → 前膜释放 → 作用于后膜受体”，缺一扣分！","status":"unseen"},{"id":"fc_bi_07","subject":"biology","category":"选必1·稳态与调节","prompt":"写出胰岛素降血糖的途径，以及抗利尿激素的合成部位、释放部位和靶器官作用。","answer":"胰岛素（唯一降血糖激素）：促进组织细胞加速摄取、利用和储存葡萄糖（氧化分解、合成糖原、转化非糖物质），抑制肝糖原分解和非糖物质转化。\n抗利尿激素：下丘脑合成并分泌 → 垂体释放 → 作用于肾小管和集合管，促进对水分的重吸收，使尿量减少。","tip":"高频挖坑点：抗利尿激素不是垂体合成的！是“下丘脑合成、垂体释放”！","status":"unseen"},{"id":"fc_bi_08","subject":"biology","category":"选必1·稳态与调节","prompt":"体液免疫中激活 B 细胞的两个信号是什么？二次免疫相比初次免疫有什么特点？","answer":"激活 B 细胞双信号：① 病原体与 B 细胞接触；② 辅助性 T 细胞表面特定分子变化并与 B 细胞结合（此外细胞因子促进其增殖分化）。\n二次免疫特点：记忆细胞迅速增殖分化，产生大量浆细胞和抗体——反应更快、强度更大、持续时间更长。","tip":"⚠️ 唯一不能识别抗原的免疫细胞是“浆细胞”；唯一能产生抗体的也是浆细胞（不可逆分化）。","status":"unseen"},{"id":"fc_bi_09","subject":"biology","category":"选必2·生物与环境","prompt":"默写生态系统能量流动的同化量计算公式、能量去向及相邻营养级传递效率公式。","answer":"同化量 = 摄入量 - 粪便量（⚠️粪便里的能量属于上一营养级的同化量！）\n某营养级同化量去向 = 呼吸散失 + 用于生长、发育和繁殖（后者包括流向下一营养级、流向分解者、未被利用）\n传递效率 = (下一营养级同化量 ÷ 上一营养级同化量) × 100%（通常为 10%~20%）","tip":"计算能量传递效率时，分子分母都必须是“同化量”，千万别误用“摄入量”！","status":"unseen"},{"id":"fc_bi_10","subject":"biology","category":"选必3·生物工程","prompt":"默写果酒、果醋、泡菜的菌种与氧气条件，以及 PCR 三步循环温度与引物延伸方向。","answer":"发酵工程（⚠️新教材已删腐乳）：\n• 果酒：酵母菌（兼性厌氧，18~30℃，先通气增殖后密封发酵）\n• 果醋：醋酸菌（需氧，30~35℃，持续通氧）\n• 泡菜：乳酸菌（厌氧）\nPCR 循环：变性（90℃+解链）→ 复性（50℃左右引物结合）→ 延伸（72℃耐高温 Taq 酶沿 5'→3' 合成）。","tip":"基因工程三种工具：限制酶（切磷酸二酯键）、DNA 连接酶、载体（如质粒）。","status":"unseen"},{"id":"fc_bi_11","subject":"biology","category":"新高考大题模板","prompt":"面对陌生科研背景的新高考生物长题干，用什么“三圈法”迅速提炼核心信息？","answer":"拿笔只圈 3 样东西：\n① 研究对象（什么细胞 / 基因 / 激素 / 药物）\n② 实验处理即自变量（敲除什么、添加什么、改变什么条件）\n③ 检测指标即因变量（测了什么含量、生长速率、存活率）","tip":"圈完这三项，80% 的陌生科研名词只是外壳，底层考的仍是教材里的光合、调节或基因表达。","status":"unseen"},{"id":"fc_bi_12","subject":"biology","category":"新高考大题模板","prompt":"默写生物实验设计题的“标准四步骨架”（含 4 个必拿采分词）。","answer":"取【生理状态相同】的 ______ 若干，【随机均分】为甲、乙两组；\n甲组（实验组）进行 ______ 处理，乙组（对照组）进行【等量】______ 处理；\n在【相同且适宜】的条件下培养一段时间，测定并记录 ______（因变量）。","tip":"⚠️ 少写“生理状态相同”“随机均分”“等量”“相同且适宜”任何一个关键词，都容易白扣 1 分！","status":"unseen"},{"id":"fc_bi_13","subject":"biology","category":"新高考大题模板","prompt":"按新高考“因果链”标准模板回答：为什么干旱缺水会导致植物光合速率下降？","answer":"标准满分解答：缺水导致叶片气孔部分关闭，CO₂ 吸收量减少，暗反应中 CO₂ 的固定受阻（C₃ 生成减少），从而使光合速率下降。","tip":"⚠️ 因果链铁律：【处理/条件】→【中间生理过程变化】→【最终结果】。只写“缺水导致光合下降”缺中间过程给 0 分！","status":"unseen"},{"id":"fc_bi_14","subject":"biology","category":"新高考大题模板","prompt":"默写实验分析中“控制无关变量”“设置空白对照”“多次重复测平均值”的标准答题话术。","answer":"• 控制无关变量：保证单一变量，排除无关变量对实验结果的干扰\n• 设置空白对照：排除溶剂（或实验操作本身）对实验结果的影响\n• 多次重复取平均值：减小实验误差，避免偶然性","tip":"抄写题干给定的新基因名或新蛋白名时，必须严格照抄字母大小写与数字！","status":"unseen"},{"id":"fc_bi_15","subject":"biology","category":"零容忍易错字","prompt":"闭卷写出以下 8 个高频零容忍生物专有名词（错一字即 0 分）：lèi náng tǐ、yè pào、fěi lín shì jì、jiàn nà lǜ、jié kàng、yí dǎo sù、xiàn lì tǐ、xì bāo zhì jī zhì。","answer":"类囊体｜液泡｜斐林试剂｜健那绿｜拮抗（相抗衡）｜胰岛素｜线粒体｜细胞质基质","tip":"常见错字排雷：不是“类攘体”、不是“菲林试剂”、不是“建那绿”、不是“结抗”、不是“细胞质基质写成细胞质”！","status":"unseen"},{"id":"fc_ma_stat_01","subject":"math","category":"统计与概率·直方图","prompt":"频率分布直方图“四宝”：如何用柱子求【频率】、【众数】、【平均数】、【第 p 百分位数】？","answer":"• 频率 = 柱子面积 = 纵轴高度 × 组距（所有面积之和 = 1）\n• 众数 = 最高那根柱子的底边中点\n• 平均数 = ∑(每组中点值 × 该组面积)\n• 第 p 百分位数 = 该组左端点 + [(p% - 前面累积面积) / 本柱面积] × 组距","tip":"记住：第一四分位数 = 25%分位数，中位数 = 50%分位数，第三四分位数 = 75%分位数！","status":"unseen"},{"id":"fc_ma_stat_02","subject":"math","category":"统计与概率·数字特征","prompt":"给出一组离散数据（n 个数），如何求第 p 百分位数？求样本方差 s² 的两个常用公式是什么？","answer":"离散数据第 p 百分位数（先从小到大排序！）：算 i = n × p%\n• 若 i 不是整数：向上取整（如 3.2 → 取第 4 个数）\n• 若 i 是整数：取第 i 个数与第 (i+1) 个数的平均值！\n方差公式：s² = (1/n)·∑(xi - x̄)² = (1/n)·∑xi² - x̄²","tip":"⚠️ 最易踩坑：n×p% 刚好算成整数时，一定要取第 i 项和第 i+1 项的平均数，千万别只取第 i 项！","status":"unseen"},{"id":"fc_ma_stat_03","subject":"math","category":"统计与概率·独立性检验","prompt":"写出 2×2 列联表独立性检验的“4 步满分规范答题模板”（注意新教材标准结论句！）。","answer":"① 提出零假设 H₀：变量 X 与变量 Y 无关（相互独立）；\n② 代入试卷给的公式算出 χ² = n(ad-bc)² / [(a+b)(c+d)(a+c)(b+d)]（计算时先约零防出错！）；\n③ 查附表对比 α 对应的临界值 xα（如 χ² > xα）；\n④ 结论：依据小概率值 α 的独立性检验，推断 H₀ 不成立，即认为 X 与 Y 有关，此推断犯错误的概率不超过 α。","tip":"若求“A 者中 B 的概率”（条件概率），分母只取 A 所在行/列的合计数，不能取总人数 n！","status":"unseen"},{"id":"fc_ma_stat_04","subject":"math","category":"统计与概率·回归分析","prompt":"经验回归直线 ŷ = b̂x + â 的核心必过定点是什么？截距 â 怎么算？相关系数 r 如何判断相关性强弱？","answer":"• 必过样本中心点 (x̄, ȳ)，即 ȳ = b̂·x̄ + â\n• 截距公式：â = ȳ - b̂·x̄（先求 x̄、ȳ 和 b̂，再反减求 â！）\n• 相关系数 r ∈ [-1, 1]：r > 0 正相关，r < 0 负相关；|r| 越接近 1，线性相关性越强！","tip":"选择题常考：给残差图/散点图或把数据线性换元，牢记回归直线一定穿过 (x̄, ȳ) 就能秒杀！","status":"unseen"},{"id":"fc_ma_stat_05","subject":"math","category":"统计与概率·正态分布","prompt":"正态分布 X ~ N(μ, σ²) 的对称轴、3σ 原则概率值，以及利用对称性求概率的口诀是什么？","answer":"• 密度曲线关于直线 x = μ 对称，P(X ≤ μ) = P(X ≥ μ) = 0.5\n• 3σ 原则：P(μ-σ ≤ X ≤ μ+σ) ≈ 0.6827；P(μ-2σ ≤ X ≤ μ+2σ) ≈ 0.9545；P(μ-3σ ≤ X ≤ μ+3σ) ≈ 0.9973\n• 对称口诀：P(X ≤ a) = P(X ≥ b) ⇔ (a + b)/2 = μ（两边界中点等于均值 μ！）","tip":"⚠️ 题目写 N(μ, σ²) 时注意第二个参数是方差 σ²（如 N(80, 25) 中标准差 σ = 5，不是 25！）。","status":"unseen"},{"id":"fc_ma_stat_06","subject":"math","category":"统计与概率·分布列与期望","prompt":"区分“二项分布 B(n, p)”与“超几何分布”的关键词是什么？线性变换 E(aX+b) 和 D(aX+b) 怎么算？","answer":"• 二项分布（有放回 / 独立重复试验）：P(X=k) = C(n,k)·p^k·(1-p)^(n-k)，E(X) = np，D(X) = np(1-p)\n• 超几何分布（不放回抽样，总体有限）：P(X=k) = C(M,k)·C(N-M, n-k) / C(N,n)\n• 线性性质：E(aX + b) = a·E(X) + b；D(aX + b) = a²·D(X)（⚠️常数 b 不影响方差，a 要平方！）","tip":"记住方差口诀：“加减常数方差不变，乘以 a 倍方差变 a² 倍”！","status":"unseen"},{"id":"fc_ma_new_01","subject":"math","category":"三角函数·图像与性质","prompt":"正弦型函数 f(x)=A·sin(ωx+θ) 为偶函数/奇函数时 θ 满足什么条件？从 x=0 出发的单调区间 (0, x₀) 如何用整体代入卡出 ω？","answer":"• 偶函数 ⇔ θ = kπ + π/2（波峰/波谷踩 y 轴，化为 ±A·cos(ωx)）\n• 奇函数 ⇔ θ = kπ（过原点，化为 ±A·sin(ωx)）\n• 整体代入卡 ω（ω>0，x∈(0, x₀)）：\n  - 若化为 ±A·cos(ωx)（从山顶/谷底出发）：ω·x₀ ≤ π\n  - 若化为 ±A·sin(ωx)（从原点出发）：ω·x₀ ≤ π/2","tip":"先用“x=0 是山顶(向右减)还是谷底(向右增)”筛掉错误的 θ，再套右端点上限！","status":"unseen"},{"id":"fc_ma_new_02","subject":"math","category":"立体几何·法向量与距离","prompt":"空间向量中如何秒写“坐标平面”的法向量？如何用 3 步求“斜平面”的法向量？点面距与线面角公式是什么？","answer":"• 坐标平面法向量（缺哪轴哪位写 1）：xOz 面→(0,1,0)；yOz 面→(1,0,0)；xOy 面→(0,0,1)\n• 斜平面 3 步：设 n=(x,y,z) → 与面内两不共线向量点积=0 → 随便赋一个避开分数的整数解出另外两个\n• 线面角：sinθ = |u·n| / (|u|·|n|)（⚠️是 sin！）\n• 点面距：d = |PE·n| / |n|（平行线到面距 = 线上任一点到面距）","tip":"找底面不规整点的坐标，先花 5 秒画平面俯视图标出直角（或用 r·cosθ, r·sinθ）！","status":"unseen"},{"id":"fc_ma_new_03","subject":"math","category":"圆锥曲线·直线设法与通径","prompt":"过左焦点 F(-c,0) 的直线点斜式与反设怎么写？过 (m,0) 与 (0,n) 的截距式怎么写？椭圆/双曲线通径长是多少？","answer":"• 过左焦点 (-c, 0)：点斜式 y = k(x + c)（负负得正！）；反设 x = my - c（条件全是 y 时首选！）\n• 过右焦点 (c, 0)：点斜式 y = k(x - c)；反设 x = my + c\n• 截距式（m, n ≠ 0）：x/m + y/n = 1\n• 椭圆/双曲线通径长（过焦点垂直长轴/实轴的弦）：2b²/a","tip":"写完直线方程 1 秒把焦点坐标代进去验算两边是否为 0，绝不写反加减号！","status":"unseen"},{"id":"fc_ma_new_04","subject":"math","category":"直线与圆·两圆关系","prompt":"两圆“相切”包含哪两种情况？两圆相交时如何 1 秒求出公共弦所在直线方程？","answer":"• 外切：r₁ + r₂ = d（d 为圆心距）\n• 内切：|r₁ - r₂| = d（⚠️千万别漏内切！）\n• 相交：|r₁ - r₂| < d < r₁ + r₂\n• 公共弦所在直线：把两个圆的一般方程（x²、y² 系数均为 1 且右边为 0）直接相减消去二次项即得！","tip":"两圆相减前务必把两个方程都整理成 x²+y²+Dx+Ey+F = 0，防漏减常数项（如把 -1 错算成 -2）！","status":"unseen"},{"id":"fc_ch_new_01","subject":"chemistry","category":"反应原理·热化学方程式","prompt":"判断热化学方程式、燃烧热、中和热正误必查哪 4 项？燃烧热和中和热对生成物状态/溶液有什么硬性规定？","answer":"必查 4 项：① 物质聚集状态（s/l/g/aq）② ΔH 符号（放热 -，吸热 +）③ 系数与 ΔH 同步缩放 ④ 单位 kJ·mol⁻¹\n• 燃烧热：1 mol 纯物质完全燃烧生成指定稳定产物，其中 H 必须生成【液态水 H₂O(l)】（写成 H₂O(g) 必错！）\n• 中和热（-57.3 kJ·mol⁻¹）：必须是【强酸与强碱的稀溶液】反应生成 1 mol H₂O(l)！","tip":"注意浓酸稀释、弱酸弱碱电离、微溶物悬浊液溶解都会伴随热效应，不等于 -57.3！","status":"unseen"},{"id":"fc_ch_new_02","subject":"chemistry","category":"反应原理·盖斯定律","prompt":"盖斯定律的核心内容是什么？用已知热化学方程式凑目标反应 ΔH 的“3 步防错法”是什么？","answer":"核心：反应热只与体系的始态和终态有关，与反应途径及步骤多少完全无关！\n3 步防错法：\n① 找目标中“只在一个已知方程里出现”的唯一物质，定方向与倍数；\n② 方程左右颠倒 → ΔH 变号；方程乘以 n → ΔH 乘以 n，把改好的新方程写出来；\n③ 上下相加，检查中间产物全部消干净后，把各 ΔH 直接相加！","tip":"看到转化路径图（如白磷→4红磷→P₄O₁₀），别漏乘路径箭头上的化学计量数 4！","status":"unseen"},{"id":"fc_ma_trig_01","subject":"math","category":"解三角形·条件触发器","prompt":"正弦定理“角化边”的两大红线是什么？当第 (1) 问已算出两个角、第 (2) 问给面积求某条边 c 时，标准三步起手动作是什么？","answer":"• 两大红线：① 只有 sin 才能角化边，绝对不能把 cos 直接换成边；② 等式两边必须次数齐次（如 sinA·sinC = sin²B ⇒ ac = b²，绝不能一次等于二次）。\n• 知两角+面积求边 c 三步：① 算第三角 A（75°/105° 拆 45°±30°）及 sinA；② 正弦定理把面积公式里的另一条边全换成 c；③ 代入面积直接消元求 c²。","tip":"考场提醒：看到 cos(A+C) 立刻换 -cosB；看到 a²+c² 与 ac 求周长立刻配 (a+c)² = a²+c²+2ac！","status":"unseen"},{"id":"fc_ma_geo_01","subject":"math","category":"立体几何·建系与防错","prompt":"立体几何三大高频防错法则：① 翻折题第一不变量；② 含参法向量如何避免分数算错；③ 线面距转点面距公式 d = |PE·n|/|n| 中点 P 怎么选？","answer":"① 翻折不变量：同一三角形翻折前后边长与角度完全不变（翻折前 AE⊥折痕 EF ⇒ 翻折后必有 PE⊥EF）；\n② 法向量“交叉互换”法：如 ax₁ = √(4-a²)y₁ 直接设 x₁ = √(4-a²), y₁ = a，消灭分母未知数与根号，并先约掉向量公因数；\n③ 线面距先写“线∥面 ⇒ 线面距=点 E 到面距”，点 P 可在平面内任选一点，优先选原点 (0,0,0) 最省事。","tip":"证线面垂直必写齐“两条相交直线”；证线面平行必写齐“a⊄α”；算完法向量先核对端点是否都在目标平面内！","status":"unseen"},{"id":"fc_ma_conic_01","subject":"math","category":"解析几何·条件翻译","prompt":"解析几何看到“点 R 在射线 AP 上”或“三点共线”且已知 |AP|·|AR| = k 时，第一行黄金翻译怎么写？","answer":"第一行条件反射写向量共线：AR = λ·AP（⚠️ 射线必须标 λ > 0！），两边取模得 |AR| = λ|AP|；代入 |AP|·|AR| = k 立刻解出 λ = k / |AP|²，再代回坐标即可直接写出 R 坐标。","tip":"90 分目标策略：圆锥曲线吃下选填基础 + 第 1 问求方程 + 第 2 问(i)/联立韦达起手分，压轴硬算果断撤！","status":"unseen"},{"id":"fc_ch_vsepr_01","subject":"chemistry","category":"物质结构·杂化与空间结构","prompt":"用“3 步小学算术”速算任意分子/离子的杂化方式与空间结构，并默写键角大小比较两步法则。","answer":"① 老大总电子：B(3), C/Si(4), N/P(5), O/S(6)，负离子加电荷、正离子减电荷；\n② 孤电子对数 = (老大总电子 - 小弟吃掉电子)/2（H/卤素吃 1，O/S 吃 2）；总手数 = 小弟数 + 孤对数；\n③ 查表：2→sp(直线)；3→sp²(0对平面三角:BF₃/CO₃²⁻/NO₃⁻/SO₃；1对V形:SO₂)；4→sp³(0对正四面体:CH₄/NH₄⁺/SO₄²⁻；1对三角锥:NH₃/SO₃²⁻；2对V形:H₂O)。\n• 键角比较：先看杂化 sp>sp²>sp³；同杂化时孤电子对越多键角越小（CH₄ > NH₃ > H₂O）。","tip":"必背双胞胎对比：SO₃(sp² 平面三角形) vs SO₃²⁻(sp³ 三角锥形)！","status":"unseen"},{"id":"fc_ch_exp_01","subject":"chemistry","category":"化学概念与实验雷区","prompt":"区分元素 / 核素 / 同位素；对比纯碱与小苏打热稳定性；列出实验看图题 4 大高频违规雷区。","answer":"• 元素=质子数同(姓氏)；核素=质子与中子都同(同一个人)；同位素=质子同、中子不同(亲兄弟，如 ¹⁴₇N 与 ¹⁵₇N 是同元素、同位素、不同核素)；\n• 纯碱 Na₂CO₃（盐非碱）受热不分解；小苏打 NaHCO₃ 受热分解生成 Na₂CO₃+H₂O+CO₂↑；\n• 实验 4 雷区：① 塞塞子密闭加热；② 试管抵桌面硬塞橡胶塞；③ 拇指按试管夹短柄；④ 向容量瓶转移溶液不用玻璃棒引流。","tip":"顺手记：非金属+非金属之间存在共价键（包括 NH₄⁺、OH⁻、SO₄²⁻ 团子内部！）。","status":"unseen"},{"id":"fc_en_read_01","subject":"english","category":"阅读 A/B 篇·避坑与替换","prompt":"默写阅读 A/B 篇 3 条防丢分铁律，并写出这 6 个高频词/短语的中文：obtain / nearest / astonished / bear witness to / make it through / motivation。","answer":"• 3 条铁律：① 跨页小标题必看上一页末尾；② 警惕“原文原词 + 瞎编动作”干扰项（优先选同义替换）；③ 问 while doing 感受盯对应段表情/引号，且多往后看 2 句防跨段反转！\n• 6 个高频表达：obtain 获得 · nearest 最近的(=right across the street) · astonished 惊讶的(=wide-eyed) · bear witness to 见证 · make it through 撑过/度过 · motivation 动力。","tip":"A 篇当找茬游戏不读全文；B 篇按题文同序切段找转折(but/however)和情绪词！","status":"unseen"},{"id":"fc_en_read_02","subject":"english","category":"阅读 A/B 篇·避坑与替换","prompt":"写出下列短语/单词的中文含义：be attached to / be devoted to / steward / preservation / remarkable / signature (adj.)；并说出推断题“原词复现”干扰项的识别方法。","answer":"• be attached to 依恋、深爱（≈ love / be fond of）· be devoted to 致力于、献身于 · steward 管家，引申为守护者 · preservation 保护、保存 · remarkable 非凡的、显著的 · signature (adj.) 标志性的\n• 识别方法：选项出现原文原词时，核对“对象 + 因果关系”是否与原文一致；先概括整段主旨再选。","tip":"Reisley 题：devotion to the home and community → good health（结果），被拼成 devoted to health education（错）。","status":"unseen"},{"id":"fc_ma_binom_01","subject":"math","category":"选填送分块·二项式定理","prompt":"默写二项式定理考场 3 招：① (A+B)^n 通项公式及两括号相乘求 x^k 系数口诀；② “各项系数之和”与“二项式系数之和”的求法区别；③ 二项式系数最大项怎么看？","answer":"① 通项：T_{r+1} = C_n^r · A^{n-r} · B^r（先算指数定 r，负号跟 B 进括号）；两括号相乘：小括号展开 → 逐项去大括号凑 k 次 → 乘完相加。\n② 各项系数之和：直接令 x = 1 代入原式（缺 a₀ 时再减 x=0 的值）；二项式系数之和：恒等于 2^n。\n③ 二项式系数最大项：看最中间——n 偶取最中间 1 项（r=n/2），n 奇取最中间 2 项并列。","tip":"⚠️ 避坑：① 两括号相乘别漏掉任何一项配对，负号连同一起乘；② 审清题目问的是“项的系数”还是“二项式系数”。","status":"unseen"},{"id":"fc_ma_stat_07","subject":"math","category":"统计与概率·数字特征","prompt":"默写两组数据合并后的总平均数与总方差公式（甲组 n₁ 个、均 x̄₁、方差 s₁²；乙组 n₂ 个、均 x̄₂、方差 s₂²；总数 N = n₁+n₂）。","answer":"• 总平均数：x̄ = (n₁x̄₁ + n₂x̄₂) / N\n• 总方差：s² = (n₁/N)[s₁² + (x̄₁ - x̄)²] + (n₂/N)[s₂² + (x̄₂ - x̄)²]\n（大白话：每组算「原方差 + (组均 - 总均)²」，再按人数占比加权求和）","tip":"⚠️ 绝对不能直接把两个方差求平均！只要两组平均数不同，必须加上 (x̄ᵢ - x̄)²。","status":"unseen"},{"id":"fc_en_vocab_01","subject":"english","category":"救命核心词·第1组（高频动词）","prompt":"说出这 10 个高考超高频动词的中文意思：\nachieve / afford / allow / appear / apply / appreciate / approach / argue / arrange / attend","answer":"• achieve 实现，达到\n• afford 买得起，承担得起\n• allow 允许\n• appear 出现；似乎\n• apply 申请；应用\n• appreciate 感激；欣赏\n• approach 靠近；处理（n. 方法）\n• argue 争论；主张\n• arrange 安排\n• attend 参加，出席","tip":"每天只刷 1~2 组就够了！重点记多义：apply for 申请 / apply to 应用于；approach 作名词=方法。","status":"unseen"},{"id":"fc_en_vocab_02","subject":"english","category":"救命核心词·第2组（高频动词）","prompt":"说出这 10 个高考超高频动词的中文意思：\navoid / benefit / cause / challenge / compare / complain / concentrate / concern / confirm / consider","answer":"• avoid 避免\n• benefit 受益（n. 好处）\n• cause 引起，导致（n. 原因）\n• challenge 挑战\n• compare 比较\n• complain 抱怨\n• concentrate 集中（注意力）\n• concern 涉及；使担心（n. 担忧）\n• confirm 确认，证实\n• consider 考虑；认为","tip":"阅读常见搭配：concentrate on 专注于；be concerned about 担心；consider doing 考虑做某事。","status":"unseen"},{"id":"fc_en_vocab_03","subject":"english","category":"救命核心词·第3组（高频动词）","prompt":"说出这 10 个高考超高频动词的中文意思：\ncontain / continue / contribute / control / convince / create / damage / decide / decrease / deliver","answer":"• contain 包含，容纳\n• continue 继续\n• contribute 贡献；导致（to）\n• control 控制\n• convince 使确信，说服\n• create 创造\n• damage 损害，破坏\n• decide 决定\n• decrease 减少，降低\n• deliver 递送；发表（演讲）","tip":"contribute to 既可以是“为……做贡献”，也可以是“导致……”（中性/负面原因）。","status":"unseen"},{"id":"fc_en_vocab_04","subject":"english","category":"救命核心词·第4组（高频动词）","prompt":"说出这 10 个高考超高频动词的中文意思：\ndemand / depend / describe / design / destroy / determine / develop / discover / discuss / display","answer":"• demand 要求，需要\n• depend 依靠；取决于（on）\n• describe 描述\n• design 设计\n• destroy 毁坏，破坏\n• determine 决定，决心\n• develop 发展；养成（习惯）\n• discover 发现\n• discuss 讨论\n• display 展示，陈列","tip":"A 篇应用文常见：on display 展出中；depend on 取决于；develop a habit 养成习惯。","status":"unseen"},{"id":"fc_en_vocab_05","subject":"english","category":"救命核心词·第5组（高频动词）","prompt":"说出这 10 个高考超高频动词的中文意思：\nencourage / ensure / escape / exist / expect / experience / explain / explore / express / fail","answer":"• encourage 鼓励\n• ensure 确保，保证\n• escape 逃跑，避开\n• exist 存在\n• expect 期待，预料\n• experience 经历，体验（n. 经验）\n• explain 解释\n• explore 探索，探险\n• express 表达\n• fail 失败；未能（fail to do）","tip":"fail to do 翻译成“没能做到某事”，在阅读定位句里考频极高！","status":"unseen"},{"id":"fc_en_vocab_06","subject":"english","category":"救命核心词·第6组（高频形容词）","prompt":"说出这 10 个高考超高频形容词的中文意思：\nactive / actual / amazed / anxious / available / aware / basic / brief / calm / certain","answer":"• active 积极的，活跃的\n• actual 实际的，真实的\n• amazed 吃惊的，惊奇的\n• anxious 焦虑的；渴望的\n• available 可用的；有空的\n• aware 意识到的（be aware of）\n• basic 基础的，基本的\n• brief 简短的\n• calm 冷静的，平静的\n• certain 确定的；某一个","tip":"available 是 A 篇应用文必考词（门票/房间/服务“可获得的、有空的”）。","status":"unseen"},{"id":"fc_en_vocab_07","subject":"english","category":"救命核心词·第7组（高频形容词）","prompt":"说出这 10 个高考超高频形容词的中文意思：\ncommon / confident / convenient / curious / eager / effective / familiar / flexible / formal / frequent","answer":"• common 常见的；共同的\n• confident 自信的\n• convenient 方便的\n• curious 好奇的\n• eager 渴望的，急切的\n• effective 有效的\n• familiar 熟悉的\n• flexible 灵活的\n• formal 正式的\n• frequent 频繁的","tip":"B 篇记叙文考情绪题常考选项：curious 好奇的 / anxious 焦虑的 / confident 自信的 / amazed 惊讶的。","status":"unseen"},{"id":"fc_en_vocab_08","subject":"english","category":"救命核心词·第8组（高频名词）","prompt":"说出这 10 个高考超高频名词的中文意思：\nability / access / advantage / advice / attitude / audience / background / balance / behavior / challenge","answer":"• ability 能力\n• access 通道；使用权（have access to）\n• advantage 优势，优点\n• advice 建议（不可数）\n• attitude 态度\n• audience 观众，听众\n• background 背景\n• balance 平衡\n• behavior 行为，举止\n• challenge 挑战","tip":"attitude（态度）和 advantage（优点）几乎每套英语卷都会出现。","status":"unseen"},{"id":"fc_en_vocab_09","subject":"english","category":"救命核心词·第9组（高频名词）","prompt":"说出这 10 个高考超高频名词的中文意思：\ncommunity / condition / confidence / culture / detail / effect / effort / environment / event / evidence","answer":"• community 社区；群体\n• condition 条件；状况\n• confidence 信心\n• culture 文化\n• detail 细节\n• effect 影响，效果\n• effort 努力（make an effort）\n• environment 环境\n• event 事件；活动；比赛项目\n• evidence 证据","tip":"in detail 详细地；have an effect on 对……有影响；make an effort 付出努力。","status":"unseen"},{"id":"fc_en_vocab_10","subject":"english","category":"救命核心词·第10组（阅读逻辑连接词）","prompt":"说出这 10 个决定阅读转折与因果的逻辑词中文意思：\nhowever / therefore / although / besides / despite / instead / meanwhile / otherwise / unless / while","answer":"• however 然而（转折，后接重点！）\n• therefore 因此（因果结论）\n• although 虽然，尽管\n• besides 此外，而且\n• despite 尽管（介词）\n• instead 反而，代替\n• meanwhile 与此同时\n• otherwise 否则\n• unless 除非（= if not）\n• while 当……时；然而（对比）","tip":"做阅读 B/C 篇时，看到 however / but / instead / while 立刻放慢速度，答案大概率就在后面那半句！","status":"unseen"},{"id":"fc_ch_table_01","subject":"chemistry","category":"化学方程式速查总表·① 钠与铝系","prompt":"【总表① 钠与铝】背诵检查：Na与水、Na₂O₂与水/CO₂、NaHCO₃受热分解、Al/Al₂O₃/Al(OH)₃与NaOH（新教材写法）。","answer":"1. 2Na + 2H₂O = 2NaOH + H₂↑\n2. 2Na₂O₂ + 2H₂O = 4NaOH + O₂↑\n3. 2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂\n4. 2NaHCO₃ ==Δ== Na₂CO₃ + H₂O + CO₂↑\n5. 2Al + 2NaOH + 6H₂O = 2Na[Al(OH)₄] + 3H₂↑\n6. Al₂O₃ + 2NaOH + 3H₂O = 2Na[Al(OH)₄]\n7. Al(OH)₃ + NaOH = Na[Al(OH)₄]","tip":"新教材重点：含铝产物全写 Na[Al(OH)₄]，不写旧版 NaAlO₂；纯碱 Na₂CO₃ 受热不分解！","status":"unseen"},{"id":"fc_ch_table_02","subject":"chemistry","category":"化学方程式速查总表·② 铁与铜系","prompt":"【总表② 铁与铜】背诵检查：Fe与Cl₂/高温水蒸气、Fe³⁺与Fe/Cu、Fe(OH)₂氧化、Cu与浓硫酸/浓硝酸/稀硝酸。","answer":"1. 2Fe + 3Cl₂ ==点燃== 2FeCl₃\n2. 3Fe + 4H₂O(g) ==高温== Fe₃O₄ + 4H₂\n3. 2Fe³⁺ + Fe = 3Fe²⁺｜2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺\n4. 4Fe(OH)₂ + O₂ + 2H₂O = 4Fe(OH)₃\n5. Cu + 2H₂SO₄(浓) ==Δ== CuSO₄ + SO₂↑ + 2H₂O\n6. Cu + 4HNO₃(浓) = Cu(NO₃)₂ + 2NO₂↑ + 2H₂O\n7. 3Cu + 8HNO₃(稀) = 3Cu(NO₃)₂ + 2NO↑ + 4H₂O","tip":"记配平口诀：浓硝酸 1-4-1-2-2；稀硝酸 3-8-3-2-4；高温水蒸气产物是 Fe₃O₄ 且 H₂ 不打↑。","status":"unseen"},{"id":"fc_ch_table_03","subject":"chemistry","category":"化学方程式速查总表·③ 氯与硫系","prompt":"【总表③ 氯与硫】背诵检查：实验室制Cl₂、Cl₂与水/NaOH/石灰乳、HClO分解、SO₂催化氧化与归中反应。","answer":"1. MnO₂ + 4HCl(浓) ==Δ== MnCl₂ + Cl₂↑ + 2H₂O\n2. Cl₂ + H₂O ⇌ HCl + HClO\n3. 2HClO ==光照== 2HCl + O₂↑\n4. Cl₂ + 2NaOH = NaCl + NaClO + H₂O（漂白液）\n5. 2Cl₂ + 2Ca(OH)₂ = CaCl₂ + Ca(ClO)₂ + 2H₂O（漂白粉）\n6. 2SO₂ + O₂ ⇌(催化剂/Δ) 2SO₃\n7. SO₂ + 2H₂S = 3S↓ + 2H₂O","tip":"漂白液有效成分 NaClO，漂白粉有效成分 Ca(ClO)₂；SO₂ 与 O₂ 必须写可逆号 ⇌。","status":"unseen"},{"id":"fc_ch_table_04","subject":"chemistry","category":"化学方程式速查总表·④ 氮与硅系","prompt":"【总表④ 氮与硅】背诵检查：工业合成氨、实验室制NH₃、NH₃催化氧化、NO₂与水、SiO₂与HF/NaOH。","answer":"1. N₂ + 3H₂ ⇌(高温、高压、催化剂) 2NH₃\n2. 2NH₄Cl + Ca(OH)₂ ==Δ== CaCl₂ + 2NH₃↑ + 2H₂O\n3. 4NH₃ + 5O₂ ==催化剂/Δ== 4NO + 6H₂O\n4. 2NO + O₂ = 2NO₂｜3NO₂ + H₂O = 2HNO₃ + NO\n5. SiO₂ + 4HF = SiF₄↑ + 2H₂O\n6. SiO₂ + 2NaOH = Na₂SiO₃ + H₂O","tip":"氨催化氧化“4-5-4-6”生成 NO；实验室制氨气用 NH₄Cl 和熟石灰固体共热，用碱石灰干燥。","status":"unseen"},{"id":"fc_ch_table_05","subject":"chemistry","category":"化学方程式速查总表·⑤ 必考有机与电解","prompt":"【总表⑤ 有机与电解】背诵检查：乙醇催化氧化、乙醛与新制Cu(OH)₂、酯化反应、乙酸乙酯碱性水解、电解饱和食盐水。","answer":"1. 2CH₃CH₂OH + O₂ ==Cu/Δ== 2CH₃CHO + 2H₂O\n2. CH₃CHO + 2Cu(OH)₂ + NaOH ==Δ== CH₃COONa + Cu₂O↓ + 3H₂O\n3. CH₃COOH + C₂H₅OH ⇌(浓硫酸/Δ) CH₃COOC₂H₅ + H₂O\n4. CH₃COOC₂H₅ + NaOH ==Δ== CH₃COONa + C₂H₅OH\n5. 2NaCl + 2H₂O ==电解== 2NaOH + H₂↑ + Cl₂↑","tip":"区分：酯化写可逆号 ⇌，碱性水解写等号生成 CH₃COONa；氯碱工业别漏“电解”和两个↑。","status":"unseen"},{"id":"fc_en_pos_01","subject":"english","category":"高考词性解码·12大高频后缀","prompt":"高考英语最常考的名词、形容词、副词、动词高频后缀分别有哪些？","answer":"• 名词后缀：-tion/-sion (decision)｜-ment (development)｜-ness (happiness)｜-ance/-ence (importance/confidence)｜-ity/-ty (curiosity/safety)｜-er/-or/-ist (人)\n• 形容词后缀：-ful/-less (helpful/careless)｜-able/-ible (valuable)｜-ive (active/effective)｜-ous (various/dangerous)｜-al (traditional/natural)｜-ed(人感到)/-ing(物令人)\n• 副词后缀：-ly (rapidly/truly/luckily)\n• 动词后缀：-ize (realize)｜-en (strengthen)｜-fy (simplify)","tip":"做阅读碰到不认识的长词，先看尾巴后缀定词性，再结合上下文直接猜出八成意思！","status":"unseen"},{"id":"fc_en_pos_02","subject":"english","category":"高考词性解码·语法填空6条句位口诀","prompt":"语法填空给提示词考词性转换时，如何用 6 条句位口诀 3 秒秒杀？","answer":"① 填名词：冠词(a/an/the) + [名]｜物主代词(my/your/its) + [名]｜the + [名] + of｜介词后 + [名]\n② 填形容词：be/系动词 + [形]｜冠词 + [形] + 名词｜It is + [形] + to do\n③ 填副词：修饰动词(improve rapidly)｜修饰形容词(truly excited)｜句首带逗号修饰全句(Luckily, ...)\n④ 并列一致性：and / or 前后词性必须完全一致（如 encouragement and support）\n⑤ 易错拼写 4 大坑：true→truly（去e）｜explain→explanation（去i）｜curious→curiosity（去u）｜decide→decision","tip":"语法填空 10 空里通常有 5~7 空考词性转换，套这 6 条句位口诀就是白捡分！","status":"unseen"}],"quizSync":{"mastered":9,"wrongBank":[]}}
+{
+  "models": [
+    {
+      "id": "mod_vocab_chem_abcd",
+      "url": "/models/model_vocab_chem_quiz.html",
+      "tags": [
+        "零打字ABCD",
+        "英语核心词",
+        "化学方程式"
+      ],
+      "title": "英语核心词 & 化学方程式 · ABCD 极速单选台",
+      "subject": "english",
+      "createdAt": "2026-12-23",
+      "description": "免打字纯 ABCD 单选！涵盖 50 个高考超高频英语词与 25 个新教材必考化学方程式/性质，每局只出 10 题，点选即判对错+避坑提示，支持错题一键重刷。"
+    },
+    {
+      "id": "mod_conical",
+      "url": "/models/model_conical_pendulum.html",
+      "tags": [
+        "圆周运动",
+        "左右分屏联动",
+        "受力矢量"
+      ],
+      "title": "双圆锥摆同绳等角速度模型",
+      "subject": "physics",
+      "createdAt": "2026-11-30",
+      "description": "实时调节 mA、mB 与角速度 ω，3D 旋转 / 正视剖面一键切换，直观验证 h = g/ω² 恒等与 mA·LA = mB·LB。"
+    },
+    {
+      "id": "mod_double_slot",
+      "url": "/models/model_double_slot.html",
+      "tags": [
+        "动量能量",
+        "交错级数",
+        "参考系切换"
+      ],
+      "title": "双层凹槽多次弹性碰撞模型",
+      "subject": "physics",
+      "createdAt": "2026-11-30",
+      "description": "支持槽 A 系与地面系切换、时间轴自由拖动与第 1/2/3 碰快跳，完整可视化 C 往复衰减收敛至 0.20 m。"
+    },
+    {
+      "id": "mod_dual_board",
+      "url": "/models/model_dual_board.html",
+      "tags": [
+        "板块模型",
+        "动量守恒",
+        "力学经典"
+      ],
+      "title": "双板碰撞与滑块运动模型（第八题）",
+      "subject": "physics",
+      "createdAt": "2026-11-27",
+      "description": "已自动收拢自你的工作区，双板碰撞与滑块相对运动动态过程可视化。"
+    },
+    {
+      "id": "mod_conveyor_spring",
+      "url": "/models/model_conveyor_spring.html",
+      "tags": [
+        "传送带",
+        "弹簧振子",
+        "能量转化"
+      ],
+      "title": "传送带弹簧双滑块模型（第九题）",
+      "subject": "physics",
+      "createdAt": "2026-11-27",
+      "description": "已自动收拢自你的工作区，传送带与弹簧双滑块综合动力学交互演示。"
+    },
+    {
+      "id": "mod_english_300",
+      "url": "/workspace/英语词汇作战包/单词短文与乱序自测_互动网页.html",
+      "tags": [
+        "21→84核心",
+        "乱序抽测",
+        "每日早学"
+      ],
+      "title": "英语救命核心 300 词 · 短文与乱序自测台",
+      "subject": "english",
+      "createdAt": "2026-11-30",
+      "description": "直接联动你的《英语词汇作战包》，随时刷 15 篇极简短文与乱序自测打叉。"
+    },
+    {
+      "id": "mod_trig_q13",
+      "url": "/models/model_trig_q13.html",
+      "tags": [
+        "三角函数",
+        "奇偶性",
+        "单调区间"
+      ],
+      "title": "三角函数偶函数与单调区间模型（第13题）",
+      "subject": "math",
+      "createdAt": "2026-12-01",
+      "description": "实时拖动整数 a 与相位 θ，自动标红下坡违背段，叠画 a=1 与 a=2 直观看到交汇点 (2π/3, 1)。"
+    },
+    {
+      "id": "mod_trig_climb",
+      "url": "/models/model_trig_climb.html",
+      "tags": [
+        "三角函数",
+        "整体代入",
+        "直观对比"
+      ],
+      "title": "a=1,2,3 三轨同步爬山对比图解",
+      "subject": "math",
+      "createdAt": "2026-12-01",
+      "description": "三条跑道同步从 0 爬到 π/2，亲眼看到 a=3 翻过山顶括号超 π 变红滚下山，彻底悟透 ω·x₀ ≤ π。"
+    },
+    {
+      "id": "mod_tetrahedron_q16",
+      "url": "/models/model_tetrahedron_q16.html",
+      "tags": [
+        "立体几何",
+        "3D建系",
+        "法向量"
+      ],
+      "title": "三棱锥 A-BCD 3D建系与俯视找点C（第16题）",
+      "subject": "math",
+      "createdAt": "2026-12-01",
+      "description": "可360°拖动旋转与一键90°俯视，直观演示沿 +y 走2、拐直角沿 +x 走 2√3 得出 C(2√3, 2, 0) 与面ABC法向量。"
+    },
+    {
+      "id": "mod_triangle_q16",
+      "url": "/models/model_triangle_q16.html",
+      "tags": [
+        "解三角形",
+        "正弦定理",
+        "无图作图"
+      ],
+      "title": "无图解三角形与正弦定理求CE（第16题）",
+      "subject": "math",
+      "createdAt": "2026-12-02",
+      "description": "按真实比例绘制 DE∥BC 与 AE⊥AC，4步联动演示同旁内角互补、平角拆三块、正弦定理边角配对与勾股求CE。"
+    },
+    {
+      "id": "mod_ellipse_q18",
+      "url": "/models/model_ellipse_q18.html",
+      "tags": [
+        "椭圆",
+        "面积转化",
+        "韦达定理"
+      ],
+      "title": "椭圆面积3倍几何转化与动态验证（第18题）",
+      "subject": "math",
+      "createdAt": "2026-12-02",
+      "description": "拖动斜率 k 实时观察 S△PQR / S△PFO 达到 3.00 倍，分步高亮中点 O 平分面积与共底 OF 转纵坐标比 yP = -2yQ。"
+    },
+    {
+      "id": "mod_dihedral_q10",
+      "url": "/models/model_dihedral_q10.html",
+      "tags": [
+        "立体几何",
+        "二面角",
+        "1:√3:2截面"
+      ],
+      "title": "二面角60°动点3D立体书页模型（第10题）",
+      "subject": "math",
+      "createdAt": "2026-12-02",
+      "description": "360°旋转两页60°书页 + 一键90°俯视压出 1:√3:2 直角三角形，拖动 s、t 逐项验证多选 A/B/C/D。"
+    },
+    {
+      "id": "mod_polar_coord",
+      "url": "/models/model_polar_coord.html",
+      "tags": [
+        "基础直觉",
+        "坐标投影",
+        "三角函数"
+      ],
+      "title": "方格纸转指针照影子找坐标（r·cosθ, r·sinθ）",
+      "subject": "math",
+      "createdAt": "2026-12-02",
+      "description": "极简方格纸演示长2指针从0°扫到60°，向下向左投影落到 x=1 与 y=√3，彻底建立极坐标转直角坐标画面。"
+    },
+    {
+      "id": "mod_two_circles_q9",
+      "url": "/models/model_two_circles_q9.html",
+      "tags": [
+        "直线与圆",
+        "内切外切",
+        "公共弦"
+      ],
+      "title": "两圆内切/外切与公共弦动态模型（第9题）",
+      "subject": "math",
+      "createdAt": "2026-12-02",
+      "description": "拖动参数 k 实时演示 ⊙A 半径缩放：k=-11 精准内切于 T(-0.6,-0.8)，k=9 外切且切 x 轴，中间画出公共弦。"
+    },
+    {
+      "id": "mod_histogram",
+      "url": "/models/model_histogram.html",
+      "tags": [
+        "统计概率",
+        "百分位数",
+        "中位数"
+      ],
+      "title": "频率分布直方图“切面积”四宝速成模型",
+      "subject": "math",
+      "createdAt": "2026-12-02",
+      "description": "拖动百分位切刀滑块把左侧涂绿，实时代入插值公式验证 Q₁=370、中位数=381，同时高亮众数与平均数。"
+    }
+  ],
+  "profile": {
+    "name": "三年之约 · 冲 500 保 450 作战台",
+    "examDate": "2027-06-07",
+    "examName": "2027 河南高考（物化生）",
+    "targetTotal": 500,
+    "currentStage": "严管提分期 · 瞄准 500（保底 450+ 稳过本科）",
+    "baselineTotal": 290,
+    "planStartDate": "2026-11-27",
+    "undergradLine": 427,
+    "weeklySchedule": {
+      "0": {
+        "tutor": "周日 · 轻量体检日（上午 90′ 限时单科测，下午彻底放假）",
+        "special": "单周：英语A/B篇+数学选填40′｜双周：理化生基础选择题限时测｜下午不学习，出门放松"
+      },
+      "1": {
+        "tutor": "周一 · 下午单点专攻：【物理】5大独立块（原子物理→光学→热学→波→天体）",
+        "special": "看1节25′基础课 + 刷6道该块基础选择（禁碰板块/电磁压轴）｜16:30 河边兜风｜21:40 准时洗漱"
+      },
+      "2": {
+        "tutor": "周二 · 下午单点专攻：【化学】河南卷选择前8题 + 新教材高频方程式",
+        "special": "只刷8道基础选择（生活/实验看图/物质结构/钠铝铁氯）+ 15′订正｜16:30 河边兜风｜21:40 准时洗漱"
+      },
+      "3": {
+        "tutor": "周三 · 下午单点专攻：【生物】必修一/二核心概念 + 8道基础选择",
+        "special": "过1个小节教材核心概念 + 8道基础选择 + 抄2句规范因果长句｜16:30 河边兜风｜21:40 准时洗漱"
+      },
+      "4": {
+        "tutor": "周四 · 下午单点专攻：【物理】本周独立送分块二刷巩固 + 常规实验读数",
+        "special": "重刷周一错题 + 再刷6道同类基础选择 + 1道仪器读数/打点计时器实验｜16:30 河边兜风｜21:40 准时洗漱"
+      },
+      "5": {
+        "tutor": "周五 · 下午单点专攻：【化学】元素周期律/离子共存/阿伏伽德罗专项",
+        "special": "只刷8道基础选择 + 在单选台刷15道化学方程式｜16:30 河边兜风｜21:40 准时洗漱"
+      },
+      "6": {
+        "tutor": "周六 · 下午单点专攻：【生物】稳态/免疫/生态大题前两问模板",
+        "special": "做2道生物基础大题（只做前两问+用三圈法圈信息）+ 核对采分词｜16:30 河边兜风｜21:40 准时洗漱"
+      }
+    }
+  },
+  "version": "1.0",
+  "mistakes": [
+    {
+      "id": "m_20261217_01",
+      "title": "Reisley 与赖特住宅 27 题（原词拼接干扰项 devoted + health）",
+      "source": "2026 全国Ⅱ卷 英语 阅读 B 篇（24–27 题）第 27 题",
+      "status": "reviewing",
+      "chapter": "阅读理解 · B 篇记叙文（推断题）",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 推断题先用一句话概括整段主旨，再对选项，不要拿选项单词回原文找词！\n② 警惕“原词复现 + 关系偷换”：选项里出现原文的词时，检查对象、因果是否和原文一致（本题 devotion 对象被换、health 由结果变成了事业）。\n③ be attached to = 依恋、深爱（≈ love / be fond of），不是“连接”。",
+      "subject": "english",
+      "variant": "【变式思考】若题目问 What has kept Reisley in good health according to the last paragraph? 应选什么？（答案：His devotion to the home and the community —— 这时 health 才是题干主角。）",
+      "question": "27. What can be inferred about Reisley from the last paragraph?\nA. He is very attached to Wright buildings.\nB. He is devoted to health education.\nC. He is an expert in home decoration.\nD. He is passionate about tourism.\n（末段：tried his best to be a good steward not just of the Wright creation he lives in, but all others as well; co-founded the Frank Lloyd Wright Building Conservancy...preservation of all of Wright's remaining buildings; his devotion to the home and the community are what have kept him in such good health.）",
+      "solution": "选 A。末段三层意思：① 尽力当好自己住的及所有赖特建筑的“管家”(steward)；② 参与创办保护所有现存赖特建筑的组织(preservation)；③ 认为对房子和社区的投入让他保持健康。三层都指向“他深爱、珍视赖特建筑”= very attached to Wright buildings。B 中 devotion 的对象被偷换（原文是 home and community），health 是结果而非他从事的“教育”。",
+      "createdAt": "2026-12-17",
+      "myMistake": "误选 B：被原文中的 devotion 和 health 两个词吸引，把“对房子和社区的投入 → 身体健康（结果）”拼成了“致力于健康教育”；同时把 be attached to 理解成“连接/重视”，没认出它是“依恋、深爱”，因此不敢选 A。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-18"
+    },
+    {
+      "id": "m_20261203_14",
+      "title": "已知 sinC=√2cosB 与 a²+b²-c²=√2ab 求 B 与边 c",
+      "source": "2024 新课标Ⅰ卷 数学 第 15 题（13分）",
+      "status": "reviewing",
+      "chapter": "解三角形 · 正余弦定理与面积",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 只有 sin 且两边次数齐次才能角化边，绝对不能把 cos 直接换成边，更不能一次等于二次！\n② 触发器：已知两个角 + 面积求某条边 c → 先算第三角 sinA（75°/105° 拆 45°±30°）→ 正弦定理全换成 c → 代面积直接消元。",
+      "subject": "math",
+      "variant": "【变式思考】如果题目给的是 sinA·sinC = sin²B，能不能角化边得到 ac = b²？（答案：能！因为两边都是 sin 且都是二次齐次）",
+      "question": "记 △ABC 的内角 A,B,C 的对边分别为 a,b,c。已知 sinC = √2cosB，a² + b² - c² = √2ab。(1) 求 B；(2) 若 △ABC 的面积为 3 + √3，求 c。",
+      "solution": "(1) 由余弦定理 cosC = (a²+b²-c²)/(2ab) = √2/2，因 C∈(0,π) 得 C = π/4，故 sinC = √2/2；代入 sinC = √2cosB 得 cosB = 1/2，因 B∈(0,π) 得 B = π/3。\n(2) 先算第三角：A = 180° - 60° - 45° = 75°，sinA = sin(45°+30°) = (√6+√2)/4；\n由正弦定理把 a 统一换成 c：a = c·sinA/sinC = [(√3+1)/2]c；\n代入面积 S = ½ac·sinB = ½·[(√3+1)/2]c·c·(√3/2) = [(3+√3)/8]c² = 3 + √3 ⇒ c² = 8 ⇒ c = 2√2。",
+      "createdAt": "2026-12-03",
+      "myMistake": "第 (1) 问 B = π/3 全对；但第 (2) 问误由 cosB = cos²C 直接推出 b = c²，踩了“把 cos 当 sin 角化边”和“两边次数不齐次”两大红线。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_15",
+      "title": "平面四边形沿 EF 翻折证 EF⊥PD 及求二面角正弦值",
+      "source": "高考真题 立体几何 第 17 题（15分）",
+      "status": "reviewing",
+      "chapter": "立体几何 · 翻折与二面角",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 翻折铁律：翻折前后同一三角形边长与角度不变（AE⊥EF ⇒ PE⊥EF）；\n② 线面垂直必须写齐“两条相交直线”；\n③ 求法向量前先核对两个向量端点是否都在目标平面内，并把公因数（如 √3）约掉再算！",
+      "subject": "math",
+      "variant": "【变式提醒】最后千万看清题目问的是“余弦值”还是“正弦值”，本题问正弦值别漏算 √(1 - cos²θ)。",
+      "question": "平面四边形 ABCD 中，AB=8, CD=3, AD=5√3, ∠ADC=90°, ∠BAD=30°，AE=(2/5)AD, AF=(1/2)AB，将 △AEF 沿 EF 翻折至 △PEF，使得 PC=4√3。(1) 证明 EF⊥PD；(2) 求面 PCD 与面 PBF 所成二面角的正弦值。",
+      "solution": "(1) AE=2√3, AF=4, ∠EAF=30°，由余弦定理得 EF² = 12+16-24 = 4 ⇒ EF=2；因 AE²+EF²=AF² 得 ∠AEF=90° 即 EF⊥AD。翻折后角度不变故 EF⊥PE，又 EF⊥ED 且 PE∩ED=E，故 EF⊥平面 PED ⇒ EF⊥PD。\n(2) Rt△EDC 中 ED=3√3, CD=3 ⇒ EC=6；又 PE=2√3, PC=4√3 满足 PE²+EC²=PC² ⇒ PE⊥EC；结合 PE⊥EF 且 EC∩EF=E ⇒ PE⊥平面 ABCD。\n以 E 为原点建系：P(0,0,2√3), D(0,3√3,0), C(3,3√3,0), F(2,0,0), B(4,2√3,0)。\n• 面 PCD：DC=(3,0,0), PD=(0,3√3,-2√3) ⇒ 法向量 n1=(0, 2, 3)，|n1|=√13；\n• 面 PBF：PF=(2,0,-2√3), FB=(2,2√3,0) ⇒ 法向量 n2=(√3, -1, 1)，|n2|=√5；\n• |cosθ| = |0-2+3|/(√13·√5) = 1/√65 ⇒ sinθ = √(1 - 1/65) = 8√65/65。",
+      "createdAt": "2026-12-03",
+      "myMistake": "① 第 (1) 问循环论证（没先用余弦定理算 EF=2 就直接用 ∠PEF=90°），且证 PE⊥面ABCD 时只写了 PE⊥EC 一条线，漏了由翻折不变量得到的第二条相交线 PE⊥EF；\n② 第 (2) 问点 B(4,2√3,0) 算对了，但求面 PBF 法向量时误拿了不在面内的向量 DB=(4,-√3,0) 当成 PB。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_16",
+      "title": "四棱锥 P-ABCD 已知二面角 A-CP-D 正弦值求边长 AD",
+      "source": "2024 新课标Ⅱ卷 数学 第 17 题（15分）",
+      "status": "reviewing",
+      "chapter": "立体几何 · 含参建系与法向量",
+      "history": [],
+      "modelId": "",
+      "pitfall": "求法向量防算错神技：绝不设分母带根号和未知数的分数！直接“交叉互换系数”，例如 ax1 = √(4-a²)y1 直接设 x1 = √(4-a²), y1 = a，模长直接化简成常数 2！",
+      "subject": "math",
+      "variant": "【变式自查】以后证线面平行（a∥α），必须三条件写全：① a∥b；② b⊂α；③ a⊄α。",
+      "question": "四棱锥 P-ABCD 中，PA⊥底面 ABCD，PA=AC=2, BC=1, AB=√3。(1) 若 AD⊥PB，证明 AD∥平面 PBC；(2) 若 AD⊥DC，且二面角 A-CP-D 的正弦值为 √42/7，求 AD。",
+      "solution": "(1) PA⊥底面 ⇒ PA⊥AD，又 AD⊥PB 且 PA∩PB=P ⇒ AD⊥平面 PAB ⇒ AD⊥AB；又 AB²+BC²=AC² ⇒ BC⊥AB ⇒ AD∥BC，且 AD⊄平面 PBC, BC⊂平面 PBC ⇒ AD∥平面 PBC。\n(2) 以 D 为原点，DA 为 x 轴、DC 为 y 轴、竖直向上为 z 轴建系，设 AD=a(0<a<2)，则 DC=√(4-a²)：D(0,0,0), A(a,0,0), P(a,0,2), C(0,√(4-a²),0)。\n• 面 ACP：AP=(0,0,2), CP=(a,-√(4-a²),2) ⇒ z1=0, ax1=√(4-a²)y1 → 交叉取数设 n1 = (√(4-a²), a, 0)，模长 |n1| = √(4-a²+a²) = 2（无分数！）；\n• 面 CPD：DC=(0,√(4-a²),0), CP=(a,-√(4-a²),2) ⇒ y2=0, ax2+2z2=0 → 交叉取数设 n2 = (2, 0, -a)，|n2| = √(4+a²)；\n• |cosθ| = √(1 - 42/49) = √7/7 = |2√(4-a²)| / [2√(4+a²)] ⇒ (4-a²)/(4+a²) = 1/7 ⇒ 8a² = 24 ⇒ a = √3，即 AD = √3。",
+      "createdAt": "2026-12-03",
+      "myMistake": "建系、点坐标、向量、cosθ=√7/7 全对！但在求面 ACP 法向量 n1 时，设了分数 y1=1/√(4-a²)，把 ax1 - 1 = 0 ⇒ x1 = 1/a 手滑算成 4/a，导致点乘算崩；且第 (1) 问线面平行漏写 AD⊄平面 PBC。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_17",
+      "title": "椭圆压轴第 18 题：点 R 在射线 AP 上且 |AP|·|AR|=3 求 R 坐标",
+      "source": "2025 新课标Ⅰ卷 数学 第 18 题（17分）",
+      "status": "reviewing",
+      "chapter": "圆锥曲线 · 椭圆与向量共线",
+      "history": [],
+      "modelId": "",
+      "pitfall": "万能触发器：看到“点 R 在射线 AP 上 / 三点共线”，第一行条件反射写 AR = λ·AP（射线加 λ > 0）！",
+      "subject": "math",
+      "variant": "【考场战略】目标 85–92 分时，圆锥曲线只吃：选填基础(5分) + 第 1 问求方程(4–6分) + 第 2 问(i)或联立韦达起手(2–4分)，不死磕压轴硬算。",
+      "question": "椭圆 C: x²/a² + y²/b² = 1(a>b>0) 离心率为 2√2/3，下顶点 A，右顶点 B，|AB|=√10。(1) 求 C 方程；(2) 动点 P 不在 y 轴上，R 在射线 AP 上且 |AP|·|AR|=3：(i) 设 P(m,n)，用 m,n 表示 R 坐标；(ii) 若 k_OR = 3k_OP，Q 在 C 上，求 |PQ| 最大值。",
+      "solution": "(1) 由 e=2√2/3 ⇒ b²/a² = 1/9 ⇒ a=3b；|AB|=√(a²+b²)=√10·b=√10 ⇒ b=1, a=3，方程 x²/9 + y² = 1，A(0,-1)。\n(2)(i) 黄金翻译：点 R 在射线 AP 上 ⇒ AR = λ·AP（λ > 0），两边取模得 |AR| = λ|AP|；\n代入 |AP|·|AR| = 3 ⇒ λ|AP|² = 3 ⇒ λ = 3/|AP|² = 3/[m²+(n+1)²]；\n由 AR = (x_R, y_R+1) = λ(m, n+1) 直接得 R( 3m/[m²+(n+1)²], 3(n+1)/[m²+(n+1)²] - 1 )。\n(2)(ii) 属 130+ 压轴档：代入 y_R/x_R = 3n/m 化简得 P 的轨迹圆 m²+(n+4)²=18，|PQ|_max = 3√3 + 3√2（考场写完 (1)+(2)(i) 稳拿 8–9 分，(ii) 最多写斜率关系赚 2 分后战略撤退）。",
+      "createdAt": "2026-12-03",
+      "myMistake": "第 (2)(i) 问没思路，不知道怎么把“点 R 在射线 AP 上”和“|AP|·|AR|=3”翻译成坐标方程。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_18",
+      "title": "已知 cosB=3/4 与 cos²(A+C)+sinAsinC=1 证钝角及求周长",
+      "source": "2026 全国Ⅱ卷 数学 第 17 题（15分）",
+      "status": "reviewing",
+      "chapter": "解三角形 · 钝角证明与周长",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 分数通分务必慢算检查（-3/4 = -12/16，-12+7 = -5）；\n② 看到 sinA·sinC = sin²B 立刻触发正弦定理角化边 ac = b²；\n③ 看到 a²+c² 与 ac 求周长立刻配完全平方 (a+c)² = a²+c²+2ac。",
+      "subject": "math",
+      "variant": "【变式检查】为什么这里 sinA·sinC = sin²B 可以直接写成 ac = b²？（因为两边都是 sin 且都是二次齐次！）",
+      "question": "在 △ABC 中，cosB = 3/4，cos²(A+C) + sinA·sinC = 1。(1) 证明 △ABC 为钝角三角形；(2) 若面积为 √7/4，求 △ABC 周长。",
+      "solution": "(1) 因 A+B+C=π，cos(A+C) = -cosB = -3/4，故 cos²(A+C) = 9/16 ⇒ sinA·sinC = 1 - 9/16 = 7/16；\n展开 cos(A+C) = cosA·cosC - sinA·sinC = -3/4 ⇒ cosA·cosC = -3/4 + 7/16 = -5/16 < 0；\n因 cosA 与 cosC 异号，故 A, C 中必有一角余弦小于 0（为钝角），△ABC 为钝角三角形。\n(2) sinB = √(1 - 9/16) = √7/4，由 S = ½ac·sinB = √7/4 ⇒ ac = 2；\n关键连接：由 (1) 知 sinA·sinC = 7/16 = sin²B，正弦定理角化边得 ac = b² ⇒ b² = 2 ⇒ b = √2；\n由余弦定理 a²+c²-b² = 2ac·cosB = 3 ⇒ a²+c² = 5 ⇒ (a+c)² = 5 + 2×2 = 9 ⇒ a+c = 3；\n周长 = a + b + c = 3 + √2。",
+      "createdAt": "2026-12-03",
+      "myMistake": "第 (1) 问思路完全正确，但三处扣分点：① 第一行把 cosB 错写成 cos²B；② 通分 -3/4 + 7/16 错算成 -1/8（应为 -5/16）；③ 得出 cosA·cosC < 0 后没写“异号必有一角为钝角”的过渡推理；第 (2) 问算出 ac=2 和 a²+c²-b²=3 后卡在如何求 b。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_19",
+      "title": "NH₄B₄O₆F 晶体相关判断（共价键 / 核素 / 电子式 / BF₃ 空间结构）",
+      "source": "2026 河南高考 化学 第 2 题",
+      "status": "reviewing",
+      "chapter": "物质结构与化学用语",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 元素看左下角（姓氏），核素看左下+左上完全相同（同一个人），同位素是左下同左上不同（亲兄弟）；\n② 3 步小学算术算杂化与形状：孤对=(老大总电子-小弟吃掉)/2，总手数=小弟数+孤对（2→sp，3→sp²，4→sp³）。",
+      "subject": "chemistry",
+      "variant": "【变式秒杀】SO₃（sp² 平面三角形）vs SO₃²⁻（多 2 个电子 ⇒ 剩 1 对孤电子 ⇒ sp³ 三角锥形）；键角 CH₄ > NH₃ > H₂O。",
+      "question": "真空紫外非线性光学晶体材料 NH₄B₄O₆F，下列说法错误的是（ ）A. NH₄⁺ 中存在共价键  B. ¹⁴₇N 与 ¹⁵₇N 是同种核素  C. OH⁻ 电子式 [:Ö:H]⁻  D. BF₃ 空间结构为平面三角形",
+      "solution": "• A 对：NH₄⁺ 内部只有非金属 N 与非金属 H，非金属之间靠共用电子形成共价键（同理 OH⁻、SO₄²⁻、CO₃²⁻ 内部都有共价键）；\n• B 错（正确答案）：¹⁴₇N（7质子7中子）与 ¹⁵₇N（7质子8中子）质子数同、中子数不同，属于同种元素、互为同位素，但属于“两种不同核素”；\n• C 对：OH⁻ 电子式有中括号与负号，O 满足 8 电子、H 满足 2 电子；\n• D 对：BF₃ 中 B 最外层 3 个电子，3 个 F 各吃 1 个，剩 0 对孤电子，总手数 3+0=3 → sp² 杂化、平面三角形。",
+      "createdAt": "2026-12-03",
+      "myMistake": "错选其他项，对 A（离子内部共价键）、B（元素/同位素/核素区别）、D（BF₃ 空间结构判断）都不熟。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_20",
+      "title": "实验操作看图规范判断（除水中氧气 / 塞橡胶塞 / 加热 / 转移溶液）",
+      "source": "2026 河南高考 化学 第 3 题",
+      "status": "reviewing",
+      "chapter": "化学实验基本操作",
+      "history": [],
+      "modelId": "",
+      "pitfall": "实验看图题必查 4 大细节雷区：① 加热容器是否密闭塞塞子；② 塞塞子是否试管抵桌面；③ 试管夹拇指是否按短柄；④ 容量瓶转移是否玻璃棒引流且靠刻度线以下。",
+      "subject": "chemistry",
+      "variant": "【变式提醒】容量瓶定容时，液面距刻度线 1–2 cm 改用胶头滴管滴加，视线与凹液面最低处相切。",
+      "question": "下列图示中，实验操作符合规范的是（ ）A. 烧瓶塞瓶塞加热除去水中氧气  B. 试管抵在桌上硬塞橡胶塞  C. 拇指按在试管夹短柄上加热溶液  D. 玻璃棒引流向容量瓶中转移溶液",
+      "solution": "• A 错：圆底烧瓶顶口塞着塞子密闭加热煮沸，气压暴增既排不出氧气又会冲飞塞子/炸裂；\n• B 错：把试管底抵在桌面上硬按橡胶塞极易压碎试管扎伤手（应左手悬空拿试管，右手转动塞入）；\n• C 错：大拇指按在试管夹短柄上，一用力夹子张开会导致装热液体的试管滑落烫伤；\n• D 对（正确答案）：玻璃棒引流且下端靠在容量瓶刻度线以下内壁，操作完全规范。",
+      "createdAt": "2026-12-03",
+      "myMistake": "看图不够细致，漏掉了图 A 瓶口塞着塞子密闭加热、图 C 大拇指按在短柄上这两个隐蔽细节。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_21",
+      "title": "化学史陈述正误判断（戴维制钠 / 碳酸钠热稳定性）",
+      "source": "2026 河南高考 化学 第 5 题",
+      "status": "reviewing",
+      "chapter": "元素性质与化学史",
+      "history": [],
+      "modelId": "",
+      "pitfall": "铁律：Na₂CO₃（纯碱/苏打）受热不分解；NaHCO₃（小苏打）受热才分解；且纯碱是盐不是碱！",
+      "subject": "chemistry",
+      "variant": "【变式】如何除去 Na₂CO₃ 固体中混有的少量 NaHCO₃？（答案：直接加热即可！）",
+      "question": "化学史可以给人以智慧。下列陈述不合理的是（ ）A. 戴维电解熔融碳酸钠制得钠——碳酸钠受热易分解  B. 吴蕴初从蛋白质提炼谷氨酸——蛋白质能水解成氨基酸  C. 哈伯高压合成氨——加压加快速率且平衡正向移动  D. 阿伦尼乌斯发现 NaCl 溶液导电性强——NaCl 在水中电离",
+      "solution": "• A 不合理（正确答案）：碳酸钠（Na₂CO₃）热稳定性很强、受热不分解！受热易分解的是碳酸氢钠（2NaHCO₃ ==Δ== Na₂CO₃ + H₂O + CO₂↑）；且戴维制钠是电解熔融氢氧化钠，与受热分解无关。\n• B、C、D 均表述科学正确。",
+      "createdAt": "2026-12-03",
+      "myMistake": "混淆了碳酸钠（纯碱）与碳酸氢钠（小苏打）的热稳定性。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_22",
+      "title": "SoFi Stadium 体育场活动指南（跨页漏读 + 同义替换）",
+      "source": "2026 全国Ⅰ卷 英语 阅读 A 篇（21–23 题）",
+      "status": "reviewing",
+      "chapter": "阅读理解 · A 篇应用文",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 跨页小标题必须把上一页最后几行一并看完！\n② 同义替换必背：Right across the street ↔ nearest；download your parking pass ↔ obtain a parking pass。\n③ 警惕“原词重现 + 瞎编动作”干扰项（如原词 staff + 瞎编 call）。",
+      "subject": "english",
+      "variant": "【核心词汇】nearest 最近的 · obtain 获得 · pass 停车证/通行证 · assigned 指定的 · arrival 到达 · guide 引导",
+      "question": "21. 哪支球队本月比赛最多？(B 对)  22. 哪家酒店离体育场最近？(A)  23. 在体育场停车需要做什么？(C)",
+      "solution": "• 22 题选 A：Nearby Hotels 段从第 2 页末尾开始，Sonder Lüm Hotel 就在街对面（Right across the street），比 1 英里外、开车一小段都近；\n• 23 题选 C（Obtain a parking pass）：对应原文划出的 download your parking pass to your smartphone before arrival；A 项中原文是 staff will guide you（引导），不是 call（打电话）。",
+      "createdAt": "2026-12-03",
+      "myMistake": "21 题全对；22 题漏看跨页上页末尾的 'Right across the street, Sonder Lüm Hotel'，误选第 3 页开头的 D；23 题明明划出了原文答案句 'Make sure to download your parking pass'，却被原词 staff 干扰误选 A（Call the parking staff）。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_23",
+      "title": "五年级儿子 Kevin 查纸质字典的故事（段落错位 + 跨段反转）",
+      "source": "2026 全国Ⅰ卷 英语 阅读 B 篇（24–27 题）",
+      "status": "reviewing",
+      "chapter": "阅读理解 · B 篇记叙文",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 问 while doing（做某事时）的感受，严格按题文同序盯对应段的表情动作和引号原话！\n② 看到前一段提了某事（如带去大学），往后多看 2 句防跨段反转！\n③ 必背高频短语：bear witness to 见证 · make it through 撑过/度过 · wide-eyed 瞪大眼睛的 · astonished 惊讶的。",
+      "subject": "english",
+      "variant": "【同义替换】screen time/phone ↔ electronic devices；wide-eyed ↔ astonished；curiosity/wanting to know ↔ motivation",
+      "question": "24. Kevin 平时怎么查词？(A)  25. 查字典时 Kevin 的感受？(D)  26. 关于作者第一本字典可知？(C)  27. 作者对学习的感悟？(B 对)",
+      "solution": "• 24 题选 A（Use electronic devices）：第 1 段 screen time is off / use your phone，且根本不会用纸质字典；\n• 25 题选 D（Astonished）：定位第 2 段 while going through the pages, wide-eyed: 'How can there be this many words?'（瞪大眼睛惊呼）；\n• 26 题选 C（It bore witness to her efforts）：第 3 段多年用铅笔标记查过的词条见证努力；第 4 段明确说字典大一被偷，帮她读完大学并非字典（直接排除 A）；\n• 27 题选 B（Motivation is what really matters）：尾段 wanting to know them, curiosity and appetite。",
+      "createdAt": "2026-12-03",
+      "myMistake": "27 题最难的主旨题全对（B. Motivation），24 题第一直觉 A 也对但犹豫改错；25 题错把第 1 段“查前叹气”当成第 2 段“查时感受”误选 B；26 题只看第 3 段“带去大学”误选 A，漏看第 4 段“大一结束就被偷了”的大反转。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_24",
+      "title": "光滑地面双长板 A、B 碰撞粘合 + 滑块 C 相对滑动（第八题）",
+      "source": "2025年1月浙江卷 物理 第 8 题",
+      "status": "reviewing",
+      "chapter": "动量与能量 · 双板碰撞与滑块",
+      "history": [],
+      "modelId": "mod_dual_board",
+      "pitfall": "区分“碰撞生热 Q_碰 = 9 J”与“摩擦生热 Q_f = 3 J”，总损失 12 J ≠ 摩擦生热！另外必须检验相对滑距 0.6 m 是否超过板长 0.75 m。",
+      "subject": "physics",
+      "variant": "【模型联动】点击下方“查看交互模型”直接拖动时间轴观察 t=0 碰瞬与 v-t 阴影面积 0.6 m。",
+      "question": "光滑水平地面上两相同长板 A、B，滑块 C 在 B 右端，三者质量均 1kg，L_A=L_B=0.75m，μ=0.5。A 以 4m/s 向右，B、C 以 2m/s 向左，A、B 碰后粘合。判断碰瞬 C 速度、共速时间、摩擦生热与相对滑距。",
+      "solution": "取向右为正：\n① 碰瞬：时间极短，C 速度不变仍为 v_C = -2 m/s（A 错）；A、B 动量守恒 1×4 + 1×(-2) = 2v_AB ⇒ v_AB = +1 m/s，碰撞损失 Q_碰 = 10 - 1 = 9 J；\n② 碰后：系统总动量 P = 2×1 + 1×(-2) = 0 ⇒ 最终三者全停 v_共 = 0；f = μmg = 5 N，a_C = +5 m/s²，a_AB = -2.5 m/s²，停下时间 t = 2/5 = 0.4 s（B 错）；\n③ 摩擦生热 Q_f = ½×2×1² + ½×1×(-2)² = 3 J（C 错）；相对滑距 x_相 = Q_f / f = 3/5 = 0.6 m < L_B = 0.75 m，停在 B 板上未过缝（D 对）。",
+      "createdAt": "2026-12-03",
+      "myMistake": "本题已配交互动画模型（mod_dual_board），容易踩的两个经典坑：① 误以为碰撞瞬间 C 速度会改变；② 误把系统总机械能损失 12J 当成摩擦生热（实际碰损 9J，摩擦热仅 3J）。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_13",
+      "title": "水平传送带顺时针转动 + 弹簧连 A、B 双滑块（第九题 多选）",
+      "source": "2025 福建卷 物理 第 9 题（多选）",
+      "status": "reviewing",
+      "chapter": "动量与能量 · 传送带与弹簧双滑块",
+      "history": [],
+      "modelId": "mod_conveyor_spring",
+      "pitfall": "看到传送带上双滑块，第一时间算两滑块摩擦力 f_A 与 f_B：只要大小相等、方向相反，系统立刻动量守恒，且摩擦力总功直接合并成 -f·Δx！",
+      "subject": "physics",
+      "variant": "【模型联动】打开交互模型看 v_A(t) 上凸曲线与红色阴影痕迹面积 s_痕 = 0.0426 m。",
+      "question": "水平传送带顺时针 v=1m/s，轻弹簧连 A(1kg, μ=0.5)、B(2kg, μ=0.25)。t=0 时 v_A=2m/s 向右、v_B=0、弹簧原长。t=t₀ 时 A 与带首次共速，E_p=0.75J，判断加速度关系、v_B、压缩量与 A 留下的痕迹长度。",
+      "solution": "① 关键对称：0~t₀ 内 v_A>1、v_B<1，故 f_A = 5N(左)、f_B = 5N(右)，系统合外力 F_外 = 0 ⇒ 动量守恒！\n② A 错：|a_A| = (5+F_弹)/1 = 2|a_B|（A 加速度始终是 B 的 2 倍）；\n③ B 对：1×2 = 1×1 + 2v_B ⇒ v_B = 0.5 m/s；\n④ C 错：系统动能定理 -5x_A + 5x_B = -5Δx = (0.5 + 0.25 - 2) + 0.75 = -0.5 J ⇒ Δx = 0.1 m（顺带得 k = 150 N/m）；\n⑤ D 对：t₀ 时 F_弹 = 2E_p/Δx = 15N ⇒ |a_A|_max = 20 m/s² ⇒ t₀ > 1/20 = 0.05s；由质心匀速 x_A + 2(x_A - 0.1) = 2t₀ ⇒ x_A = (2t₀+0.2)/3 ⇒ 痕迹 s_痕 = x_A - t₀ = (0.2 - t₀)/3 < (0.2 - 0.05)/3 = 0.05 m（精确解 0.0426 m）。",
+      "createdAt": "2026-12-03",
+      "myMistake": "本题已配精确简谐运动交互模型（mod_conveyor_spring），难点在于发现 f_A = f_B = 5N 方向相反导致系统动量守恒，以及 D 项不用微积分证明痕迹 < 0.05m。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_01",
+      "title": "正弦型偶函数在 (0, π/2) 单调递增求 θ 与函数值（第13题）",
+      "source": "必刷卷·套卷 第13题",
+      "status": "reviewing",
+      "chapter": "三角函数 · 奇偶与单调区间",
+      "history": [],
+      "modelId": "mod_trig_q13",
+      "pitfall": "通用 3 步秒杀：① 奇偶定 θ（偶→kπ+π/2，奇→kπ）；② 看 x=0 是山顶还是谷底筛 θ；③ 整体代入卡 ω（±cos 看括号≤π，±sin 看括号≤π/2）。",
+      "subject": "math",
+      "variant": "【变式已验收】若 f(x)=sin(ωx+θ)（ω>0）为偶函数且在 (0, π/4) 递减，则 θ = π/2，ω最大值为 4。",
+      "question": "已知 f(x) = 2sin(ax + θ)（a∈Z，0≤θ<2π）是偶函数，f(x) 在区间 (0, π/2) 单调递增，求 θ 和 f(2π/3)。",
+      "solution": "① 偶函数 ⇔ θ = kπ + π/2，在 [0, 2π) 内仅有 π/2 和 3π/2；\n② 若 θ=π/2 则 f(x)=2cos(ax) 在 x=0 为山顶，向右先递减（舍）；故 θ = 3π/2，f(x) = -2cos(|a|x)；\n③ 整体代入：x∈(0, π/2) 时括号 |a|x 须全落在 [0, π] 内 ⇒ |a|·(π/2) ≤ π ⇒ |a| ≤ 2，又 a∈Z 且 a≠0 ⇒ |a| = 1 或 2；\n④ 无论 |a|=1 还是 2：-2cos(2π/3) = -2cos(4π/3) = 1。故 θ = 3π/2，f(2π/3) = 1。",
+      "createdAt": "2026-12-03",
+      "myMistake": "最初不熟悉“偶函数定 θ”以及“用单调区间整体代入卡整数 a 范围（|a|·π/2 ≤ π）”的思路；经三轨爬山图解与变式验收后已打通。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_02",
+      "title": "偶函数 + f(x)+f(x-2)=0 结合局部抛物线求参数 a, b（第8题）",
+      "source": "必刷卷·套卷 第8题",
+      "status": "reviewing",
+      "chapter": "函数 · 奇偶性与周期对称",
+      "history": [],
+      "modelId": "",
+      "pitfall": "⚠️ 防坑铁律：局部解析式只能在给定区间 [1.5, 3] 内代值！区间外的点必须先用奇偶性/周期/对称性折回区间内。",
+      "subject": "math",
+      "variant": "【变式思考】如何利用对称性直接代入 [1.5, 3] 内两个对称点求 a？（答：取 f(3/2) = f(5/2) 直接解出 a = -4）",
+      "question": "已知 f(x) 是定义域为 R 的偶函数，f(x) + f(x - 2) = 0，且当 x∈[3/2, 3] 时 f(x) = x² + ax + b，求 a、b 的值。",
+      "solution": "① 推对称轴 x=2：由 f(2+t)=-f(t) 且 f(2-t)=-f(-t)，结合偶函数 f(t)=f(-t) 得 f(2+t)=f(2-t)，故对称轴为 x=2；在 [1.5, 2.5] 内抛物线对称轴 -a/2 = 2 ⇒ a = -4；\n② 求端点 f(3)：令 x=1 得 f(1)+f(-1)=0 ⇒ 2f(1)=0 ⇒ f(1)=0；再令 x=3 得 f(3) = -f(1) = 0；\n③ x=3 在 [1.5, 3] 内，代入得 9 + 3(-4) + b = 0 ⇒ b = 3。答案选 D。",
+      "createdAt": "2026-12-03",
+      "myMistake": "草稿算 f(3)=-f(1) 和 f(2)=-f(0) 时，直接把不在 [1.5, 3] 内的 x=1 和 x=0 代进了 x²+ax+b，导致算错成 a=-3, b=1！",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_03",
+      "title": "直三棱柱线面角 45° 求平行线到平面的距离（第15题(2)）",
+      "source": "必刷卷·套卷 第15题",
+      "status": "reviewing",
+      "chapter": "立体几何 · 直三棱柱建系与线面距",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 坐标平面法向量“缺哪轴哪位写 1”；② 线面角必用 sinθ；③ 平行线到面的距离直接降维成线上一点到面的距离！",
+      "subject": "math",
+      "variant": "【几何速算】由中位线 DE∥BC₁ 得 ∠BC₁C=45° ⇒ AC=BC=CC₁=2，点 E 为 AC₁ 中点 ⇒ d = ½AC = 1。",
+      "question": "直三棱柱 ABC-A₁B₁C₁ 中 ∠ACB=90°，AC=BC，D、E 为 AB、AC₁ 中点。(1) 证 DE∥面BCC₁B₁；(2) 设 CC₁=2，DE 与面 ACC₁A₁ 成角 45°，求 DE 到面 BCC₁B₁ 的距离。",
+      "solution": "① 以 C 为原点，CA、CB、CC₁ 为 x、y、z 轴，设 AC=BC=a，则 D(a/2,a/2,0)、E(a/2,0,1)，DE=(0, -a/2, 1)；\n② 平面 ACC₁A₁ 为 xOz 平面（缺 y 轴），法向量直接取 n₁=(0,1,0)；由线面角公式 sin45° = (a/2)/√(a²/4+1) = √2/2 解得 a = 2；\n③ 由 (1) 知 DE∥面BCC₁B₁（yOz 平面，法向量 n₂=(1,0,0)），线面距 = 点 E(1,0,1) 到 yOz 平面的距离 = 1。",
+      "createdAt": "2026-12-03",
+      "myMistake": "第 (1) 问会做，卡在第 (2) 问以及不理解坐标平面法向量为何直接取 n=(0,1,0)。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_04",
+      "title": "三棱锥 A-BCD 建系找点 C 坐标与线面角正弦值（第16题(2)）",
+      "source": "必刷卷·套卷 第16题",
+      "status": "reviewing",
+      "chapter": "立体几何 · 三棱锥建系与斜平面法向量",
+      "history": [],
+      "modelId": "mod_tetrahedron_q16",
+      "pitfall": "① 共线点 B、E、D 必在同一根轴上（B 在 y 轴负半轴）；② 找底面点坐标一定先画 5 秒平面俯视图看直角走路径！",
+      "subject": "math",
+      "variant": "【等体积法验算】VA-BCD = √6，△ABC 满足 AB²+AC²=BC² 面积为 3√6/2 ⇒ hD = 2 ⇒ sinθ = 2/√6 = √6/3。",
+      "question": "三棱锥 A-BCD 中 E 在 BD 上，AE⊥CE，AE⊥DE，CD⊥AD。若 DE=2，BE=1，AE=√2，CD=2√3，求直线 AD 与平面 ABC 所成角的正弦值。",
+      "solution": "① 由 (1) 得 AE⊥底面BCD 且 CD⊥面ABD ⇒ CD⊥BD（隐藏直角！）；\n② 以 E 为原点，Ex∥DC，ED 为 y 轴，EA 为 z 轴：A(0,0,√2)、D(0,2,0)、B(0,-1,0)、C(2√3,2,0)；\n③ 面 ABC 内取 AB=(0,-1,-√2)、BC=(2√3,3,0)，列点积=0 令 y=-2 得法向量 n=(√3,-2,√2)（|n|=3）；\n④ AD=(0,2,-√2)（|AD|=√6），sinθ = |AD·n|/(|AD|·|n|) = 6/(3√6) = √6/3。",
+      "createdAt": "2026-12-03",
+      "myMistake": "自己成功以 E 为原点建系并写对了 A、D 与 AD，但把共线的点 B 误写成了 (1,0,0)（写到了 x 轴），且没画出底面俯视图看清 C(2√3, 2, 0)。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_05",
+      "title": "二面角 60° 动点 C、D 距定直线 AB 为 2 和 1（多选第10题）",
+      "source": "必刷卷·套卷 第10题",
+      "status": "reviewing",
+      "chapter": "立体几何 · 二面角与空间动点",
+      "history": [],
+      "modelId": "mod_dihedral_q10",
+      "pitfall": "① 到直线 AB(z轴) 的距离只看水平 √(x²+y²)，与高度 s 无关；② 俯视截面藏着 1:√3:2 直角三角形（直角在短边端点 D）。",
+      "subject": "math",
+      "variant": "【直观辅助】配合模型库《方格纸转指针照影子》和《二面角60° 3D书页》两分钟复习一次空间直觉！",
+      "question": "空间中 A、B 为定点，动点 C、D 到直线 AB 距离分别为 2 和 1，二面角 C-AB-D 为 60°。判断：A.∠CAD≥60°；B.CD≥√3；C.AB⊥CD⇒CD⊥面ABD；D.AB⊥面ACD⇒AC⊥AD。",
+      "solution": "以 A 为原点、直线 AB 为 z 轴，x 轴对齐 D 所在半平面：D(1,0,t)、C(2cos60°,2sin60°,s)=(1,√3,s)，故 DC=(0,√3,s-t)。\n• A 错：s、t 同向趋于很大时 ∠CAD→0°（如 s=2,t=1 时 cos∠CAD=3/4>1/2）；\n• B 对：|CD|=√[3+(s-t)²] ≥ √3；\n• C 对：AB⊥CD ⇔ s=t ⇒ DC=(0,√3,0) 沿 y 轴垂直于 xOz 面 ABD；\n• D 错：s=t=0 时为 1:√3:2 直角三角形，直角在 D(CD⊥AD)，∠CAD=60°≠90°。选 BC。",
+      "createdAt": "2026-12-03",
+      "myMistake": "一开始混淆了“到直线 AB 的距离”与“到定点 A 的距离”，也不太明白为何可将 x 轴对齐 D 所在半平面并用 (2cos60°, 2sin60°) 写出 C 坐标。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_06",
+      "title": "无图解三角形：平行线转角 + 垂线平角拆解求 CE（第16题）",
+      "source": "必刷卷·套卷 第16题",
+      "status": "reviewing",
+      "chapter": "解三角形 · 无图作图与正弦定理",
+      "history": [],
+      "modelId": "mod_triangle_q16",
+      "pitfall": "无图解三角形第 (2) 问三板斧：① 严格按延长线/平行/垂直画图；② 倒推目标边所在直角三角形；③ 用平行互补和平角减 90° 复用第 (1) 问结论！",
+      "subject": "math",
+      "variant": "【变式思考】如果把条件“D 在 BA 延长线上”改为“D 在 AB 延长线上”，∠ADE 与 ∠B 的关系会变吗？",
+      "question": "△ABC 中 AB=3，BC=2√3，cosB=√3/3。(1) 求 cosA；(2) D 在 BA 延长线上，DE∥BC，AE⊥AC，DE=√6，求 CE。",
+      "solution": "(1) 余弦定理得 AC²=9+12-12=9 ⇒ AC=3，再由余弦定理得 cosA = 1/3；\n(2) 画图知 CE 在 Rt△ACE 中（AC=3），只缺 AE；在 △ADE 中：\n  • DE∥BC ⇒ ∠ADE = π - B ⇒ sin∠ADE = sinB = √6/3；\n  • 点 A 处平角拆三块：∠A + 90° + ∠DAE = 180° ⇒ ∠DAE = 90° - A ⇒ sin∠DAE = cosA = 1/3；\n  • 正弦定理：AE/sin∠ADE = DE/sin∠DAE ⇒ AE = (√6 × √6/3)/(1/3) = 6；\n  • 勾股定理：CE = √(3² + 6²) = 3√5。",
+      "createdAt": "2026-12-03",
+      "myMistake": "第 (1) 问会做，但第 (2) 问因题干无图，没看出怎么在 △ADE 里把平行角和垂直角转化成第 (1) 问的已知角。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_07",
+      "title": "至多投篮 N 次（中1次或全不中停）求分布列与条件概率证明（第17题）",
+      "source": "必刷卷·套卷 第17题",
+      "status": "reviewing",
+      "chapter": "概率 · 分布列与无记忆性",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 封顶次数 X=N 的概率别漏“全不中”；② 概率证明题先把抽象符号翻译成大白话，再套条件概率公式 3 行拿满分！",
+      "subject": "math",
+      "variant": "【验算习惯】列出分布列后必须立刻把所有概率相加检验是否等于 1。",
+      "question": "整数 N≥2，至多投篮 N 次，投中 1 次或 N 次均未中则停止，每次命中率 p。X 为停止时投篮次数。(1) N=4, p=1/3 求分布列；(2)(i) k≤N-1 求 P(X>k)；(ii) k+m≤N-1 证 P(X>k+m|X>k)=P(X>m)。",
+      "solution": "(1) P(X=1)=1/3，P(X=2)=2/9，P(X=3)=4/27；P(X=4) 包含“前3次不中第4次中”与“4次全不中”，合计等于前3次全不中 = (2/3)³ = 8/27（总和=1）；\n(2)(i) 当 k≤N-1 时，{X>k} 等价于“前 k 次全未投中”，故 P(X>k) = (1-p)^k；\n(ii) 因 m≥0，{X>k+m}⊆{X>k}，套条件概率公式：P(X>k+m|X>k) = P(X>k+m)/P(X>k) = (1-p)^(k+m)/(1-p)^k = (1-p)^m = P(X>m)。",
+      "createdAt": "2026-12-03",
+      "myMistake": "第 (2) 问见到抽象字母 N、k、m 容易发怵，没把事件 {X>k} 翻译成“前 k 次全不中”。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_08",
+      "title": "两圆内切、外切及相交公共弦直线判断（多选第9题）",
+      "source": "必刷卷·套卷 第9题",
+      "status": "reviewing",
+      "chapter": "直线与圆 · 两圆位置关系",
+      "history": [],
+      "modelId": "mod_two_circles_q9",
+      "pitfall": "① 两圆相切分“外切 r₁+r₂=d”与“内切 |r₁-r₂|=d”，绝不能只算外切漏内切！② 两圆相减求公共弦前，先都化为“=0”形式再减。",
+      "subject": "math",
+      "variant": "【变式思考】若题目问“两圆恰有两条公切线”，参数 k 的取值范围是什么？（答：相交，-11 < k < 9）",
+      "question": "已知 ⊙O: x²+y²=1，⊙A: x²+y²-6x-8y+k=0。判断：A.A(-3,-4)；B.k=9时⊙A与x轴相切；C.k=-11时两圆相切；D.相交公共弦直线为 6x+8y-k-2=0。",
+      "solution": "配方得 ⊙A: (x-3)²+(y-4)² = 25-k，圆心 A(3,4)，rA=√(25-k)，圆心距 d=|OA|=5，rO=1。\n• A 错：圆心是 (3,4)；\n• B 对：k=9 ⇒ rA=4=|yA|，与 x 轴相切（同时也与 ⊙O 外切）；\n• C 对：k=-11 ⇒ rA=6，满足 rA - rO = 6 - 1 = 5 = d，两圆内切于 T(-0.6,-0.8)；\n• D 错：两圆方程相减得 6x+8y-k-1=0（不是 -2）。选 BC。",
+      "createdAt": "2026-12-03",
+      "myMistake": "配方正确，但一开始对 C 选项 k=-11 时两圆如何“内切”缺乏画面感。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_09",
+      "title": "椭圆面积 3 倍转化 yP=-2yQ 及反设直线 x=my-1 联立（第18题）",
+      "source": "必刷卷·套卷 第18题",
+      "status": "reviewing",
+      "chapter": "圆锥曲线 · 椭圆面积比与联立韦达",
+      "history": [],
+      "modelId": "mod_ellipse_q18",
+      "pitfall": "① 点斜式过 (-1,0) 负负得正为 x+1，写完立刻代 (-1,0) 验算；② 条件全是 y 时反设 x=my-1 直接消 x 拿 y 的韦达！",
+      "subject": "math",
+      "variant": "【过焦点口诀】过左焦点 (-c,0) 反设 x = my - c；过右焦点 (c,0) 反设 x = my + c。",
+      "question": "椭圆 x²/4+y²/3=1 左焦点 F(-1,0)，过 F 斜率 k>0 直线 l 交椭圆于 P、Q（Q 在第三象限），PO 交椭圆于 R。(i) 若 S△PQR = 3·S△PFO，求 l 方程；(ii) 求 tan∠PQR 最小值。",
+      "solution": "(i) O 为 PR 中点 ⇒ S△PQR = 2S△PQO ⇒ S△PQO = (3/2)S△PFO；共底 OF 得 ½|OF|(yP-yQ) = (3/2)·½|OF|yP ⇒ yP = -2yQ。\n反设 l: x = my - 1 (m>0) 代入 3x²+4y²=12 得 (3m²+4)y² - 6my - 9 = 0，韦达 yP+yQ = 6m/(3m²+4)，yPyQ = -9/(3m²+4)。\n代入 yP=-2yQ 消去 yQ 得 2·[6m/(3m²+4)]² = 9/(3m²+4) ⇒ 5m²=4 ⇒ m=2√5/5，故 l: √5x - 2y + √5 = 0。\n(ii) 椭圆第三定义 kQP·kQR = -b²/a² = -3/4 ⇒ tan∠PQR = 4k + 3/k ≥ 4√3。",
+      "createdAt": "2026-12-03",
+      "myMistake": "对过左焦点点斜式 y=k(x+1) 的“+1”、为何反设 x=my-1 以及联立椭圆写韦达定理不够熟练。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_10",
+      "title": "椭圆通径求离心率 + 相关点法求轨迹方程与对称中心分类（第18题）",
+      "source": "必刷卷·套卷 第18题",
+      "status": "reviewing",
+      "chapter": "圆锥曲线 · 椭圆通径与相关点法求轨迹",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 相关点法口诀：用所求点 (x,y) 反表动点 (x₀,y₀) 代回原曲线；② 轨迹方程必检查挖点（本题 y≠0 即除去左右顶点）！",
+      "subject": "math",
+      "variant": "【二级结论】椭圆/双曲线通径长均为 2b²/a；过 (m,0) 与 (0,n) 的直线截距式为 x/m + y/n = 1。",
+      "question": "椭圆 x²/a²+y²=1(a>1) 过右焦点垂 x 轴弦长 √2。(1) 求离心率；(2) G(t,0)(t≠0)，A(x₀,y₀)(y₀≠0) 在 E 上，AB⊥y轴于B，OA 与 GB 交于 P，轨迹为 M：(i) 求 M 方程；(ii) 讨论 M 对称中心及平移后曲线 M' 类型。",
+      "solution": "(1) 通径 2b²/a = 2/a = √2 ⇒ a = √2，c = 1 ⇒ e = √2/2（椭圆 x²/2+y²=1）；\n(2)(i) B(0,y₀)，直线 GB: x/t + y/y₀ = 1，直线 OA: x = (x₀/y₀)y；反解得 y₀ = ty/(t-x)、x₀ = tx/(t-x)（y≠0）；代入 x₀²/2+y₀²=1 整理得 (t²-2)x² + 2t²y² + 4tx - 2t² = 0 (y≠0)；\n(ii) t=±√2 时为抛物线（无对称中心）；t≠0 且 t≠±√2 时配方得对称中心 (-2t/(t²-2), 0)，平移后：0<|t|<√2 为双曲线（去左右顶点）；|t|>√2 为椭圆（去左右顶点，且恒不为圆）。",
+      "createdAt": "2026-12-03",
+      "myMistake": "对通径长 2b²/a = 2/a 的几何来源，以及用截距式 x/t + y/y₀ = 1 与 x = (x₀/y₀)y 写直线方程不熟。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_11",
+      "title": "频率分布直方图(Q₁/中位数/B(n,p)) 与 2×2 列联表独立性检验（双第15题）",
+      "source": "必刷卷·两套卷 第15题",
+      "status": "reviewing",
+      "chapter": "统计与概率 · 直方图与独立性检验",
+      "history": [],
+      "modelId": "mod_histogram",
+      "pitfall": "① 直方图纵轴是频率/组距，柱子面积才是频率；② 列联表条件概率分母只取限定行/列合计；③ 算 χ² 先消零防大数算错！",
+      "subject": "math",
+      "variant": "【配套刷卡】StudyOS 数学抽默卡已同步 6 张统计与概率核心卡，建议明天闭卷全过一遍！",
+      "question": "题一：8组直方图(组距10，面积0.05,0.10,0.20,0.25,0.15,0.15,0.05,0.05)求 Q₁、中位数、p̂ 及 X~B(100,p̂) 的期望与方差；题二：1000人列联表(20,180;780,20)求不正常者患病率及 α=0.001 独立性检验。",
+      "solution": "题一：Q₁ = 365 + (0.25-0.15)/0.20×10 = 370；中位数 = 375 + (0.50-0.35)/0.25×10 = 381；p̂ = 0.05+0.10 = 0.15；E(X)=15，D(X)=100×0.15×0.85=12.75。\n题二：(1) 不正常列合计 200 人，p = 180/200 = 0.9；(2) 提零假设 H₀ → 算 χ² = 1000×(400-140400)²/(200×800×800×200) = 765.625 > 10.828 → 推断 H₀ 不成立，认为有关（犯错概率不超过 0.001）。",
+      "createdAt": "2026-12-03",
+      "myMistake": "统计与概率整个板块基础较薄弱，容易漏乘组距、不熟百分位数插值公式和独立性检验规范话术。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261203_12",
+      "title": "热化学方程式正误判断 & 盖斯定律消元计算（高频易错合集）",
+      "source": "一轮复习·基础微点查清",
+      "status": "reviewing",
+      "chapter": "化学反应与能量 · 热化学与盖斯定律",
+      "history": [],
+      "modelId": "",
+      "pitfall": "盖斯定律绝不凭空心算减法！固定 3 步：① 找唯一物质定方向倍数 → ② 颠倒变号+乘倍数写出新方程 → ③ 上下相加消干净再加 ΔH。",
+      "subject": "chemistry",
+      "variant": "【提醒】白磷转红磷路径图中 4P(红磷) 燃烧对应 4ΔH₂，别漏乘系数 4（ΔH = ΔH₁ - 4ΔH₂）！",
+      "question": "梳理燃烧热/中和热判断 4 题（如 CH₄ 燃烧热写 H₂O(g)、Ca(OH)₂+HCl 未写稀溶液、2H₂O 电解 ΔH 忘乘2）及盖斯定律 5 题（含乙烷氧化脱氢求 2CO+O₂=2CO₂ 的 ΔH₃ = -566 kJ·mol⁻¹）。",
+      "solution": "① 热化学 4 查：状态（燃烧热必液态水 l）、符号（放-吸+）、系数与 ΔH 同步缩放、单位 kJ·mol⁻¹；\n② 盖斯定律第 (5) 题：盯目标 2CO+O₂=2CO₂ —— O₂ 只在 ① 左边故保留 ①（-209.8）；CO 在 ② 右边且系数 1，故将 ② 颠倒并乘 2 得 ②'（-2×178.1 = -356.2）；① + ②' 消掉中间产物得目标方程，ΔH₃ = -209.8 - 356.2 = -566 kJ·mol⁻¹。",
+      "createdAt": "2026-12-03",
+      "myMistake": "热化学 4 题全部判对，但对盖斯定律第 (5) 题如何一步步颠倒变号、乘倍数上下相加消元还不够熟练。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-04"
+    },
+    {
+      "id": "m_20261130_01",
+      "title": "同绳双圆锥摆等角速度转动图样判断（mA < mB）",
+      "source": "金考卷·一轮复习（2026 山西太原检测 第4题）",
+      "status": "reviewing",
+      "chapter": "圆周运动 · 圆锥摆",
+      "history": [],
+      "modelId": "mod_conical",
+      "pitfall": "口诀秒杀：① 同 ω 圆锥摆必同高（h = g/ω²）；② 同绳拔河，质量与绳长成反比（mA·LA = mB·LB），轻球绳长、角大、半径大。",
+      "subject": "physics",
+      "variant": "【变式思考】如果把 ω 增大为原来的 2 倍，两球的新高度变为原来的几分之几？绳长比 LA : LB 会改变吗？（答案：h 变为 1/4；LA : LB = mB : mA 保持不变）",
+      "question": "竖直细圆杆顶端附近有一小孔，光滑细绳穿过小孔，两端系有质量 mA < mB 的 A、B 两小球。两球与圆杆以相同角速度 ω 在水平面内匀速转动，判断两球高度、绳长与半径位置关系。",
+      "solution": "① 圆锥摆高度 h = g/ω²，只与角速度有关，故两球必在同一水平面（直接排除 A、B、D）；\n② 水平向心力 T·sinθ = mω²(L·sinθ) ⇒ T = mω²L；因同一光滑细绳 TA = TB 且 ω 相同，得 mA·LA = mB·LB；\n③ 因 mA < mB，故 LA > LB、θA > θB、rA > rB（轻球被甩得更远），对应选项 C。",
+      "createdAt": "2026-11-30",
+      "myMistake": "答案选对了（C），但一开始对 mA·LA = mB·LB 这一步的推导和物理直觉还不够熟练。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-01"
+    },
+    {
+      "id": "m_20261130_02",
+      "title": "双层凹槽（上光下粗）多次弹性碰撞与往复滑距求和",
+      "source": "金考卷·一轮复习（2025 山西名校模拟 第15题）",
+      "status": "reviewing",
+      "chapter": "动量与能量 · 多次碰撞",
+      "history": [],
+      "modelId": "mod_double_slot",
+      "pitfall": "⚠️ 高频大坑：全系统能量守恒算得 s总 = Q/f = 4/3 ≈ 1.33 m 是“往复总路程”，不能直接用来减！求最终位置必须算带方向的净位移（交错等比数列求和得 -0.8 m）。",
+      "subject": "physics",
+      "variant": "【变式思考】如果题目改问“经过足够长时间后，整个过程摩擦产生的总热量 Q 是多少？”需要用级数求和吗？（答案：不需要！直接整体动量守恒 v终 = v0/3，Q = ½mv0² - ½(3m)v终² = 1/3 J 秒出）",
+      "question": "光滑水平面上双层凹槽 A（长 L=2m，上层光滑、下层粗糙 μ=0.025），中点放 B、C（质量均为 1kg），给 B 初速度 v0=1m/s 向右。弹性碰撞不计时间，碰时 A、C 已共速。求：(1) 第1次碰后瞬间 A、B 速度；(2) 第1碰至第2碰前 C 相对下槽滑距；(3) 足够长时间后 C 距左壁距离。",
+      "solution": "(1) 碰撞瞬间 C 速度不变，仅 A、B 等质量弹性碰撞交换速度：vA1 = 1 m/s，vB1 = 0；\n(2) A、C 动量守恒得 v共1 = 0.5 m/s，由 f·Δx1 = ½m(1)² - ½(2m)(0.5)² = 0.25 J 得 Δx1 = 1 m（恰好贴上左壁且刚好共速，不反弹）；\n(3) 每次碰后相对速度变为 -½ 倍，由 |Δx| = (Δv)²/(4μg) 且 4μg=1，位移按首项 -1、公比 -¼ 交替衰减：Δx总 = -1/(1 - (-¼)) = -0.8 m，故最终距左壁 d = 1 - 0.8 = 0.2 m。",
+      "createdAt": "2026-11-30",
+      "myMistake": "第 (1) 问草稿把动能守恒右边的“+”误写成“-”（写成了 v2² - v1² = 1），导致解出 v1 = -1；第 (3) 问需要区分“总路程”与“净位移”。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-01"
+    },
+    {
+      "id": "m_20261130_03",
+      "title": "气垫导轨验证机械能守恒定律（误差规范表达 & 双质量动能）",
+      "source": "金考卷·一轮复习（2026 江苏扬州期中 第12题）",
+      "status": "reviewing",
+      "chapter": "力学实验 · 验证机械能守恒",
+      "history": [],
+      "modelId": "",
+      "pitfall": "① 误差简答题切忌只写“转化为内能”，必须写“具体阻力来源 + 克服阻力做功”；\n② 本实验研究的是 (m+M) 整体系统，故算动能用 (m+M) 且不需要满足 m ≪ M。",
+      "subject": "physics",
+      "variant": "【变式思考】如果实验中把气垫导轨换成了光滑斜面（倾角 θ，滑块沿斜面向上滑行 L），系统重力势能减少量 ΔEp 应写成什么？（答案：ΔEp = mgL - MgL·sinθ）",
+      "question": "利用气垫导轨、光电门与悬挂托盘砝码（m）拉动滑块（M）验证机械能守恒：(1) 滑块总向左滑应如何调右端；(2) 系统势能减少量与动能增加量；(3) ΔEp 略大于 ΔEk 及差值随 L 增大的原因；(4) L - 1/t² 图像斜率理论值。",
+      "solution": "(1) 滑块向左滑说明右高左低，应“降低”右端；\n(2) 只有托盘下降，ΔEp = mgL；滑块和托盘一起加速且速率相同 v = d/t，ΔEk = ½(m+M)(d/t)²；\n(3) 第一空：存在空气阻力（或滑轮与细线摩擦阻力），需克服阻力做功；第二空：随距离 L 增大，系统克服阻力做功（Wf = fL）增多；\n(4) 由 mgL = ½(m+M)d²/t² 得 L = [(m+M)d²/(2mg)]·(1/t²)，故 k = (m+M)d²/(2mg)。",
+      "createdAt": "2026-11-30",
+      "myMistake": "(1) 问漏填；(3) 问只写了“转化为内能 / 内能增大”，未点明具体阻力来源和克服阻力做功机制，阅卷易扣分；另外对动能为何算 (m+M) 做了深化理解。",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-01"
+    }
+  ],
+  "quizSync": {
+    "mastered": 1,
+    "doneKeys": [
+      "protect||保护"
+    ],
+    "wrongBank": [],
+    "srsMap": {
+      "protect||保护": {
+        "q": "protect",
+        "sub": "核心300词 · 家庭与沟通",
+        "a": "保护",
+        "d": [
+          "抚养；举起；提高",
+          "承诺，答应",
+          "争吵，争论"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 保护</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">protect the family</span> <span style=\"color:var(--muted);\">（保护家人）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>核心搭配：protect ... from/against（保护……免受……）；名词 protection。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：protection (n. 保护) / protective (adj.)</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      }
+    },
+    "updatedAt": "2026-12-24T11:17:43.005Z"
+  },
+  "subjects": [
+    {
+      "id": "english",
+      "name": "英语",
+      "color": "#3b82f6",
+      "target": 95,
+      "current": 72.5,
+      "baseline": 21,
+      "chapters": [
+        {
+          "id": "en-1",
+          "stage": "W1-W6",
+          "title": "第一层：救命核心 300 词（15篇极简短文）",
+          "status": "in_progress"
+        },
+        {
+          "id": "en-2",
+          "stage": "W1-W6",
+          "title": "第二层：听力场景 + 词形转换 + 写作必拼 80 词",
+          "status": "todo"
+        },
+        {
+          "id": "en-3",
+          "stage": "W1-W6",
+          "title": "短对话坐姿精听与跟读（1–5题稳拿分）",
+          "status": "in_progress"
+        },
+        {
+          "id": "en-4",
+          "stage": "W1-W6",
+          "title": "阅读理解 A/B 篇细节定位精读",
+          "status": "todo"
+        },
+        {
+          "id": "en-5",
+          "stage": "W1-W6",
+          "title": "应用文万能骨架模板与周二批改闭环",
+          "status": "todo"
+        },
+        {
+          "id": "en-6",
+          "stage": "W7-W14",
+          "title": "扩至 900 高频词 + 语法填空真题 + 读后续写",
+          "status": "todo"
+        }
+      ],
+      "strategy": "核心300词滚3轮 + 坐姿短对话精听 + 前6周专攻A/B篇与基础语法填空，不碰C篇",
+      "tutorHours": "4h/周（周二晚+周六早）"
+    },
+    {
+      "id": "physics",
+      "name": "物理",
+      "color": "#f97316",
+      "target": 60,
+      "current": 29,
+      "baseline": 21,
+      "chapters": [
+        {
+          "id": "ph-1",
+          "stage": "W1-W6",
+          "title": "独立块 1：原子物理（光电效应/能级/核反应）",
+          "status": "todo"
+        },
+        {
+          "id": "ph-2",
+          "stage": "W1-W6",
+          "title": "独立块 2：几何光学（折射/全反射/干涉衍射）",
+          "status": "todo"
+        },
+        {
+          "id": "ph-3",
+          "stage": "W1-W6",
+          "title": "独立块 3：热学（气体实验定律/热力学第一定律）",
+          "status": "todo"
+        },
+        {
+          "id": "ph-4",
+          "stage": "W1-W6",
+          "title": "独立块 4：机械振动与机械波",
+          "status": "todo"
+        },
+        {
+          "id": "ph-5",
+          "stage": "W1-W6",
+          "title": "独立块 5：万有引力与天体运动",
+          "status": "todo"
+        },
+        {
+          "id": "ph-6",
+          "stage": "W7-W14",
+          "title": "力学常规实验（读数/打点计时器/机械能守恒）",
+          "status": "in_progress"
+        },
+        {
+          "id": "ph-7",
+          "stage": "W7-W14",
+          "title": "核心力学模型（圆锥摆/板块碰撞/单过程动能定理）",
+          "status": "in_progress"
+        }
+      ],
+      "strategy": "前10周专攻原子/光学/热学/机械波/天体5大独立块 + 7大常规实验，暂不硬刚压轴电磁",
+      "tutorHours": "4h/周（周三/五晚）"
+    },
+    {
+      "id": "math",
+      "name": "数学",
+      "color": "#8b5cf6",
+      "target": 105,
+      "current": 74,
+      "baseline": 65,
+      "chapters": [
+        {
+          "id": "ma-1",
+          "stage": "W1-W6",
+          "title": "月考卷失分体检（排查会做算错与卡步点）",
+          "status": "in_progress"
+        },
+        {
+          "id": "ma-2",
+          "stage": "W1-W6",
+          "title": "单选 1–5 零失误（集合/复数/向量/不等式/函数基础）",
+          "status": "in_progress"
+        },
+        {
+          "id": "ma-3",
+          "stage": "W1-W6",
+          "title": "七组核心公式与单选 6–7 突破",
+          "status": "todo"
+        },
+        {
+          "id": "ma-4",
+          "stage": "W7-W14",
+          "title": "解三角形与数列大题规范得分",
+          "status": "todo"
+        },
+        {
+          "id": "ma-5",
+          "stage": "W7-W14",
+          "title": "立体几何建系与概率统计大题",
+          "status": "todo"
+        }
+      ],
+      "strategy": "月考失分体检清粗心 + 周三限时选填 + 单选1-7/填空12-13 + 立几/数列/概率大题",
+      "tutorHours": "4h/周（周四晚+周六早）"
+    },
+    {
+      "id": "chemistry",
+      "name": "化学",
+      "color": "#10b981",
+      "target": 68,
+      "current": 56,
+      "baseline": 47,
+      "chapters": [
+        {
+          "id": "ch-1",
+          "stage": "W1-W6",
+          "title": "新教材高频方程式默写（含 Na[Al(OH)₄] 等）",
+          "status": "in_progress"
+        },
+        {
+          "id": "ch-2",
+          "stage": "W1-W6",
+          "title": "元素周期律 / 离子共存 / 阿伏伽德罗常数三张表",
+          "status": "todo"
+        },
+        {
+          "id": "ch-3",
+          "stage": "W7-W14",
+          "title": "河南卷选择题前 8 题专项刷题",
+          "status": "todo"
+        },
+        {
+          "id": "ch-4",
+          "stage": "W7-W14",
+          "title": "工艺流程 / 实验 / 原理 / 有机大题前两问",
+          "status": "todo"
+        }
+      ],
+      "strategy": "新教材方程式(Na[Al(OH)4]) + 三张表 + 河南卷选择前8题与大题前两问",
+      "tutorHours": "2h/周（周日早）"
+    },
+    {
+      "id": "biology",
+      "name": "生物",
+      "color": "#06b6d4",
+      "target": 70,
+      "current": 63,
+      "baseline": 49,
+      "chapters": [
+        {
+          "id": "bi-1",
+          "stage": "W1-W6",
+          "title": "必修 1/2 核心教材填空清零",
+          "status": "in_progress"
+        },
+        {
+          "id": "bi-2",
+          "stage": "W1-W6",
+          "title": "长题干信息提取三圈法训练",
+          "status": "todo"
+        },
+        {
+          "id": "bi-3",
+          "stage": "W7-W14",
+          "title": "规范因果长句表述模板（稳态/生态/代谢）",
+          "status": "todo"
+        },
+        {
+          "id": "bi-4",
+          "stage": "W7-W14",
+          "title": "遗传规律大题前两问稳拿分",
+          "status": "todo"
+        }
+      ],
+      "strategy": "校内6节正课打底 + 一对一专攻长题干信息提取（三圈法）与规范因果长句表述",
+      "tutorHours": "2h/周（周一晚）"
+    },
+    {
+      "id": "chinese",
+      "name": "语文",
+      "color": "#ec4899",
+      "target": 102,
+      "current": 80,
+      "baseline": 87,
+      "chapters": [
+        {
+          "id": "cn-1",
+          "stage": "W1-W6",
+          "title": "24 篇高频情景默写一轮与易错字本",
+          "status": "in_progress"
+        },
+        {
+          "id": "cn-2",
+          "stage": "W1-W6",
+          "title": "现代文主观题强制 ①②③ 分点规范",
+          "status": "in_progress"
+        },
+        {
+          "id": "cn-3",
+          "stage": "W7-W14",
+          "title": "文言 18 虚词与翻译采分点",
+          "status": "todo"
+        },
+        {
+          "id": "cn-4",
+          "stage": "W7-W14",
+          "title": "双周 50 分钟审题立意四步法作文",
+          "status": "todo"
+        }
+      ],
+      "strategy": "睡前5′手写默写 + 主观题强制①②③分点 + 每两周50′限时规范作文交校内批",
+      "tutorHours": "0h（靠每日微习惯+校内批作文）"
+    }
+  ],
+  "dailyLogs": {
+    "2026-12-01": {
+      "mode": "normal",
+      "note": "建立个人学习作战系统 StudyOS，整合全部物理模型与六科计划。",
+      "completed": [
+        "t_morning_words",
+        "t_morning_listen"
+      ]
+    },
+    "2026-12-14": {
+      "mode": "normal",
+      "note": "",
+      "completed": []
+    },
+    "2026-12-23": {
+      "mode": "normal",
+      "note": "",
+      "completed": [
+        "t_am_abcd",
+        "t_am_math",
+        "t_pm_english",
+        "t_pm_science",
+        "t_pm_review",
+        "t_pm_relax",
+        "t_eve_wrap"
+      ]
+    },
+    "2026-12-24": {
+      "mode": "normal",
+      "note": "",
+      "completed": []
+    }
+  },
+  "updatedAt": "2026-12-24 19:17:43",
+  "examScores": [
+    {
+      "id": "sc_baseline",
+      "date": "2026-11-27",
+      "name": "起跑基线评估（一轮摸底）",
+      "note": "起点锁定：物理21与英语21是两大核心提分引擎，目标450分。",
+      "total": 290,
+      "scores": {
+        "math": 65,
+        "biology": 49,
+        "chinese": 87,
+        "english": 21,
+        "physics": 21,
+        "chemistry": 47
+      }
+    },
+    {
+      "id": "sc_20261210_qtm",
+      "date": "2026-12-11",
+      "name": "12月10-11日青桐鸣联考（过程性作业评价）",
+      "note": "赋分总分374.5（本科线388.5，仅差14分）；原始总分325.5（化学原始26/生物原始44）；班排20/校排305。数英物生四科均达或超本科单科线，主要缺口在语文(80)和化学(赋分56/原始26)。",
+      "total": 374.5,
+      "scores": {
+        "math": 74,
+        "biology": 63,
+        "chinese": 80,
+        "english": 72.5,
+        "physics": 29,
+        "chemistry": 56
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc_ph_01",
+      "tip": "入射光频率必须 ν > νc 才能发生光电效应；光强只影响饱和光电流，不影响最大初动能 Ek。",
+      "answer": "光电效应：Ek = hν - W₀（W₀ = hνc，截止电压满足 eUc = Ek）\n能级跃迁：hν = Em - En（高→低辐射光子，低→高吸收特定频率光子）",
+      "prompt": "写出爱因斯坦光电效应方程、逸出功与截止频率关系，以及玻尔能级跃迁公式。",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "独立块·原子物理"
+    },
+    {
+      "id": "fc_ph_02",
+      "tip": "⚠️ 半衰期 T 由原子核内部因素决定，与温度、压强、化合态等外部条件完全无关！",
+      "answer": "守恒：质量数守恒（上标之和相等）、电荷数守恒（下标之和相等）\n半衰期：m = m₀·(1/2)^(t/T)（或 N = N₀·(1/2)^(t/T)）",
+      "prompt": "核反应方程遵守哪两个守恒？半衰期剩余质量公式及影响因素是什么？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "独立块·原子物理"
+    },
+    {
+      "id": "fc_ph_03",
+      "tip": "红光折射率 n 最小、临界角 C 最大、在介质中速度最大；紫光相反。画光路重点找直角三角形。",
+      "answer": "折射定律：n = sin i / sin r = c / v = λ₀ / λ\n全反射条件：① 光从光密介质射向光疏介质；② 入射角 i ≥ 临界角 C\n临界角公式：sin C = 1 / n",
+      "prompt": "写出光的折射定律、折射率与光速/波长关系，以及发生全反射的两个条件与临界角公式。",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "独立块·几何光学"
+    },
+    {
+      "id": "fc_ph_04",
+      "tip": "⚠️ 千万不能把摄氏温度 t 直接代入比例！求封闭气体压强时，对活塞或液柱列受力平衡 pS。",
+      "answer": "状态方程：p₁V₁ / T₁ = p₂V₂ / T₂（即 pV / T = C）\n温度换算：T = t + 273.15 K（粗算常取 T = t + 273 K）",
+      "prompt": "写出理想气体状态方程及摄氏温度与热力学温度的换算关系。",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "独立块·热学"
+    },
+    {
+      "id": "fc_ph_05",
+      "tip": "绝热过程 Q = 0；等容过程 W = 0；等温过程理想气体 ΔU = 0。",
+      "answer": "热力学第一定律：ΔU = Q + W\n• 理想气体内能 ΔU 只看温度：升温 ΔU > 0，降温 ΔU < 0\n• 吸热 Q > 0，放热 Q < 0\n• 体积减小（外界压缩做功）W > 0；体积膨胀（气体对外做功）W < 0",
+      "prompt": "写出热力学第一定律，并说明 ΔU、Q、W 的正负号判定规则。",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "独立块·热学"
+    },
+    {
+      "id": "fc_ph_06",
+      "tip": "质点只在平衡位置上下振动，绝不随波迁移！经 nT 波形复原，经 T/2 波形反相。",
+      "answer": "波速公式：v = λ / T = λf（波速由介质决定，频率由波源决定）\n判方向：“同侧法”（波传播方向箭头与质点振动方向箭头在波形图同一侧）或“上下坡法”（顺波走，上坡下振，下坡上振）",
+      "prompt": "写出波速、波长、周期与频率关系式，以及判断波形图质点振动方向的方法。",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "独立块·机械波"
+    },
+    {
+      "id": "fc_ph_07",
+      "tip": "由上式直接推导：v = √(GM/r)，ω = √(GM/r³)，T = 2π√(r³/GM)，a = GM/r²。",
+      "answer": "核心连等式：GMm / r² = m·v²/r = mω²r = m·(4π²/T²)·r = ma\n黄金代换（星球表面忽略自转）：GM = gR²",
+      "prompt": "写出万有引力提供向心力的核心连等式及“黄金代换”公式。",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "独立块·万有引力"
+    },
+    {
+      "id": "fc_ph_08",
+      "tip": "同步卫星周期固定 T = 24h，轨道必在赤道正上方且高度、速率唯一确定。",
+      "answer": "口诀：“高轨低速大周期”（轨道半径 r 越大，v、ω、a 越小，周期 T 越大）\n第一宇宙速度：v₁ = √(GM/R) = √(gR) = 7.9 km/s（最小发射速度，最大环绕速度）\n变轨：低轨→高轨需在切点点火加速做离心运动；高轨→低轨需减速做近心运动。",
+      "prompt": "天体运动秒杀口诀是什么？第一宇宙速度数值是多少？卫星变轨如何加速/减速？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "独立块·万有引力"
+    },
+    {
+      "id": "fc_ph_09",
+      "tip": "最易丢分坑：漏看主尺下方露出的 0.5 mm 半刻度线，或忘写末尾估读位（如 0 也要写）。",
+      "answer": "读数 = 主尺固定刻度（⚠️先看 0.5 mm 半刻度线是否露出！）+ 可动刻度格数 × 0.01 mm\n必须估读到千分位（小数点后 3 位，单位 mm，如 3.745 mm）。",
+      "prompt": "螺旋测微器（千分尺）的读数公式与有效数字要求是什么？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "实验·仪器读数"
+    },
+    {
+      "id": "fc_ph_10",
+      "tip": "例如 0~3V 电压表分度值 0.1V，读到 0.01V；0~15V 分度值 0.5V，读到 0.1V。",
+      "answer": "游标卡尺：主尺整毫米数 + 对齐格数 × 精度（10分度 0.1mm / 20分度 0.05mm / 50分度 0.02mm），不估读！\n电表 1/2/5 规则：分度值末位为 1（如 0.1/0.01）估读到下一位；分度值末位为 2 或 5（如 0.02/0.05/0.5）估读到本位。",
+      "prompt": "游标卡尺的读数规则（10/20/50分度）与电压表/电流表的 1/2/5 估读规则是什么？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "实验·仪器读数"
+    },
+    {
+      "id": "fc_ph_11",
+      "tip": "⚠️ 注意题干给的是“每 5 个点取一个计数点”（相邻间隔 4 个点）还是“每打 4 个点”，此时 T = 5 × 0.02s = 0.1s！",
+      "answer": "中间时刻瞬时速度：vn = (xn + x_{n+1}) / (2T)\n逐差法（6段位移）：a = [(x₄ + x₅ + x₆) - (x₁ + x₂ + x₃)] / (9T²)",
+      "prompt": "打点计时器纸带求某点瞬时速度和逐差法求加速度的公式是什么？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "实验·力学实验"
+    },
+    {
+      "id": "fc_ph_12",
+      "tip": "电阻定律：R = ρ·L / S，其中圆截面 S = πd²/4。",
+      "answer": "内外接口诀：“大内偏大，小外偏小”（Rx > √(RA·RV) 为大电阻用内接，测量值偏大；反之外接，测量值偏小）\n必须用分压接法：① 要求电压/电流从 0 开始连续调节；② 变阻器最大阻值远小于待测电阻；③ 限流会超电表量程。",
+      "prompt": "伏安法测电阻的“内外接法”口诀是什么？何时必须用滑动变阻器的“分压接法”？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "实验·电学实验"
+    },
+    {
+      "id": "fc_ph_13",
+      "tip": "⚠️ 高频大坑：一定要看纵轴起点是不是 0！如果不是 0，内阻只能用 r = ΔU / ΔI 算，不能直接用“纵截距÷横截距”！",
+      "answer": "核心方程：U = E - Ir\nU-I 图像：纵轴截距 = 电动势 E；斜率绝对值 |k| = ΔU / ΔI = 内阻 r。",
+      "prompt": "测电源电动势 E 和内阻 r 的核心方程、U-I 图读法及纵轴陷阱是什么？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "实验·电学实验"
+    },
+    {
+      "id": "fc_ph_14",
+      "tip": "测单摆周期应从平衡位置开始计时，测 30~50 次全振动总时间再除以次数。",
+      "answer": "单摆：T = 2π√(l/g) ⇒ g = 4π²l / T²，摆长 l = L绳 + d/2（摆线长 + 小球半径）\n欧姆挡步骤：选挡 → 两表笔短接欧姆调零 → 测量（指针偏角太大换小倍率，偏角太小换大倍率，换挡必重新调零！）→ 读数×倍率 → 拨至 OFF 或交流电压最高挡。",
+      "prompt": "单摆测重力加速度周期公式（注意摆长陷阱）与多用电表欧姆挡操作步骤是什么？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "实验·力学与电表"
+    },
+    {
+      "id": "fc_ph_15",
+      "tip": "不涉及时间 t 时，优先选用速度位移公式 v² - v₀² = 2ax。",
+      "answer": "三大公式：v = v₀ + at；x = v₀t + ½at²；v² - v₀² = 2ax\n平均速度：v̄ = (v₀ + v)/2 = v_{t/2}\nv-t 图像：斜率 = 加速度 a；图线与时间轴围成的面积 = 位移 x（时间轴下方为负）。",
+      "prompt": "写出匀变速直线运动三大基本公式、平均速度推论及 v-t 图像的斜率与面积含义。",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "力学·基础公式"
+    },
+    {
+      "id": "fc_ph_16",
+      "tip": "遇到曲线运动、变力做功或不求时间的过程，首选动能定理，列式必写明“研究对象 + 初末状态”。",
+      "answer": "平抛：水平匀速 x = v₀t；竖直自由落体 y = ½gt²，vy = gt；速度偏角正切 tanθ = vy/v₀ = 2·tanα（位移偏角正切的 2 倍）\n动能定理：W合 = ΔEk = ½mv² - ½mv₀²",
+      "prompt": "平抛运动的水平/竖直分解规律与动能定理表达式是什么？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "力学·平抛与动能"
+    },
+    {
+      "id": "fc_ph_17",
+      "tip": "结合你的模型库《双圆锥摆同绳等角速度模型》可随时拖动参数验证！",
+      "answer": "悬点高度：h = g / ω²（只与 ω 有关，同角速度的圆锥摆必在同一水平面！）\n同绳双圆锥摆：T = mω²L 且 TA = TB ⇒ mA·LA = mB·LB（质量小的球绳更长、张角更大、半径更大）。",
+      "prompt": "圆锥摆的悬点高度公式是什么？同绳穿过光滑小孔的双圆锥摆等角速度转动时满足什么关系？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "力学·高频模型"
+    },
+    {
+      "id": "fc_ph_18",
+      "tip": "对应你刚刷的第 15 题双层凹槽：求总热量用整体能量守恒得总路程，求最终停靠位置必须用带方向的净位移（交错等比数列求和）。",
+      "answer": "等质量弹性正碰：直接交换速度（v₁' = v₂，v₂' = v₁）\n摩擦生热：Q = f · s相对（必须是往复滑动的相对“总路程”，而非净位移！）",
+      "prompt": "两个等质量物体发生弹性正碰的结果是什么？板块相对滑动中摩擦生热公式的易错点是什么？",
+      "status": "unseen",
+      "subject": "physics",
+      "category": "力学·高频模型"
+    },
+    {
+      "id": "fc_ch_01",
+      "tip": "⚠️ 严禁再写旧教材的 NaAlO₂！新教材已统一规范为四羟基合铝酸钠 Na[Al(OH)₄]，水分子系数为 6！",
+      "answer": "2Al + 2NaOH + 6H₂O = 2Na[Al(OH)₄] + 3H₂↑",
+      "prompt": "【人教版新教材必考】写出金属铝（Al）与氢氧化钠溶液反应的化学方程式（注意产物写法！）。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "新教材金属方程式"
+    },
+    {
+      "id": "fc_ch_02",
+      "tip": "记配平技巧：Al₂O₃ 反应左边需要补 3H₂O；Al(OH)₃ 反应两边都不需要额外写水！",
+      "answer": "Al₂O₃ + 2NaOH + 3H₂O = 2Na[Al(OH)₄]\nAl(OH)₃ + NaOH = Na[Al(OH)₄]",
+      "prompt": "【人教版新教材必考】写出氧化铝（Al₂O₃）和氢氧化铝（Al(OH)₃）分别与 NaOH 溶液反应的方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "新教材金属方程式"
+    },
+    {
+      "id": "fc_ch_03",
+      "tip": "两个反应中 Na₂O₂ 既是氧化剂又是还原剂，每生成 1 mol O₂ 转移 2 mol 电子；Na₂O₂ 不是碱性氧化物！",
+      "answer": "2Na₂O₂ + 2H₂O = 4NaOH + O₂↑\n2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂",
+      "prompt": "写出过氧化钠（Na₂O₂）分别与水（H₂O）和二氧化碳（CO₂）反应的化学方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "新教材金属方程式"
+    },
+    {
+      "id": "fc_ch_04",
+      "tip": "⚠️ 铁与高温水蒸气反应生成 Fe₃O₄（不是 Fe₂O₃），因反应物 H₂O(g) 本身是气体，右边 H₂ 不打“↑”！",
+      "answer": "2Fe + 3Cl₂ ==点燃== 2FeCl₃\n3Fe + 4H₂O(g) ==高温== Fe₃O₄ + 4H₂",
+      "prompt": "写出铁与氯气（点燃）以及铁与高温水蒸气反应的化学方程式（注意产物价态与气体符号）。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "新教材金属方程式"
+    },
+    {
+      "id": "fc_ch_05",
+      "tip": "Fe(OH)₂ 氧化现象：白色沉淀迅速变为灰绿色，最终变为红褐色。",
+      "answer": "2Fe³⁺ + Fe = 3Fe²⁺\n2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺\n4Fe(OH)₂ + O₂ + 2H₂O = 4Fe(OH)₃",
+      "prompt": "写出 Fe³⁺ 与 Fe、Fe³⁺ 与 Cu 的离子方程式，以及 Fe(OH)₂ 在空气中被氧化的化学方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "新教材金属方程式"
+    },
+    {
+      "id": "fc_ch_06",
+      "tip": "别漏写“(浓)”“Δ”和“↑”；浓硫酸在此既体现强氧化性（1 mol 还原为 SO₂）又体现酸性（1 mol 生成 CuSO₄）。",
+      "answer": "Cu + 2H₂SO₄(浓) ==Δ== CuSO₄ + SO₂↑ + 2H₂O",
+      "prompt": "写出铜与浓硫酸在加热条件下反应的化学方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "新教材金属方程式"
+    },
+    {
+      "id": "fc_ch_07",
+      "tip": "制氯气必须写“(浓)”和“Δ”，随着盐酸变稀反应停止；漂白液有效成分是 NaClO，漂白粉有效成分是 Ca(ClO)₂。",
+      "answer": "MnO₂ + 4HCl(浓) ==Δ== MnCl₂ + Cl₂↑ + 2H₂O\nCl₂ + 2NaOH = NaCl + NaClO + H₂O",
+      "prompt": "写出实验室用 MnO₂ 与浓盐酸制取氯气，以及氯气通入 NaOH 溶液制漂白液的方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "非金属方程式"
+    },
+    {
+      "id": "fc_ch_08",
+      "tip": "SO₂ 与 O₂ 是可逆反应，必须写可逆号“⇌”并注明催化剂、Δ；SO₂ + 2H₂S 体现 SO₂ 的氧化性。",
+      "answer": "2SO₂ + O₂ ⇌(催化剂/Δ) 2SO₃\nSO₂ + 2H₂S = 3S↓ + 2H₂O",
+      "prompt": "写出 SO₂ 催化氧化生成 SO₃ 以及 SO₂ 与 H₂S 发生归中反应的化学方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "非金属方程式"
+    },
+    {
+      "id": "fc_ch_09",
+      "tip": "氨催化氧化配平口诀“4、5、4、6”，生成物是 NO 而非 NO₂！",
+      "answer": "N₂ + 3H₂ ⇌(高温、高压、催化剂) 2NH₃\n4NH₃ + 5O₂ ==催化剂/Δ== 4NO + 6H₂O",
+      "prompt": "写出工业合成氨以及氨气催化氧化（工业制硝酸第一步）的化学方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "非金属方程式"
+    },
+    {
+      "id": "fc_ch_10",
+      "tip": "配平口诀：浓硝酸“1、4、1、2、2”；稀硝酸“3、8、3、2、4”。常温即反应，不需要写 Δ。",
+      "answer": "3NO₂ + H₂O = 2HNO₃ + NO\nCu + 4HNO₃(浓) = Cu(NO₃)₂ + 2NO₂↑ + 2H₂O\n3Cu + 8HNO₃(稀) = 3Cu(NO₃)₂ + 2NO↑ + 4H₂O",
+      "prompt": "写出 NO₂ 与水反应，以及铜分别与浓硝酸、稀硝酸反应的化学方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "非金属方程式"
+    },
+    {
+      "id": "fc_ch_11",
+      "tip": "装 NaOH 溶液的试剂瓶用橡胶塞不用玻璃塞（防生成粘性 Na₂SiO₃）；HF 是唯一能和 SiO₂ 反应的酸。",
+      "answer": "SiO₂ + 4HF = SiF₄↑ + 2H₂O\nSiO₂ + 2NaOH = Na₂SiO₃ + H₂O\nSiO₂ + CaCO₃ ==高温== CaSiO₃ + CO₂↑",
+      "prompt": "写出 SiO₂ 分别与氢氟酸（刻蚀玻璃）、NaOH 溶液及 CaCO₃ 高温反应的方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "非金属方程式"
+    },
+    {
+      "id": "fc_ch_12",
+      "tip": "⚠️ 乙醛与新制 Cu(OH)₂ 反应必须在碱性（NaOH）条件下，产物是 CH₃COONa、砖红色 Cu₂O↓ 和 3H₂O！",
+      "answer": "2CH₃CH₂OH + O₂ ==Cu/Δ== 2CH₃CHO + 2H₂O\nCH₃CHO + 2Cu(OH)₂ + NaOH ==Δ== CH₃COONa + Cu₂O↓ + 3H₂O",
+      "prompt": "【高频配平坑】写出乙醇催化氧化，以及乙醛与新制 Cu(OH)₂ 悬浊液加热检验的方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "有机与电化学"
+    },
+    {
+      "id": "fc_ch_13",
+      "tip": "注意区分：酯化是可逆号“⇌”（酸脱羟基醇脱氢）；碱性水解彻底进行，用等号/箭头，生成乙酸钠！",
+      "answer": "酯化：CH₃COOH + C₂H₅OH ⇌(浓硫酸/Δ) CH₃COOC₂H₅ + H₂O\n碱性水解：CH₃COOC₂H₅ + NaOH ==Δ== CH₃COONa + C₂H₅OH",
+      "prompt": "写出乙酸与乙醇的酯化反应，以及乙酸乙酯在 NaOH 溶液中碱性水解的方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "有机与电化学"
+    },
+    {
+      "id": "fc_ch_14",
+      "tip": "口诀：原电池“负失氧、正得还”；碱性环境用 OH⁻ 和 H₂O 配平电荷与氢氧原子，绝不能出现 H⁺！",
+      "answer": "负极（氧化）：2H₂ - 4e⁻ + 4OH⁻ = 4H₂O（或 H₂ - 2e⁻ + 2OH⁻ = 2H₂O）\n正极（还原）：O₂ + 4e⁻ + 2H₂O = 4OH⁻",
+      "prompt": "写出碱性氢氧燃料电池的负极和正极电极反应式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "有机与电化学"
+    },
+    {
+      "id": "fc_ch_15",
+      "tip": "阴极区生成 OH⁻，滴酚酞最先变红；总方程式别漏写“电解”和两个“↑”！",
+      "answer": "阳极：2Cl⁻ - 2e⁻ = Cl₂↑\n阴极：2H₂O + 2e⁻ = H₂↑ + 2OH⁻\n总反应：2NaCl + 2H₂O ==电解== 2NaOH + H₂↑ + Cl₂↑",
+      "prompt": "写出电解饱和食盐水（氯碱工业）的阳极、阴极电极式与总反应方程式。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "有机与电化学"
+    },
+    {
+      "id": "fc_ch_16",
+      "tip": "工业流程与推断题第一眼先找颜色突破口，紫红色固体单质常为 Cu。",
+      "answer": "溶液：Cu²⁺ 蓝色｜Fe³⁺ 黄色｜Fe²⁺ 浅绿色｜MnO₄⁻ 紫红色\n气体/单质：Cl₂ 黄绿色｜NO₂ 红棕色｜Br₂ 深红棕色液体｜I₂ 紫黑色固体",
+      "prompt": "默写常见溶液颜色（Cu²⁺、Fe³⁺、Fe²⁺、MnO₄⁻）和气体/单质颜色（Cl₂、NO₂、Br₂、I₂）。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "三张必背性质表"
+    },
+    {
+      "id": "fc_ch_17",
+      "tip": "注意区分：Fe₂O₃ 是红棕色（铁锈），Fe(OH)₃ 是红褐色沉淀，Cu₂O 是砖红色沉淀！",
+      "answer": "Fe₃O₄ 黑色｜Fe₂O₃ 红棕色｜Cu₂O 砖红色｜Fe(OH)₃ 红褐色\nAgCl 白色｜AgBr 淡黄色｜AgI 黄色\nCuSO₄·5H₂O 蓝色｜无水 CuSO₄ 白色（吸水变蓝，用于检验水）",
+      "prompt": "默写常见固体与沉淀颜色：Fe₃O₄、Fe₂O₃、Cu₂O、AgCl、AgBr、AgI、Fe(OH)₃、CuSO₄·5H₂O。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "三张必背性质表"
+    },
+    {
+      "id": "fc_ch_18",
+      "tip": "⚠️ 必须写“褪色”（衣字旁），写错成“退色”阅卷可能直接扣分！",
+      "answer": "• Na 与水：浮、熔、游、响、红（滴酚酞）\n• Fe³⁺ + KSCN：溶液变血红色（检验 Fe³⁺ 最灵敏方法）\n• SO₂ 通入品红：褪色，加热恢复红色（可逆）；Cl₂ 通入品红：褪色，加热不恢复（不可逆）\n• NH₃ 遇浓 HCl：产生大量白烟（NH₄Cl 固体小颗粒）",
+      "prompt": "默写五大特征现象：Na 与水、Fe³⁺ 遇 KSCN、SO₂ vs Cl₂ 通入品红、NH₃ 遇浓 HCl。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "三张必背性质表"
+    },
+    {
+      "id": "fc_ch_19",
+      "tip": "选择题高频坑：纯碱不是碱（属于盐类，水解显碱性）；Na₂O₂ 不是碱性氧化物（是过氧化物）。",
+      "answer": "纯碱/苏打：Na₂CO₃（它是盐，不是碱！）｜小苏打：NaHCO₃\n烧碱/火碱/苛性钠：NaOH｜生石灰：CaO｜熟石灰：Ca(OH)₂\n胆矾/蓝矾：CuSO₄·5H₂O｜磁性氧化铁：Fe₃O₄",
+      "prompt": "默写高频俗名对应的化学式：纯碱/苏打、小苏打、烧碱/苛性钠、生石灰、熟石灰、胆矾、磁性氧化铁。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "三张必背性质表"
+    },
+    {
+      "id": "fc_ch_20",
+      "tip": "易错化学字自查：褪色、酯化、坩埚、容量瓶、分液漏斗、羧基、碳碳双键。",
+      "answer": "五不拆：弱电解质（如弱酸/弱碱/水）、难溶物、气体、单质、氧化物一律写化学式不拆！\n• “粉碎/研磨”：增大反应物接触面积，加快反应速率，使浸出更充分。\n• “调 pH”：使某杂质金属离子转化为氢氧化物沉淀而除去。",
+      "prompt": "离子方程式“五不拆”是哪五类？工业流程中“粉碎”和“调 pH”的标准答题词是什么？",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "防扣分红线"
+    },
+    {
+      "id": "fc_ma_01",
+      "tip": "降幂公式由 cos2α 反推：cos²α = (1+cos2α)/2，sin²α = (1-cos2α)/2，大题极常用。",
+      "answer": "sin(α±β) = sinαcosβ ± cosαsinβ\ncos(α±β) = cosαcosβ ∓ sinαsinβ（⚠️余弦符号相反！）\nsin2α = 2sinαcosα\ncos2α = cos²α - sin²α = 2cos²α - 1 = 1 - 2sin²α",
+      "prompt": "默写两角和差正余弦公式，以及 sin2α、cos2α（全部三种形式）二倍角公式。",
+      "status": "unseen",
+      "subject": "math",
+      "category": "七组核心公式"
+    },
+    {
+      "id": "fc_ma_02",
+      "tip": "策略：边角齐次互化优先用正弦定理，见到平方项优先用余弦定理，求周长/面积最值常联用基本不等式。",
+      "answer": "正弦定理：a / sinA = b / sinB = c / sinC = 2R（R 为外接圆半径）\n余弦定理：a² = b² + c² - 2bc·cosA ⇔ cosA = (b² + c² - a²) / (2bc)\n面积公式：S = ½ab·sinC = ½bc·sinA = ½ac·sinB",
+      "prompt": "默写解三角形的正弦定理、余弦定理（边与角两种形式）和三角形面积公式。",
+      "status": "unseen",
+      "subject": "math",
+      "category": "七组核心公式"
+    },
+    {
+      "id": "fc_ma_03",
+      "tip": "⚠️ 解答题用等比求和若公比含字母，不讨论 q = 1 直接套公式必扣 1~2 分！",
+      "answer": "等差：an = a₁ + (n-1)d；Sn = n(a₁ + an)/2 = na₁ + n(n-1)d/2\n等比：an = a₁·q^(n-1)；\n  • 当 q = 1 时，Sn = na₁\n  • 当 q ≠ 1 时，Sn = a₁(1 - q^n) / (1 - q)",
+      "prompt": "默写等差数列、等比数列的通项公式和前 n 项和公式（注意公比分类！）。",
+      "status": "unseen",
+      "subject": "math",
+      "category": "七组核心公式"
+    },
+    {
+      "id": "fc_ma_04",
+      "tip": "这是数学 65→90 最常白丢 2 分的地方，做完务必把 n = 1 代进去核对一下！",
+      "answer": "① 当 n = 1 时，a₁ = S₁；\n② 当 n ≥ 2 时，an = Sn - S_{n-1}；\n③ 必须检验 n = 1 是否满足第 ② 步求出的表达式：若满足则合并写，不满足必须写成分段函数！",
+      "prompt": "已知前 n 项和 Sn 求通项公式 an 的标准步骤与必检易错点是什么？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "七组核心公式"
+    },
+    {
+      "id": "fc_ma_05",
+      "tip": "口诀防混：垂直“对应乘积之和为 0”，平行“交叉相乘之差为 0”。",
+      "answer": "数量积：a·b = |a||b|cosθ = x₁x₂ + y₁y₂\n垂直：a ⊥ b ⇔ a·b = 0 ⇔ x₁x₂ + y₁y₂ = 0\n平行：a ∥ b ⇔ x₁y₂ - x₂y₁ = 0",
+      "prompt": "写出平面向量 a=(x₁,y₁)、b=(x₂,y₂) 的数量积公式、垂直条件与平行（共线）条件。",
+      "status": "unseen",
+      "subject": "math",
+      "category": "七组核心公式"
+    },
+    {
+      "id": "fc_ma_06",
+      "tip": "单选前 2 题必考送分 5 分！注意“虚部是 b（实数），不是 bi”！",
+      "answer": "i² = -1；共轭复数 z̄ = a - bi；模长 |z| = √(a² + b²)\n除法化简：分子分母同乘分母的共轭复数（利用 (c+di)(c-di) = c² + d² 实数化）",
+      "prompt": "写出复数 z = a + bi 的虚数单位性质、模长、共轭复数及除法化简法则。",
+      "status": "unseen",
+      "subject": "math",
+      "category": "七组核心公式"
+    },
+    {
+      "id": "fc_ma_07",
+      "tip": "概率大题列完分布列，必须把所有概率相加检验是否等于 1！",
+      "answer": "互斥：P(A∪B) = P(A) + P(B)\n独立：P(AB) = P(A)·P(B)\n条件概率：P(B|A) = P(AB) / P(A)\n二项分布 X~B(n,p)：E(X) = np，D(X) = np(1 - p)\n通用方差：D(X) = E(X²) - [E(X)]²",
+      "prompt": "写出互斥事件、相互独立事件、条件概率公式，以及二项分布 B(n,p) 的期望与方差公式。",
+      "status": "unseen",
+      "subject": "math",
+      "category": "七组核心公式"
+    },
+    {
+      "id": "fc_ma_08",
+      "tip": "焦点位置看分母大小（椭圆）或正负号（双曲线）；抛物线开口看一次项字母与符号。",
+      "answer": "点到直线距离：d = |Ax₀ + By₀ + C| / √(A² + B²)\n椭圆（a最大）：c² = a² - b²，离心率 e = c/a ∈ (0,1)\n双曲线（c最大）：c² = a² + b²，e = c/a > 1，渐近线 y = ±(b/a)x\n抛物线 y² = 2px (p>0)：焦点 (p/2, 0)，准线 x = -p/2",
+      "prompt": "写出点到直线距离公式、椭圆与双曲线中 a/b/c 关系，以及抛物线 y² = 2px 的焦点与准线。",
+      "status": "unseen",
+      "subject": "math",
+      "category": "七组核心公式"
+    },
+    {
+      "id": "fc_ma_09",
+      "tip": "复合函数求导别漏乘内层导数：[f(g(x))]' = f'(g(x))·g'(x)！",
+      "answer": "(xⁿ)' = n·xⁿ⁻¹｜(sinx)' = cosx｜(cosx)' = -sinx｜(eˣ)' = eˣ｜(lnx)' = 1/x｜(aˣ)' = aˣ·lna\n乘法：(uv)' = u'v + uv'\n除法：(u/v)' = (u'v - uv') / v²",
+      "prompt": "默写 6 个基本初等函数导数公式及乘除法求导法则。",
+      "status": "unseen",
+      "subject": "math",
+      "category": "七组核心公式"
+    },
+    {
+      "id": "fc_ma_10",
+      "tip": "⚠️ 写完所有点坐标后必须回头逐点核对两遍正负号，错一个符号整道 15 分大题全崩！",
+      "answer": "线面角 θ（方向向量 u，法向量 n）：sinθ = |u·n| / (|u|·|n|)（⚠️是 sin！）\n二面角 α（两法向量 n₁, n₂）：|cosα| = |n₁·n₂| / (|n₁|·|n₂|)（结合图形判锐钝角）",
+      "prompt": "立体几何空间向量建系求“线面角”和“二面角”的核心公式是什么？最大防错动作是什么？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "大题稳分套路"
+    },
+    {
+      "id": "fc_ma_11",
+      "tip": "错位相减计算极易错在最后一项的符号与指数，花 20 秒代 n=1,2 验算可保住 100% 准确率。",
+      "answer": "常见裂项：1/[n(n+1)] = 1/n - 1/(n+1)；1/[n(n+k)] = (1/k)·[1/n - 1/(n+k)]\n错位相减（等差×等比）：两边乘公比 q 错位对齐相减，算完最后结果必须代入 n = 1 和 n = 2 验算！",
+      "prompt": "数列求和中“裂项相消”的常见模板与“错位相减”的必做验算动作是什么？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "大题稳分套路"
+    },
+    {
+      "id": "fc_ma_12",
+      "tip": "第 18 题只攻第 1 问 + 联立韦达起手，稳拿 5~7 分即可止损，不死磕后面复杂化简。",
+      "answer": "设直线技巧：若过 x 轴定点 (t, 0) 且明确斜率不为 0，设 x = my + t（自动包含竖直直线斜率不存在的情况！）\n起手得分三步：① 联立直线与曲线方程消元成一元二次方程；② 写判别式 Δ > 0；③ 写出韦达定理 x₁+x₂、x₁x₂。",
+      "prompt": "圆锥曲线大题第 1 问后如何拿固定“起手分”？怎样设直线方程可避免讨论斜率不存在？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "大题稳分套路"
+    },
+    {
+      "id": "fc_ma_13",
+      "tip": "求导后先通分再对分子因式分解，画穿针引线或列表标出 f'(x) 正负与 f(x) 增减。",
+      "answer": "① 落笔第一行必写定义域（尤其是含 lnx 必写 x > 0、分母不为 0）；\n② 单调递增/递减区间若有多个，必须用逗号“,”或“和”隔开，严禁用并集符号“∪”；\n③ 极值点是自变量 x 的值（一个数），不是坐标点！",
+      "prompt": "导数解答题哪 3 个书写细节最容易被阅卷扣分？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "大题稳分套路"
+    },
+    {
+      "id": "fc_ma_14",
+      "tip": "3 道多选哪怕每题稳拿 3 分也能进账 9 分，比乱猜全错多赚一整道大题的分数。",
+      "answer": "给分规则：全对 6 分；错选 0 分；部分选对按比例给分——\n• 正确答案 2 个时：选对 1 个得 3 分\n• 正确答案 3 个时：选对 1 个得 2 分，选对 2 个得 4 分\n策略：逐项严格验证，只有 100% 确定才选，宁少选拿稳 2~4 分，绝不贪选导致归零！",
+      "prompt": "新课标Ⅰ卷数学多选题（每题 6 分）的真实给分规则与 90 分止损策略是什么？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "考场得分铁律"
+    },
+    {
+      "id": "fc_ma_15",
+      "tip": "注意区分“超几何分布”（不放回抽样）和“二项分布”（有放回或总体极大近似独立重复）。",
+      "answer": "① 先用文字定义随机变量 X 与事件 A（“设事件 A 表示……”）；\n② 写出每个取值对应的概率算式（不只是最终分数）；\n③ 列出完整分布列表格，且立刻心算检验 ∑P = 1 再算期望 E(X)。",
+      "prompt": "概率统计解答题的 3 条规范得分要求是什么？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "考场得分铁律"
+    },
+    {
+      "id": "fc_bi_01",
+      "tip": "⚠️ 别把“类囊体”写错字！突然停止光照：ATP/NADPH 减少 → C₃ 积累增多、C₅ 减少；突然降低 CO₂ 浓度则相反。",
+      "answer": "光反应（类囊体薄膜）：水的光解产生 O₂ 和 NADPH，同时合成 ATP；光能 → ATP 和 NADPH 中活跃化学能。\n暗反应（叶绿体基质）：CO₂ 固定（CO₂ + C₅ → 2C₃）与 C₃ 还原（消耗 ATP、NADPH 生成有机物和 C₅）；活跃化学能 → 有机物中稳定化学能。",
+      "prompt": "默写光合作用“光反应”和“暗反应（碳反应）”的场所、物质变化与能量变化。",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "必修1·光合与呼吸"
+    },
+    {
+      "id": "fc_bi_02",
+      "tip": "牢记：线粒体不能直接分解葡萄糖（只能分解丙酮酸）；O₂ 只参与有氧呼吸第三阶段！",
+      "answer": "有氧呼吸：\n• 第一阶段（细胞质基质）：葡萄糖 → 丙酮酸 + [H] + 少量能量\n• 第二阶段（线粒体基质）：丙酮酸 + H₂O → CO₂ + [H] + 少量能量\n• 第三阶段（线粒体内膜）：[H] + O₂ → H₂O + 大量能量\n无氧呼吸：全过程都在细胞质基质，只在第一阶段释放少量能量。",
+      "prompt": "默写有氧呼吸三个阶段的场所、主要产物及产能多少，以及无氧呼吸的场所。",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "必修1·光合与呼吸"
+    },
+    {
+      "id": "fc_bi_03",
+      "tip": "光补偿点时：净光合 = 0（整株植物总光合 = 总呼吸，但叶肉细胞光合 > 自身呼吸）。",
+      "answer": "核心关系：总光合速率 = 净光合速率 + 呼吸速率\n题干词眼辨析：\n• 净光合：CO₂ 吸收量、O₂ 释放量、有机物积累量\n• 总光合：CO₂ 固定/利用量、O₂ 产生量、有机物制造/合成量\n• 呼吸速率：黑暗中 CO₂ 释放量或 O₂ 吸收量",
+      "prompt": "总（真正）光合速率、净（表观）光合速率与呼吸速率三者的关系公式是什么？如何从题干词眼分辨？",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "必修1·光合与呼吸"
+    },
+    {
+      "id": "fc_bi_04",
+      "tip": "DNA 复制是半保留复制；RNA 聚合酶自带解旋功能，不需要额外加解旋酶！",
+      "answer": "• DNA 复制：主要在细胞核｜模板：DNA 两条链｜原料：4 种脱氧核苷酸｜酶：解旋酶、DNA 聚合酶｜方向 5'→3'\n• 转录：主要在细胞核｜模板：DNA 一条链｜原料：4 种核糖核苷酸｜酶：RNA 聚合酶\n• 翻译：核糖体｜模板：mRNA｜原料：21 种氨基酸｜搬运工具：tRNA",
+      "prompt": "对比 DNA 复制、转录、翻译的场所（真核）、模板、原料与延伸方向。",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "必修2·遗传与进化"
+    },
+    {
+      "id": "fc_bi_05",
+      "tip": "“无中生有为隐性，有中生无为显性”；若显性性状判断伴 X：母病子必病（隐性），父病女必病（显性）。",
+      "answer": "标准比例：9:3:3:1（测交 1:1:1:1）\n常见变式：9:6:1、9:7、15:1、12:3:1、9:3:4（只要总份数为 16，就说明受两对独立遗传的等位基因控制！）\n止损铁律：稳拿“判断显隐性 + 写基因型 + 简单概率”前两问；复杂配子致死或第 3 问超 3 分钟立刻跳过！",
+      "prompt": "自由组合定律（AaBb 自交）的标准分离比及常见和为 16 的变式有哪些？你的遗传大题止损铁律是什么？",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "必修2·遗传与进化"
+    },
+    {
+      "id": "fc_bi_06",
+      "tip": "⚠️ 原因题必须答全三句话：“存在于突触小泡 → 前膜释放 → 作用于后膜受体”，缺一扣分！",
+      "answer": "• 静息电位（外正内负）：主要由 K⁺ 外流（协助扩散）形成\n• 动作电位（外负内正）：主要由 Na⁺ 内流（协助扩散）形成\n• 突触单向传递原因：神经递质只存在于突触小泡中，只能由突触前膜释放，然后作用于突触后膜上的特异性受体。",
+      "prompt": "写出神经纤维静息电位、动作电位的形成机理，以及兴奋在突触处只能单向传递的原因。",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "选必1·稳态与调节"
+    },
+    {
+      "id": "fc_bi_07",
+      "tip": "高频挖坑点：抗利尿激素不是垂体合成的！是“下丘脑合成、垂体释放”！",
+      "answer": "胰岛素（唯一降血糖激素）：促进组织细胞加速摄取、利用和储存葡萄糖（氧化分解、合成糖原、转化非糖物质），抑制肝糖原分解和非糖物质转化。\n抗利尿激素：下丘脑合成并分泌 → 垂体释放 → 作用于肾小管和集合管，促进对水分的重吸收，使尿量减少。",
+      "prompt": "写出胰岛素降血糖的途径，以及抗利尿激素的合成部位、释放部位和靶器官作用。",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "选必1·稳态与调节"
+    },
+    {
+      "id": "fc_bi_08",
+      "tip": "⚠️ 唯一不能识别抗原的免疫细胞是“浆细胞”；唯一能产生抗体的也是浆细胞（不可逆分化）。",
+      "answer": "激活 B 细胞双信号：① 病原体与 B 细胞接触；② 辅助性 T 细胞表面特定分子变化并与 B 细胞结合（此外细胞因子促进其增殖分化）。\n二次免疫特点：记忆细胞迅速增殖分化，产生大量浆细胞和抗体——反应更快、强度更大、持续时间更长。",
+      "prompt": "体液免疫中激活 B 细胞的两个信号是什么？二次免疫相比初次免疫有什么特点？",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "选必1·稳态与调节"
+    },
+    {
+      "id": "fc_bi_09",
+      "tip": "计算能量传递效率时，分子分母都必须是“同化量”，千万别误用“摄入量”！",
+      "answer": "同化量 = 摄入量 - 粪便量（⚠️粪便里的能量属于上一营养级的同化量！）\n某营养级同化量去向 = 呼吸散失 + 用于生长、发育和繁殖（后者包括流向下一营养级、流向分解者、未被利用）\n传递效率 = (下一营养级同化量 ÷ 上一营养级同化量) × 100%（通常为 10%~20%）",
+      "prompt": "默写生态系统能量流动的同化量计算公式、能量去向及相邻营养级传递效率公式。",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "选必2·生物与环境"
+    },
+    {
+      "id": "fc_bi_10",
+      "tip": "基因工程三种工具：限制酶（切磷酸二酯键）、DNA 连接酶、载体（如质粒）。",
+      "answer": "发酵工程（⚠️新教材已删腐乳）：\n• 果酒：酵母菌（兼性厌氧，18~30℃，先通气增殖后密封发酵）\n• 果醋：醋酸菌（需氧，30~35℃，持续通氧）\n• 泡菜：乳酸菌（厌氧）\nPCR 循环：变性（90℃+解链）→ 复性（50℃左右引物结合）→ 延伸（72℃耐高温 Taq 酶沿 5'→3' 合成）。",
+      "prompt": "默写果酒、果醋、泡菜的菌种与氧气条件，以及 PCR 三步循环温度与引物延伸方向。",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "选必3·生物工程"
+    },
+    {
+      "id": "fc_bi_11",
+      "tip": "圈完这三项，80% 的陌生科研名词只是外壳，底层考的仍是教材里的光合、调节或基因表达。",
+      "answer": "拿笔只圈 3 样东西：\n① 研究对象（什么细胞 / 基因 / 激素 / 药物）\n② 实验处理即自变量（敲除什么、添加什么、改变什么条件）\n③ 检测指标即因变量（测了什么含量、生长速率、存活率）",
+      "prompt": "面对陌生科研背景的新高考生物长题干，用什么“三圈法”迅速提炼核心信息？",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "新高考大题模板"
+    },
+    {
+      "id": "fc_bi_12",
+      "tip": "⚠️ 少写“生理状态相同”“随机均分”“等量”“相同且适宜”任何一个关键词，都容易白扣 1 分！",
+      "answer": "取【生理状态相同】的 ______ 若干，【随机均分】为甲、乙两组；\n甲组（实验组）进行 ______ 处理，乙组（对照组）进行【等量】______ 处理；\n在【相同且适宜】的条件下培养一段时间，测定并记录 ______（因变量）。",
+      "prompt": "默写生物实验设计题的“标准四步骨架”（含 4 个必拿采分词）。",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "新高考大题模板"
+    },
+    {
+      "id": "fc_bi_13",
+      "tip": "⚠️ 因果链铁律：【处理/条件】→【中间生理过程变化】→【最终结果】。只写“缺水导致光合下降”缺中间过程给 0 分！",
+      "answer": "标准满分解答：缺水导致叶片气孔部分关闭，CO₂ 吸收量减少，暗反应中 CO₂ 的固定受阻（C₃ 生成减少），从而使光合速率下降。",
+      "prompt": "按新高考“因果链”标准模板回答：为什么干旱缺水会导致植物光合速率下降？",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "新高考大题模板"
+    },
+    {
+      "id": "fc_bi_14",
+      "tip": "抄写题干给定的新基因名或新蛋白名时，必须严格照抄字母大小写与数字！",
+      "answer": "• 控制无关变量：保证单一变量，排除无关变量对实验结果的干扰\n• 设置空白对照：排除溶剂（或实验操作本身）对实验结果的影响\n• 多次重复取平均值：减小实验误差，避免偶然性",
+      "prompt": "默写实验分析中“控制无关变量”“设置空白对照”“多次重复测平均值”的标准答题话术。",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "新高考大题模板"
+    },
+    {
+      "id": "fc_bi_15",
+      "tip": "常见错字排雷：不是“类攘体”、不是“菲林试剂”、不是“建那绿”、不是“结抗”、不是“细胞质基质写成细胞质”！",
+      "answer": "类囊体｜液泡｜斐林试剂｜健那绿｜拮抗（相抗衡）｜胰岛素｜线粒体｜细胞质基质",
+      "prompt": "闭卷写出以下 8 个高频零容忍生物专有名词（错一字即 0 分）：lèi náng tǐ、yè pào、fěi lín shì jì、jiàn nà lǜ、jié kàng、yí dǎo sù、xiàn lì tǐ、xì bāo zhì jī zhì。",
+      "status": "unseen",
+      "subject": "biology",
+      "category": "零容忍易错字"
+    },
+    {
+      "id": "fc_ma_stat_01",
+      "tip": "记住：第一四分位数 = 25%分位数，中位数 = 50%分位数，第三四分位数 = 75%分位数！",
+      "answer": "• 频率 = 柱子面积 = 纵轴高度 × 组距（所有面积之和 = 1）\n• 众数 = 最高那根柱子的底边中点\n• 平均数 = ∑(每组中点值 × 该组面积)\n• 第 p 百分位数 = 该组左端点 + [(p% - 前面累积面积) / 本柱面积] × 组距",
+      "prompt": "频率分布直方图“四宝”：如何用柱子求【频率】、【众数】、【平均数】、【第 p 百分位数】？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "统计与概率·直方图"
+    },
+    {
+      "id": "fc_ma_stat_02",
+      "tip": "⚠️ 最易踩坑：n×p% 刚好算成整数时，一定要取第 i 项和第 i+1 项的平均数，千万别只取第 i 项！",
+      "answer": "离散数据第 p 百分位数（先从小到大排序！）：算 i = n × p%\n• 若 i 不是整数：向上取整（如 3.2 → 取第 4 个数）\n• 若 i 是整数：取第 i 个数与第 (i+1) 个数的平均值！\n方差公式：s² = (1/n)·∑(xi - x̄)² = (1/n)·∑xi² - x̄²",
+      "prompt": "给出一组离散数据（n 个数），如何求第 p 百分位数？求样本方差 s² 的两个常用公式是什么？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "统计与概率·数字特征"
+    },
+    {
+      "id": "fc_ma_stat_03",
+      "tip": "若求“A 者中 B 的概率”（条件概率），分母只取 A 所在行/列的合计数，不能取总人数 n！",
+      "answer": "① 提出零假设 H₀：变量 X 与变量 Y 无关（相互独立）；\n② 代入试卷给的公式算出 χ² = n(ad-bc)² / [(a+b)(c+d)(a+c)(b+d)]（计算时先约零防出错！）；\n③ 查附表对比 α 对应的临界值 xα（如 χ² > xα）；\n④ 结论：依据小概率值 α 的独立性检验，推断 H₀ 不成立，即认为 X 与 Y 有关，此推断犯错误的概率不超过 α。",
+      "prompt": "写出 2×2 列联表独立性检验的“4 步满分规范答题模板”（注意新教材标准结论句！）。",
+      "status": "unseen",
+      "subject": "math",
+      "category": "统计与概率·独立性检验"
+    },
+    {
+      "id": "fc_ma_stat_04",
+      "tip": "选择题常考：给残差图/散点图或把数据线性换元，牢记回归直线一定穿过 (x̄, ȳ) 就能秒杀！",
+      "answer": "• 必过样本中心点 (x̄, ȳ)，即 ȳ = b̂·x̄ + â\n• 截距公式：â = ȳ - b̂·x̄（先求 x̄、ȳ 和 b̂，再反减求 â！）\n• 相关系数 r ∈ [-1, 1]：r > 0 正相关，r < 0 负相关；|r| 越接近 1，线性相关性越强！",
+      "prompt": "经验回归直线 ŷ = b̂x + â 的核心必过定点是什么？截距 â 怎么算？相关系数 r 如何判断相关性强弱？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "统计与概率·回归分析"
+    },
+    {
+      "id": "fc_ma_stat_05",
+      "tip": "⚠️ 题目写 N(μ, σ²) 时注意第二个参数是方差 σ²（如 N(80, 25) 中标准差 σ = 5，不是 25！）。",
+      "answer": "• 密度曲线关于直线 x = μ 对称，P(X ≤ μ) = P(X ≥ μ) = 0.5\n• 3σ 原则：P(μ-σ ≤ X ≤ μ+σ) ≈ 0.6827；P(μ-2σ ≤ X ≤ μ+2σ) ≈ 0.9545；P(μ-3σ ≤ X ≤ μ+3σ) ≈ 0.9973\n• 对称口诀：P(X ≤ a) = P(X ≥ b) ⇔ (a + b)/2 = μ（两边界中点等于均值 μ！）",
+      "prompt": "正态分布 X ~ N(μ, σ²) 的对称轴、3σ 原则概率值，以及利用对称性求概率的口诀是什么？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "统计与概率·正态分布"
+    },
+    {
+      "id": "fc_ma_stat_06",
+      "tip": "记住方差口诀：“加减常数方差不变，乘以 a 倍方差变 a² 倍”！",
+      "answer": "• 二项分布（有放回 / 独立重复试验）：P(X=k) = C(n,k)·p^k·(1-p)^(n-k)，E(X) = np，D(X) = np(1-p)\n• 超几何分布（不放回抽样，总体有限）：P(X=k) = C(M,k)·C(N-M, n-k) / C(N,n)\n• 线性性质：E(aX + b) = a·E(X) + b；D(aX + b) = a²·D(X)（⚠️常数 b 不影响方差，a 要平方！）",
+      "prompt": "区分“二项分布 B(n, p)”与“超几何分布”的关键词是什么？线性变换 E(aX+b) 和 D(aX+b) 怎么算？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "统计与概率·分布列与期望"
+    },
+    {
+      "id": "fc_ma_new_01",
+      "tip": "先用“x=0 是山顶(向右减)还是谷底(向右增)”筛掉错误的 θ，再套右端点上限！",
+      "answer": "• 偶函数 ⇔ θ = kπ + π/2（波峰/波谷踩 y 轴，化为 ±A·cos(ωx)）\n• 奇函数 ⇔ θ = kπ（过原点，化为 ±A·sin(ωx)）\n• 整体代入卡 ω（ω>0，x∈(0, x₀)）：\n  - 若化为 ±A·cos(ωx)（从山顶/谷底出发）：ω·x₀ ≤ π\n  - 若化为 ±A·sin(ωx)（从原点出发）：ω·x₀ ≤ π/2",
+      "prompt": "正弦型函数 f(x)=A·sin(ωx+θ) 为偶函数/奇函数时 θ 满足什么条件？从 x=0 出发的单调区间 (0, x₀) 如何用整体代入卡出 ω？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "三角函数·图像与性质"
+    },
+    {
+      "id": "fc_ma_new_02",
+      "tip": "找底面不规整点的坐标，先花 5 秒画平面俯视图标出直角（或用 r·cosθ, r·sinθ）！",
+      "answer": "• 坐标平面法向量（缺哪轴哪位写 1）：xOz 面→(0,1,0)；yOz 面→(1,0,0)；xOy 面→(0,0,1)\n• 斜平面 3 步：设 n=(x,y,z) → 与面内两不共线向量点积=0 → 随便赋一个避开分数的整数解出另外两个\n• 线面角：sinθ = |u·n| / (|u|·|n|)（⚠️是 sin！）\n• 点面距：d = |PE·n| / |n|（平行线到面距 = 线上任一点到面距）",
+      "prompt": "空间向量中如何秒写“坐标平面”的法向量？如何用 3 步求“斜平面”的法向量？点面距与线面角公式是什么？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "立体几何·法向量与距离"
+    },
+    {
+      "id": "fc_ma_new_03",
+      "tip": "写完直线方程 1 秒把焦点坐标代进去验算两边是否为 0，绝不写反加减号！",
+      "answer": "• 过左焦点 (-c, 0)：点斜式 y = k(x + c)（负负得正！）；反设 x = my - c（条件全是 y 时首选！）\n• 过右焦点 (c, 0)：点斜式 y = k(x - c)；反设 x = my + c\n• 截距式（m, n ≠ 0）：x/m + y/n = 1\n• 椭圆/双曲线通径长（过焦点垂直长轴/实轴的弦）：2b²/a",
+      "prompt": "过左焦点 F(-c,0) 的直线点斜式与反设怎么写？过 (m,0) 与 (0,n) 的截距式怎么写？椭圆/双曲线通径长是多少？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "圆锥曲线·直线设法与通径"
+    },
+    {
+      "id": "fc_ma_new_04",
+      "tip": "两圆相减前务必把两个方程都整理成 x²+y²+Dx+Ey+F = 0，防漏减常数项（如把 -1 错算成 -2）！",
+      "answer": "• 外切：r₁ + r₂ = d（d 为圆心距）\n• 内切：|r₁ - r₂| = d（⚠️千万别漏内切！）\n• 相交：|r₁ - r₂| < d < r₁ + r₂\n• 公共弦所在直线：把两个圆的一般方程（x²、y² 系数均为 1 且右边为 0）直接相减消去二次项即得！",
+      "prompt": "两圆“相切”包含哪两种情况？两圆相交时如何 1 秒求出公共弦所在直线方程？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "直线与圆·两圆关系"
+    },
+    {
+      "id": "fc_ch_new_01",
+      "tip": "注意浓酸稀释、弱酸弱碱电离、微溶物悬浊液溶解都会伴随热效应，不等于 -57.3！",
+      "answer": "必查 4 项：① 物质聚集状态（s/l/g/aq）② ΔH 符号（放热 -，吸热 +）③ 系数与 ΔH 同步缩放 ④ 单位 kJ·mol⁻¹\n• 燃烧热：1 mol 纯物质完全燃烧生成指定稳定产物，其中 H 必须生成【液态水 H₂O(l)】（写成 H₂O(g) 必错！）\n• 中和热（-57.3 kJ·mol⁻¹）：必须是【强酸与强碱的稀溶液】反应生成 1 mol H₂O(l)！",
+      "prompt": "判断热化学方程式、燃烧热、中和热正误必查哪 4 项？燃烧热和中和热对生成物状态/溶液有什么硬性规定？",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "反应原理·热化学方程式"
+    },
+    {
+      "id": "fc_ch_new_02",
+      "tip": "看到转化路径图（如白磷→4红磷→P₄O₁₀），别漏乘路径箭头上的化学计量数 4！",
+      "answer": "核心：反应热只与体系的始态和终态有关，与反应途径及步骤多少完全无关！\n3 步防错法：\n① 找目标中“只在一个已知方程里出现”的唯一物质，定方向与倍数；\n② 方程左右颠倒 → ΔH 变号；方程乘以 n → ΔH 乘以 n，把改好的新方程写出来；\n③ 上下相加，检查中间产物全部消干净后，把各 ΔH 直接相加！",
+      "prompt": "盖斯定律的核心内容是什么？用已知热化学方程式凑目标反应 ΔH 的“3 步防错法”是什么？",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "反应原理·盖斯定律"
+    },
+    {
+      "id": "fc_ma_trig_01",
+      "tip": "考场提醒：看到 cos(A+C) 立刻换 -cosB；看到 a²+c² 与 ac 求周长立刻配 (a+c)² = a²+c²+2ac！",
+      "answer": "• 两大红线：① 只有 sin 才能角化边，绝对不能把 cos 直接换成边；② 等式两边必须次数齐次（如 sinA·sinC = sin²B ⇒ ac = b²，绝不能一次等于二次）。\n• 知两角+面积求边 c 三步：① 算第三角 A（75°/105° 拆 45°±30°）及 sinA；② 正弦定理把面积公式里的另一条边全换成 c；③ 代入面积直接消元求 c²。",
+      "prompt": "正弦定理“角化边”的两大红线是什么？当第 (1) 问已算出两个角、第 (2) 问给面积求某条边 c 时，标准三步起手动作是什么？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "解三角形·条件触发器"
+    },
+    {
+      "id": "fc_ma_geo_01",
+      "tip": "证线面垂直必写齐“两条相交直线”；证线面平行必写齐“a⊄α”；算完法向量先核对端点是否都在目标平面内！",
+      "answer": "① 翻折不变量：同一三角形翻折前后边长与角度完全不变（翻折前 AE⊥折痕 EF ⇒ 翻折后必有 PE⊥EF）；\n② 法向量“交叉互换”法：如 ax₁ = √(4-a²)y₁ 直接设 x₁ = √(4-a²), y₁ = a，消灭分母未知数与根号，并先约掉向量公因数；\n③ 线面距先写“线∥面 ⇒ 线面距=点 E 到面距”，点 P 可在平面内任选一点，优先选原点 (0,0,0) 最省事。",
+      "prompt": "立体几何三大高频防错法则：① 翻折题第一不变量；② 含参法向量如何避免分数算错；③ 线面距转点面距公式 d = |PE·n|/|n| 中点 P 怎么选？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "立体几何·建系与防错"
+    },
+    {
+      "id": "fc_ma_conic_01",
+      "tip": "90 分目标策略：圆锥曲线吃下选填基础 + 第 1 问求方程 + 第 2 问(i)/联立韦达起手分，压轴硬算果断撤！",
+      "answer": "第一行条件反射写向量共线：AR = λ·AP（⚠️ 射线必须标 λ > 0！），两边取模得 |AR| = λ|AP|；代入 |AP|·|AR| = k 立刻解出 λ = k / |AP|²，再代回坐标即可直接写出 R 坐标。",
+      "prompt": "解析几何看到“点 R 在射线 AP 上”或“三点共线”且已知 |AP|·|AR| = k 时，第一行黄金翻译怎么写？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "解析几何·条件翻译"
+    },
+    {
+      "id": "fc_ch_vsepr_01",
+      "tip": "必背双胞胎对比：SO₃(sp² 平面三角形) vs SO₃²⁻(sp³ 三角锥形)！",
+      "answer": "① 老大总电子：B(3), C/Si(4), N/P(5), O/S(6)，负离子加电荷、正离子减电荷；\n② 孤电子对数 = (老大总电子 - 小弟吃掉电子)/2（H/卤素吃 1，O/S 吃 2）；总手数 = 小弟数 + 孤对数；\n③ 查表：2→sp(直线)；3→sp²(0对平面三角:BF₃/CO₃²⁻/NO₃⁻/SO₃；1对V形:SO₂)；4→sp³(0对正四面体:CH₄/NH₄⁺/SO₄²⁻；1对三角锥:NH₃/SO₃²⁻；2对V形:H₂O)。\n• 键角比较：先看杂化 sp>sp²>sp³；同杂化时孤电子对越多键角越小（CH₄ > NH₃ > H₂O）。",
+      "prompt": "用“3 步小学算术”速算任意分子/离子的杂化方式与空间结构，并默写键角大小比较两步法则。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "物质结构·杂化与空间结构"
+    },
+    {
+      "id": "fc_ch_exp_01",
+      "tip": "顺手记：非金属+非金属之间存在共价键（包括 NH₄⁺、OH⁻、SO₄²⁻ 团子内部！）。",
+      "answer": "• 元素=质子数同(姓氏)；核素=质子与中子都同(同一个人)；同位素=质子同、中子不同(亲兄弟，如 ¹⁴₇N 与 ¹⁵₇N 是同元素、同位素、不同核素)；\n• 纯碱 Na₂CO₃（盐非碱）受热不分解；小苏打 NaHCO₃ 受热分解生成 Na₂CO₃+H₂O+CO₂↑；\n• 实验 4 雷区：① 塞塞子密闭加热；② 试管抵桌面硬塞橡胶塞；③ 拇指按试管夹短柄；④ 向容量瓶转移溶液不用玻璃棒引流。",
+      "prompt": "区分元素 / 核素 / 同位素；对比纯碱与小苏打热稳定性；列出实验看图题 4 大高频违规雷区。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "化学概念与实验雷区"
+    },
+    {
+      "id": "fc_en_read_01",
+      "tip": "A 篇当找茬游戏不读全文；B 篇按题文同序切段找转折(but/however)和情绪词！",
+      "answer": "• 3 条铁律：① 跨页小标题必看上一页末尾；② 警惕“原文原词 + 瞎编动作”干扰项（优先选同义替换）；③ 问 while doing 感受盯对应段表情/引号，且多往后看 2 句防跨段反转！\n• 6 个高频表达：obtain 获得 · nearest 最近的(=right across the street) · astonished 惊讶的(=wide-eyed) · bear witness to 见证 · make it through 撑过/度过 · motivation 动力。",
+      "prompt": "默写阅读 A/B 篇 3 条防丢分铁律，并写出这 6 个高频词/短语的中文：obtain / nearest / astonished / bear witness to / make it through / motivation。",
+      "status": "unseen",
+      "subject": "english",
+      "category": "阅读 A/B 篇·避坑与替换"
+    },
+    {
+      "id": "fc_en_read_02",
+      "tip": "Reisley 题：devotion to the home and community → good health（结果），被拼成 devoted to health education（错）。",
+      "answer": "• be attached to 依恋、深爱（≈ love / be fond of）· be devoted to 致力于、献身于 · steward 管家，引申为守护者 · preservation 保护、保存 · remarkable 非凡的、显著的 · signature (adj.) 标志性的\n• 识别方法：选项出现原文原词时，核对“对象 + 因果关系”是否与原文一致；先概括整段主旨再选。",
+      "prompt": "写出下列短语/单词的中文含义：be attached to / be devoted to / steward / preservation / remarkable / signature (adj.)；并说出推断题“原词复现”干扰项的识别方法。",
+      "status": "unseen",
+      "subject": "english",
+      "category": "阅读 A/B 篇·避坑与替换"
+    },
+    {
+      "id": "fc_ma_binom_01",
+      "tip": "⚠️ 避坑：① 两括号相乘别漏掉任何一项配对，负号连同一起乘；② 审清题目问的是“项的系数”还是“二项式系数”。",
+      "answer": "① 通项：T_{r+1} = C_n^r · A^{n-r} · B^r（先算指数定 r，负号跟 B 进括号）；两括号相乘：小括号展开 → 逐项去大括号凑 k 次 → 乘完相加。\n② 各项系数之和：直接令 x = 1 代入原式（缺 a₀ 时再减 x=0 的值）；二项式系数之和：恒等于 2^n。\n③ 二项式系数最大项：看最中间——n 偶取最中间 1 项（r=n/2），n 奇取最中间 2 项并列。",
+      "prompt": "默写二项式定理考场 3 招：① (A+B)^n 通项公式及两括号相乘求 x^k 系数口诀；② “各项系数之和”与“二项式系数之和”的求法区别；③ 二项式系数最大项怎么看？",
+      "status": "unseen",
+      "subject": "math",
+      "category": "选填送分块·二项式定理"
+    },
+    {
+      "id": "fc_ma_stat_07",
+      "tip": "⚠️ 绝对不能直接把两个方差求平均！只要两组平均数不同，必须加上 (x̄ᵢ - x̄)²。",
+      "answer": "• 总平均数：x̄ = (n₁x̄₁ + n₂x̄₂) / N\n• 总方差：s² = (n₁/N)[s₁² + (x̄₁ - x̄)²] + (n₂/N)[s₂² + (x̄₂ - x̄)²]\n（大白话：每组算「原方差 + (组均 - 总均)²」，再按人数占比加权求和）",
+      "prompt": "默写两组数据合并后的总平均数与总方差公式（甲组 n₁ 个、均 x̄₁、方差 s₁²；乙组 n₂ 个、均 x̄₂、方差 s₂²；总数 N = n₁+n₂）。",
+      "status": "unseen",
+      "subject": "math",
+      "category": "统计与概率·数字特征"
+    },
+    {
+      "id": "fc_en_vocab_01",
+      "tip": "每天只刷 1~2 组就够了！重点记多义：apply for 申请 / apply to 应用于；approach 作名词=方法。",
+      "answer": "• achieve 实现，达到\n• afford 买得起，承担得起\n• allow 允许\n• appear 出现；似乎\n• apply 申请；应用\n• appreciate 感激；欣赏\n• approach 靠近；处理（n. 方法）\n• argue 争论；主张\n• arrange 安排\n• attend 参加，出席",
+      "prompt": "说出这 10 个高考超高频动词的中文意思：\nachieve / afford / allow / appear / apply / appreciate / approach / argue / arrange / attend",
+      "status": "unseen",
+      "subject": "english",
+      "category": "救命核心词·第1组（高频动词）"
+    },
+    {
+      "id": "fc_en_vocab_02",
+      "tip": "阅读常见搭配：concentrate on 专注于；be concerned about 担心；consider doing 考虑做某事。",
+      "answer": "• avoid 避免\n• benefit 受益（n. 好处）\n• cause 引起，导致（n. 原因）\n• challenge 挑战\n• compare 比较\n• complain 抱怨\n• concentrate 集中（注意力）\n• concern 涉及；使担心（n. 担忧）\n• confirm 确认，证实\n• consider 考虑；认为",
+      "prompt": "说出这 10 个高考超高频动词的中文意思：\navoid / benefit / cause / challenge / compare / complain / concentrate / concern / confirm / consider",
+      "status": "unseen",
+      "subject": "english",
+      "category": "救命核心词·第2组（高频动词）"
+    },
+    {
+      "id": "fc_en_vocab_03",
+      "tip": "contribute to 既可以是“为……做贡献”，也可以是“导致……”（中性/负面原因）。",
+      "answer": "• contain 包含，容纳\n• continue 继续\n• contribute 贡献；导致（to）\n• control 控制\n• convince 使确信，说服\n• create 创造\n• damage 损害，破坏\n• decide 决定\n• decrease 减少，降低\n• deliver 递送；发表（演讲）",
+      "prompt": "说出这 10 个高考超高频动词的中文意思：\ncontain / continue / contribute / control / convince / create / damage / decide / decrease / deliver",
+      "status": "unseen",
+      "subject": "english",
+      "category": "救命核心词·第3组（高频动词）"
+    },
+    {
+      "id": "fc_en_vocab_04",
+      "tip": "A 篇应用文常见：on display 展出中；depend on 取决于；develop a habit 养成习惯。",
+      "answer": "• demand 要求，需要\n• depend 依靠；取决于（on）\n• describe 描述\n• design 设计\n• destroy 毁坏，破坏\n• determine 决定，决心\n• develop 发展；养成（习惯）\n• discover 发现\n• discuss 讨论\n• display 展示，陈列",
+      "prompt": "说出这 10 个高考超高频动词的中文意思：\ndemand / depend / describe / design / destroy / determine / develop / discover / discuss / display",
+      "status": "unseen",
+      "subject": "english",
+      "category": "救命核心词·第4组（高频动词）"
+    },
+    {
+      "id": "fc_en_vocab_05",
+      "tip": "fail to do 翻译成“没能做到某事”，在阅读定位句里考频极高！",
+      "answer": "• encourage 鼓励\n• ensure 确保，保证\n• escape 逃跑，避开\n• exist 存在\n• expect 期待，预料\n• experience 经历，体验（n. 经验）\n• explain 解释\n• explore 探索，探险\n• express 表达\n• fail 失败；未能（fail to do）",
+      "prompt": "说出这 10 个高考超高频动词的中文意思：\nencourage / ensure / escape / exist / expect / experience / explain / explore / express / fail",
+      "status": "unseen",
+      "subject": "english",
+      "category": "救命核心词·第5组（高频动词）"
+    },
+    {
+      "id": "fc_en_vocab_06",
+      "tip": "available 是 A 篇应用文必考词（门票/房间/服务“可获得的、有空的”）。",
+      "answer": "• active 积极的，活跃的\n• actual 实际的，真实的\n• amazed 吃惊的，惊奇的\n• anxious 焦虑的；渴望的\n• available 可用的；有空的\n• aware 意识到的（be aware of）\n• basic 基础的，基本的\n• brief 简短的\n• calm 冷静的，平静的\n• certain 确定的；某一个",
+      "prompt": "说出这 10 个高考超高频形容词的中文意思：\nactive / actual / amazed / anxious / available / aware / basic / brief / calm / certain",
+      "status": "unseen",
+      "subject": "english",
+      "category": "救命核心词·第6组（高频形容词）"
+    },
+    {
+      "id": "fc_en_vocab_07",
+      "tip": "B 篇记叙文考情绪题常考选项：curious 好奇的 / anxious 焦虑的 / confident 自信的 / amazed 惊讶的。",
+      "answer": "• common 常见的；共同的\n• confident 自信的\n• convenient 方便的\n• curious 好奇的\n• eager 渴望的，急切的\n• effective 有效的\n• familiar 熟悉的\n• flexible 灵活的\n• formal 正式的\n• frequent 频繁的",
+      "prompt": "说出这 10 个高考超高频形容词的中文意思：\ncommon / confident / convenient / curious / eager / effective / familiar / flexible / formal / frequent",
+      "status": "unseen",
+      "subject": "english",
+      "category": "救命核心词·第7组（高频形容词）"
+    },
+    {
+      "id": "fc_en_vocab_08",
+      "tip": "attitude（态度）和 advantage（优点）几乎每套英语卷都会出现。",
+      "answer": "• ability 能力\n• access 通道；使用权（have access to）\n• advantage 优势，优点\n• advice 建议（不可数）\n• attitude 态度\n• audience 观众，听众\n• background 背景\n• balance 平衡\n• behavior 行为，举止\n• challenge 挑战",
+      "prompt": "说出这 10 个高考超高频名词的中文意思：\nability / access / advantage / advice / attitude / audience / background / balance / behavior / challenge",
+      "status": "unseen",
+      "subject": "english",
+      "category": "救命核心词·第8组（高频名词）"
+    },
+    {
+      "id": "fc_en_vocab_09",
+      "tip": "in detail 详细地；have an effect on 对……有影响；make an effort 付出努力。",
+      "answer": "• community 社区；群体\n• condition 条件；状况\n• confidence 信心\n• culture 文化\n• detail 细节\n• effect 影响，效果\n• effort 努力（make an effort）\n• environment 环境\n• event 事件；活动；比赛项目\n• evidence 证据",
+      "prompt": "说出这 10 个高考超高频名词的中文意思：\ncommunity / condition / confidence / culture / detail / effect / effort / environment / event / evidence",
+      "status": "unseen",
+      "subject": "english",
+      "category": "救命核心词·第9组（高频名词）"
+    },
+    {
+      "id": "fc_en_vocab_10",
+      "tip": "做阅读 B/C 篇时，看到 however / but / instead / while 立刻放慢速度，答案大概率就在后面那半句！",
+      "answer": "• however 然而（转折，后接重点！）\n• therefore 因此（因果结论）\n• although 虽然，尽管\n• besides 此外，而且\n• despite 尽管（介词）\n• instead 反而，代替\n• meanwhile 与此同时\n• otherwise 否则\n• unless 除非（= if not）\n• while 当……时；然而（对比）",
+      "prompt": "说出这 10 个决定阅读转折与因果的逻辑词中文意思：\nhowever / therefore / although / besides / despite / instead / meanwhile / otherwise / unless / while",
+      "status": "unseen",
+      "subject": "english",
+      "category": "救命核心词·第10组（阅读逻辑连接词）"
+    },
+    {
+      "id": "fc_ch_table_01",
+      "tip": "新教材重点：含铝产物全写 Na[Al(OH)₄]，不写旧版 NaAlO₂；纯碱 Na₂CO₃ 受热不分解！",
+      "answer": "1. 2Na + 2H₂O = 2NaOH + H₂↑\n2. 2Na₂O₂ + 2H₂O = 4NaOH + O₂↑\n3. 2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂\n4. 2NaHCO₃ ==Δ== Na₂CO₃ + H₂O + CO₂↑\n5. 2Al + 2NaOH + 6H₂O = 2Na[Al(OH)₄] + 3H₂↑\n6. Al₂O₃ + 2NaOH + 3H₂O = 2Na[Al(OH)₄]\n7. Al(OH)₃ + NaOH = Na[Al(OH)₄]",
+      "prompt": "【总表① 钠与铝】背诵检查：Na与水、Na₂O₂与水/CO₂、NaHCO₃受热分解、Al/Al₂O₃/Al(OH)₃与NaOH（新教材写法）。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "化学方程式速查总表·① 钠与铝系"
+    },
+    {
+      "id": "fc_ch_table_02",
+      "tip": "记配平口诀：浓硝酸 1-4-1-2-2；稀硝酸 3-8-3-2-4；高温水蒸气产物是 Fe₃O₄ 且 H₂ 不打↑。",
+      "answer": "1. 2Fe + 3Cl₂ ==点燃== 2FeCl₃\n2. 3Fe + 4H₂O(g) ==高温== Fe₃O₄ + 4H₂\n3. 2Fe³⁺ + Fe = 3Fe²⁺｜2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺\n4. 4Fe(OH)₂ + O₂ + 2H₂O = 4Fe(OH)₃\n5. Cu + 2H₂SO₄(浓) ==Δ== CuSO₄ + SO₂↑ + 2H₂O\n6. Cu + 4HNO₃(浓) = Cu(NO₃)₂ + 2NO₂↑ + 2H₂O\n7. 3Cu + 8HNO₃(稀) = 3Cu(NO₃)₂ + 2NO↑ + 4H₂O",
+      "prompt": "【总表② 铁与铜】背诵检查：Fe与Cl₂/高温水蒸气、Fe³⁺与Fe/Cu、Fe(OH)₂氧化、Cu与浓硫酸/浓硝酸/稀硝酸。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "化学方程式速查总表·② 铁与铜系"
+    },
+    {
+      "id": "fc_ch_table_03",
+      "tip": "漂白液有效成分 NaClO，漂白粉有效成分 Ca(ClO)₂；SO₂ 与 O₂ 必须写可逆号 ⇌。",
+      "answer": "1. MnO₂ + 4HCl(浓) ==Δ== MnCl₂ + Cl₂↑ + 2H₂O\n2. Cl₂ + H₂O ⇌ HCl + HClO\n3. 2HClO ==光照== 2HCl + O₂↑\n4. Cl₂ + 2NaOH = NaCl + NaClO + H₂O（漂白液）\n5. 2Cl₂ + 2Ca(OH)₂ = CaCl₂ + Ca(ClO)₂ + 2H₂O（漂白粉）\n6. 2SO₂ + O₂ ⇌(催化剂/Δ) 2SO₃\n7. SO₂ + 2H₂S = 3S↓ + 2H₂O",
+      "prompt": "【总表③ 氯与硫】背诵检查：实验室制Cl₂、Cl₂与水/NaOH/石灰乳、HClO分解、SO₂催化氧化与归中反应。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "化学方程式速查总表·③ 氯与硫系"
+    },
+    {
+      "id": "fc_ch_table_04",
+      "tip": "氨催化氧化“4-5-4-6”生成 NO；实验室制氨气用 NH₄Cl 和熟石灰固体共热，用碱石灰干燥。",
+      "answer": "1. N₂ + 3H₂ ⇌(高温、高压、催化剂) 2NH₃\n2. 2NH₄Cl + Ca(OH)₂ ==Δ== CaCl₂ + 2NH₃↑ + 2H₂O\n3. 4NH₃ + 5O₂ ==催化剂/Δ== 4NO + 6H₂O\n4. 2NO + O₂ = 2NO₂｜3NO₂ + H₂O = 2HNO₃ + NO\n5. SiO₂ + 4HF = SiF₄↑ + 2H₂O\n6. SiO₂ + 2NaOH = Na₂SiO₃ + H₂O",
+      "prompt": "【总表④ 氮与硅】背诵检查：工业合成氨、实验室制NH₃、NH₃催化氧化、NO₂与水、SiO₂与HF/NaOH。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "化学方程式速查总表·④ 氮与硅系"
+    },
+    {
+      "id": "fc_ch_table_05",
+      "tip": "区分：酯化写可逆号 ⇌，碱性水解写等号生成 CH₃COONa；氯碱工业别漏“电解”和两个↑。",
+      "answer": "1. 2CH₃CH₂OH + O₂ ==Cu/Δ== 2CH₃CHO + 2H₂O\n2. CH₃CHO + 2Cu(OH)₂ + NaOH ==Δ== CH₃COONa + Cu₂O↓ + 3H₂O\n3. CH₃COOH + C₂H₅OH ⇌(浓硫酸/Δ) CH₃COOC₂H₅ + H₂O\n4. CH₃COOC₂H₅ + NaOH ==Δ== CH₃COONa + C₂H₅OH\n5. 2NaCl + 2H₂O ==电解== 2NaOH + H₂↑ + Cl₂↑",
+      "prompt": "【总表⑤ 有机与电解】背诵检查：乙醇催化氧化、乙醛与新制Cu(OH)₂、酯化反应、乙酸乙酯碱性水解、电解饱和食盐水。",
+      "status": "unseen",
+      "subject": "chemistry",
+      "category": "化学方程式速查总表·⑤ 必考有机与电解"
+    },
+    {
+      "id": "fc_en_pos_01",
+      "tip": "做阅读碰到不认识的长词，先看尾巴后缀定词性，再结合上下文直接猜出八成意思！",
+      "answer": "• 名词后缀：-tion/-sion (decision)｜-ment (development)｜-ness (happiness)｜-ance/-ence (importance/confidence)｜-ity/-ty (curiosity/safety)｜-er/-or/-ist (人)\n• 形容词后缀：-ful/-less (helpful/careless)｜-able/-ible (valuable)｜-ive (active/effective)｜-ous (various/dangerous)｜-al (traditional/natural)｜-ed(人感到)/-ing(物令人)\n• 副词后缀：-ly (rapidly/truly/luckily)\n• 动词后缀：-ize (realize)｜-en (strengthen)｜-fy (simplify)",
+      "prompt": "高考英语最常考的名词、形容词、副词、动词高频后缀分别有哪些？",
+      "status": "unseen",
+      "subject": "english",
+      "category": "高考词性解码·12大高频后缀"
+    },
+    {
+      "id": "fc_en_pos_02",
+      "tip": "语法填空 10 空里通常有 5~7 空考词性转换，套这 6 条句位口诀就是白捡分！",
+      "answer": "① 填名词：冠词(a/an/the) + [名]｜物主代词(my/your/its) + [名]｜the + [名] + of｜介词后 + [名]\n② 填形容词：be/系动词 + [形]｜冠词 + [形] + 名词｜It is + [形] + to do\n③ 填副词：修饰动词(improve rapidly)｜修饰形容词(truly excited)｜句首带逗号修饰全句(Luckily, ...)\n④ 并列一致性：and / or 前后词性必须完全一致（如 encouragement and support）\n⑤ 易错拼写 4 大坑：true→truly（去e）｜explain→explanation（去i）｜curious→curiosity（去u）｜decide→decision",
+      "prompt": "语法填空给提示词考词性转换时，如何用 6 条句位口诀 3 秒秒杀？",
+      "status": "unseen",
+      "subject": "english",
+      "category": "高考词性解码·语法填空6条句位口诀"
+    }
+  ],
+  "dailyTaskTemplates": {
+    "normal": [
+      {
+        "id": "t_01_ignite",
+        "title": "打开「单选」：刷英语300词 25 题（听发音+看搭配中文延伸）+ 语文/化学 10 题 + 清空「🔥 错题」",
+        "period": "09:00–09:30（30′ · 零阻力点火）",
+        "subject": "单选"
+      },
+      {
+        "id": "t_02_math",
+        "title": "禁写整套卷！盯住当前1个薄弱小专题（每3天换1个）：40′做 5 道基础~中档题 + 20′核对计算步骤",
+        "period": "09:40–10:40（60′ · 数学单点突破）",
+        "subject": "数学"
+      },
+      {
+        "id": "t_03_english",
+        "title": "15′读1篇极简短文跟读 + 25′只做 1 篇真题A篇 + 1 篇B篇（禁碰C/D篇）+ 10′只查题干选项生词",
+        "period": "14:30–15:20（50′ · 英语头号提分）",
+        "subject": "英语"
+      },
+      {
+        "id": "t_04_science",
+        "title": "按顶部今日科目执行：一四物理独立块(6题)｜二五化学选择前8题(8题)｜三六生物1小节+选择(8题)",
+        "period": "15:30–16:20（50′ · 理化生按日轮换）",
+        "subject": "理化生"
+      },
+      {
+        "id": "t_05_relax",
+        "title": "放下手机，出门开车去河边转一圈 / 散步吹风，彻底给大脑换气（不带愧疚感）",
+        "period": "16:30–17:30（60′ · 正经充电）",
+        "subject": "充电"
+      },
+      {
+        "id": "t_06_review",
+        "title": "20′完成「错题与遗忘复习」今日各科定额 + 10′语文手写默写 2 句高频易错名句",
+        "period": "20:40–21:10（30′ · 错题定额 + 语文）",
+        "subject": "复习"
+      },
+      {
+        "id": "t_07_wrap",
+        "title": "把今天错的 1–2 道基础/中档题拍照入库（难题自动过滤），21:40 准时停笔洗漱",
+        "period": "21:10–21:35（25′ · 轻收尾 → 21:40洗漱）",
+        "subject": "收尾"
+      },
+      {
+        "id": "t_08_sleep",
+        "title": "23:00 手机放客厅充电、准时关灯睡觉（不刷抖音熬夜）",
+        "period": "23:00（作息红线）",
+        "subject": "作息"
+      }
+    ],
+    "fallback": [
+      {
+        "id": "f_01_abcd",
+        "title": "① 打开「单选」刷 15 道英语300词 + 清掉 2 道「🔥 错题」",
+        "period": "保底 1（10′ · 不归零）",
+        "subject": "英语"
+      },
+      {
+        "id": "f_02_math",
+        "title": "② 数学只做 2 道基础选填题，或做 1 道「错题与遗忘复习」",
+        "period": "保底 2（15′ · 保手感）",
+        "subject": "数学"
+      },
+      {
+        "id": "f_03_relax",
+        "title": "③ 下午出门去河边兜风透气 + 23:00 前手机放客厅睡觉",
+        "period": "保底 3（稳作息）",
+        "subject": "作息"
+      }
+    ],
+    "byWeekday": {
+      "0": [
+        {
+          "id": "w0_01",
+          "title": "单周：英语A/B篇+数学选填限时40′｜双周：理化生基础选择题限时测（检验本周单点突破）",
+          "period": "09:30–11:00（90′ · 轻量单科体检）",
+          "subject": "体检"
+        },
+        {
+          "id": "w0_02",
+          "title": "核对答案录入真实得分，只把1–2道中档错题入库，难题直接跳过",
+          "period": "11:00–11:30（30′ · 算分与复盘）",
+          "subject": "复盘"
+        },
+        {
+          "id": "w0_03",
+          "title": "周日下午彻底不学习！开车兜风、吃顿好的、好好充电（但尽量少刷麻木短视频）",
+          "period": "下午（彻底放假）",
+          "subject": "放假"
+        },
+        {
+          "id": "w0_04",
+          "title": "23:00 手机放客厅、睡个好觉迎接周一",
+          "period": "23:00（红线）",
+          "subject": "作息"
+        }
+      ],
+      "1": [
+        {
+          "id": "w1_01",
+          "title": "「单选」刷英语300词 25 题 + 物理公式 10 题 + 清空「🔥 错题」",
+          "period": "09:00–09:30（30′ · 点火）",
+          "subject": "单选"
+        },
+        {
+          "id": "w1_02",
+          "title": "解三角形专项：40′做 5 道正余弦定理与面积中档题 + 20′查角化边与计算步骤",
+          "period": "09:40–10:40（60′ · 数学·解三角形）",
+          "subject": "数学"
+        },
+        {
+          "id": "w1_03",
+          "title": "15′读1篇极简短文跟读 + 25′精做 1 篇真题A篇 + 1 篇B篇（禁碰C/D）+ 10′查生词",
+          "period": "14:30–15:20（50′ · 英语阅读）",
+          "subject": "英语"
+        },
+        {
+          "id": "w1_04",
+          "title": "物理5大独立块（原子/光学/热学/波/天体）：看25′一轮基础课 + 做 6 道基础选择",
+          "period": "15:30–16:20（50′ · 物理独立块）",
+          "subject": "物理"
+        },
+        {
+          "id": "w1_05",
+          "title": "放下手机，出门开车去河边转一圈 / 散步吹风",
+          "period": "16:30–17:30（60′ · 放风充电）",
+          "subject": "充电"
+        },
+        {
+          "id": "w1_06",
+          "title": "清今日错题定额 + 语文默写2句《劝学/赤壁赋》+ 录1–2道中档错题，21:40准时洗漱",
+          "period": "20:40–21:35（55′ · 收尾 → 21:40洗漱）",
+          "subject": "收尾"
+        },
+        {
+          "id": "w1_07",
+          "title": "23:00 手机放客厅、关灯睡觉",
+          "period": "23:00（红线）",
+          "subject": "作息"
+        }
+      ],
+      "2": [
+        {
+          "id": "w2_01",
+          "title": "「单选」刷英语300词 25 题 + 化学方程式 15 题 + 清空「🔥 错题」",
+          "period": "09:00–09:30（30′ · 点火）",
+          "subject": "单选"
+        },
+        {
+          "id": "w2_02",
+          "title": "立体几何建系专项：做 3 道建系求法向量/线面角大题 + 核对点坐标正负号",
+          "period": "09:40–10:40（60′ · 数学·立体几何）",
+          "subject": "数学"
+        },
+        {
+          "id": "w2_03",
+          "title": "20′刷15道语法填空词性秒杀 + 20′读1篇300词短文跟读 + 10′背5句应用文模板句",
+          "period": "14:30–15:20（50′ · 英语词性与短文）",
+          "subject": "英语"
+        },
+        {
+          "id": "w2_04",
+          "title": "河南卷化学选择前8题（生活常识/实验看图/物质结构杂化）：刷 8 道选择 + 15′订正",
+          "period": "15:30–16:20（50′ · 化学送分选择）",
+          "subject": "化学"
+        },
+        {
+          "id": "w2_05",
+          "title": "放下手机，出门开车去河边转一圈 / 散步吹风",
+          "period": "16:30–17:30（60′ · 放风充电）",
+          "subject": "充电"
+        },
+        {
+          "id": "w2_06",
+          "title": "清今日错题定额 + 语文默写2句《琵琶行/师说》+ 录1–2道中档错题，21:40准时洗漱",
+          "period": "20:40–21:35（55′ · 收尾 → 21:40洗漱）",
+          "subject": "收尾"
+        },
+        {
+          "id": "w2_07",
+          "title": "23:00 手机放客厅、关灯睡觉",
+          "period": "23:00（红线）",
+          "subject": "作息"
+        }
+      ],
+      "3": [
+        {
+          "id": "w3_01",
+          "title": "「单选」刷英语300词 25 题 + 生物核心 10 题 + 清空「🔥 错题」",
+          "period": "09:00–09:30（30′ · 点火）",
+          "subject": "单选"
+        },
+        {
+          "id": "w3_02",
+          "title": "统计概率专项：做 2 道直方图/独立性检验大题 + 3 道回归/正态基础选填",
+          "period": "09:40–10:40（60′ · 数学·概率统计）",
+          "subject": "数学"
+        },
+        {
+          "id": "w3_03",
+          "title": "15′读1篇极简短文 + 25′精做 1 篇真题A篇 + 1 篇B篇 + 10′整理同义替换词",
+          "period": "14:30–15:20（50′ · 英语阅读）",
+          "subject": "英语"
+        },
+        {
+          "id": "w3_04",
+          "title": "翻必修一/二过 1 个小节核心概念（光合/呼吸/调节）+ 做 8 道基础选择 + 抄2句因果长句",
+          "period": "15:30–16:20（50′ · 生物基础概念）",
+          "subject": "生物"
+        },
+        {
+          "id": "w3_05",
+          "title": "放下手机，出门开车去河边转一圈 / 散步吹风",
+          "period": "16:30–17:30（60′ · 放风充电）",
+          "subject": "充电"
+        },
+        {
+          "id": "w3_06",
+          "title": "清今日错题定额 + 语文刷10道文言实虚词单选 + 录1–2道中档错题，21:40准时洗漱",
+          "period": "20:40–21:35（55′ · 收尾 → 21:40洗漱）",
+          "subject": "收尾"
+        },
+        {
+          "id": "w3_07",
+          "title": "23:00 手机放客厅、关灯睡觉",
+          "period": "23:00（红线）",
+          "subject": "作息"
+        }
+      ],
+      "4": [
+        {
+          "id": "w4_01",
+          "title": "「单选」刷英语300词 25 题 + 语文核心 10 题 + 清空「🔥 错题」",
+          "period": "09:00–09:30（30′ · 点火）",
+          "subject": "单选"
+        },
+        {
+          "id": "w4_02",
+          "title": "数列通项与求和（或函数性质）专项：40′做 5 道基础~中档题 + 20′检查 n=1 检验与错位相减",
+          "period": "09:40–10:40（60′ · 数学·数列/函数）",
+          "subject": "数学"
+        },
+        {
+          "id": "w4_03",
+          "title": "20′做 2 篇真题语法填空（套6条词性句位口诀）+ 20′读1篇300词短文 + 10′订正",
+          "period": "14:30–15:20（50′ · 英语语法填空）",
+          "subject": "英语"
+        },
+        {
+          "id": "w4_04",
+          "title": "二刷周一物理独立块错题 + 再刷 6 道同类基础选择 + 1 道千分尺/游标卡尺/打点实验题",
+          "period": "15:30–16:20（50′ · 物理巩固+实验）",
+          "subject": "物理"
+        },
+        {
+          "id": "w4_05",
+          "title": "放下手机，出门开车去河边转一圈 / 散步吹风",
+          "period": "16:30–17:30（60′ · 放风充电）",
+          "subject": "充电"
+        },
+        {
+          "id": "w4_06",
+          "title": "清今日错题定额 + 语文默写2句《阿房宫赋/锦瑟》+ 录1–2道中档错题，21:40准时洗漱",
+          "period": "20:40–21:35（55′ · 收尾 → 21:40洗漱）",
+          "subject": "收尾"
+        },
+        {
+          "id": "w4_07",
+          "title": "23:00 手机放客厅、关灯睡觉",
+          "period": "23:00（红线）",
+          "subject": "作息"
+        }
+      ],
+      "5": [
+        {
+          "id": "w5_01",
+          "title": "「单选」刷英语300词 25 题 + 化学方程式 15 题 + 清空「🔥 错题」",
+          "period": "09:00–09:30（30′ · 点火）",
+          "subject": "单选"
+        },
+        {
+          "id": "w5_02",
+          "title": "限时 40′ 只做真题单选 1–7 + 填空 12–13（追求零粗心失误）+ 20′逐题订正",
+          "period": "09:40–10:40（60′ · 数学·选填限时）",
+          "subject": "数学"
+        },
+        {
+          "id": "w5_03",
+          "title": "限时 20′ 做 1 套真题 A+B 篇 + 15′核对干扰项陷阱 + 15′刷15道词性秒杀",
+          "period": "14:30–15:20（50′ · 英语A/B篇实战）",
+          "subject": "英语"
+        },
+        {
+          "id": "w5_04",
+          "title": "元素周期律 / 离子共存 / 阿伏伽德罗常数：做 8 道基础选择 + 默写3个新教材铝/铁方程式",
+          "period": "15:30–16:20（50′ · 化学三张表专项）",
+          "subject": "化学"
+        },
+        {
+          "id": "w5_05",
+          "title": "放下手机，出门开车去河边转一圈 / 散步吹风",
+          "period": "16:30–17:30（60′ · 放风充电）",
+          "subject": "充电"
+        },
+        {
+          "id": "w5_06",
+          "title": "清今日错题定额 + 语文现代文主观题练习1道（强制①②③分点）+ 21:40准时洗漱",
+          "period": "20:40–21:35（55′ · 收尾 → 21:40洗漱）",
+          "subject": "收尾"
+        },
+        {
+          "id": "w5_07",
+          "title": "23:00 手机放客厅、关灯睡觉",
+          "period": "23:00（红线）",
+          "subject": "作息"
+        }
+      ],
+      "6": [
+        {
+          "id": "w6_01",
+          "title": "「单选」六科全混刷 25 题 + 清空本周攒下的全部「🔥 错题」",
+          "period": "09:00–09:30（30′ · 点火）",
+          "subject": "全科"
+        },
+        {
+          "id": "w6_02",
+          "title": "不刷生题！遮住答案白纸重做本周错过的 4 道数学中档错题，彻底消零",
+          "period": "09:40–10:40（60′ · 数学·本周复盘）",
+          "subject": "数学"
+        },
+        {
+          "id": "w6_03",
+          "title": "做 2 道生物基础大题（只做前两问，用三圈法圈研究对象/自变量/因变量）+ 对采分词",
+          "period": "14:30–15:20（50′ · 生物大题前两问）",
+          "subject": "生物"
+        },
+        {
+          "id": "w6_04",
+          "title": "做 1 篇古诗鉴赏或文言文翻译 + 背 4 句高频易错默写字",
+          "period": "15:30–16:20（50′ · 语文提分块）",
+          "subject": "语文"
+        },
+        {
+          "id": "w6_05",
+          "title": "出门开车去河边兜风 / 运动放松",
+          "period": "16:30–17:30（60′ · 放风充电）",
+          "subject": "充电"
+        },
+        {
+          "id": "w6_06",
+          "title": "整理本周最容易错的 2 个知识点，21:30 提前下班洗漱",
+          "period": "20:40–21:20（40′ · 轻收尾）",
+          "subject": "收尾"
+        },
+        {
+          "id": "w6_07",
+          "title": "23:00 手机放客厅、关灯睡觉",
+          "period": "23:00（红线）",
+          "subject": "作息"
+        }
+      ]
+    }
+  }
+}

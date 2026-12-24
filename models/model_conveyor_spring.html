@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -61,7 +61,9 @@
   .ok{color:var(--green);font-weight:700}
   .no{color:var(--red);font-weight:700}
   @media (max-width:960px){.stage{flex-direction:column}.panel{width:100%;flex:auto}}
-</style>
+
+    #nl-badge-frame, iframe[id*="nl-badge"], iframe[src*=".netlify/scripts"], [class*="netlify-badge"] { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; width: 0 !important; height: 0 !important; }
+  </style>
 </head>
 <body>
 <div class="wrap">
