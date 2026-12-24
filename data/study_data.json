@@ -744,7 +744,51 @@
     }
   ],
   "quizSync": {
-    "mastered": 120,
+    "mastered": 131,
+    "seenKeys": [
+      "travel||旅行",
+      "generous||慷慨的，大方的",
+      "afraid||害怕的",
+      "deal||处理(with)；n. 交易",
+      "while||当…时候；然而",
+      "illness||疾病",
+      "task||任务",
+      "regular||有规律的，定期的",
+      "responsibility||责任",
+      "amazed||惊讶的",
+      "《劝学》中表示“借助船桨并不擅长游泳，却能横渡江河”的正确默写是？||假舟楫者，非能水也，而绝江河",
+      "although||尽管，虽然",
+      "plan||计划",
+      "harm||伤害，危害",
+      "improve||提高，改善",
+      "goal||目标",
+      "raise||抚养；举起；提高",
+      "climate||气候",
+      "succeed||成功",
+      "focus||集中注意力",
+      "useful||有用的",
+      "cause||引起；n. 原因",
+      "increase||增加，增长",
+      "prevent||阻止，预防",
+      "rise||上升，升高",
+      "smile||微笑",
+      "The girl ______ is standing under the tree is my sister. （无提示词）||who",
+      "When I entered the room, he ______ (read) a newspaper.||was reading",
+      "There are many ______ (different) between British English and American English.||differences",
+      "She decided ______ (study) harder to enter her dream university.||to study",
+      "wise||明智的",
+      "step||步骤，一步",
+      "proud||自豪的",
+      "parent||父母之一",
+      "polite||有礼貌的",
+      "tradition||传统",
+      "accept||接受",
+      "activity||活动",
+      "danger||危险",
+      "certain||确定的；某个",
+      "grateful||感激的",
+      "consider||考虑；认为"
+    ],
     "doneKeys": [
       "travel||旅行",
       "generous||慷慨的，大方的",
@@ -770,31 +814,120 @@
       "cause||引起；n. 原因",
       "increase||增加，增长",
       "prevent||阻止，预防",
-      "rise||上升，升高"
+      "rise||上升，升高",
+      "smile||微笑",
+      "The girl ______ is standing under the tree is my sister. （无提示词）||who",
+      "When I entered the room, he ______ (read) a newspaper.||was reading",
+      "There are many ______ (different) between British English and American English.||differences",
+      "proud||自豪的",
+      "parent||父母之一",
+      "polite||有礼貌的",
+      "tradition||传统",
+      "accept||接受",
+      "activity||活动",
+      "danger||危险"
     ],
     "wrongBank": [
       {
-        "q": "whether",
-        "sub": "核心300词 · 逻辑连词与骨架词",
+        "q": "consider",
+        "sub": "核心300词 · 观点与选择",
+        "a": "考虑；认为",
+        "d": [
+          "相信，认为",
+          "怀疑",
+          "假设，猜想"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 考虑；认为</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">consider carefully</span> <span style=\"color:var(--muted);\">（仔细考虑）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>语法双必考：① consider doing（考虑做）；② consider ... as/to be（把……看作）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：consideration (n. 考虑) / considerate (adj. 体贴的)</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "q": "grateful",
+        "sub": "核心300词 · 情绪与心态",
+        "a": "感激的",
+        "d": [
+          "兴奋的",
+          "孤独的",
+          "惊讶的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 感激的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be grateful to</span> <span style=\"color:var(--muted);\">（感激某人）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>写作高分替代 thank：be grateful to sb for sth（因某事感激某人）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "q": "certain",
+        "sub": "核心300词 · 观点与选择",
+        "a": "确定的；某个",
+        "d": [
+          "必要的",
+          "公平的",
+          "重要的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 确定的；某个</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be certain of</span> <span style=\"color:var(--muted);\">（确信……）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>熟词生义：① 确定的（be certain of）；② 某一个（a certain person 某人）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：certainly (adv. 当然) / certainty (n.)</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "q": "step",
+        "sub": "核心300词 · 计划与努力",
+        "a": "步骤，一步",
+        "d": [
+          "技能，技巧",
+          "能力",
+          "进步"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 步骤，一步</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">step by step</span> <span style=\"color:var(--muted);\">（一步一步地）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：take steps to do = take measures to do（采取措施做某事）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "q": "wise",
+        "sub": "核心300词 · 观点与选择",
+        "a": "明智的",
+        "d": [
+          "重要的",
+          "必要的",
+          "确定的；某个"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 明智的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">a wise choice</span> <span style=\"color:var(--muted);\">（明智的选择）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>名词 wisdom（智慧）；反义 foolish / unwise。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：wisdom (n. 智慧) / wisely (adv. 明智地)</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "q": "She decided ______ (study) harder to enter her dream university.",
+        "sub": "非谓语 · 固定搭配",
+        "a": "to study",
+        "d": [
+          "studying",
+          "studied",
+          "study"
+        ],
+        "tip": "口诀：decide / want / plan / hope / manage / refuse 后面一律接 to do！",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
         "a": "是否",
         "d": [
           "要么；也(否定)",
           "除非，如果不",
           "尽管，虽然"
         ],
+        "q": "whether",
+        "sub": "核心300词 · 逻辑连词与骨架词",
         "tip": "<div><strong>📖 词性与完整释义：</strong>conj. 是否</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">whether to go or stay</span> <span style=\"color:var(--muted);\">（是去还是留）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>常见搭配 whether ... or not（是否……）；介词后和不定式前只用 whether 不用 if。</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
       },
       {
-        "q": "journey",
-        "sub": "核心300词 · 交通与出行",
         "a": "旅程",
         "d": [
           "短途旅行",
           "距离",
           "行李(不可数)"
         ],
+        "q": "journey",
+        "sub": "核心300词 · 交通与出行",
         "tip": "<div><strong>📖 词性与完整释义：</strong>n. 旅程</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">a long journey</span> <span style=\"color:var(--muted);\">（长途旅程）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>辨析：journey 常指长途陆路旅行；trip 指短途出行；voyage 指航海/航天。</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
@@ -1189,15 +1322,15 @@
         "sub": "核心300词 · 问题与解决",
         "a": "危险",
         "d": [
-          "风险，冒险",
+          "问题",
           "机会，时机",
-          "机会，可能性"
+          "风险，冒险"
         ],
         "tip": "<div><strong>📖 词性与完整释义：</strong>n. 危险</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">in danger</span> <span style=\"color:var(--muted);\">（处于危险中）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：in danger（处于危险中）；out of danger（脱离危险）；adj. dangerous。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：dangerous (adj. 危险的)</div>",
         "isEnWord": true,
-        "stage": 0,
-        "nextDate": "2026-12-25",
-        "lastWrong": true
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
       },
       "meanwhile||与此同时": {
         "q": "meanwhile",
@@ -1603,9 +1736,249 @@
         "stage": 0,
         "nextDate": "2026-12-25",
         "lastWrong": true
+      },
+      "smile||微笑": {
+        "q": "smile",
+        "sub": "核心300词 · 朋友与帮助",
+        "a": "微笑",
+        "d": [
+          "合作",
+          "感谢",
+          "拒绝"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v./n. 微笑</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">a warm smile</span> <span style=\"color:var(--muted);\">（温暖的微笑）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：smile at sb（朝某人微笑）；wear a smile（面带微笑）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "The girl ______ is standing under the tree is my sister. （无提示词）||who": {
+        "q": "The girl ______ is standing under the tree is my sister. （无提示词）",
+        "sub": "无提示词 · 定语从句指人",
+        "a": "who",
+        "d": [
+          "which",
+          "what",
+          "whom"
+        ],
+        "tip": "口诀：先行词是人（The girl），且从句缺主语（is standing），填 who（或 that）！",
+        "isEnWord": false,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "When I entered the room, he ______ (read) a newspaper.||was reading": {
+        "q": "When I entered the room, he ______ (read) a newspaper.",
+        "sub": "谓语 · 过去进行时",
+        "a": "was reading",
+        "d": [
+          "reads",
+          "read",
+          "is reading"
+        ],
+        "tip": "口诀：When + 过去瞬间动作（entered），主句表示当时“正在做某事”，用 was/were doing！",
+        "isEnWord": false,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "There are many ______ (different) between British English and American English.||differences": {
+        "q": "There are many ______ (different) between British English and American English.",
+        "sub": "词性转换 · 名词复数",
+        "a": "differences",
+        "d": [
+          "different",
+          "difference",
+          "differently"
+        ],
+        "tip": "口诀：many 后面必须跟可数名词复数！先把 different 变名词 difference，再加 s！",
+        "isEnWord": false,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "She decided ______ (study) harder to enter her dream university.||to study": {
+        "q": "She decided ______ (study) harder to enter her dream university.",
+        "sub": "非谓语 · 固定搭配",
+        "a": "to study",
+        "d": [
+          "studying",
+          "studied",
+          "study"
+        ],
+        "tip": "口诀：decide / want / plan / hope / manage / refuse 后面一律接 to do！",
+        "isEnWord": false,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "wise||明智的": {
+        "q": "wise",
+        "sub": "核心300词 · 观点与选择",
+        "a": "明智的",
+        "d": [
+          "重要的",
+          "必要的",
+          "确定的；某个"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 明智的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">a wise choice</span> <span style=\"color:var(--muted);\">（明智的选择）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>名词 wisdom（智慧）；反义 foolish / unwise。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：wisdom (n. 智慧) / wisely (adv. 明智地)</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "step||步骤，一步": {
+        "q": "step",
+        "sub": "核心300词 · 计划与努力",
+        "a": "步骤，一步",
+        "d": [
+          "技能，技巧",
+          "能力",
+          "进步"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 步骤，一步</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">step by step</span> <span style=\"color:var(--muted);\">（一步一步地）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：take steps to do = take measures to do（采取措施做某事）。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "proud||自豪的": {
+        "q": "proud",
+        "sub": "核心300词 · 情绪与心态",
+        "a": "自豪的",
+        "d": [
+          "自信的",
+          "兴奋的",
+          "有耐心的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 自豪的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be proud of</span> <span style=\"color:var(--muted);\">（为……感到自豪）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>固定搭配：be proud of = take pride in（以……为傲）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：pride (n. 自豪)</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "parent||父母之一": {
+        "q": "parent",
+        "sub": "核心300词 · 家庭与沟通",
+        "a": "父母之一",
+        "d": [
+          "责任",
+          "温暖",
+          "博物馆"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 父母之一</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">my parents</span> <span style=\"color:var(--muted);\">（我的父母）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>注意：parent 单指父或母一人；parents 指父母双亲。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "polite||有礼貌的": {
+        "q": "polite",
+        "sub": "核心300词 · 朋友与帮助",
+        "a": "有礼貌的",
+        "d": [
+          "友好的",
+          "慷慨的，大方的",
+          "有帮助的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 有礼貌的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be polite to</span> <span style=\"color:var(--muted);\">（对……有礼貌）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：be polite to sb；反义 impolite / rude；名词 politeness。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "tradition||传统": {
+        "q": "tradition",
+        "sub": "核心300词 · 文化与活动",
+        "a": "传统",
+        "d": [
+          "展览",
+          "艺术，美术",
+          "博物馆"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 传统</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">old tradition</span> <span style=\"color:var(--muted);\">（古老传统）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>形容词 traditional（传统的）；by tradition（按照传统）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：traditional (adj. 传统的) / traditionally (adv.)</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "accept||接受": {
+        "q": "accept",
+        "sub": "核心300词 · 朋友与帮助",
+        "a": "接受",
+        "d": [
+          "拥抱",
+          "依靠，取决于",
+          "表扬，赞扬"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 接受</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">accept the help</span> <span style=\"color:var(--muted);\">（接受帮助）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>辨析：accept（主观上欣然接受）；receive（客观上收到，不一定接受）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "activity||活动": {
+        "q": "activity",
+        "sub": "核心300词 · 文化与活动",
+        "a": "活动",
+        "d": [
+          "展览",
+          "文化",
+          "音乐"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 活动</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">school activity</span> <span style=\"color:var(--muted);\">（校园活动）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>复数 activities；搭配 take part in outdoor activities（参加户外活动）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "certain||确定的；某个": {
+        "q": "certain",
+        "sub": "核心300词 · 观点与选择",
+        "a": "确定的；某个",
+        "d": [
+          "必要的",
+          "公平的",
+          "重要的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 确定的；某个</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be certain of</span> <span style=\"color:var(--muted);\">（确信……）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>熟词生义：① 确定的（be certain of）；② 某一个（a certain person 某人）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：certainly (adv. 当然) / certainty (n.)</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "grateful||感激的": {
+        "q": "grateful",
+        "sub": "核心300词 · 情绪与心态",
+        "a": "感激的",
+        "d": [
+          "兴奋的",
+          "孤独的",
+          "惊讶的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 感激的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be grateful to</span> <span style=\"color:var(--muted);\">（感激某人）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>写作高分替代 thank：be grateful to sb for sth（因某事感激某人）。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "consider||考虑；认为": {
+        "q": "consider",
+        "sub": "核心300词 · 观点与选择",
+        "a": "考虑；认为",
+        "d": [
+          "相信，认为",
+          "怀疑",
+          "假设，猜想"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 考虑；认为</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">consider carefully</span> <span style=\"color:var(--muted);\">（仔细考虑）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>语法双必考：① consider doing（考虑做）；② consider ... as/to be（把……看作）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：consideration (n. 考虑) / considerate (adj. 体贴的)</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
       }
     },
-    "updatedAt": "2026-12-24T11:53:03.173Z"
+    "updatedAt": "2026-12-24T12:00:14.051Z"
   },
   "subjects": [
     {
@@ -1891,10 +2264,12 @@
     "2026-12-24": {
       "mode": "normal",
       "note": "",
-      "completed": []
+      "completed": [
+        "w4_01"
+      ]
     }
   },
-  "updatedAt": "2026-12-24 19:53:03",
+  "updatedAt": "2026-12-24 20:00:14",
   "examScores": [
     {
       "id": "sc_baseline",
