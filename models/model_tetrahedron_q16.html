@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三棱锥 A-BCD 3D 建系与俯视找坐标</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js">
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+        window.dispatchEvent(new Event('themechange'));
+      }
+    });
+
+  </script>
+  <style>
+    :root {
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light {
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    body { padding: 12px !important; background: var(--background) !important; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    input[type="range"] { height: 4px; cursor: pointer; }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+
+    <!-- 左栏：3D 交互画布 + 视角切换与滑块 -->
+    <div class="sm:col-span-7 flex flex-col gap-2">
+      <!-- 顶部视角快捷切换 -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+        <div class="inline-flex rounded border border-[var(--border)] overflow-hidden">
+          <button id="btnView3D" class="px-2.5 py-1 font-medium transition cursor-pointer">立体图</button>
+          <button id="btnViewTop" class="px-2.5 py-1 font-medium transition cursor-pointer">底面俯视(看C)</button>
+          <button id="btnViewPlane" class="px-2.5 py-1 font-medium transition cursor-pointer">看面ABC与法向量</button>
+        </div>
+        <span class="text-[var(--muted-foreground)]">🖱️ 可拖动旋转</span>
+      </div>
+
+      <!-- 3D 画布 -->
+      <div class="relative rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 274px;">
+        <canvas id="geoCanvas"></canvas>
+        <div id="viewHint" class="pointer-events-none absolute top-2 left-2 px-2 py-0.5 rounded text-xs font-medium bg-[var(--background)]/85 border border-[var(--card-border)] text-[var(--foreground)]">
+          正俯视图（x向右, y向上, z=0）
+        </div>
+      </div>
+
+      <!-- 下方视角滑块 + 图层开关 -->
+      <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-xs space-y-1.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="shrink-0 text-[var(--muted-foreground)]">水平转</span>
+            <input id="sliderYaw" type="range" min="-180" max="180" step="1" value="0" class="flex-1 accent-[var(--primary)]" />
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="shrink-0 text-[var(--muted-foreground)]">俯视角</span>
+            <input id="sliderPitch" type="range" min="10" max="90" step="1" value="90" class="flex-1 accent-[var(--primary)]" />
+            <span id="valPitch" class="w-8 text-right mono tabular-nums">90°</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1 border-t border-[var(--card-border)]">
+          <div class="flex items-center gap-3">
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input id="chkPath" type="checkbox" checked class="accent-[var(--primary)] cursor-pointer" />
+              <span>走法路径 E→D→C</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input id="chkNormal" type="checkbox" class="accent-[var(--primary)] cursor-pointer" />
+              <span>面ABC与法向量</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：4 步联动讲解 -->
+    <div class="sm:col-span-5 flex flex-col justify-between rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-xs" style="min-height: 392px;">
+      <div class="space-y-2">
+        <div class="grid grid-cols-4 gap-1 p-0.5 rounded-md border border-[var(--card-border)] bg-[var(--background)]/60">
+          <button id="tab0" class="py-1 rounded font-medium transition cursor-pointer text-center">① 直角</button>
+          <button id="tab1" class="py-1 rounded font-medium transition cursor-pointer text-center">② 找点C</button>
+          <button id="tab2" class="py-1 rounded font-medium transition cursor-pointer text-center">③ 法向量</button>
+          <button id="tab3" class="py-1 rounded font-medium transition cursor-pointer text-center">④ 算正弦</button>
+        </div>
+
+        <!-- 步骤 0：看懂隐藏直角 -->
+        <div id="panel0" class="space-y-2 leading-relaxed">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 1 步：先看懂底面里的隐藏直角 CD ⊥ BD
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            很多同学盯着立体图看不出点 C 在哪，关键在于用第 (1) 问的垂直关系：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 mono text-xs">
+            <div>AE ⊥ CE 且 AE ⊥ DE ⇒ AE ⊥ 底面 BCD</div>
+            <div>⇒ AE ⊥ CD，又已知 CD ⊥ AD</div>
+            <div class="pt-1 border-t border-[var(--card-border)] text-[var(--warning)] font-bold">
+              ⇒ CD ⊥ 平面 ABD ⇒ CD ⊥ BD！
+            </div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            看左图点 <strong class="text-[var(--foreground)]">D</strong> 处的黄色直角标记：<strong class="text-[var(--foreground)]">DC 与直线 BD（即 y 轴）成 90°</strong>，所以 DC 正好平行于我们建的 x 轴！
+          </p>
+        </div>
+
+        <!-- 步骤 1：俯视图走出点 C -->
+        <div id="panel1" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--success)]">
+            第 2 步：压平看俯视图，两步走出 C(2√3, 2, 0)
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            左图已切到 <strong class="text-[var(--foreground)]">90° 正俯视图</strong>（底面全在 z=0 平面上）。从原点 <strong class="text-[var(--foreground)]">E(0,0,0)</strong> 沿着坐标轴走到点 C：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1.5 mono text-xs">
+            <div><span class="text-[var(--primary)] font-bold">① 沿 +y 轴向上走 2</span> → 到 D(0, 2, 0)</div>
+            <div><span class="text-[var(--success)] font-bold">② 拐 90° 沿 +x 走 2√3</span> → 到 C(2√3, 2, 0)</div>
+            <div class="pt-1 border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+              而 B 在 E 下方(y轴负半轴) → <strong class="text-[var(--foreground)]">B(0, -1, 0)</strong>
+            </div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            👉 试着拖动左下 <strong class="text-[var(--foreground)]">“俯视角”</strong> 滑块（90° ↔ 28°），亲眼看平面俯视图如何立回三维三棱锥！
+          </p>
+        </div>
+
+        <!-- 步骤 2：面 ABC 法向量 -->
+        <div id="panel2" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 3 步：求蓝色斜平面 ABC 的法向量 n
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 mono text-xs">
+            <div>AB = (0, -1, -√2)</div>
+            <div>BC = (2√3, 3, 0)</div>
+            <div class="pt-1 border-t border-[var(--card-border)]">设 n = (x, y, z)，点积为 0：</div>
+            <div>• -y - √2·z = 0</div>
+            <div>• 2√3·x + 3y = 0</div>
+            <div class="pt-1 border-t border-[var(--card-border)] text-[var(--success)] font-bold">
+              令 y=-2 ⇒ z=√2, x=√3 ⇒ n=(√3, -2, √2)
+            </div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            左图绿色箭头就是垂直于蓝色平面 ABC 的法向量 n，模长刚好是整数 <strong class="text-[var(--foreground)]">|n| = √(3+4+2) = 3</strong>！
+          </p>
+        </div>
+
+        <!-- 步骤 3：算线面角正弦 -->
+        <div id="panel3" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 4 步：套线面角正弦公式出答案
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 mono text-xs">
+            <div>AD = (0, 2, -√2)，|AD| = √6</div>
+            <div>n  = (√3, -2, √2)，|n| = 3</div>
+            <div>AD·n = 0 + (-4) + (-2) = -6</div>
+            <div class="pt-1 border-t border-[var(--card-border)] text-[var(--success)] font-bold">
+              sinθ = |AD·n| / (|AD|·|n|) = 6 / (3√6) = √6/3
+            </div>
+          </div>
+          <div class="p-2 rounded border border-[var(--primary)]/40 bg-[var(--primary)]/10 text-[var(--foreground)]">
+            <strong>💡 避坑回看：</strong>这一题你差的一小步就是：① 共线点 B 在 y 轴负半轴 (0,-1,0)；② 画俯视图看直角 CD⊥BD 走出 C(2√3,2,0)。
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部步骤导航 -->
+      <div class="pt-2 mt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+        <button id="btnPrev" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40 transition cursor-pointer">
+          ← 上一步
+        </button>
+        <span id="stepIndicator" class="mono text-[var(--muted-foreground)]">2 / 4</span>
+        <button id="btnNext" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+          下一步 →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const SQRT2 = Math.sqrt(2);
+    const SQRT3 = Math.sqrt(3);
+
+    // 真实数学坐标
+    const PTS = {
+      E: [0, 0, 0],
+      A: [0, 0, SQRT2],
+      D: [0, 2, 0],
+      B: [0, -1, 0],
+      C: [2 * SQRT3, 2, 0]
+    };
+    const CENTER = [1.35, 0.75, 0.28];
+
+    const state = {
+      yaw: 0,           // 度：0 时 +x 向右，+y 向上（在俯视下）
+      pitch: 90,        // 度：90 = 正俯视，26 = 立体斜视
+      targetYaw: 0,
+      targetPitch: 90,
+      animatingCam: false,
+      showPath: true,
+      showNormal: false,
+      step: 1           // 默认直接停在第 2 步「俯视找点 C」回答用户问题！
+    };
+
+    const canvas = document.getElementById('geoCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      btnView3D: document.getElementById('btnView3D'),
+      btnViewTop: document.getElementById('btnViewTop'),
+      btnViewPlane: document.getElementById('btnViewPlane'),
+      viewHint: document.getElementById('viewHint'),
+      sliderYaw: document.getElementById('sliderYaw'),
+      sliderPitch: document.getElementById('sliderPitch'),
+      valPitch: document.getElementById('valPitch'),
+      chkPath: document.getElementById('chkPath'),
+      chkNormal: document.getElementById('chkNormal'),
+      tabs: [0, 1, 2, 3].map(i => document.getElementById(`tab${i}`)),
+      panels: [0, 1, 2, 3].map(i => document.getElementById(`panel${i}`)),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      stepIndicator: document.getElementById('stepIndicator')
+    };
+
+    function getColors() {
+      const s = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const v = (n, fb) => s.getPropertyValue(n).trim() || fb;
+      return {
+        fg: v('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: v('--muted-foreground', isLight ? '#52525b' : '#a1a1aa'),
+        border: v('--border', isLight ? '#d4d4d8' : '#3f3f46'),
+        primary: v('--primary', '#3b82f6'),
+        c1: v('--chart-1', '#3b82f6'),
+        c2: v('--chart-2', '#f97316'),
+        success: v('--success', '#22c55e'),
+        warning: v('--warning', '#eab308'),
+        error: v('--error', '#ef4444'),
+        isLight
+      };
+    }
+
+    function animateTo(yaw, pitch) {
+      state.targetYaw = yaw;
+      state.targetPitch = pitch;
+      state.animatingCam = true;
+    }
+
+    function setStep(idx) {
+      state.step = Math.max(0, Math.min(3, idx));
+      if (state.step === 0) {
+        state.showPath = true;
+        state.showNormal = false;
+        animateTo(-36, 30);
+      } else if (state.step === 1) {
+        state.showPath = true;
+        state.showNormal = false;
+        animateTo(0, 90);
+      } else if (state.step === 2) {
+        state.showPath = false;
+        state.showNormal = true;
+        animateTo(-28, 28);
+      } else if (state.step === 3) {
+        state.showPath = false;
+        state.showNormal = true;
+        animateTo(-42, 24);
+      }
+      el.chkPath.checked = state.showPath;
+      el.chkNormal.checked = state.showNormal;
+      updateUI();
+    }
+
+    function updateUI() {
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const inactiveCls = 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+
+      el.tabs.forEach((b, i) => {
+        b.className = `py-1 rounded font-medium transition cursor-pointer text-center ${i === state.step ? activeCls : inactiveCls}`;
+        el.panels[i].classList.toggle('hidden', i !== state.step);
+      });
+      el.btnPrev.disabled = state.step === 0;
+      el.btnNext.disabled = state.step === 3;
+      el.stepIndicator.textContent = `${state.step + 1} / 4`;
+
+      const isTop = state.pitch >= 82 && Math.abs(state.yaw) < 12;
+      el.btnViewTop.className = `px-2.5 py-1 font-medium transition cursor-pointer ${isTop ? activeCls : inactiveCls}`;
+      el.btnView3D.className = `px-2.5 py-1 font-medium transition cursor-pointer ${!isTop && !state.showNormal ? activeCls : inactiveCls}`;
+      el.btnViewPlane.className = `px-2.5 py-1 font-medium transition cursor-pointer ${!isTop && state.showNormal ? activeCls : inactiveCls}`;
+
+      el.sliderYaw.value = String(Math.round(state.yaw));
+      el.sliderPitch.value = String(Math.round(state.pitch));
+      el.valPitch.textContent = `${Math.round(state.pitch)}°`;
+
+      el.viewHint.textContent = isTop
+        ? '正俯视图（x向右，y向上，z=0）'
+        : (state.showNormal ? '立体图 · 高亮平面 ABC 与法向量 n' : '立体图 · 可拖动看三维关系');
+    }
+
+    // 3D -> 2D 正交投影（保证 90° 俯视时 +x 向右, +y 向上，无畸变！）
+    function project(pt, W, H) {
+      const yaw = (state.yaw * Math.PI) / 180;
+      const pitch = (state.pitch * Math.PI) / 180;
+      const dx = pt[0] - CENTER[0];
+      const dy = pt[1] - CENTER[1];
+      const dz = pt[2] - CENTER[2];
+
+      // 绕 z 轴旋转 yaw
+      const rx = dx * Math.cos(yaw) - dy * Math.sin(yaw);
+      const ry = dx * Math.sin(yaw) + dy * Math.cos(yaw);
+      const rz = dz;
+
+      // 绕屏幕水平轴俯仰 pitch（pitch=90° 时 sy = -ry，即 +y 向上；pitch=0° 时 sy = -rz，即 +z 向上）
+      const sx3 = rx;
+      const sy3 = ry * Math.sin(pitch) + rz * Math.cos(pitch);
+      const depth = -ry * Math.cos(pitch) + rz * Math.sin(pitch);
+
+      const scale = Math.min(W, H) * 0.21;
+      return {
+        x: W * 0.48 + sx3 * scale,
+        y: H * 0.56 - sy3 * scale,
+        z: depth
+      };
+    }
+
+    function drawArrow2D(x1, y1, x2, y2, color, width = 1.8, head = 7) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const ang = Math.atan2(dy, dx);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+      const c = getColors();
+
+      const P = {};
+      Object.keys(PTS).forEach(k => { P[k] = project(PTS[k], W, H); });
+      const isTop = state.pitch >= 82;
+
+      // 1. 填充底面 BCD 淡色底板
+      ctx.save();
+      ctx.fillStyle = c.muted;
+      ctx.globalAlpha = isTop ? 0.12 : 0.08;
+      ctx.beginPath();
+      ctx.moveTo(P.B.x, P.B.y);
+      ctx.lineTo(P.C.x, P.C.y);
+      ctx.lineTo(P.D.x, P.D.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 2. 坐标轴 x, y, z（从原点 E 出发）
+      const pX = project([4.2, 0, 0], W, H);
+      const pY = project([0, 2.75, 0], W, H);
+      const pYNeg = project([0, -1.45, 0], W, H);
+      const pZ = project([0, 0, 2.05], W, H);
+
+      // y 轴负半轴延伸线
+      ctx.save();
+      ctx.strokeStyle = c.muted;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(P.E.x, P.E.y);
+      ctx.lineTo(pYNeg.x, pYNeg.y);
+      ctx.stroke();
+      ctx.restore();
+
+      drawArrow2D(P.E.x, P.E.y, pX.x, pX.y, c.muted, 1.3, 6);
+      drawArrow2D(P.E.x, P.E.y, pY.x, pY.y, c.muted, 1.3, 6);
+      if (!isTop) drawArrow2D(P.E.x, P.E.y, pZ.x, pZ.y, c.muted, 1.3, 6);
+
+      ctx.save();
+      ctx.fillStyle = c.muted;
+      ctx.font = 'italic 700 12px Georgia, serif';
+      ctx.fillText('x', pX.x + 5, pX.y + 4);
+      ctx.fillText('y', pY.x + 5, pY.y - 3);
+      if (!isTop) ctx.fillText('z', pZ.x + 5, pZ.y - 2);
+      ctx.restore();
+
+      // 3. 高亮平面 ABC（当勾选时）
+      if (state.showNormal) {
+        ctx.save();
+        ctx.fillStyle = c.c1;
+        ctx.globalAlpha = 0.22;
+        ctx.beginPath();
+        ctx.moveTo(P.A.x, P.A.y);
+        ctx.lineTo(P.B.x, P.B.y);
+        ctx.lineTo(P.C.x, P.C.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 4. 三棱锥各条棱
+      const drawEdge = (k1, k2, dashed = false, color = c.fg, width = 1.5, alpha = 0.8) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = width;
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(P[k1].x, P[k1].y);
+        ctx.lineTo(P[k2].x, P[k2].y);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      // 底面三边
+      drawEdge('B', 'D', false, c.fg, 1.5, 0.75);
+      drawEdge('D', 'C', false, c.fg, 1.6, 0.85);
+      drawEdge('B', 'C', false, c.fg, 1.5, 0.85);
+      // 辅助垂线 AE 与 EC
+      if (!isTop) {
+        drawEdge('A', 'E', true, c.muted, 1.3, 0.7);
+        drawEdge('E', 'C', true, c.muted, 1.1, 0.45);
+        // 侧棱 AB, AC, AD
+        drawEdge('A', 'B', false, state.showNormal ? c.c1 : c.fg, state.showNormal ? 2.1 : 1.5, 0.9);
+        drawEdge('A', 'C', false, state.showNormal ? c.c1 : c.fg, state.showNormal ? 2.1 : 1.5, 0.9);
+        drawEdge('A', 'D', false, state.step === 3 ? c.c2 : c.fg, state.step === 3 ? 2.6 : 1.5, 0.95);
+      }
+
+      // 5. D 点处直角标记（CD ⊥ BD）
+      const rSize = 0.34;
+      const pD1 = project([0, 2 - rSize, 0], W, H);
+      const pD2 = project([rSize, 2 - rSize, 0], W, H);
+      const pD3 = project([rSize, 2, 0], W, H);
+      ctx.save();
+      ctx.strokeStyle = c.warning;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(pD1.x, pD1.y);
+      ctx.lineTo(pD2.x, pD2.y);
+      ctx.lineTo(pD3.x, pD3.y);
+      ctx.stroke();
+      ctx.fillStyle = c.warning;
+      ctx.font = '700 10px system-ui, sans-serif';
+      ctx.fillText('90°', pD2.x + 3, pD2.y + 10);
+      ctx.restore();
+
+      // 6. 走法路径 E -> D -> C（极度直观展示 C(2√3, 2, 0)）
+      if (state.showPath) {
+        // E -> D (+y 走 2)
+        drawArrow2D(P.E.x, P.E.y, P.D.x, P.D.y, c.primary, 2.8, 8);
+        // D -> C (+x 走 2√3)
+        drawArrow2D(P.D.x, P.D.y, P.C.x, P.C.y, c.success, 2.8, 8);
+
+        // 从 C 落向 x 轴的投影虚线（直观显示 x = 2√3）
+        const pCx = project([2 * SQRT3, 0, 0], W, H);
+        ctx.save();
+        ctx.strokeStyle = c.success;
+        ctx.globalAlpha = 0.5;
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(P.C.x, P.C.y);
+        ctx.lineTo(pCx.x, pCx.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // 标注路径长度
+        ctx.save();
+        ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillStyle = c.primary;
+        ctx.textAlign = 'right';
+        ctx.fillText('① 沿y走 2', (P.E.x + P.D.x) * 0.5 - 7, (P.E.y + P.D.y) * 0.5);
+
+        ctx.fillStyle = c.success;
+        ctx.textAlign = 'center';
+        ctx.fillText('② 拐直角沿x走 2√3', (P.D.x + P.C.x) * 0.5, (P.D.y + P.C.y) * 0.5 - 9);
+        ctx.restore();
+      }
+
+      // 7. 法向量 n = (√3, -2, √2)（从平面 ABC 重心出发）
+      if (state.showNormal && !isTop) {
+        const gPt = [
+          (PTS.A[0] + PTS.B[0] + PTS.C[0]) / 3,
+          (PTS.A[1] + PTS.B[1] + PTS.C[1]) / 3,
+          (PTS.A[2] + PTS.B[2] + PTS.C[2]) / 3
+        ];
+        const nScale = 0.45; // 单位化长度展示
+        const nTip = [gPt[0] + SQRT3 * nScale, gPt[1] - 2 * nScale, gPt[2] + SQRT2 * nScale];
+        const pG = project(gPt, W, H);
+        const pTip = project(nTip, W, H);
+        drawArrow2D(pG.x, pG.y, pTip.x, pTip.y, c.success, 2.6, 8);
+        ctx.save();
+        ctx.fillStyle = c.success;
+        ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText('n=(√3,-2,√2)', pTip.x + 5, pTip.y - 3);
+        ctx.restore();
+      }
+
+      // 8. 顶点与坐标标签
+      const labels = [
+        { k: 'E', txt: 'E(0,0,0)', ox: -8, oy: 12, align: 'right', col: c.fg },
+        { k: 'D', txt: 'D(0,2,0)', ox: -8, oy: -6, align: 'right', col: c.primary },
+        { k: 'B', txt: 'B(0,-1,0)', ox: -8, oy: 4, align: 'right', col: c.error },
+        { k: 'C', txt: 'C(2√3,2,0)', ox: 7, oy: -6, align: 'left', col: c.success },
+        { k: 'A', txt: 'A(0,0,√2)', ox: 7, oy: -6, align: 'left', col: c.c2 }
+      ];
+
+      labels.forEach(lb => {
+        if (isTop && lb.k === 'A') return; // 俯视图 A 与 E 重合，不遮挡 E(0,0,0)
+        const p = P[lb.k];
+        ctx.save();
+        ctx.fillStyle = lb.col;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, lb.k === 'C' ? 5 : 3.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = c.isLight ? '#fff' : '#0f172a';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.font = lb.k === 'C' ? '700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace' : '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = lb.align;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lb.txt, p.x + lb.ox, p.y + lb.oy);
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    // 鼠标与手机触屏双轨直接驱动旋转（第一下触碰任意位置即丝滑旋转，绝不滚页）
+    canvas.style.touchAction = 'none';
+    let dragging = false, lastX = 0, lastY = 0;
+    function startDrag(x, y) {
+      dragging = true;
+      state.animatingCam = false;
+      lastX = x; lastY = y;
+    }
+    function moveDrag(x, y) {
+      if (!dragging) return;
+      const dx = x - lastX;
+      const dy = y - lastY;
+      lastX = x; lastY = y;
+      state.yaw = ((state.yaw + dx * 0.65 + 540) % 360) - 180;
+      state.pitch = Math.max(10, Math.min(90, state.pitch + dy * 0.55));
+      updateUI();
+    }
+    function endDrag() { dragging = false; }
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        e.preventDefault();
+        startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 1) {
+        e.preventDefault();
+        moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+    canvas.addEventListener('touchend', endDrag);
+    canvas.addEventListener('touchcancel', endDrag);
+
+    canvas.addEventListener('mousedown', (e) => { startDrag(e.clientX, e.clientY); });
+    window.addEventListener('mousemove', (e) => { moveDrag(e.clientX, e.clientY); });
+    window.addEventListener('mouseup', endDrag);
+
+    // 按钮与滑块
+    el.btnView3D.addEventListener('click', () => {
+      state.showPath = true; state.showNormal = false;
+      el.chkPath.checked = true; el.chkNormal.checked = false;
+      animateTo(-36, 30); updateUI();
+    });
+    el.btnViewTop.addEventListener('click', () => {
+      state.showPath = true; state.showNormal = false;
+      el.chkPath.checked = true; el.chkNormal.checked = false;
+      animateTo(0, 90); updateUI();
+    });
+    el.btnViewPlane.addEventListener('click', () => {
+      state.showPath = false; state.showNormal = true;
+      el.chkPath.checked = false; el.chkNormal.checked = true;
+      animateTo(-32, 26); updateUI();
+    });
+
+    el.sliderYaw.addEventListener('input', (e) => {
+      state.animatingCam = false;
+      state.yaw = parseFloat(e.target.value);
+      updateUI();
+    });
+    el.sliderPitch.addEventListener('input', (e) => {
+      state.animatingCam = false;
+      state.pitch = parseFloat(e.target.value);
+      updateUI();
+    });
+    el.chkPath.addEventListener('change', (e) => { state.showPath = e.target.checked; updateUI(); });
+    el.chkNormal.addEventListener('change', (e) => { state.showNormal = e.target.checked; updateUI(); });
+
+    el.tabs.forEach((b, i) => b.addEventListener('click', () => setStep(i)));
+    el.btnPrev.addEventListener('click', () => setStep(state.step - 1));
+    el.btnNext.addEventListener('click', () => setStep(state.step + 1));
+
+    function tick() {
+      if (state.animatingCam) {
+        const dyaw = state.targetYaw - state.yaw;
+        const dpitch = state.targetPitch - state.pitch;
+        if (Math.abs(dyaw) < 0.3 && Math.abs(dpitch) < 0.3) {
+          state.yaw = state.targetYaw;
+          state.pitch = state.targetPitch;
+          state.animatingCam = false;
+        } else {
+          state.yaw += dyaw * 0.14;
+          state.pitch += dpitch * 0.14;
+        }
+        updateUI();
+      }
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('themechange', draw);
+    updateUI();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

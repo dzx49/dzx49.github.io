@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第18题(2)(i)椭圆面积3倍交互图解</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js">
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+        window.dispatchEvent(new Event('themechange'));
+      }
+    });
+
+  </script>
+  <style>
+    :root {
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light {
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    body { padding: 12px !important; background: var(--background) !important; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    input[type="range"] { height: 4px; cursor: pointer; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+
+    <!-- 左栏：精确椭圆画布 + 斜率滑块 -->
+    <div class="sm:col-span-7 flex flex-col gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+        <div class="flex items-center gap-1.5">
+          <button id="btnTarget3" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition cursor-pointer">
+            锁定 3 倍解 (k=√5/2)
+          </button>
+          <button id="btnSmallK" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+            k=0.5 对比
+          </button>
+          <button id="btnBigK" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+            k=2.0 对比
+          </button>
+        </div>
+        <span class="mono text-[var(--muted-foreground)]">x²/4 + y²/3 = 1</span>
+      </div>
+
+      <!-- 椭圆画布 -->
+      <div class="relative rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 278px;">
+        <canvas id="ellCanvas"></canvas>
+        <div id="ratioBadge" class="absolute top-2 right-2 px-2 py-1 rounded text-xs mono font-bold bg-[var(--background)]/88 border border-[var(--card-border)]">
+          S△PQR / S△PFO = 3.00
+        </div>
+        <div id="stepHint" class="absolute top-2 left-2 px-2 py-0.5 rounded text-xs font-medium bg-[var(--background)]/85 border border-[var(--card-border)] text-[var(--foreground)]">
+          步骤 1：对称中点 O 与 P、Q 位置
+        </div>
+      </div>
+
+      <!-- 底部斜率滑块 + 实时坐标与面积比 -->
+      <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-xs space-y-1.5">
+        <div class="flex items-center gap-2">
+          <span class="shrink-0 font-medium">斜率 k (&gt;0)</span>
+          <input id="sliderK" type="range" min="0.35" max="2.50" step="0.01" value="1.12" class="flex-1 accent-[var(--primary)]" />
+          <span id="valK" class="w-24 text-right mono tabular-nums font-semibold text-[var(--primary)]">k = √5/2</span>
+        </div>
+        <div class="flex justify-between mono tabular-nums text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+          <span id="outYp">yP = 1.68</span>
+          <span id="outYq">yQ = -0.84</span>
+          <span id="outYRatio" class="font-bold text-[var(--success)]">yP / (-yQ) = 2.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：4 步联动拆解 -->
+    <div class="sm:col-span-5 flex flex-col justify-between rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-xs" style="min-height: 394px;">
+      <div class="space-y-2">
+        <div class="grid grid-cols-4 gap-1 p-0.5 rounded-md border border-[var(--card-border)] bg-[var(--background)]/60">
+          <button id="tab0" class="py-1 rounded font-medium transition cursor-pointer text-center">① 位置</button>
+          <button id="tab1" class="py-1 rounded font-medium transition cursor-pointer text-center">② 中点分</button>
+          <button id="tab2" class="py-1 rounded font-medium transition cursor-pointer text-center">③ 转坐标</button>
+          <button id="tab3" class="py-1 rounded font-medium transition cursor-pointer text-center">④ 算方程</button>
+        </div>
+
+        <!-- Step 0 -->
+        <div id="panel0" class="space-y-2 leading-relaxed">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 1 步：看懂 P、Q、R 的对称与正负号
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 text-xs">
+            <div>• 直线 l 过左焦点 <strong>F(-1, 0)</strong> 且斜率 k &gt; 0；</div>
+            <div>• <strong>Q 在第三象限</strong>（x 轴下方）⇒ <strong class="text-[var(--error)]">y<sub>Q</sub> &lt; 0</strong>；</div>
+            <div>• <strong>P 在 x 轴上方</strong> ⇒ <strong class="text-[var(--primary)]">y<sub>P</sub> &gt; 0</strong>，焦点 F 夹在 P、Q 之间；</div>
+            <div>• 直线 PO 交椭圆另一点于 R，由椭圆关于原点对称 ⇒ <strong class="text-[var(--warning)]">O 是 PR 的中点 (PO = OR)</strong>！</div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            试着拖动左下的 <strong class="text-[var(--foreground)]">斜率 k 滑块</strong>，无论直线怎么绕着 F 转，O 永远把 PR 平分成相等两段！
+          </p>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="panel1" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 2 步：中点 O 把 △PQR 切成相等两半
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            看左图大三角形 <strong class="text-[var(--foreground)]">△PQR</strong>：点 O 是底边 PR 的中点，连线 QO 把它平分成等底同高的两块：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 mono text-xs">
+            <div>△PQO（蓝+橙）与 △RQO（灰）面积相等！</div>
+            <div class="font-bold text-[var(--primary)]">⇒ S△PQR = 2 · S△PQO</div>
+            <div class="pt-1 border-t border-[var(--card-border)]">代入题目条件 S△PQR = 3·S△PFO：</div>
+            <div class="font-bold text-[var(--success)]">2·S△PQO = 3·S△PFO ⇒ S△PQO = (3/2)·S△PFO</div>
+          </div>
+          <div class="mono text-[var(--muted-foreground)]" id="liveAreaText">
+            当前：S△PQR = 2.52，S△PFO = 0.84，比值 = 3.00
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="panel2" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--success)]">
+            第 3 步：共底 OF，面积比直接变纵坐标比！
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            盯紧左图加粗的公共底边 <strong class="text-[var(--warning)]">OF（长 1）</strong> 和两条竖直高线：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 mono text-xs">
+            <div><span class="text-[var(--primary)]">蓝块</span> S△PFO = ½·|OF|·y<sub>P</sub></div>
+            <div><span class="text-[var(--error)]">橙块</span> S△QFO = ½·|OF|·(-y<sub>Q</sub>)  (因 y<sub>Q</sub>&lt;0)</div>
+            <div>拼合 S△PQO = ½·|OF|·(y<sub>P</sub> - y<sub>Q</sub>)</div>
+            <div class="pt-1 border-t border-[var(--card-border)] font-bold text-[var(--success)]">
+              y<sub>P</sub> - y<sub>Q</sub> = (3/2)y<sub>P</sub> ⇒ y<sub>P</sub> = -2·y<sub>Q</sub>
+            </div>
+          </div>
+          <div class="p-1.5 rounded border border-[var(--card-border)] bg-[var(--background)]/40 mono text-xs" id="liveCoordCheck">
+            实时代入：1.68 = 2 × 0.84（正好 2 倍 → 面积 3 倍！）
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="panel3" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 4 步：反设 x = my - 1，联立韦达解 m
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 mono text-xs">
+            <div>代入 3x²+4y²=12：(3m²+4)y²-6my-9=0</div>
+            <div>y<sub>P</sub>+y<sub>Q</sub> = 6m/(3m²+4)，y<sub>P</sub>y<sub>Q</sub> = -9/(3m²+4)</div>
+            <div class="pt-1 border-t border-[var(--card-border)]">代入 y<sub>P</sub> = -2y<sub>Q</sub> 消去 y<sub>Q</sub>：</div>
+            <div>2·[6m/(3m²+4)]² = 9/(3m²+4)</div>
+            <div>⇒ 8m² = 3m²+4 ⇒ m = 2√5/5</div>
+            <div class="pt-1 border-t border-[var(--card-border)] font-bold text-[var(--success)]">
+              直线 l：√5·x - 2y + √5 = 0 (k = √5/2)
+            </div>
+          </div>
+          <div class="mono text-[var(--muted-foreground)]" id="liveLineEq">
+            当前直线：y = 1.12(x + 1)，m = 0.89
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部步骤导航 -->
+      <div class="pt-2 mt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+        <button id="btnPrev" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40 transition cursor-pointer">
+          ← 上一步
+        </button>
+        <span id="stepIndicator" class="mono text-[var(--muted-foreground)]">3 / 4</span>
+        <button id="btnNext" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+          下一步 →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const K_TARGET = Math.sqrt(5) / 2; // ≈ 1.118034
+
+    const state = {
+      k: K_TARGET,
+      step: 2 // 默认落在第 3 步“共底 OF 转纵坐标”，最直击用户疑问！
+    };
+
+    const canvas = document.getElementById('ellCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      sliderK: document.getElementById('sliderK'),
+      valK: document.getElementById('valK'),
+      ratioBadge: document.getElementById('ratioBadge'),
+      stepHint: document.getElementById('stepHint'),
+      outYp: document.getElementById('outYp'),
+      outYq: document.getElementById('outYq'),
+      outYRatio: document.getElementById('outYRatio'),
+      liveAreaText: document.getElementById('liveAreaText'),
+      liveCoordCheck: document.getElementById('liveCoordCheck'),
+      liveLineEq: document.getElementById('liveLineEq'),
+      tabs: [0, 1, 2, 3].map(i => document.getElementById(`tab${i}`)),
+      panels: [0, 1, 2, 3].map(i => document.getElementById(`panel${i}`)),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      stepIndicator: document.getElementById('stepIndicator')
+    };
+
+    function getColors() {
+      const s = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const v = (n, fb) => s.getPropertyValue(n).trim() || fb;
+      return {
+        fg: v('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: v('--muted-foreground', isLight ? '#52525b' : '#a1a1aa'),
+        border: v('--border', isLight ? '#d4d4d8' : '#3f3f46'),
+        primary: v('--primary', '#3b82f6'),
+        c1: v('--chart-1', '#3b82f6'),
+        c2: v('--chart-2', '#f97316'),
+        success: v('--success', '#22c55e'),
+        warning: v('--warning', '#eab308'),
+        error: v('--error', '#ef4444'),
+        isLight
+      };
+    }
+
+    function solveGeometry(k) {
+      const m = 1 / k;
+      const denom = 3 * m * m + 4;
+      const sq = 6 * Math.sqrt(m * m + 1);
+      const yP = (3 * m + sq) / denom;
+      const yQ = (3 * m - sq) / denom;
+      const xP = m * yP - 1;
+      const xQ = m * yQ - 1;
+      const xR = -xP, yR = -yP;
+
+      const sPFO = 0.5 * 1 * yP;
+      const sQFO = 0.5 * 1 * (-yQ);
+      const sPQO = sPFO + sQFO;
+      const sPQR = 2 * sPQO;
+      const ratio = sPQR / sPFO;
+      const yRatio = yP / (-yQ);
+
+      return { m, P: [xP, yP], Q: [xQ, yQ], R: [xR, yR], F: [-1, 0], O: [0, 0], sPFO, sQFO, sPQO, sPQR, ratio, yRatio };
+    }
+
+    function setStep(idx) {
+      state.step = Math.max(0, Math.min(3, idx));
+      updateUI();
+      draw();
+    }
+
+    function updateUI() {
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const inactiveCls = 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+
+      el.tabs.forEach((b, i) => {
+        b.className = `py-1 rounded font-medium transition cursor-pointer text-center ${i === state.step ? activeCls : inactiveCls}`;
+        el.panels[i].classList.toggle('hidden', i !== state.step);
+      });
+      el.btnPrev.disabled = state.step === 0;
+      el.btnNext.disabled = state.step === 3;
+      el.stepIndicator.textContent = `${state.step + 1} / 4`;
+
+      const hints = [
+        '步骤 1：对称中点 O(PO=OR) 与 P、Q 象限',
+        '步骤 2：中点 O 平分大三角形 → S△PQR = 2·S△PQO',
+        '步骤 3：公共底 OF=1 + 两条高 yP、-yQ',
+        '步骤 4：拖动斜率 k 观察面积比如何到达 3.00'
+      ];
+      el.stepHint.textContent = hints[state.step];
+
+      const g = solveGeometry(state.k);
+      const isExact = Math.abs(state.k - K_TARGET) < 0.015;
+      el.sliderK.value = state.k.toFixed(2);
+      el.valK.textContent = isExact ? 'k = √5/2' : `k = ${state.k.toFixed(2)}`;
+
+      el.outYp.textContent = `yP = ${g.P[1].toFixed(2)}`;
+      el.outYq.textContent = `yQ = ${g.Q[1].toFixed(2)}`;
+      el.outYRatio.textContent = `yP/(-yQ) = ${g.yRatio.toFixed(2)}`;
+      el.outYRatio.style.color = isExact ? 'var(--success)' : 'var(--foreground)';
+
+      el.ratioBadge.textContent = `S△PQR / S△PFO = ${g.ratio.toFixed(2)}${isExact ? ' ✓' : ''}`;
+      el.ratioBadge.style.color = isExact ? 'var(--success)' : 'var(--foreground)';
+      el.ratioBadge.style.borderColor = isExact ? 'var(--success)' : 'var(--card-border)';
+
+      el.liveAreaText.textContent = `当前：S△PQR = ${g.sPQR.toFixed(2)}，S△PFO = ${g.sPFO.toFixed(2)}，比值 = ${g.ratio.toFixed(2)}`;
+      el.liveCoordCheck.textContent = isExact
+        ? `实时代入：yP=${g.P[1].toFixed(2)} = 2 × ${(-g.Q[1]).toFixed(2)} → 面积恰好 3.00 倍！`
+        : `实时代入：yP=${g.P[1].toFixed(2)}，-yQ=${(-g.Q[1]).toFixed(2)}（比值 ${g.yRatio.toFixed(2)}，点“锁定3倍解”看 2.00）`;
+      el.liveLineEq.textContent = `当前直线：y = ${state.k.toFixed(2)}(x + 1)，反设 m = ${g.m.toFixed(2)}`;
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+      const c = getColors();
+      const g = solveGeometry(state.k);
+
+      // 坐标映射：椭圆 a=2, b=√3≈1.732
+      const scale = Math.min((W - 44) / 4.8, (H - 54) / 4.0);
+      const cx = W * 0.5, cy = H * 0.54;
+      const toPx = pt => ({ x: cx + pt[0] * scale, y: cy - pt[1] * scale });
+
+      const P = toPx(g.P), Q = toPx(g.Q), R = toPx(g.R), F = toPx(g.F), O = toPx(g.O);
+
+      // 1. 坐标轴
+      ctx.save();
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(14, cy); ctx.lineTo(W - 14, cy);
+      ctx.moveTo(cx, 24); ctx.lineTo(cx, H - 14);
+      ctx.stroke();
+      ctx.fillStyle = c.muted;
+      ctx.font = 'italic 600 11px Georgia, serif';
+      ctx.fillText('x', W - 20, cy - 6);
+      ctx.fillText('y', cx + 6, 30);
+      ctx.restore();
+
+      // 2. 填充三个核心三角形区域
+      const fillTri = (A, B, C, color, alpha) => {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+
+      // △RQO（另一半）
+      fillTri(R, Q, O, c.muted, state.step === 1 ? 0.24 : 0.12);
+      // △PFO（上蓝块）
+      fillTri(P, F, O, c.primary, state.step >= 1 ? 0.28 : 0.15);
+      // △QFO（下橙块）
+      fillTri(Q, F, O, c.c2, state.step >= 1 ? 0.28 : 0.15);
+
+      // 3. 椭圆本体 x²/4 + y²/3 = 1
+      ctx.save();
+      ctx.strokeStyle = c.fg;
+      ctx.globalAlpha = 0.85;
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 2 * scale, Math.sqrt(3) * scale, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. 动直线 l（穿过 Q, F, P 并向两端微延）
+      const dx = P.x - Q.x, dy = P.y - Q.y;
+      ctx.save();
+      ctx.strokeStyle = c.primary;
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      ctx.moveTo(Q.x - dx * 0.14, Q.y - dy * 0.14);
+      ctx.lineTo(P.x + dx * 0.14, P.y + dy * 0.14);
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. 线段 PR（过原点 O）、QR、QO
+      const drawSeg = (A, B, col, w = 1.5, dashed = false, alpha = 0.85) => {
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = w;
+        if (dashed) ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      drawSeg(P, R, state.step <= 1 ? c.warning : c.fg, state.step <= 1 ? 2.2 : 1.5, false, 0.9);
+      drawSeg(Q, R, c.fg, 1.5, false, 0.75);
+      drawSeg(Q, O, state.step === 1 ? c.success : c.muted, state.step === 1 ? 2.0 : 1.2, true, 0.85);
+
+      // 步骤 0/1：在 PO 和 OR 中点打等长短杠记号
+      if (state.step <= 1) {
+        const angPR = Math.atan2(R.y - P.y, R.x - P.x) + Math.PI / 2;
+        [[P, O], [O, R]].forEach(([A, B]) => {
+          const mx = (A.x + B.x) * 0.5, my = (A.y + B.y) * 0.5;
+          ctx.save();
+          ctx.strokeStyle = c.warning;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(mx - 5 * Math.cos(angPR), my - 5 * Math.sin(angPR));
+          ctx.lineTo(mx + 5 * Math.cos(angPR), my + 5 * Math.sin(angPR));
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      // 步骤 2/3：加粗公共底边 OF + 画出两条高 yP 和 -yQ
+      if (state.step >= 2) {
+        drawSeg(F, O, c.warning, 3.2, false, 1);
+        // 高 yP
+        const Pfoot = { x: P.x, y: cy };
+        drawSeg(P, Pfoot, c.primary, 2.0, true, 0.95);
+        // 高 -yQ
+        const Qfoot = { x: Q.x, y: cy };
+        drawSeg(Q, Qfoot, c.error, 2.0, true, 0.95);
+
+        ctx.save();
+        ctx.font = '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillStyle = c.primary;
+        ctx.textAlign = 'left';
+        ctx.fillText(`yP=${g.P[1].toFixed(2)}`, P.x + 6, (P.y + cy) * 0.5);
+        ctx.fillStyle = c.error;
+        ctx.textAlign = 'right';
+        ctx.fillText(`-yQ=${(-g.Q[1]).toFixed(2)}`, Q.x - 6, (Q.y + cy) * 0.5);
+        ctx.fillStyle = c.warning;
+        ctx.textAlign = 'center';
+        ctx.fillText('底OF=1', (F.x + O.x) * 0.5, cy + 14);
+        ctx.restore();
+      }
+
+      // 区域文字标签（步骤 1）
+      if (state.step === 1) {
+        ctx.save();
+        ctx.font = '700 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = c.primary;
+        ctx.fillText('△PFO', (P.x + F.x + O.x) / 3, (P.y + F.y + O.y) / 3);
+        ctx.fillStyle = c.c2;
+        ctx.fillText('△QFO', (Q.x + F.x + O.x) / 3, (Q.y + F.y + O.y) / 3 + 4);
+        ctx.fillStyle = c.muted;
+        ctx.fillText('△RQO (=△PQO)', (R.x + Q.x + O.x) / 3, (R.y + Q.y + O.y) / 3);
+        ctx.restore();
+      }
+
+      // 6. 关键点圆点与标注
+      const pts = [
+        { p: F, l: 'F(-1,0)', ox: -8, oy: -11, col: c.warning, align: 'right' },
+        { p: O, l: 'O', ox: 7, oy: -9, col: c.fg, align: 'left' },
+        { p: P, l: 'P', ox: 7, oy: -8, col: c.primary, align: 'left' },
+        { p: Q, l: 'Q', ox: -9, oy: 10, col: c.error, align: 'right' },
+        { p: R, l: 'R', ox: -9, oy: 10, col: c.muted, align: 'right' }
+      ];
+      pts.forEach(item => {
+        ctx.save();
+        ctx.fillStyle = item.col;
+        ctx.beginPath();
+        ctx.arc(item.p.x, item.p.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = c.isLight ? '#fff' : '#0f172a';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = item.align;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(item.l, item.p.x + item.ox, item.p.y + item.oy);
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    el.sliderK.addEventListener('input', (e) => {
+      state.k = parseFloat(e.target.value);
+      updateUI(); draw();
+    });
+    document.getElementById('btnTarget3').addEventListener('click', () => {
+      state.k = K_TARGET;
+      updateUI(); draw();
+    });
+    document.getElementById('btnSmallK').addEventListener('click', () => {
+      state.k = 0.5;
+      updateUI(); draw();
+    });
+    document.getElementById('btnBigK').addEventListener('click', () => {
+      state.k = 2.0;
+      updateUI(); draw();
+    });
+
+    el.tabs.forEach((b, i) => b.addEventListener('click', () => setStep(i)));
+    el.btnPrev.addEventListener('click', () => setStep(state.step - 1));
+    el.btnNext.addEventListener('click', () => setStep(state.step + 1));
+
+    window.addEventListener('resize', draw);
+    window.addEventListener('themechange', draw);
+
+    updateUI();
+    draw();
+  </script>
+</body>
+</html>

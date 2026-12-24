@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>双层凹槽碰撞与相对滑动交互讲解</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light {
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    body { padding: 12px !important; background: var(--background) !important; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    input[type="range"] {
+      height: 4px;
+      cursor: pointer;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .formula-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+
+    <!-- 左栏：交互动画 + 进度与实时仪表 -->
+    <div class="sm:col-span-6 flex flex-col gap-2">
+      <!-- 顶部控制条 -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+        <div class="flex items-center gap-1">
+          <button id="btnPlay" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition cursor-pointer">
+            暂停
+          </button>
+          <div class="inline-flex rounded border border-[var(--border)] overflow-hidden">
+            <button id="btnRefA" class="px-2 py-1 font-medium transition cursor-pointer">槽A系</button>
+            <button id="btnRefG" class="px-2 py-1 font-medium transition cursor-pointer">地面系</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="btnReplay" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+            重播
+          </button>
+        </div>
+      </div>
+
+      <!-- 动画画布 -->
+      <div class="relative rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 244px;">
+        <canvas id="simCanvas"></canvas>
+        <div id="stageBadge" class="absolute top-2 left-2 px-2 py-0.5 rounded text-xs font-medium bg-[var(--background)]/85 border border-[var(--card-border)] text-[var(--foreground)]">
+          准备中
+        </div>
+        <div id="collBadge" class="absolute top-2 right-2 px-2 py-0.5 rounded text-xs font-mono bg-[var(--background)]/85 border border-[var(--card-border)] text-[var(--muted-foreground)]">
+          碰撞: 0 次
+        </div>
+      </div>
+
+      <!-- 底部控制：进度条 + 快捷跳点 + 实时物理量 -->
+      <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-2 text-xs">
+        <!-- 进度条 -->
+        <div class="flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)] shrink-0">过程</span>
+          <input id="timeSlider" type="range" min="0" max="1000" step="1" value="0" class="flex-1 accent-[var(--primary)]" />
+          <span id="timeLabel" class="w-12 text-right font-mono tabular-nums text-[var(--muted-foreground)]">0.0s</span>
+        </div>
+
+        <!-- 快捷节点跳转 -->
+        <div class="grid grid-cols-5 gap-1">
+          <button data-jump="start" class="jump-btn py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)]/60 transition cursor-pointer">初态</button>
+          <button data-jump="c1" class="jump-btn py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)]/60 transition cursor-pointer">第1碰</button>
+          <button data-jump="c2" class="jump-btn py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)]/60 transition cursor-pointer">第2碰</button>
+          <button data-jump="c3" class="jump-btn py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)]/60 transition cursor-pointer">第3碰</button>
+          <button data-jump="end" class="jump-btn py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)]/60 transition cursor-pointer">终态</button>
+        </div>
+
+        <!-- 实时速度与位置 -->
+        <div class="grid grid-cols-4 gap-1 pt-1 border-t border-[var(--card-border)] font-mono tabular-nums text-center">
+          <div>
+            <div class="text-[var(--muted-foreground)] font-sans">v<sub>A</sub></div>
+            <div id="outVa" class="font-semibold">0.00</div>
+          </div>
+          <div>
+            <div class="text-[var(--muted-foreground)] font-sans">v<sub>B</sub></div>
+            <div id="outVb" class="font-semibold">1.00</div>
+          </div>
+          <div>
+            <div class="text-[var(--muted-foreground)] font-sans">v<sub>C</sub></div>
+            <div id="outVc" class="font-semibold">0.00</div>
+          </div>
+          <div>
+            <div class="text-[var(--muted-foreground)] font-sans">C距左壁</div>
+            <div id="outDc" class="font-semibold text-[var(--success)]">1.00m</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：分步讲解（与左侧实时联动） -->
+    <div class="sm:col-span-6 flex flex-col justify-between rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-xs" style="min-height: 396px;">
+      <div class="space-y-2">
+        <!-- 4个步骤标签 -->
+        <div class="grid grid-cols-4 gap-1 p-0.5 rounded-md border border-[var(--card-border)] bg-[var(--background)]/60">
+          <button id="tab0" class="py-1 px-1 rounded font-medium transition cursor-pointer text-center">① 第(1)问</button>
+          <button id="tab1" class="py-1 px-1 rounded font-medium transition cursor-pointer text-center">② 第(2)问</button>
+          <button id="tab2" class="py-1 px-1 rounded font-medium transition cursor-pointer text-center">③ 往复规律</button>
+          <button id="tab3" class="py-1 px-1 rounded font-medium transition cursor-pointer text-center">④ 求和避坑</button>
+        </div>
+
+        <!-- 步骤 0：第(1)问 -->
+        <div id="panel0" class="space-y-2 leading-relaxed">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            (1) 第 1 次碰后瞬间，A、B 速度大小
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            上槽光滑，B 以 v<sub>0</sub>=1 m/s 撞右壁。碰撞时间极短，摩擦力冲量可忽略，<strong class="text-[var(--foreground)]">C 速度仍为 0</strong>，仅 A、B 发生等质量弹性碰撞：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 formula-box text-xs">
+            <div>动量：m·v₀ = m·v<sub>B1</sub> + m·v<sub>A1</sub></div>
+            <div>动能：½mv₀² = ½mv<sub>B1</sub>² <strong class="text-[var(--success)]">+</strong> ½mv<sub>A1</sub>²</div>
+            <div class="pt-1 border-t border-[var(--card-border)] font-bold text-[var(--primary)]">
+              等质量弹性碰 = 交换速度 → v<sub>A1</sub>=1 m/s, v<sub>B1</sub>=0
+            </div>
+          </div>
+          <div class="p-2 rounded border border-[var(--warning)]/50 bg-[var(--warning)]/10 text-[var(--foreground)]">
+            <strong>💡 纠错提示（看你试卷草稿）：</strong>你把动能守恒右边的“<strong>+</strong>”误写成了“<strong>-</strong>”，才算出了 v₁=-1；改回“+”后，直接交换速度即得 <strong>v<sub>A</sub> = 1 m/s，v<sub>B</sub> = 0</strong>！
+          </div>
+          <div class="flex justify-between font-mono tabular-nums text-[var(--muted-foreground)] pt-0.5">
+            <span>当前实时：</span>
+            <span id="liveStep0">vA=0.00 · vB=1.00 · vC=0.00 m/s</span>
+          </div>
+        </div>
+
+        <!-- 步骤 1：第(2)问 -->
+        <div id="panel1" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            (2) 第 1 碰后至第 2 碰前，C 相对下槽滑距
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            第 1 碰后：B 静止，A 以 1 m/s 向右带 C 加速，C 相对 A <strong class="text-[var(--foreground)]">向左滑</strong>。摩擦力 f = μmg = 0.25 N：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 formula-box text-xs">
+            <div>A、C 动量守恒：m·1 = 2m·v<sub>共1</sub> → v<sub>共1</sub> = 0.5 m/s</div>
+            <div>能量守恒：f·Δx₁ = ½m·1² - ½(2m)·0.5² = 0.25 J</div>
+            <div class="pt-1 border-t border-[var(--card-border)] font-bold text-[var(--success)]">
+              Δx₁ = 0.25 / 0.25 = 1 m （相对向左滑 1 m）
+            </div>
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/40 text-[var(--muted-foreground)] space-y-1">
+            <div><strong class="text-[var(--foreground)]">关键边界检验：</strong>C 原本在中点（距左壁 1 m），向左滑 1 m 后<strong class="text-[var(--foreground)]">恰好贴上左壁并同时共速</strong>（不反弹）！</div>
+            <div class="font-mono tabular-nums text-[var(--foreground)]" id="liveStep1">当前 C 距左壁：1.00 m（目标：0.00 m）</div>
+          </div>
+        </div>
+
+        <!-- 步骤 2：第(3)问往复规律 -->
+        <div id="panel2" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            (3) 多次碰撞递推：速度减半，滑距缩为 1/4
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            第 2 碰（左壁撞 B）：A、B 交换速度（v<sub>A</sub>=0, v<sub>B</sub>=0.5），C 仍以 0.5 m/s <strong class="text-[var(--foreground)]">离左壁向右滑</strong>！以此类推：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 font-mono tabular-nums text-xs">
+            <div class="grid grid-cols-4 pb-1 mb-1 border-b border-[var(--card-border)] text-[var(--muted-foreground)] font-sans">
+              <span>碰撞</span>
+              <span class="text-right">碰后Δv</span>
+              <span class="text-right">相对位移</span>
+              <span class="text-right">距左壁 d</span>
+            </div>
+            <div class="space-y-0.5">
+              <div class="grid grid-cols-4"><span>第1碰(右)</span><span class="text-right">-1.00</span><span class="text-right text-[var(--error)]">-1.00 m</span><span class="text-right">0.000 m</span></div>
+              <div class="grid grid-cols-4"><span>第2碰(左)</span><span class="text-right">+0.50</span><span class="text-right text-[var(--success)]">+0.25 m</span><span class="text-right">0.250 m</span></div>
+              <div class="grid grid-cols-4"><span>第3碰(右)</span><span class="text-right">-0.25</span><span class="text-right text-[var(--error)]">-1/16 m</span><span class="text-right">0.188 m</span></div>
+              <div class="grid grid-cols-4"><span>第4碰(左)</span><span class="text-right">+0.125</span><span class="text-right text-[var(--success)]">+1/64 m</span><span class="text-right">0.203 m</span></div>
+            </div>
+          </div>
+          <div class="p-1.5 rounded border border-[var(--card-border)] bg-[var(--background)]/40 text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">通用公式：</strong>每次碰后 Δv 变为 <strong class="text-[var(--foreground)]">-½Δv</strong>，由 Δx = Δv²/(4μg) 且 4μg=1，位移按公比 <strong class="text-[var(--primary)]">q = -1/4</strong> 交替衰减！
+          </div>
+        </div>
+
+        <!-- 步骤 3：求和与避坑 -->
+        <div id="panel3" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            (3) 最终距左壁距离 &amp; 高频大坑对比
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 formula-box text-xs">
+            <div>净相对位移（向右为正，首项 -1，公比 -¼）：</div>
+            <div>Δx<sub>总</sub> = -1 + ¼ - 1/16 + 1/64 - …</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;= -1 / [1 - (-¼)] = -4/5 = -0.8 m</div>
+            <div class="pt-1 border-t border-[var(--card-border)] font-bold text-[var(--success)]">
+              最终距左壁：d = L/2 + Δx<sub>总</sub> = 1 - 0.8 = 0.2 m
+            </div>
+          </div>
+          <div class="p-2 rounded border border-[var(--error)]/45 bg-[var(--error)]/10 text-[var(--foreground)] space-y-1">
+            <div><strong>⚠️ 90% 同学会踩的坑（路程 ≠ 位移）：</strong></div>
+            <div class="text-[var(--muted-foreground)]">
+              用全系统能量守恒算得总摩擦生热 Q = ⅓ J，对应的是<strong class="text-[var(--foreground)]">往复总路程 s<sub>总</sub> = Q/f = 4/3 ≈ 1.33 m</strong>；但 C 左右来回滑，求位置必须用<strong class="text-[var(--foreground)]">净位移 -0.8 m</strong>！
+            </div>
+          </div>
+          <div class="flex justify-between font-mono tabular-nums text-[var(--muted-foreground)]">
+            <span>终态三者共速：</span>
+            <span class="font-semibold text-[var(--foreground)]">v<sub>终</sub> = v₀/3 = 1/3 m/s · d = 0.20 m</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部步骤导航 -->
+      <div class="pt-2 mt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+        <button id="btnPrev" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40 transition cursor-pointer">
+          ← 上一步
+        </button>
+        <span id="stepIndicator" class="font-mono text-[var(--muted-foreground)]">1 / 4</span>
+        <button id="btnNext" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+          下一步 →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // 严格解析事件生成（m=1, L=2, v0=1, mu=0.025, g=10, a=0.25）
+    const L = 2.0;
+    const ACC = 0.25;
+
+    function buildTimeline() {
+      const stages = [];
+      const markers = { start: 0 };
+      let tPhys = 0;
+      let tAnim = 0;
+
+      // 地面坐标：xA 表示槽 A 左侧槽壁位置
+      let xA = 0, xB = 1.0, xC = 1.0;
+      let vA = 0, vB = 1.0, vC = 0;
+
+      const addStage = (type, label, collCount, dtPhys, animDur, aA, aC) => {
+        stages.push({
+          type, label, collCount,
+          tPhys0: tPhys, dtPhys,
+          tAnim0: tAnim, animDur,
+          xA0: xA, xB0: xB, xC0: xC,
+          vA0: vA, vB0: vB, vC0: vC,
+          aA, aC
+        });
+        xA += vA * dtPhys + 0.5 * aA * dtPhys * dtPhys;
+        xB += vB * dtPhys;
+        xC += vC * dtPhys + 0.5 * aC * dtPhys * dtPhys;
+        vA += aA * dtPhys;
+        vC += aC * dtPhys;
+        tPhys += dtPhys;
+        tAnim += animDur;
+      };
+
+      // Stage 0: B 从中点向右滑向第 1 次碰右壁
+      addStage('free', 'B向右运动，准备第1次碰右壁', 0, 1.0, 1.3, 0, 0);
+
+      const slideAnimDurs = [2.6, 1.8, 1.35, 1.0, 0.85, 0.75];
+      const cruiseAnimDurs = [1.0, 1.1, 0.95, 0.85, 0.75, 0.7];
+
+      for (let n = 1; n <= 6; n++) {
+        // 第 n 次碰撞：A、B 交换速度
+        const tmp = vA; vA = vB; vB = tmp;
+        if (n === 1) markers.c1 = tAnim;
+        if (n === 2) markers.c2 = tAnim;
+        if (n === 3) markers.c3 = tAnim;
+
+        // 阶段 na: A、C 相对滑动至共速
+        const dv = vC - vA; // >0 则 C 相对 A 向右滑，aC=-0.25, aA=+0.25
+        const aC = dv > 0 ? -ACC : ACC;
+        const aA = -aC;
+        const dtSlide = Math.abs(dv) / (2 * ACC);
+        const dirTxt = dv > 0 ? '向右滑' : '向左滑';
+        addStage(
+          'slide',
+          `第${n}碰后：C相对下槽${dirTxt}`,
+          n, dtSlide, slideAnimDurs[n - 1], aA, aC
+        );
+
+        // 阶段 nb: A、C 共速匀速，B 匀速奔向另一侧槽壁
+        const bRel = xB - xA;
+        const u = vB - vA;
+        const distToWall = u > 0 ? (L - bRel) : bRel;
+        const dtCruise = distToWall / Math.abs(u);
+        addStage(
+          'cruise',
+          `A、C已共速(${vA.toFixed(2)})，B奔向${u > 0 ? '右壁' : '左壁'}`,
+          n, dtCruise, cruiseAnimDurs[n - 1], 0, 0
+        );
+      }
+
+      // 收尾终态展示（精确锁定终态 d=0.20m, v=1/3 m/s）
+      markers.end = tAnim;
+      vA = 1 / 3; vB = 1 / 3; vC = 1 / 3;
+      xC = xA + 0.2;
+      addStage('final', '最终稳定共速：v = 1/3 m/s，d = 0.20 m', 6, 3.0, 2.2, 0, 0);
+
+      return { stages, markers, totalAnim: tAnim };
+    }
+
+    const timeline = buildTimeline();
+
+    const state = {
+      tAnim: 0,
+      playing: true,
+      refFrame: 'slotA', // 'slotA' | 'ground'
+      step: 0
+    };
+
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      btnPlay: document.getElementById('btnPlay'),
+      btnRefA: document.getElementById('btnRefA'),
+      btnRefG: document.getElementById('btnRefG'),
+      btnReplay: document.getElementById('btnReplay'),
+      timeSlider: document.getElementById('timeSlider'),
+      timeLabel: document.getElementById('timeLabel'),
+      stageBadge: document.getElementById('stageBadge'),
+      collBadge: document.getElementById('collBadge'),
+      outVa: document.getElementById('outVa'),
+      outVb: document.getElementById('outVb'),
+      outVc: document.getElementById('outVc'),
+      outDc: document.getElementById('outDc'),
+      liveStep0: document.getElementById('liveStep0'),
+      liveStep1: document.getElementById('liveStep1'),
+      tabs: [0, 1, 2, 3].map(i => document.getElementById(`tab${i}`)),
+      panels: [0, 1, 2, 3].map(i => document.getElementById(`panel${i}`)),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      stepIndicator: document.getElementById('stepIndicator')
+    };
+
+    function getThemeColors() {
+      const style = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const v = (name, fb) => style.getPropertyValue(name).trim() || fb;
+      return {
+        fg: v('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: v('--muted-foreground', isLight ? '#52525b' : '#a1a1aa'),
+        border: v('--border', isLight ? '#d4d4d8' : '#3f3f46'),
+        primary: v('--primary', '#3b82f6'),
+        blockB: v('--chart-1', '#3b82f6'),
+        blockC: v('--chart-2', '#f97316'),
+        success: v('--success', '#22c55e'),
+        error: v('--error', '#ef4444'),
+        warning: v('--warning', '#eab308'),
+        slotFill: isLight ? '#cbd5e1' : '#52525b',
+        slotStroke: isLight ? '#475569' : '#a1a1aa',
+        isLight
+      };
+    }
+
+    function sampleAt(tAnim) {
+      const clamped = Math.max(0, Math.min(timeline.totalAnim, tAnim));
+      let st = timeline.stages[timeline.stages.length - 1];
+      for (const s of timeline.stages) {
+        if (clamped <= s.tAnim0 + s.animDur + 1e-6) {
+          st = s;
+          break;
+        }
+      }
+      const frac = st.animDur > 0 ? Math.max(0, Math.min(1, (clamped - st.tAnim0) / st.animDur)) : 1;
+      const dt = frac * st.dtPhys;
+
+      const xA = st.xA0 + st.vA0 * dt + 0.5 * st.aA * dt * dt;
+      const xB = st.xB0 + st.vB0 * dt;
+      const xC = st.xC0 + st.vC0 * dt + 0.5 * st.aC * dt * dt;
+      const vA = st.vA0 + st.aA * dt;
+      const vB = st.vB0;
+      const vC = st.vC0 + st.aC * dt;
+      const dC = Math.max(0, Math.min(L, xC - xA));
+      const bRel = Math.max(0, Math.min(L, xB - xA));
+
+      return {
+        st,
+        tPhys: st.tPhys0 + dt,
+        xA, xB, xC,
+        vA, vB, vC,
+        dC, bRel,
+        collCount: st.collCount
+      };
+    }
+
+    function setStep(idx) {
+      state.step = Math.max(0, Math.min(3, idx));
+      // 联动跳转左侧动画到最匹配该步骤的物理节点
+      if (state.step === 0) {
+        state.refFrame = 'ground';
+        state.tAnim = Math.max(0, timeline.markers.c1 - 0.8);
+        state.playing = true;
+      } else if (state.step === 1) {
+        state.refFrame = 'slotA';
+        state.tAnim = timeline.markers.c1;
+        state.playing = true;
+      } else if (state.step === 2) {
+        state.refFrame = 'slotA';
+        state.tAnim = timeline.markers.c2;
+        state.playing = true;
+      } else if (state.step === 3) {
+        state.refFrame = 'slotA';
+        state.tAnim = timeline.markers.end;
+        state.playing = false;
+      }
+      updateUI();
+    }
+
+    function updateUI() {
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const inactiveCls = 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+
+      el.btnPlay.textContent = state.playing ? '暂停' : '播放';
+      el.btnRefA.className = `px-2 py-1 font-medium transition cursor-pointer ${state.refFrame === 'slotA' ? activeCls : inactiveCls}`;
+      el.btnRefG.className = `px-2 py-1 font-medium transition cursor-pointer ${state.refFrame === 'ground' ? activeCls : inactiveCls}`;
+
+      el.tabs.forEach((btn, i) => {
+        btn.className = `py-1 px-1 rounded font-medium transition cursor-pointer text-center ${i === state.step ? activeCls : inactiveCls}`;
+        el.panels[i].classList.toggle('hidden', i !== state.step);
+      });
+
+      el.btnPrev.disabled = state.step === 0;
+      el.btnNext.disabled = state.step === 3;
+      el.stepIndicator.textContent = `${state.step + 1} / 4`;
+    }
+
+    function drawVec(x, y, vx, color, label) {
+      const len = vx * 44;
+      if (Math.abs(len) < 3) return;
+      const x2 = x + len;
+      const dir = len > 0 ? 1 : -1;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x2, y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y);
+      ctx.lineTo(x2 - dir * 6, y - 3.5);
+      ctx.lineTo(x2 - dir * 6, y + 3.5);
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(label, (x + x2) * 0.5, y - 4);
+      }
+      ctx.restore();
+    }
+
+    function draw(snap) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+      const c = getThemeColors();
+
+      const slotPxW = Math.min(W * 0.72, 236);
+      const scale = slotPxW / L;
+      const wallT = 9;
+      const floorT = 9;
+      const upperFloorY = 104;
+      const lowerFloorY = 158;
+      const topY = 58;
+      const groundY = lowerFloorY + floorT;
+
+      // 计算槽 A 左内壁在屏幕上的 x 坐标
+      let leftInnerX;
+      if (state.refFrame === 'slotA') {
+        leftInnerX = (W - slotPxW) * 0.5;
+      } else {
+        // 地面系：摄像机柔和跟随凹槽，地面刻度向左滚动，直观体现整体向右移动
+        leftInnerX = (W - slotPxW) * 0.5;
+      }
+
+      // 1. 光滑地面与移动刻度（地面系下滚动，槽A系下静止标注）
+      ctx.save();
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(10, groundY + 1);
+      ctx.lineTo(W - 10, groundY + 1);
+      ctx.stroke();
+
+      const groundShift = state.refFrame === 'ground' ? (snap.xA * scale) % 24 : 0;
+      ctx.strokeStyle = c.muted;
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = 1;
+      for (let gx = 16 - groundShift; gx < W - 12; gx += 24) {
+        ctx.beginPath();
+        ctx.moveTo(gx, groundY + 1);
+        ctx.lineTo(gx - 7, groundY + 9);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 2. 绘制双层凹槽 A
+      const rightInnerX = leftInnerX + slotPxW;
+      ctx.save();
+      ctx.fillStyle = c.slotFill;
+      ctx.strokeStyle = c.slotStroke;
+      ctx.lineWidth = 1.2;
+
+      // 左壁、右壁、中隔板、底板
+      ctx.fillRect(leftInnerX - wallT, topY, wallT, groundY - topY);
+      ctx.strokeRect(leftInnerX - wallT, topY, wallT, groundY - topY);
+
+      ctx.fillRect(rightInnerX, topY, wallT, groundY - topY);
+      ctx.strokeRect(rightInnerX, topY, wallT, groundY - topY);
+
+      ctx.fillRect(leftInnerX, upperFloorY, slotPxW, floorT);
+      ctx.strokeRect(leftInnerX, upperFloorY, slotPxW, floorT);
+
+      ctx.fillRect(leftInnerX, lowerFloorY, slotPxW, floorT);
+      ctx.strokeRect(leftInnerX, lowerFloorY, slotPxW, floorT);
+
+      // 下层粗糙面锯齿纹理提示
+      ctx.strokeStyle = c.warning;
+      ctx.globalAlpha = 0.6;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(leftInnerX + 2, lowerFloorY - 1);
+      ctx.lineTo(rightInnerX - 2, lowerFloorY - 1);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 标注“A”和上下层性质
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = c.muted;
+      ctx.font = '600 10.5px system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('A', leftInnerX - wallT - 5, topY + 12);
+      ctx.font = '500 10px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('上层光滑', leftInnerX + 4, topY + 10);
+      ctx.fillText('下层粗糙 μ=0.025', leftInnerX + 4, upperFloorY + floorT + 11);
+      ctx.restore();
+
+      // 3. 标尺：中点 1.0m 与 最终收敛点 0.2m 参考线
+      const xFinal = leftInnerX + 0.2 * scale;
+      const xMid = leftInnerX + 1.0 * scale;
+      ctx.save();
+      // 中点虚线
+      ctx.strokeStyle = c.muted;
+      ctx.globalAlpha = 0.35;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(xMid, upperFloorY + floorT + 2);
+      ctx.lineTo(xMid, lowerFloorY);
+      ctx.stroke();
+
+      // 最终收敛点 0.20m 红/绿高亮线（步骤 2/3 更醒目）
+      ctx.strokeStyle = c.success;
+      ctx.globalAlpha = state.step >= 2 ? 0.9 : 0.45;
+      ctx.lineWidth = state.step >= 2 ? 1.6 : 1;
+      ctx.beginPath();
+      ctx.moveTo(xFinal, upperFloorY + floorT + 14);
+      ctx.lineTo(xFinal, lowerFloorY + floorT + 16);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = c.success;
+      ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('0.2m', xFinal, lowerFloorY + floorT + 26);
+      ctx.restore();
+
+      // 4. 绘制物块 B 和 C（可视为质点，绘制紧凑方块居中于坐标点）
+      const bw = 18, bh = 16;
+      // 略微内缩半个方块宽以避免画入槽壁内
+      const usableW = slotPxW - bw;
+      const bx = leftInnerX + bw / 2 + (snap.bRel / L) * usableW;
+      const cx = leftInnerX + bw / 2 + (snap.dC / L) * usableW;
+
+      // B 块
+      ctx.save();
+      ctx.fillStyle = c.blockB;
+      ctx.fillRect(bx - bw / 2, upperFloorY - bh, bw, bh);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 11px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('B', bx, upperFloorY - bh / 2 + 0.5);
+      ctx.restore();
+
+      // C 块
+      ctx.save();
+      ctx.fillStyle = c.blockC;
+      ctx.fillRect(cx - bw / 2, lowerFloorY - bh, bw, bh);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 11px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('C', cx, lowerFloorY - bh / 2 + 0.5);
+      ctx.restore();
+
+      // 5. 速度矢量箭头（区分地面系 vs 槽A系）
+      if (state.refFrame === 'ground') {
+        drawVec(bx, upperFloorY - bh - 7, snap.vB, c.blockB, `vB=${snap.vB.toFixed(2)}`);
+        drawVec(cx, lowerFloorY - bh - 7, snap.vC, c.blockC, `vC=${snap.vC.toFixed(2)}`);
+        drawVec(rightInnerX + wallT + 4, (topY + groundY) * 0.5, snap.vA, c.success, `vA=${snap.vA.toFixed(2)}`);
+      } else {
+        drawVec(bx, upperFloorY - bh - 7, snap.vB - snap.vA, c.blockB, `v相对=${(snap.vB - snap.vA).toFixed(2)}`);
+        drawVec(cx, lowerFloorY - bh - 7, snap.vC - snap.vA, c.blockC, `v相对=${(snap.vC - snap.vA).toFixed(2)}`);
+      }
+
+      // 6. 底部往复衰减轨迹示意条（直观呈现 -1 → +0.25 → -1/16 → 0.2m）
+      const trackY = H - 34;
+      ctx.save();
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(leftInnerX, trackY);
+      ctx.lineTo(rightInnerX, trackY);
+      ctx.stroke();
+
+      // 标出 0m, 1m, 2m 刻度
+      ctx.fillStyle = c.muted;
+      ctx.font = '500 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      [0, 1, 2].forEach(m => {
+        const tx = leftInnerX + (m / L) * slotPxW;
+        ctx.beginPath();
+        ctx.moveTo(tx, trackY - 3);
+        ctx.lineTo(tx, trackY + 3);
+        ctx.stroke();
+        ctx.fillText(`${m}m`, tx, trackY + 13);
+      });
+
+      // 绘制 C 已经走过的往复分段折线
+      const turns = [1.0];
+      if (snap.collCount >= 1) turns.push(snap.collCount === 1 && snap.st.type === 'slide' ? snap.dC : 0.0);
+      if (snap.collCount >= 2) turns.push(snap.collCount === 2 && snap.st.type === 'slide' ? snap.dC : 0.25);
+      if (snap.collCount >= 3) turns.push(snap.collCount === 3 && snap.st.type === 'slide' ? snap.dC : 0.1875);
+      if (snap.collCount >= 4) turns.push(snap.collCount === 4 && snap.st.type === 'slide' ? snap.dC : 0.203125);
+      if (snap.collCount >= 5) turns.push(snap.dC);
+
+      for (let i = 0; i < turns.length - 1; i++) {
+        const x1 = leftInnerX + (turns[i] / L) * slotPxW;
+        const x2 = leftInnerX + (turns[i + 1] / L) * slotPxW;
+        const yRow = trackY - 5 - i * 3.2;
+        ctx.strokeStyle = x2 < x1 ? c.error : c.success;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(x1, yRow);
+        ctx.lineTo(x2, yRow);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function syncReadouts(snap) {
+      el.stageBadge.textContent = snap.st.label;
+      el.collBadge.textContent = snap.st.type === 'final' ? '碰撞: ∞ 次' : `碰撞: ${snap.collCount} 次`;
+      el.timeSlider.value = Math.round((state.tAnim / timeline.totalAnim) * 1000);
+      el.timeLabel.textContent = snap.st.type === 'final' ? 't→∞' : `${snap.tPhys.toFixed(1)}s`;
+
+      el.outVa.textContent = snap.vA.toFixed(2);
+      el.outVb.textContent = snap.vB.toFixed(2);
+      el.outVc.textContent = snap.vC.toFixed(2);
+      el.outDc.textContent = `${snap.dC.toFixed(2)}m`;
+
+      el.liveStep0.textContent = `vA=${snap.vA.toFixed(2)} · vB=${snap.vB.toFixed(2)} · vC=${snap.vC.toFixed(2)} m/s`;
+      el.liveStep1.textContent = `当前 C 距左壁：${snap.dC.toFixed(2)} m（滑距 ${(1 - snap.dC).toFixed(2)} m）`;
+    }
+
+    let lastTime = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (state.playing) {
+        state.tAnim += dt;
+        if (state.tAnim >= timeline.totalAnim) {
+          state.tAnim = timeline.totalAnim;
+          state.playing = false;
+          updateUI();
+        }
+      }
+
+      const snap = sampleAt(state.tAnim);
+      syncReadouts(snap);
+      draw(snap);
+      requestAnimationFrame(tick);
+    }
+
+    // 交互绑定
+    el.btnPlay.addEventListener('click', () => {
+      if (!state.playing && state.tAnim >= timeline.totalAnim - 0.01) {
+        state.tAnim = 0;
+      }
+      state.playing = !state.playing;
+      updateUI();
+    });
+    el.btnRefA.addEventListener('click', () => { state.refFrame = 'slotA'; updateUI(); });
+    el.btnRefG.addEventListener('click', () => { state.refFrame = 'ground'; updateUI(); });
+    el.btnReplay.addEventListener('click', () => { state.tAnim = 0; state.playing = true; updateUI(); });
+
+    el.timeSlider.addEventListener('input', (e) => {
+      state.playing = false;
+      state.tAnim = (parseFloat(e.target.value) / 1000) * timeline.totalAnim;
+      updateUI();
+    });
+
+    document.querySelectorAll('.jump-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.jump;
+        state.tAnim = timeline.markers[key] ?? 0;
+        state.playing = key !== 'end';
+        updateUI();
+      });
+    });
+
+    el.tabs.forEach((btn, i) => btn.addEventListener('click', () => setStep(i)));
+    el.btnPrev.addEventListener('click', () => setStep(state.step - 1));
+    el.btnNext.addEventListener('click', () => setStep(state.step + 1));
+
+    window.addEventListener('themechange', () => {
+      updateUI();
+      draw(sampleAt(state.tAnim));
+    });
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+        updateUI();
+        draw(sampleAt(state.tAnim));
+      }
+    });
+
+    updateUI();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="极速单选台" />
+  <title>英语核心词 & 化学方程式 · ABCD 极速单选台</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273449;
+      --border: #334155;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --chem: #10b981;
+      --chem-soft: rgba(16, 185, 129, 0.16);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --error: #ef4444;
+      --error-soft: rgba(239, 68, 68, 0.16);
+      --warn: #eab308;
+    }
+    html.light {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --card-hover: #f2f2f7;
+      --border: rgba(60, 60, 67, 0.12);
+      --fg: #1c1c1e;
+      --muted: #6e6e73;
+      --primary: #007aff;
+      --primary-soft: rgba(0, 122, 255, 0.11);
+      --chem: #34c759;
+      --chem-soft: rgba(52, 199, 89, 0.12);
+      --success: #34c759;
+      --success-soft: rgba(52, 199, 89, 0.14);
+      --error: #ff3b30;
+      --error-soft: rgba(255, 59, 48, 0.11);
+      --warn: #ff9500;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 14px;
+      line-height: 1.5;
+      user-select: none;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--fg); border-color: var(--primary); }
+    .tab-btn.active-en {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active-ch {
+      background: var(--chem-soft);
+      border-color: var(--chem);
+      color: var(--chem);
+    }
+    .tab-btn.active-ph {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: #f97316;
+      color: #f97316;
+    }
+    .tab-btn.active-ma {
+      background: rgba(139, 92, 246, 0.16);
+      border-color: #8b5cf6;
+      color: #8b5cf6;
+    }
+    .tab-btn.active-bi {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: #06b6d4;
+      color: #06b6d4;
+    }
+    .tab-btn.active-cn {
+      background: rgba(236, 72, 153, 0.16);
+      border-color: #ec4899;
+      color: #ec4899;
+    }
+    .tab-btn.active-all {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tab-btn.active-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .tab-btn.has-wrong {
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    @keyframes cardSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: cardSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .opt-btn:active, .btn:active, .tab-btn:active {
+      transform: scale(0.97);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge.ch {
+      background: var(--chem-soft);
+      color: var(--chem);
+    }
+    .q-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      word-break: break-word;
+    }
+    .q-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      body { padding: 4px 2px 14px; }
+      .topbar { flex-direction: column; align-items: stretch; gap: 6px; }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .tab-btn {
+        padding: 6px 2px;
+        font-size: 11.5px;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .meta { justify-content: space-between; font-size: 11.5px; }
+      .card { padding: 12px; gap: 10px; }
+      .q-title { font-size: 16px !important; }
+      .q-sub { font-size: 12px; }
+      .opt-btn { padding: 9px 10px; font-size: 13px; }
+      .options { grid-template-columns: 1fr; gap: 7px; }
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.14s;
+      line-height: 1.45;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--card-hover);
+      border-color: var(--primary);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .opt-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--fg);
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--fg);
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--error);
+      border-color: var(--error);
+      color: #fff;
+    }
+    .feedback {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--card-hover);
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback .fb-status { font-weight: 700; margin-bottom: 4px; }
+    .feedback .fb-status.ok { color: var(--success); }
+    .feedback .fb-status.bad { color: var(--error); }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-hover);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.primary:hover { opacity: 0.92; }
+    .summary {
+      text-align: center;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .score-big {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--success);
+    }
+    .kbd-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="tabs">
+        <button id="tabEn" class="tab-btn active-en" onclick="switchMode('english')">英语300词</button>
+        <button id="tabCn" class="tab-btn" onclick="switchMode('chinese')">语文核心</button>
+        <button id="tabCh" class="tab-btn" onclick="switchMode('chemistry')">化学方程</button>
+        <button id="tabPh" class="tab-btn" onclick="switchMode('physics')">物理公式</button>
+        <button id="tabMa" class="tab-btn" onclick="switchMode('math')">数学公式</button>
+        <button id="tabBi" class="tab-btn" onclick="switchMode('biology')">生物核心</button>
+        <button id="tabAll" class="tab-btn" onclick="switchMode('all')">六科全混</button>
+        <button id="tabWrong" class="tab-btn" onclick="switchMode('wrong')">🔥 错题(0)</button>
+      </div>
+      <div class="meta">
+        <span id="masteredCount">累计答对：0</span>
+        <span id="roundStat">进度：1 / 10</span>
+      </div>
+    </div>
+
+    <!-- 英语发音与短文控制条（已取消繁琐分局，全部混成一个池子直接连刷） -->
+    <div id="enSubBar" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:12px;">
+      <button class="btn" id="btnAccent" onclick="toggleAccent()" style="padding:4px 9px; font-size:12px;">🔊 美音</button>
+      <label style="display:inline-flex; align-items:center; gap:4px; color:var(--muted); cursor:pointer;">
+        <input type="checkbox" id="chkAutoSpeak" checked style="accent-color:var(--primary);" /> 自动读音
+      </label>
+      <button class="btn" id="btnTogglePassage" onclick="togglePassageBox()" style="padding:4px 9px; font-size:12px; margin-left:auto;">📖 随机极简短文</button>
+    </div>
+
+    <div id="passagePanel" class="card" style="display:none; gap:8px; font-size:13.5px; line-height:1.8;"></div>
+
+    <!-- 错题自由复习控制条（无定时限制，随时选今天/昨天/全部） -->
+    <div id="wrongSubBar" style="display:none; flex-wrap:wrap; align-items:center; gap:8px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:12px;">
+      <span style="color:var(--muted); font-weight:600;">随时自由复习：</span>
+      <button class="btn" id="wfAll" onclick="setWrongFilter('all')" style="padding:4px 9px; font-size:12px;">全部错题</button>
+      <button class="btn" id="wfToday" onclick="setWrongFilter('today')" style="padding:4px 9px; font-size:12px;">今天刚错</button>
+      <button class="btn" id="wfPrev" onclick="setWrongFilter('prev')" style="padding:4px 9px; font-size:12px;">昨天及之前</button>
+      <span style="font-size:11.5px; color:var(--muted); margin-left:auto;">答对自动移出错题本</span>
+    </div>
+
+    <div class="progress-bar"><div id="progressFill" class="progress-fill" style="width:10%"></div></div>
+
+    <div id="quizCard" class="card"></div>
+
+    <div class="actions">
+      <span class="kbd-hint">零打字：直接点 A/B/C/D（电脑可按 1-4，回车下一题）</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="startRound(false)">🔀 重新打乱</button>
+        <button id="nextBtn" class="btn primary" onclick="nextQuestion()" style="display:none;">下一题 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/cloud_sync.js?v=cloud1"></script>
+  <script src="/models/vocab300_data.js?v=rich1"></script>
+  <script>
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+      }
+    });
+
+    const ENGLISH_BANK = [
+      { q: "achieve", sub: "v. 高考超高频动词", a: "实现，达到", d: ["承认，准许", "避免，逃避", "安排，整理"], tip: "achieve one's goal 实现目标。" },
+      { q: "afford", sub: "v. 常见于 A/B 篇阅读", a: "买得起，承担得起", d: ["提供，给予", "影响，打动", "攻击，抨击"], tip: "can't afford to do 负担不起做某事。" },
+      { q: "apply", sub: "v. 一词多义必考", a: "申请；应用", d: ["出现；似乎", "赞赏；感激", "争论；主张"], tip: "apply for 申请；apply to 应用于。" },
+      { q: "appreciate", sub: "v. 书信/阅读高频", a: "感激；欣赏", d: ["靠近；处理", "出席；参加", "确认；证实"], tip: "I would appreciate it if... 如果……我将不胜感激。" },
+      { q: "approach", sub: "v. / n. 熟词生义", a: "靠近；处理（n. 方法）", d: ["抱怨；诉苦", "比较；对照", "包含；容纳"], tip: "作名词 = 方法（an approach to doing）。" },
+      { q: "arrange", sub: "v. 听力与 A 篇高频", a: "安排，筹备", d: ["到达，抵达", "唤醒，激起", "吸引，引起"], tip: "arrange for sb to do 安排某人做某事。" },
+      { q: "attend", sub: "v. 高频动词", a: "参加，出席；照料", d: ["打算，企图", "期待，预料", "避免，避开"], tip: "attend a meeting/lecture 参加会议/讲座。" },
+      { q: "avoid", sub: "v. 必考动词", a: "避免，避开", d: ["建议，劝告", "允许，准许", "承认，接纳"], tip: "avoid doing sth 避免做某事（接 ing）。" },
+      { q: "benefit", sub: "v. / n. 极高频", a: "受益（n. 好处）", d: ["平衡（n. 余额）", "背景（n. 经历）", "行为（n. 举止）"], tip: "benefit from 从……中受益。" },
+      { q: "concentrate", sub: "v. 阅读高频", a: "集中（注意力）", d: ["考虑，认为", "贡献，导致", "说服，使确信"], tip: "concentrate on = focus on 专注于。" },
+      { q: "concern", sub: "v. / n. 必考", a: "涉及；使担心（n. 担忧）", d: ["确认；证实", "控制；支配", "创造；产生"], tip: "be concerned about 担心、关心。" },
+      { q: "confirm", sub: "v. 听力与 A 篇常考", a: "确认，证实", d: ["抱怨，发牢骚", "比较，对比", "继续，持续"], tip: "confirm a reservation 确认预订。" },
+      { q: "contribute", sub: "v. 一词多义", a: "贡献；导致（to）", d: ["包含，容纳", "控制，管理", "递送，发表"], tip: "contribute to 既可译“促成/贡献”，也可译“导致”。" },
+      { q: "convince", sub: "v. B/C 篇高频", a: "使确信，说服", d: ["损害，破坏", "减少，降低", "决定，决心"], tip: "convince sb of sth 使某人相信某事。" },
+      { q: "decrease", sub: "v. / n. 图表与说明文", a: "减少，降低", d: ["增加，增长", "描述，形容", "毁坏，破坏"], tip: "反义词 increase（增加）。" },
+      { q: "deliver", sub: "v. 熟词生义", a: "递送；发表（演讲）", d: ["要求，需要", "依赖，取决于", "设计，构思"], tip: "deliver a speech 发表演讲；deliver goods 送货。" },
+      { q: "demand", sub: "v. / n. 高频", a: "要求，需要", d: ["发现，发觉", "讨论，商议", "展示，陈列"], tip: "in great demand 需求量很大。" },
+      { q: "depend", sub: "v. 必考", a: "依靠；取决于（on）", d: ["决定，下决心", "发展，养成", "逃跑，避开"], tip: "It depends 视情况而定。" },
+      { q: "determine", sub: "v. 高频", a: "决定，决心", d: ["破坏，毁灭", "描述，描绘", "鼓励，激励"], tip: "be determined to do 下定决心做某事。" },
+      { q: "display", sub: "v. / n. A 篇必考", a: "展示，陈列", d: ["消失，不见", "打扰，妨碍", "分散，转移"], tip: "on display 正在展出中。" },
+      { q: "ensure", sub: "v. 应用文/说明文高频", a: "确保，保证", d: ["忍受，忍耐", "进入，加入", "存在，生存"], tip: "ensure safety 确保安全。" },
+      { q: "exist", sub: "v. 说明文高频", a: "存在，生存", d: ["出口，离开", "期待，预料", "解释，说明"], tip: "come into existence 开始存在。" },
+      { q: "explore", sub: "v. 极高频", a: "探索，探险", d: ["爆炸，爆发", "表达，表示", "经历，体验"], tip: "explore nature 探索自然。" },
+      { q: "fail", sub: "v. 定位句高频", a: "失败；未能（fail to do）", d: ["落下，跌倒", "感觉，觉得", "装满，充满"], tip: "fail to do 翻译为“没能做到某事”。" },
+      { q: "available", sub: "adj. A 篇头号高频词", a: "可用的；有空的", d: ["意识到的", "焦虑的，渴望的", "积极的，活跃的"], tip: "Tickets are available online 门票可在网上买到。" },
+      { q: "aware", sub: "adj. 必考", a: "意识到的，知道的", d: ["吃惊的，惊奇的", "冷静的，平静的", "常见的，普通的"], tip: "be aware of 意识到……" },
+      { q: "anxious", sub: "adj. 情绪题高频", a: "焦虑的；渴望的", d: ["自信的，确信的", "好奇的，求知的", "熟悉的，常见的"], tip: "be anxious about 为……焦虑；be anxious to do 渴望做。" },
+      { q: "curious", sub: "adj. B 篇情绪题必背", a: "好奇的", d: ["谨慎的，小心的", "严肃的，认真的", "灵活的，变通的"], tip: "be curious about 对……感到好奇。" },
+      { q: "convenient", sub: "adj. 听力与 A 篇", a: "方便的，便利的", d: ["正式的，正规的", "频繁的，经常的", "有效的，起作用的"], tip: "注意主语通常是 it，不能说 I am convenient。" },
+      { q: "effective", sub: "adj. 说明文高频", a: "有效的，起作用的", d: ["昂贵的，花钱多的", "紧急的，紧迫的", "平等的，相等的"], tip: "an effective way 一种有效的方法。" },
+      { q: "familiar", sub: "adj. 高频", a: "熟悉的", d: ["著名的，出名的", "正式的，礼节的", "稀有的，罕见的"], tip: "be familiar with 熟悉……" },
+      { q: "access", sub: "n. 高频名词", a: "通道；使用权/机会", d: ["优势，优点", "态度，看法", "观众，听众"], tip: "have access to 有机会使用/接近……" },
+      { q: "advantage", sub: "n. 极高频", a: "优势，优点", d: ["冒险，奇遇", "建议，忠告", "影响，效果"], tip: "take advantage of 利用……" },
+      { q: "attitude", sub: "n. 阅读态度题必考", a: "态度，看法", d: ["能力，才能", "背景，底子", "平衡，天平"], tip: "What is the author's attitude toward...? 作者的态度是？" },
+      { q: "community", sub: "n. 阅读超高频", a: "社区；群体", d: ["条件；状况", "信心；信任", "文化；文明"], tip: "local community 当地社区。" },
+      { q: "evidence", sub: "n. 说明文高频", a: "证据，证明", d: ["事件，活动", "环境，周围", "努力，尽力"], tip: "there is evidence that... 有证据表明……" },
+      { q: "however", sub: "adv. 阅读转折核心", a: "然而，不过", d: ["因此，所以", "此外，而且", "与此同时"], tip: "看到 however 放慢速度，答案常在后面！" },
+      { q: "therefore", sub: "adv. 因果逻辑词", a: "因此，所以", d: ["尽管，虽然", "反而，代替", "否则，不然"], tip: "引出最终结论。" },
+      { q: "despite", sub: "prep. 让步逻辑词", a: "尽管，不管", d: ["除了……之外", "由于，因为", "除非，如果不"], tip: "despite 后直接接名词/短语，不接句子。" },
+      { q: "meanwhile", sub: "adv. 时间逻辑词", a: "与此同时", d: ["否则，要不然", "然而，相反", "无论如何"], tip: "表示两件事同时发生。" },
+      { q: "otherwise", sub: "adv. 逻辑词", a: "否则，要不然", d: ["尽管如此", "因此，于是", "此外，并且"], tip: "常考虚拟或条件转折。" },
+      { q: "unless", sub: "conj. 条件逻辑词", a: "除非（= if not）", d: ["直到……为止", "虽然，尽管", "一旦，一……就"], tip: "unless = if ... not，读题别漏否定意思！" },
+      { q: "obtain", sub: "v. 2026 真题同义替换", a: "获得，得到", d: ["包含，容纳", "保持，维持", "抱怨，不满"], tip: "download your parking pass ↔ obtain a parking pass。" },
+      { q: "astonished", sub: "adj. B 篇情绪词", a: "十分惊讶的", d: ["筋疲力尽的", "感到羞愧的", "非常失望的"], tip: "wide-eyed 瞪大眼睛 ↔ astonished 惊讶的。" },
+      { q: "be attached to", sub: "短语 · 2026 真题考点", a: "依恋，深爱", d: ["致力于，献身于", "习惯于，适应", "属于，归属"], tip: "≈ love / be fond of，不是字面“连接”！" },
+      { q: "be devoted to", sub: "短语 · 真题高频", a: "致力于，献身于", d: ["害怕，畏惧", "厌倦，厌烦", "负责，掌管"], tip: "注意核对 devoted 的对象是否被选项偷换。" },
+      { q: "motivation", sub: "n. 2026 真题主旨词", a: "动力，动机", d: ["记忆，回忆", "方法，方式", "意义，含义"], tip: "curiosity / wanting to know ↔ motivation。" },
+      { q: "preservation", sub: "n. 真题高频", a: "保护，保存", d: ["准备，预备", "展示，报告", "预防，阻止"], tip: "preserve 保护 → preservation。" },
+      { q: "remarkable", sub: "adj. 极高频夸赞词", a: "非凡的，显著的", d: ["合理的，公道的", "可靠的，可信的", "负责的，有责任的"], tip: "阅读里表示作者高度肯定、赞赏。" },
+      { q: "make it through", sub: "短语 · 真题高频", a: "撑过，度过（难关）", d: ["编造，弥补", "弄明白，理解", "充分利用"], tip: "make it through college 顺利读完大学。" }
+    ];
+
+    const CHEM_BANK = [
+      { q: "【新教材必考】金属铝（Al）与 NaOH 溶液反应的产物是？", sub: "人教版新教材 · 严禁写旧版 NaAlO₂", a: "2Na[Al(OH)₄] + 3H₂↑", d: ["2NaAlO₂ + 3H₂↑", "Na[Al(OH)₄] + H₂↑", "Al(OH)₃↓ + 3H₂↑"], tip: "2Al + 2NaOH + 6H₂O = 2Na[Al(OH)₄] + 3H₂↑（左边有 6 个水！）。" },
+      { q: "【新教材必考】氧化铝（Al₂O₃）与 NaOH 溶液反应的配平是？", sub: "两性氧化物", a: "Al₂O₃ + 2NaOH + 3H₂O = 2Na[Al(OH)₄]", d: ["Al₂O₃ + 2NaOH = 2NaAlO₂ + H₂O", "Al₂O₃ + 2NaOH + H₂O = 2Na[Al(OH)₄]", "Al₂O₃ + 6NaOH = 2Na₃AlO₃ + 3H₂O"], tip: "Al₂O₃ 左边补 3H₂O；而 Al(OH)₃ + NaOH = Na[Al(OH)₄] 不用补水。" },
+      { q: "关于纯碱（Na₂CO₃）和小苏打（NaHCO₃）的说法，正确的是？", sub: "2026 河南高考真题考点", a: "Na₂CO₃ 受热不分解，NaHCO₃ 受热易分解", d: ["Na₂CO₃ 受热易分解生成 CO₂", "纯碱属于碱类，小苏打属于盐类", "可用加热法除去 NaHCO₃ 中的 Na₂CO₃"], tip: "铁律：纯碱是盐不是碱，受热不分解；小苏打受热分解：2NaHCO₃ ==Δ== Na₂CO₃ + H₂O + CO₂↑。" },
+      { q: "过氧化钠（Na₂O₂）与 CO₂ 反应的正确方程式是？", sub: "呼吸面具供氧反应", a: "2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂", d: ["Na₂O₂ + CO₂ = Na₂CO₃ + O₂↑", "2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂↑", "2Na₂O₂ + CO₂ = 2Na₂CO₃ + O₂"], tip: "反应物 CO₂ 是气体，所以右边 O₂ 不打“↑”！且 Na₂O₂ 不是碱性氧化物。" },
+      { q: "铁与高温水蒸气反应的正确方程式是？", sub: "高频价态与气体符号坑", a: "3Fe + 4H₂O(g) ==高温== Fe₃O₄ + 4H₂", d: ["2Fe + 3H₂O(g) ==高温== Fe₂O₃ + 3H₂", "3Fe + 4H₂O(g) ==高温== Fe₃O₄ + 4H₂↑", "Fe + 2H₂O(g) ==高温== Fe(OH)₂ + H₂"], tip: "产物是黑色的 Fe₃O₄（不是 Fe₂O₃），因水蒸气是气体，H₂ 不打↑！" },
+      { q: "Fe³⁺ 与单质 Cu 发生反应的离子方程式是？", sub: "印刷电路板腐蚀反应", a: "2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺", d: ["Fe³⁺ + Cu = Fe²⁺ + Cu²⁺", "2Fe³⁺ + 3Cu = 2Fe + 3Cu²⁺", "Fe³⁺ + Cu = Fe + Cu³⁺"], tip: "注意电荷守恒！左边 +6，右边 2×(+2)+(+2) = +6。" },
+      { q: "Fe(OH)₂ 在空气中被氧化的完整现象是？", sub: "铁盐高频实验现象", a: "白色沉淀 → 灰绿色 → 红褐色", d: ["白色沉淀 → 淡黄色 → 红棕色", "浅绿色沉淀 → 白色 → 红褐色", "红褐色沉淀 → 灰绿色 → 白色"], tip: "4Fe(OH)₂ + O₂ + 2H₂O = 4Fe(OH)₃。" },
+      { q: "铜与浓硫酸加热反应的正确方程式是？", sub: "硫酸强氧化性", a: "Cu + 2H₂SO₄(浓) ==Δ== CuSO₄ + SO₂↑ + 2H₂O", d: ["Cu + H₂SO₄(浓) ==Δ== CuSO₄ + H₂↑", "Cu + 2H₂SO₄(稀) ==Δ== CuSO₄ + SO₂↑ + 2H₂O", "Cu + 2H₂SO₄(浓) = CuSO₄ + SO₂↑ + 2H₂O"], tip: "必须写“(浓)”、“Δ”和“↑”，稀硫酸不与铜反应！" },
+      { q: "铜与稀硝酸反应的配平系数口诀是？", sub: "硝酸氧化性高频", a: "3Cu + 8HNO₃(稀) = 3Cu(NO₃)₂ + 2NO↑ + 4H₂O", d: ["Cu + 4HNO₃(稀) = Cu(NO₃)₂ + 2NO₂↑ + 2H₂O", "3Cu + 8HNO₃(稀) ==Δ== 3Cu(NO₃)₂ + 2NO↑ + 4H₂O", "2Cu + 6HNO₃(稀) = 2Cu(NO₃)₂ + 2NO↑ + 3H₂O"], tip: "稀硝酸“3、8、3、2、4”出 NO；浓硝酸“1、4、1、2、2”出 NO₂，常温即反应不用 Δ。" },
+      { q: "实验室用 MnO₂ 制取氯气（Cl₂）的正确方程式是？", sub: "必背制气反应", a: "MnO₂ + 4HCl(浓) ==Δ== MnCl₂ + Cl₂↑ + 2H₂O", d: ["MnO₂ + 4HCl(稀) ==Δ== MnCl₂ + Cl₂↑ + 2H₂O", "MnO₂ + 2HCl(浓) ==Δ== MnCl₂ + Cl₂↑ + H₂O", "MnO₂ + 4HCl(浓) = MnCl₂ + Cl₂↑ + 2H₂O"], tip: "必须浓盐酸 + 加热（Δ），变稀后反应立刻停止。" },
+      { q: "工业制漂白液（84消毒液）的反应及有效成分是？", sub: "氯气与碱", a: "Cl₂ + 2NaOH = NaCl + NaClO + H₂O（有效成分 NaClO）", d: ["Cl₂ + 2NaOH = NaCl + NaClO₃ + H₂O（有效成分 NaClO₃）", "2Cl₂ + 2Ca(OH)₂ = CaCl₂ + Ca(ClO)₂ + 2H₂O（有效成分 CaCl₂）", "Cl₂ + NaOH = NaCl + HClO（有效成分 HClO）"], tip: "漂白液有效成分 NaClO；漂白粉有效成分 Ca(ClO)₂。" },
+      { q: "SO₂ 催化氧化生成 SO₃ 的方程式规范写法是？", sub: "可逆反应陷阱", a: "2SO₂ + O₂ ⇌(催化剂/Δ) 2SO₃", d: ["2SO₂ + O₂ ==催化剂/Δ== 2SO₃", "SO₂ + O₂ ⇌(催化剂) SO₃", "2SO₂ + O₂ ==点燃== 2SO₃"], tip: "必须写可逆号“⇌”并标明催化剂和 Δ！" },
+      { q: "氨气催化氧化（工业制硝酸第一步）的配平口诀是？", sub: "4-5-4-6", a: "4NH₃ + 5O₂ ==催化剂/Δ== 4NO + 6H₂O", d: ["4NH₃ + 7O₂ ==催化剂/Δ== 4NO₂ + 6H₂O", "2NH₃ + 3O₂ ==催化剂/Δ== 2NO + 3H₂O", "4NH₃ + 3O₂ ==点燃== 2N₂ + 6H₂O"], tip: "口诀“4、5、4、6”，产物是 NO 不是 NO₂！" },
+      { q: "实验室制取氨气（NH₃）的经典方程式是？", sub: "固固加热制气", a: "2NH₄Cl + Ca(OH)₂ ==Δ== CaCl₂ + 2NH₃↑ + 2H₂O", d: ["NH₄Cl ==Δ== NH₃↑ + HCl↑", "2NH₄Cl + 2NaOH ==Δ== 2NaCl + 2NH₃↑ + 2H₂O", "NH₄NO₃ + Ca(OH)₂ ==Δ== Ca(NO₃)₂ + NH₃↑ + H₂O"], tip: "不用 NaOH（腐蚀玻璃），不用 NH₄NO₃（易爆炸），用碱石灰干燥。" },
+      { q: "能刻蚀玻璃（与 SiO₂ 反应）的唯一酸是？", sub: "硅及其化合物", a: "SiO₂ + 4HF = SiF₄↑ + 2H₂O", d: ["SiO₂ + 4HCl = SiCl₄↑ + 2H₂O", "SiO₂ + H₂SO₄ = Si(SO₄)₂ + H₂O", "SiO₂ + 2HF = SiF₂↑ + H₂O"], tip: "氢氟酸（HF）装在塑料瓶里；NaOH 溶液试剂瓶用橡胶塞（防生成粘性 Na₂SiO₃）。" },
+      { q: "乙醛与新制 Cu(OH)₂ 悬浊液加热检验的正确方程式是？", sub: "有机高频配平坑", a: "CH₃CHO + 2Cu(OH)₂ + NaOH ==Δ== CH₃COONa + Cu₂O↓ + 3H₂O", d: ["CH₃CHO + 2Cu(OH)₂ ==Δ== CH₃COOH + Cu₂O↓ + 2H₂O", "CH₃CHO + Cu(OH)₂ + NaOH ==Δ== CH₃COONa + CuO↓ + 2H₂O", "CH₃CHO + 2Cu(OH)₂ + NaOH ==Δ== CH₃COONa + Cu↓ + 3H₂O"], tip: "碱性条件（+NaOH），生成砖红色 Cu₂O↓ 和 3H₂O！" },
+      { q: "乙酸乙酯在 NaOH 溶液中碱性水解的正确写法是？", sub: "区分酯化与碱性水解", a: "CH₃COOC₂H₅ + NaOH ==Δ== CH₃COONa + C₂H₅OH", d: ["CH₃COOC₂H₅ + NaOH ⇌(Δ) CH₃COOH + C₂H₅OH", "CH₃COOC₂H₅ + H₂O ==Δ== CH₃COOH + C₂H₅OH", "CH₃COOC₂H₅ + NaOH ==Δ== CH₃COONa + C₂H₅ONa"], tip: "酯化是可逆号 ⇌；碱性水解彻底进行用等号，产物是乙酸钠 + 乙醇！" },
+      { q: "电解饱和食盐水（氯碱工业）的总反应方程式是？", sub: "电化学必背", a: "2NaCl + 2H₂O ==电解== 2NaOH + H₂↑ + Cl₂↑", d: ["2NaCl ==电解== 2Na + Cl₂↑", "2NaCl + 2H₂O = 2NaOH + H₂ + Cl₂", "NaCl + H₂O ==电解== NaOH + H₂↑ + Cl₂↑"], tip: "阴极产 H₂ 和 OH⁻（滴酚酞先变红），阳极产 Cl₂。" },
+      { q: "碱性氢氧燃料电池的【正极】电极反应式是？", sub: "负失氧、正得还", a: "O₂ + 4e⁻ + 2H₂O = 4OH⁻", d: ["O₂ + 4e⁻ + 4H⁺ = 2H₂O", "2H₂ - 4e⁻ + 4OH⁻ = 4H₂O", "O₂ - 4e⁻ + 2H₂O = 4OH⁻"], tip: "正极得电子（+4e⁻），碱性环境绝不能出现 H⁺！" },
+      { q: "离子方程式“五不拆”中，下列可以拆成离子的是？", sub: "离子方程式红线", a: "强酸、强碱和可溶性盐（如 HCl、NaOH、NaCl）", d: ["弱酸、弱碱和水（如 CH₃COOH、NH₃·H₂O）", "难溶物沉淀（如 CaCO₃、BaSO₄）", "氧化物和气体（如 Fe₂O₃、CO₂）"], tip: "五不拆：弱电解质、难溶物、气体、单质、氧化物一律写化学式！" },
+      { q: "检验溶液中是否含有 Fe³⁺ 最灵敏的方法及现象是？", sub: "特征现象表", a: "滴加 KSCN 溶液，溶液变血红色", d: ["滴加 KSCN 溶液，产生红褐色沉淀", "滴加氯水，溶液变浅绿色", "滴加 NaOH 溶液，产生白色沉淀"], tip: "Fe³⁺ 遇 KSCN 变血红色（不是沉淀，是络合物溶液）！" },
+      { q: "SO₂ 和 Cl₂ 分别通入品红溶液，褪色后加热的现象区别是？", sub: "漂白性对比", a: "SO₂ 加热恢复红色（可逆）；Cl₂ 加热不恢复（不可逆）", d: ["两者加热都恢复红色", "SO₂ 加热不恢复；Cl₂ 加热恢复红色", "两者加热都不恢复红色"], tip: "写字防扣分：必须是“褪色”（衣字旁），不是“退色”！" },
+      { q: "¹⁴₇N 与 ¹⁵₇N 之间的关系，表述正确的是？", sub: "2026 河南高考第 2 题", a: "同种元素、互为同位素、不同核素", d: ["同种元素、同种核素", "不同元素、互为同位素", "同素异形体、不同核素"], tip: "元素看质子(左下)，核素看左下+左上完全相同，同位素=左下同左上不同。" },
+      { q: "燃烧热定义中，1 mol 可燃物里的氢元素必须完全生成什么？", sub: "热化学方程式高频坑", a: "液态水 H₂O(l)", d: ["气态水 H₂O(g)", "固态冰 H₂O(s)", "气态或液态水均可"], tip: "燃烧热写 H₂O(g) 必错！中和热 -57.3 必须是强酸强碱稀溶液生成 1 mol H₂O(l)。" },
+      { q: "下列关于常见物质颜色的对应，全部正确的是？", sub: "颜色速查表", a: "Fe³⁺ 黄色｜Fe²⁺ 浅绿色｜Cu²⁺ 蓝色｜NO₂ 红棕色", d: ["Fe³⁺ 浅绿色｜Fe²⁺ 黄色｜Cl₂ 无色｜NO₂ 红棕色", "Fe₂O₃ 黑色｜Fe₃O₄ 红棕色｜Cu₂O 砖红色", "AgCl 白色｜AgBr 黄色｜AgI 淡黄色"], tip: "记住：Fe₃O₄ 黑色，Fe₂O₃ 红棕色，AgBr 淡黄色，AgI 黄色。" }
+    ];
+
+    const PHYSICS_BANK = [
+      { q: "关于光电效应方程 Ek = hν - W₀，下列说法正确的是？", sub: "独立块·原子物理", a: "增大入射光强度只增大饱和光电流，不改变最大初动能 Ek", d: ["增大入射光强度可增大光电子的最大初动能 Ek", "只要入射光足够强，任何频率的光都能发生光电效应", "金属的逸出功 W₀ 随入射光频率增大而增大"], tip: "频率决定能不能发生光电效应及 Ek 大小；光强只影响光电流大小。" },
+      { q: "放射性元素的半衰期 T，由什么因素决定？", sub: "独立块·原子物理", a: "只由原子核内部自身因素决定，与温度、压强、化合态无关", d: ["升高温度或增大压强可加快半衰期衰变", "变成化合物后半衰期会显著变长", "质量越大，半衰期越长"], tip: "半衰期剩余质量公式：m = m₀·(1/2)^(t/T)，外部条件完全不影响 T！" },
+      { q: "发生光的全反射必须同时满足哪两个条件？", sub: "独立块·几何光学", a: "光从光密介质射向光疏介质，且入射角 i ≥ 临界角 C（sinC = 1/n）", d: ["光从光疏介质射向光密介质，且入射角 i ≥ 临界角 C", "光从光密介质射向光疏介质，且入射角 i ≤ 临界角 C", "只要入射角大于 45° 即可发生全反射"], tip: "红光折射率 n 最小、临界角 C 最大、在介质中光速最大；紫光相反。" },
+      { q: "理想气体状态方程 p₁V₁/T₁ = p₂V₂/T₂ 中的温度 T 必须使用？", sub: "独立块·热学", a: "热力学温度 T = t + 273.15 K（严禁直接代摄氏度 t）", d: ["摄氏温度 t（单位 ℃）", "华氏温度 F", "摄氏温度和热力学温度代入比例完全等价"], tip: "热学第一大坑：绝不能直接把摄氏温度 t 代进比例式！" },
+      { q: "热力学第一定律 ΔU = Q + W 中，理想气体绝热膨胀时？", sub: "独立块·热学", a: "Q = 0，气体对外做功 W < 0，内能 ΔU < 0（温度降低）", d: ["Q = 0，外界做功 W > 0，内能增大", "ΔU = 0，温度保持不变", "Q > 0，吸收热量且温度升高"], tip: "理想气体内能 ΔU 只看温度；膨胀对外做功 W < 0，压缩 W > 0。" },
+      { q: "关于机械波的波速 v = λf，下列说法正确的是？", sub: "独立块·机械波", a: "波速由介质决定，频率由波源决定；质点只上下振动不随波迁移", d: ["波速由波源决定，频率由介质决定", "波从空气进入水中，频率会明显改变", "介质中的质点会随机械波一起向前匀速迁移"], tip: "波速看介质，频率看波源；判振动方向用“同侧法”或“上下坡法”。" },
+      { q: "天体运动“高轨低速大周期”口诀，指的是轨道半径 r 越大时？", sub: "独立块·万有引力", a: "线速度 v、角速度 ω、向心加速度 a 越小，周期 T 越大", d: ["线速度 v 越大，周期 T 越小", "角速度 ω 越大，周期 T 越大", "只有周期 T 变大，线速度 v 保持不变"], tip: "GMm/r² = mv²/r = mω²r = m(4π²/T²)r；第一宇宙速度 7.9 km/s 是最大环绕速度。" },
+      { q: "卫星从低轨道变轨进入高轨道时，在切点应如何操作？", sub: "独立块·万有引力", a: "点火加速，使所需向心力大于万有引力，做离心运动", d: ["点火减速，做离心运动进入高轨", "点火加速，做近心运动进入高轨", "关闭发动机自然飘向高轨"], tip: "低轨→高轨：切点加速离心；高轨→低轨：切点减速近心。" },
+      { q: "螺旋测微器（千分尺）与游标卡尺的读数估读要求分别是？", sub: "实验·仪器读数", a: "螺旋测微器必须估读到千分位（0.001mm）；游标卡尺不估读", d: ["两者都必须估读到小数点后三位", "螺旋测微器不估读；游标卡尺必须估读", "两者都不需要估读"], tip: "千分尺千万别漏看主尺下方露出的 0.5mm 半刻度线！" },
+      { q: "伏安法测电阻“大内偏大，小外偏小”口诀的含义是？", sub: "实验·电学实验", a: "大电阻用电流表内接法，测量值偏大；小电阻用外接法，测量值偏小", d: ["大电阻用外接法，测量值偏大", "内接法测得电阻一定比真实值小", "只要滑动变阻器阻值大，就一律用内接法"], tip: "Rx > √(RA·RV) 判为大电阻用内接；要求电压从 0 开始调必须用分压接法。" },
+      { q: "测电源电动势 E 和内阻 r 的 U-I 图像中，若纵轴起点不是 0，如何求内阻 r？", sub: "实验·电学实验", a: "必须用斜率绝对值 r = ΔU / ΔI 计算，绝不能用纵截距直接除以横截距", d: ["直接用纵轴截距除以横轴截距", "纵轴截距就是内阻 r", "斜率就是电动势 E"], tip: "高频大坑：纵轴不从 0 开始时，横截距不是短路电流！" },
+      { q: "单摆测重力加速度周期公式 T = 2π√(l/g) 中，摆长 l 等于？", sub: "实验·力学实验", a: "摆线长度 + 摆球半径（L绳 + d/2）", d: ["仅等于摆线长度 L绳", "摆线长度 + 摆球直径（L绳 + d）", "摆线长度的一半"], tip: "g = 4π²l / T²，计时从最低点（平衡位置）开始，测 30~50 次总时间取平均。" },
+      { q: "平抛运动中，任意时刻速度偏角 θ 与位移偏角 α 的正切关系是？", sub: "力学·平抛运动", a: "tanθ = 2·tanα（速度偏角正切是位移偏角正切的 2 倍）", d: ["tanθ = tanα", "tanα = 2·tanθ", "sinθ = 2·sinα"], tip: "水平匀速 x = v₀t，竖直自由落体 y = ½gt²。" },
+      { q: "同绳穿过光滑小孔的双圆锥摆以相同角速度 ω 匀速转动，满足什么规律？", sub: "力学·高频模型", a: "两球必在同一水平面（h = g/ω²），且 mA·LA = mB·LB（轻球绳长、半径大）", d: ["质量大的球飞得更高、绳更长", "两球绳长一定相等 LA = LB", "两球高度与质量成正比"], tip: "高度 h = g/ω² 只看 ω；同绳拔河 mA·LA = mB·LB，轻球被甩得更远。" },
+      { q: "两个质量相等的小球发生弹性正碰后，速度变化规律是？", sub: "力学·动量碰撞", a: "直接交换速度（v₁' = v₂，v₂' = v₁）", d: ["两球一定粘在一起共同运动", "两球速度大小都变为原来的一半", "静止的球速度不变，运动的球原速反弹"], tip: "等质量弹性正碰 = 交换速度，考场直接秒杀！" }
+    ];
+
+    const MATH_BANK = [
+      { q: "二倍角公式 cos2α 的全部三种等价形式是？", sub: "七组核心公式", a: "cos²α - sin²α = 2cos²α - 1 = 1 - 2sin²α", d: ["cos²α + sin²α = 2cos²α - 1 = 1 - 2sin²α", "sin²α - cos²α = 2sin²α - 1 = 1 - 2cos²α", "2sinαcosα = 1 - 2sin²α"], tip: "反推降幂公式：cos²α = (1+cos2α)/2，sin²α = (1-cos2α)/2。" },
+      { q: "正弦定理“角化边”必须同时满足哪两条红线？", sub: "解三角形·防坑", a: "只有 sin 才能角化边（绝不能把 cos 换成边），且等式两边次数必须齐次", d: ["cos 和 sin 都可以直接换成对应的边", "只要出现 sin，无论两边次数是否齐次都能直接换边", "只有直角三角形才能用正弦定理角化边"], tip: "如 sinA·sinC = sin²B 可直接换 ac = b²；但 cosB = cos²C 绝不能换 b = c²！" },
+      { q: "等比数列前 n 项和公式在解答题中若公比 q 含字母，必做动作是？", sub: "数列·防扣分", a: "必须分类讨论 q = 1（Sn = na₁）和 q ≠ 1（Sn = a₁(1-q^n)/(1-q)）", d: ["直接套用 Sn = a₁(1-q^n)/(1-q) 即可", "默认公比 q 不可能等于 1", "只讨论 q > 0 和 q < 0"], tip: "不讨论 q = 1 直接套分式公式，解答题必扣 1~2 分！" },
+      { q: "已知前 n 项和 Sn 求通项 an 时，算完 an = Sn - S_{n-1} 后必做什么？", sub: "数列·防白丢2分", a: "必须检验 n = 1 是否满足该式；不满足必须写成分段函数", d: ["直接把 Sn - S_{n-1} 写成最终答案即可", "只需检验 n = 2 是否成立", "把 S₁ 直接加到 an 后面"], tip: "步骤：① n=1 时 a₁=S₁；② n≥2 时 an=Sn-S_{n-1}；③ 检验 n=1！" },
+      { q: "平面向量 a=(x₁,y₁) 与 b=(x₂,y₂) 垂直和平行（共线）的坐标条件分别是？", sub: "向量·送分5分", a: "垂直：x₁x₂ + y₁y₂ = 0；平行：x₁y₂ - x₂y₁ = 0", d: ["垂直：x₁y₂ - x₂y₁ = 0；平行：x₁x₂ + y₁y₂ = 0", "垂直：x₁x₂ - y₁y₂ = 0；平行：x₁y₂ + x₂y₁ = 0", "垂直：x₁/x₂ = y₁/y₂；平行：x₁x₂ + y₁y₂ = 0"], tip: "口诀：垂直“对应相乘之和为 0”，平行“交叉相乘之差为 0”。" },
+      { q: "复数 z = 3 - 4i 的虚部和模长 |z| 分别是？", sub: "复数·送分5分", a: "虚部是 -4（实数，不带 i），模长 |z| = 5", d: ["虚部是 -4i，模长 |z| = 5", "虚部是 4，模长 |z| = 7", "虚部是 -4，模长 |z| = 25"], tip: "高频送分坑：虚部是实数 b（带符号），千万别写上 i！" },
+      { q: "立体几何空间向量求“线面角 θ”和“二面角 α”的核心公式分别是？", sub: "立体几何大题", a: "线面角用 sinθ = |u·n|/(|u||n|)；二面角用 |cosα| = |n₁·n₂|/(|n₁||n₂|)", d: ["线面角和二面角都直接用 cos", "线面角用 cosθ；二面角用 sinα", "线面角和二面角都直接用 sin"], tip: "⚠️ 线面角一定是 sinθ！且求完二面角看清题目问的是余弦值还是正弦值。" },
+      { q: "空间坐标系中，xOz 平面和 yOz 平面的法向量可以秒写成？", sub: "立体几何速算", a: "xOz 面 → (0, 1, 0)；yOz 面 → (1, 0, 0)（缺哪轴哪位写 1）", d: ["xOz 面 → (1, 0, 1)；yOz 面 → (0, 1, 1)", "xOz 面 → (1, 0, 0)；yOz 面 → (0, 1, 0)", "坐标平面没有法向量"], tip: "口诀“缺哪轴哪位写 1”，1 秒出法向量，绝不算错。" },
+      { q: "导数解答题中，多个单调递增区间之间应该用什么符号连接？", sub: "导数规范得分", a: "必须用逗号“,”或“和”隔开，严禁用并集符号“∪”", d: ["必须用并集符号“∪”连接", "用交集符号“∩”连接", "逗号和“∪”随便用，阅卷都给分"], tip: "三大扣分红线：① 必先写定义域；② 区间禁写“∪”；③ 极值点是 x 的值不是坐标！" },
+      { q: "新课标Ⅰ卷数学多选题（每题 6 分），若正确答案有 3 个，选对 2 个得几分？错选得几分？", sub: "考场止损铁律", a: "选对 2 个得 4 分；只要多选了一个错项直接 0 分", d: ["选对 2 个得 3 分；错选扣 2 分", "选对 2 个得 2 分；错选得 1 分", "只要不全对一律 0 分"], tip: "宁少选拿稳 2~4 分，绝不瞎蒙导致 6 分归零！" },
+      { q: "频率分布直方图中，每一根柱子的【频率】等于？", sub: "统计与概率", a: "柱子的面积 = 纵轴高度 × 组距（所有柱子面积和 = 1）", d: ["直接等于纵轴高度", "纵轴高度 ÷ 组距", "组中值 × 纵轴高度"], tip: "众数 = 最高柱底边中点；平均数 = ∑(组中值 × 柱面积)。" },
+      { q: "离散数据（n 个数从小到大排好）求第 p 百分位数，若 i = n × p% 刚好是整数，怎么取？", sub: "统计高频坑", a: "取第 i 个数与第 (i+1) 个数的平均值", d: ["直接取第 i 个数", "向上取第 (i+1) 个数", "向下取第 (i-1) 个数"], tip: "不是整数才向上取整；刚好是整数必须取第 i 项和第 i+1 项平均数！" },
+      { q: "经验回归直线 ŷ = b̂x + â 必然经过哪个定点？", sub: "回归分析", a: "样本中心点 (x̄, ȳ)，且截距 â = ȳ - b̂·x̄", d: ["原点 (0, 0)", "第一个样本点 (x₁, y₁)", "中位数点"], tip: "选择题高频秒杀点：把 x̄, ȳ 代入方程两边一定相等！" },
+      { q: "已知随机变量 X 满足方差 D(X) = 4，则 D(3X + 5) 等于？", sub: "期望与方差", a: "36（加减常数方差不变，乘以 a 倍方差变 a² 倍：3² × 4 = 36）", d: ["17（3 × 4 + 5）", "12（3 × 4）", "41（3² × 4 + 5）"], tip: "口诀：E(aX+b) = aE(X)+b；D(aX+b) = a²D(X)！" },
+      { q: "在 (A + B)^n 展开式中，“各项系数之和”与“二项式系数之和”的求法分别是？", sub: "二项式定理", a: "各项系数之和令 x = 1 代入原式；二项式系数之和恒为 2^n", d: ["两者都恒等于 2^n", "各项系数之和令 x = 0；二项式系数之和令 x = 1", "各项系数之和恒为 2^n；二项式系数之和令 x = 1"], tip: "审题一定看清问的是“项的系数”还是“二项式系数”！" }
+    ];
+
+    const BIOLOGY_BANK = [
+      { q: "光合作用光反应和暗反应（碳反应）的发生场所分别是？", sub: "必修1·光合作用", a: "光反应在类囊体薄膜；暗反应在叶绿体基质", d: ["光反应在叶绿体基质；暗反应在类囊体薄膜", "两者都在叶绿体内膜", "光反应在细胞质基质；暗反应在叶绿体基质"], tip: "⚠️ 别写错字：“类囊体”不是“类攘体”！突然停光 → C₃ 增多、C₅ 减少。" },
+      { q: "关于有氧呼吸和无氧呼吸，下列说法正确的是？", sub: "必修1·细胞呼吸", a: "线粒体不能直接分解葡萄糖（只能分解丙酮酸）；O₂ 只参与有氧呼吸第三阶段", d: ["葡萄糖可直接进入线粒体被氧化分解", "有氧呼吸三个阶段都在线粒体中进行", "无氧呼吸第二阶段也会释放少量能量"], tip: "有氧一阶段和无氧全过程都在细胞质基质；O₂ 在线粒体内膜与 [H] 结合生成水。" },
+      { q: "以下题干词眼中，哪一组全部代表【总（真正）光合速率】？", sub: "必修1·光合计算", a: "CO₂ 固定/利用量、O₂ 产生量、有机物制造/合成量", d: ["CO₂ 吸收量、O₂ 释放量、有机物积累量", "黑暗中 CO₂ 释放量、O₂ 吸收量", "净光合速率减去呼吸速率"], tip: "核心关系：总光合 = 净光合（吸收/释放/积累）+ 呼吸速率。" },
+      { q: "真核细胞中 DNA 复制、转录、翻译的主要场所及酶的特点是？", sub: "必修2·基因表达", a: "复制和转录主要在细胞核，翻译在核糖体；RNA 聚合酶自带解旋功能", d: ["转录和翻译都在细胞核中进行", "转录必须先用解旋酶解旋，再由 RNA 聚合酶催化", "翻译的模板是 tRNA，搬运工具是 mRNA"], tip: "翻译模板是 mRNA，搬运工具是 tRNA，原料是 21 种氨基酸。" },
+      { q: "神经纤维静息电位和动作电位的形成机理分别是？", sub: "选必1·神经调节", a: "静息电位（外正内负）由 K⁺ 外流形成；动作电位（外负内正）由 Na⁺ 内流形成", d: ["静息电位由 Na⁺ 内流形成；动作电位由 K⁺ 外流形成", "静息电位和动作电位都属于主动运输", "动作电位表现为外正内负"], tip: "两者离子顺浓度梯度跨膜，均属于协助扩散！" },
+      { q: "兴奋在突触处只能单向传递的规范满分答题原因是什么？", sub: "选必1·满分长句", a: "神经递质只存在于突触小泡中，只能由突触前膜释放，作用于突触后膜上的特异性受体", d: ["因为突触后膜不能产生电信号", "因为神经递质只能通过自由扩散进入突触前膜", "因为兴奋在神经纤维上也只能单向传导"], tip: "原因题必须答全三句：“突触小泡 → 前膜释放 → 后膜受体”，缺一扣分！" },
+      { q: "关于抗利尿激素的合成部位、释放部位和靶器官，正确的是？", sub: "选必1·高频挖坑", a: "下丘脑合成并分泌 → 垂体释放 → 作用于肾小管和集合管", d: ["垂体合成并分泌 → 下丘脑释放 → 作用于肾小球", "肾上腺合成 → 垂体释放 → 促进排尿", "下丘脑合成并直接释放 → 作用于膀胱"], tip: "高频大坑：抗利尿激素不是垂体合成的，是“下丘脑合成、垂体释放”！" },
+      { q: "下列免疫细胞中，唯一【不能识别抗原】且唯一能产生抗体的是？", sub: "选必1·免疫调节", a: "浆细胞（效应 B 细胞）", d: ["辅助性 T 细胞", "记忆 B 细胞", "树突状细胞"], tip: "二次免疫更快、更强、更持久，全靠记忆细胞迅速增殖分化出大量浆细胞。" },
+      { q: "生态系统能量流动中，某营养级的【同化量】等于？", sub: "选必2·能量流动", a: "同化量 = 摄入量 - 粪便量（粪便能量属于上一营养级的同化量）", d: ["同化量 = 摄入量 + 粪便量", "同化量 = 呼吸散失量", "粪便中的能量属于该营养级流向分解者的能量"], tip: "算相邻营养级传递效率（10%~20%）时，分子分母都必须是同化量！" },
+      { q: "PCR 三步循环的正确顺序及温度大约分别是？", sub: "选必3·基因工程", a: "变性（90℃+解链）→ 复性（50℃左右引物结合）→ 延伸（72℃ Taq酶 5'→3'合成）", d: ["复性（90℃）→ 变性（50℃）→ 延伸（37℃）", "变性（50℃）→ 复性（72℃）→ 延伸（95℃）", "变性 → 延伸 → 复性"], tip: "记住口诀“变(90) → 复(50) → 延(72)”，延伸方向永远 5'→3'。" },
+      { q: "果酒、果醋、泡菜制作对应的菌种与氧气需求分别是？", sub: "选必3·发酵工程", a: "果酒：酵母菌(兼性厌氧)；果醋：醋酸菌(需氧)；泡菜：乳酸菌(厌氧)", d: ["果酒：乳酸菌(厌氧)；果醋：酵母菌(需氧)；泡菜：醋酸菌", "果醋制作需要全程严格密封隔绝氧气", "三种发酵全部需要持续通入无菌空气"], tip: "酵母菌先通气大量繁殖，再密封发酵产酒精。" },
+      { q: "生物实验设计题“标准四步骨架”必须包含哪 4 个核心采分词？", sub: "新高考大题模板", a: "生理状态相同、随机均分、等量、相同且适宜", d: ["大小任意、按顺序分组、适量、常温培养", "质量相同、随便分组、过量、黑暗培养", "年龄相同、集中放置、等浓度、高温培养"], tip: "少写“生理状态相同”“随机均分”“等量”“相同且适宜”任一词都易白扣 1 分！" },
+      { q: "干旱缺水导致植物光合速率下降的【标准因果链】表述是？", sub: "新高考因果链", a: "缺水 → 气孔部分关闭 → CO₂ 吸收减少 → 暗反应 CO₂ 固定受阻（C₃ 减少）→ 光合下降", d: ["缺水直接导致叶绿体分解死亡，光合下降", "缺水导致光反应完全停止，与气孔无关", "缺水使气孔全部张开，水分蒸发过快"], tip: "因果链铁律：【条件】→【中间生理过程】→【最终结果】，跳步直接 0 分！" },
+      { q: "实验分析中，“多次重复实验并取平均值”的标准答题话术是？", sub: "新高考大题模板", a: "减小实验误差，避免偶然性", d: ["排除溶剂本身对实验结果的影响", "保证单一变量原则", "提高实验材料的存活率"], tip: "区分：空白对照 = 排除溶剂/操作本身影响；控制无关变量 = 保证单一变量。" },
+      { q: "下列生物零容忍专有名词，书写【全部正确】的一组是？", sub: "零容忍易错字", a: "类囊体、斐林试剂、健那绿、拮抗、细胞质基质", d: ["类攘体、菲林试剂、建那绿、结抗、细胞质", "类囊体、菲林试剂、健那绿、拮抗、细胞质基质", "类囊体、斐林试剂、建那绿、结抗、细胞质基质"], tip: "生物改卷写错一个字直接 0 分：斐(fěi)林、健那绿、类囊体、拮(jié)抗！" }
+    ];
+
+    const CHINESE_BANK = [
+      { q: "《劝学》“故不积跬步，无以至千里”中，最容易写错的字是？", sub: "语文·情景默写易错字", a: "“跬”（足字旁+圭）与“至”（不是“致”）", d: ["“硅步”与“致千里”", "“跬步”与“致千里”", "“蹞步”与“至千里”"], tip: "“至”=到达；“跬”=半步，左边是足字旁！" },
+      { q: "《劝学》中表示“借助船桨并不擅长游泳，却能横渡江河”的正确默写是？", sub: "语文·高频情景默写", a: "假舟楫者，非能水也，而绝江河", d: ["假舟辑者，非能水也，而决江河", "借舟楫者，非能水也，而绝江河", "假舟楫者，非能游也，而绝江河"], tip: "易错三点：假（不是借）、楫（木字旁，不是辑）、绝（横渡，不是决）。" },
+      { q: "《赤壁赋》中“驾一叶之扁舟，举匏樽以相属”的易错字是？", sub: "语文·情景默写易错字", a: "“扁”读 piān，“匏樽”（不是“炮尊”），“属”（不是“嘱”）", d: ["“偏舟”“炮尊”“相嘱”", "“扁舟”“匏尊”“相嘱”", "“偏舟”“匏樽”“相属”"], tip: "匏(páo)樽：葫芦做的酒器；属(zhǔ)：劝酒。" },
+      { q: "《赤壁赋》中描写箫声悲凉“让深渊里的蛟龙起舞，让孤舟里的寡妇哭泣”的句子是？", sub: "语文·高频情景默写", a: "舞幽壑之潜蛟，泣孤舟之嫠妇", d: ["舞幽壑之潜蛟，泣孤舟之黎妇", "舞幽壑之潜龙，泣孤舟之嫠妇", "舞幽豁之潜蛟，泣孤舟之嫠妇"], tip: "重点防错：“壑”(hè) 与 “嫠”(lí，女字底，寡妇)！" },
+      { q: "《阿房宫赋》中警示后人“如果后人哀叹却不吸取教训，就会让更后的人哀叹他们”的句子是？", sub: "语文·高频情景默写", a: "后人哀之而不鉴之，亦使后人而复哀后人也", d: ["后人哀之而不鉴之，亦使后人复哀后人也", "秦人哀之而不鉴之，亦使后人而复哀后人也", "后人哀之而不见之，亦使后人而复哀后人也"], tip: "千万别漏掉第二个“而”字：亦使后人【而】复哀后人也！" },
+      { q: "《琵琶行》中描写音乐“像黄莺在花下婉转鸣叫，又像泉水在冰下流动受阻”的句子是？", sub: "语文·高频情景默写", a: "间关莺语花底滑，幽咽泉流冰下难", d: ["间关莺语花底滑，幽咽泉流冰下滩", "间关鹰语花底滑，幽咽泉流冰下难", "涧关莺语花底滑，幽咽泉流冰下难"], tip: "“难”=艰难、受阻（不是滩）；“莺”=黄莺（草字头，不是鹰）。" },
+      { q: "《师说》中韩愈概括老师职责的经典名句是？", sub: "语文·高频情景默写", a: "师者，所以传道受业解惑也", d: ["师者，所以传道授业解惑也", "师者，所以传道受业解或也", "师者，所以传道授业解围也"], tip: "⚠️ 课文原文是“受业”（无提手旁！），写成“授业”会扣分！" },
+      { q: "《岳阳楼记》中体现范仲淹“在朝廷担忧百姓，在江湖担忧君主”的句子是？", sub: "语文·高频情景默写", a: "居庙堂之高则忧其民，处江湖之远则忧其君", d: ["居庙堂之高则忧其君，处江湖之远则忧其民", "处庙堂之高则忧其民，居江湖之远则忧其君", "居庙堂之高则忧其民，处江湖之远则忧其臣"], tip: "防写反：居庙堂(朝廷)忧【民】，处江湖(民间)忧【君】！" },
+      { q: "《锦瑟》中“沧海月明珠有泪”的下一句（注意易错字）是？", sub: "语文·情景默写易错字", a: "蓝田日暖玉生烟", d: ["兰田日暖玉生烟", "蓝田日暖玉升烟", "蓝田日暧玉生烟"], tip: "三防错：蓝田（草字头蓝，不是兰）、暖（日字旁，不是暧）、生烟（不是升）。" },
+      { q: "《屈原列传》中“其文约，其辞微，其志洁，其行廉”里的“约”和“微”意思是？", sub: "语文·文言实词", a: "约：简约、简练；微：含蓄隐晦", d: ["约：约定；微：微小", "约：大约；微：稍微", "约：约束；微：卑微"], tip: "记语境：夸屈原文章简练、措辞含蓄、志向高洁、行为廉洁。" },
+      { q: "文言文常见官职变动词中，哪一组全部表示【贬官 / 降职】？", sub: "语文·文化常识", a: "左迁、谪、贬、放、出", d: ["迁、擢、陟、拜、授", "左迁、擢、升、拔、除", "除、拜、迁、陟、补"], tip: "升官：擢、陟、拔、晋；降官：左迁、谪、贬、放；平调/授官：除、拜、授。" },
+      { q: "古代年龄称谓“弱冠、而立、不惑、知天命、花甲”对应的岁数分别是？", sub: "语文·文化常识", a: "20、30、40、50、60 岁", d: ["18、30、40、50、60 岁", "20、30、40、60、70 岁", "15、20、30、40、50 岁"], tip: "补充：豆蔻（女子13-14）、及笄（女子15）、古稀（70）、耄耋（80-90）。" },
+      { q: "文言虚词“之”在“蚓无爪牙之利，筋骨之强”中的用法是？", sub: "语文·18虚词高频", a: "定语后置的标志（无实义，不译）", d: ["代词，代指蚯蚓", "动词，到、往", "主谓之间取消句子独立性"], tip: "“利爪牙、强筋骨”倒装成“爪牙之利，筋骨之强”，是典型定语后置标志！" },
+      { q: "文言虚词“而”在“青，取之于蓝，而青于蓝”中的用法是？", sub: "语文·18虚词高频", a: "连词，表转折（却、但是）", d: ["连词，表并列（并且）", "连词，表修饰（地）", "连词，表因果（因而）"], tip: "从蓝草里提取出来，【却】比蓝草更青——典型转折。" },
+      { q: "下列成语使用【正确】的一项是？", sub: "语文·成语高频坑", a: "他虽然只是个新手，但在关键时刻却能从容应对，令人刮目相看。", d: ["这家小店开张那天，客人不绝如缕，生意十分红火。", "这篇文章写得太精彩了，简直到了登峰造极、无所不为的地步。", "面对突如其来的灾难，大家首当其冲地冲向了救援一线。"], tip: "三大高频坑：不绝如缕（形容局势危急或声音细长，不能形容人多）；无所不为（贬义）；首当其冲（最先受到冲击，不是“带头冲锋”）。" },
+      { q: "现代文阅读主观题（4~6 分）避免漏点丢分的强制书写规范是？", sub: "语文·主观题铁律", a: "按分值强制标 ①②③ 分点作答，每点“概括关键词 + 结合文本分析”", d: ["写成一整段不分点，字数越多越好", "只抄原文原句，不做任何概括", "只写一个总观点，不结合文本"], tip: "一般 4 分答 2~3 点，6 分答 3~4 点，标 ①②③ 让阅卷老师 1 秒扫到采分点！" },
+      { q: "散文/小说中“环境描写”的四大标准答题角度口诀是？", sub: "语文·文学类阅读模板", a: "环境本身（氛围）+ 人物（心境/形象）+ 情节（推动/伏笔）+ 主题（主旨）", d: ["只答“渲染了悲凉的气氛”即可", "只分析修辞手法，不用联系人物", "只概括故事情节，不用管主题"], tip: "记四字口诀“环·人·情·主”，4 个角度各凑一句，6 分大题稳拿 5 分！" },
+      { q: "古诗词鉴赏问“表达了诗人怎样的情感”时，最稳的防漏分策略是？", sub: "语文·诗歌鉴赏模板", a: "结合标题、注释、意象分层次答出 2~3 种复合情感（切忌只写一个词）", d: ["不管什么诗都只写“思乡之情”", "只翻译诗句大意，不点明情感词", "忽略诗后的小字注释，只看正文"], tip: "⚠️ 诗歌下面的“注释”几乎必藏解题密码（交代贬谪/战乱/背景）！" },
+      { q: "高考议论文作文稳上 45+ 分的“四步审题立意与结构铁律”不包括？", sub: "语文·作文稳分", a: "刻意堆砌生僻华丽辞藻、绕开材料自己另起炉灶", d: ["标题和开头段 100 字内亮明中心论点，紧扣材料关键词", "主体三个分论点段首句清晰呼应中心论点", "结尾回扣材料与时代青年，字数写满 850 字左右且卷面工整"], tip: "作文第一生死线是“不跑题 + 850 字写完 + 卷面清楚”，绝不另起炉灶！" },
+      { q: "下列句子中【没有语病】的一项是？", sub: "语文·病句高频坑", a: "保持充足的睡眠，是高三学生稳住学习状态的关键。", d: ["通过这次联考，使我清楚地看到了自己的薄弱学科。", "我们要防止类似的计算失误不再发生。", "本次活动吸引了大约 500 多名同学参加。"], tip: "三大高频病句：通过……使……（缺主语）；防止……不再（否定不当）；大约……多（重复赘余）。" }
+    ];
+
+    // 同族词性家族字典（刷 300 词时顺带混眼熟）
+    const WORD_FAMILY = {
+      achieve: "achievement (n. 成就)",
+      act: "action (n. 行动) / active (adj. 积极的) / activity (n. 活动)",
+      active: "act (v. 行动) / action (n.) / actively (adv.)",
+      actual: "actually (adv. 事实上)",
+      actually: "actual (adj. 实际的)",
+      advise: "advice (n. 建议，不可数)",
+      advice: "advise (v. 建议)",
+      agree: "agreement (n. 协议，同意) / disagree (v. 不同意)",
+      amaze: "amazed (adj. 感到惊讶的) / amazing (adj. 令人惊讶的) / amazement (n.)",
+      anxious: "anxiety (n. 焦虑) / anxiously (adv.)",
+      appear: "appearance (n. 外貌；出现) / disappear (v. 消失)",
+      apply: "application (n. 申请；应用) / applicant (n. 申请人)",
+      appreciate: "appreciation (n. 感激；欣赏)",
+      argue: "argument (n. 争论；论点)",
+      arrange: "arrangement (n. 安排)",
+      attend: "attention (n. 注意力) / attendance (n. 出席)",
+      attract: "attraction (n. 景点；吸引力) / attractive (adj. 有吸引力的)",
+      balance: "balanced (adj. 均衡的)",
+      base: "basic (adj. 基础的) / basically (adv. 基本上)",
+      benefit: "beneficial (adj. 有益的)",
+      care: "careful (adj. 细心的) / careless (adj. 粗心的) / carefully (adv.)",
+      center: "central (adj. 中心的，核心的)",
+      certain: "certainly (adv. 当然) / certainty (n.)",
+      challenge: "challenging (adj. 有挑战性的)",
+      choose: "choice (n. 选择)",
+      clear: "clearly (adv. 清晰地) / clarify (v. 澄清)",
+      collect: "collection (n. 收藏品)",
+      comfort: "comfortable (adj. 舒适的) / comfortably (adv.)",
+      communicate: "communication (n. 交流)",
+      compare: "comparison (n. 比较)",
+      compete: "competition (n. 比赛) / competitor (n. 竞争者) / competitive (adj.)",
+      concentrate: "concentration (n. 专注)",
+      conclude: "conclusion (n. 结论)",
+      confident: "confidence (n. 信心) / confidently (adv.)",
+      confidence: "confident (adj. 自信的)",
+      connect: "connection (n. 联系)",
+      consider: "consideration (n. 考虑) / considerate (adj. 体贴的)",
+      continue: "continuous (adj. 持续的) / continually (adv.)",
+      contribute: "contribution (n. 贡献)",
+      convenient: "convenience (n. 便利)",
+      correct: "correctly (adv. 正确地) / correction (n. 订正)",
+      create: "creation (n. 创造) / creative (adj. 有创造力的) / creativity (n.)",
+      culture: "cultural (adj. 文化的)",
+      curious: "curiosity (n. 好奇心) / curiously (adv.)",
+      danger: "dangerous (adj. 危险的)",
+      decide: "decision (n. 决定) / decisive (adj. 决定性的)",
+      deep: "deeply (adv. 深深地) / depth (n. 深度)",
+      describe: "description (n. 描述)",
+      determine: "determination (n. 决心) / determined (adj. 坚定的)",
+      develop: "development (n. 发展) / developing (发展中的) / developed (发达的)",
+      differ: "different (adj. 不同的) / difference (n. 差异) / differently (adv.)",
+      different: "difference (n. 差异) / differently (adv.)",
+      difficult: "difficulty (n. 困难)",
+      direct: "direction (n. 方向) / directly (adv. 直接地) / director (n. 导演)",
+      discover: "discovery (n. 发现)",
+      discuss: "discussion (n. 讨论)",
+      educate: "education (n. 教育) / educational (adj. 有教育意义的)",
+      effect: "effective (adj. 有效的) / effectively (adv. 有效地)",
+      encourage: "encouragement (n. 鼓励) / encouraging (adj. 鼓舞人心的)",
+      energy: "energetic (adj. 精力充沛的)",
+      enjoy: "enjoyable (adj. 令人愉快的) / enjoyment (n.)",
+      environment: "environmental (adj. 环境的)",
+      equal: "equally (adv. 平等地) / equality (n. 平等)",
+      excite: "excited (感到兴奋的) / exciting (令人兴奋的) / excitement (n.)",
+      exist: "existence (n. 存在)",
+      expect: "expectation (n. 期待) / unexpected (adj. 出乎意料的)",
+      experience: "experienced (adj. 有经验的)",
+      explain: "explanation (n. 解释)",
+      express: "expression (n. 表达；表情)",
+      fail: "failure (n. 失败)",
+      final: "finally (adv. 最终)",
+      finally: "final (adj. 最终的)",
+      fortune: "fortunate (adj. 幸运的) / fortunately (adv.) / unfortunately (不幸地)",
+      free: "freedom (n. 自由) / freely (adv.)",
+      friend: "friendly (adj. 友好的) / friendship (n. 友谊)",
+      grow: "growth (n. 成长，增长)",
+      happy: "happiness (n. 幸福) / happily (adv.)",
+      harm: "harmful (adj. 有害的) / harmless (adj. 无害的)",
+      health: "healthy (adj. 健康的) / healthily (adv.)",
+      help: "helpful (adj. 有帮助的) / helpless (adj. 无助的)",
+      hope: "hopeful (adj. 充满希望的) / hopeless (adj. 绝望的)",
+      imagine: "imagination (n. 想象力) / imaginative (adj.)",
+      important: "importance (n. 重要性) / importantly (adv.)",
+      impress: "impression (n. 印象) / impressive (adj. 令人印象深刻的)",
+      improve: "improvement (n. 改善，进步)",
+      inform: "information (n. 信息，不可数)",
+      inspire: "inspiration (n. 灵感) / inspiring (adj. 鼓舞人心的)",
+      interest: "interested (感兴趣的) / interesting (有趣的)",
+      introduce: "introduction (n. 介绍)",
+      invent: "invention (n. 发明) / inventor (n. 发明家)",
+      invite: "invitation (n. 邀请)",
+      know: "knowledge (n. 知识)",
+      knowledge: "know (v. 知道) / knowledgeable (adj. 博学的)",
+      luck: "lucky (adj. 幸运的) / luckily (adv. 幸运地)",
+      meaning: "mean (v. 意味着) / meaningful (adj. 有意义的)",
+      memory: "memorize (v. 记住)",
+      motivate: "motivation (n. 动力)",
+      nature: "natural (adj. 自然的) / naturally (adv.)",
+      necessary: "necessarily (adv. 必然地) / necessity (n.)",
+      organize: "organization (n. 组织) / organized (adj. 有条理的)",
+      patient: "patience (n. 耐心) / patiently (adv. 耐心地)",
+      perform: "performance (n. 表现；演出) / performer (n.)",
+      permit: "permission (n. 允许)",
+      person: "personal (adj. 个人的) / personally (adv.) / personality (n. 性格)",
+      pollute: "pollution (n. 污染) / polluted (adj.)",
+      possible: "possibly (adv. 可能地) / possibility (n. 可能性) / impossible (不可能的)",
+      power: "powerful (adj. 强大的)",
+      practice: "practical (adj. 实用的)",
+      prepare: "preparation (n. 准备)",
+      protect: "protection (n. 保护) / protective (adj.)",
+      proud: "pride (n. 自豪)",
+      real: "really (adv.) / realize (v. 意识到；实现) / reality (n. 现实)",
+      reason: "reasonable (adj. 合理的)",
+      relax: "relaxed (感到放松的) / relaxing (令人放松的) / relaxation (n.)",
+      rely: "reliable (adj. 可靠的)",
+      repeat: "repetition (n. 重复)",
+      require: "requirement (n. 要求)",
+      response: "respond (v. 回应) / responsible (adj. 有责任心的) / responsibility (n.)",
+      safe: "safety (n. 安全) / safely (adv. 安全地)",
+      satisfy: "satisfied (感到满意的) / satisfying (令人满意的) / satisfaction (n.)",
+      science: "scientific (adj. 科学的) / scientist (n. 科学家)",
+      serve: "service (n. 服务)",
+      similar: "similarity (n. 相似性) / similarly (adv.)",
+      simple: "simply (adv. 仅仅；简单地) / simplify (v. 简化)",
+      solve: "solution (n. 解决办法)",
+      special: "especially (adv. 尤其) / specialist (n. 专家)",
+      strength: "strong (adj. 强壮的) / strengthen (v. 加强)",
+      stress: "stressful (adj. 有压力的) / stressed (感到焦虑的)",
+      strict: "strictly (adv. 严格地)",
+      strong: "strength (n. 力量；优势) / strongly (adv. 强烈地)",
+      succeed: "success (n. 成功) / successful (adj. 成功的) / successfully (adv.)",
+      success: "succeed (v. 成功) / successful (adj.) / successfully (adv.)",
+      suggest: "suggestion (n. 建议，可数)",
+      surprise: "surprised (感到惊讶的) / surprising (令人惊讶的)",
+      survive: "survival (n. 幸存) / survivor (n. 幸存者)",
+      thank: "thankful (adj. 感激的)",
+      tradition: "traditional (adj. 传统的) / traditionally (adv.)",
+      true: "truly (adv. 真正地) / truth (n. 真相)",
+      use: "useful (adj. 有用的) / useless (adj. 无用的)",
+      value: "valuable (adj. 有价值的)",
+      vary: "various (adj. 各种各样的) / variety (n. 多样性)",
+      warm: "warmth (n. 温暖)",
+      wide: "widely (adv. 广泛地) / width (n. 宽度)",
+      wise: "wisdom (n. 智慧) / wisely (adv. 明智地)",
+      wonder: "wonderful (adj. 精彩的) / wonderfully (adv.)"
+    };
+
+    // 语法填空·词性转换秒杀专项（25 道高考高频句位口诀题）
+    const POS_DRILL_BANK = [
+      { q: "She made a very wise ______ after thinking for a week. (decide)", sub: "语法填空·词性秒杀", a: "decision", d: ["decide", "decisive", "decisively"], tip: "口诀：冠词 a + 形容词 wise + [名词] → 动词 decide 变名词 decision（-sion 后缀）。" },
+      { q: "With regular practice, your English will improve ______. (rapid)", sub: "语法填空·词性秒杀", a: "rapidly", d: ["rapid", "rapidity", "rapidness"], tip: "口诀：修饰动词 improve（进步），必须用 [副词 -ly] → rapidly。" },
+      { q: "The students were ______ excited when they heard the good news. (true)", sub: "语法填空·词性秒杀", a: "truly", d: ["true", "truth", "truthful"], tip: "口诀：修饰形容词 excited，必须用 [副词]；注意 true 去 e 加 ly → truly！" },
+      { q: "Reading every day is of great ______ to high school students. (important)", sub: "语法填空·词性秒杀", a: "importance", d: ["important", "importantly", "unimportant"], tip: "口诀：be of + 形容词 + [名词]（= be very important），-ant 变名词 -ance → importance。" },
+      { q: "He spoke with great ______ in front of the whole class. (confident)", sub: "语法填空·词性秒杀", a: "confidence", d: ["confident", "confidently", "confide"], tip: "口诀：介词 with + 形容词 great + [名词]，-ent 变名词 -ence → confidence。" },
+      { q: "Thank you for your ______ and support during this hard year. (encourage)", sub: "语法填空·词性秒杀", a: "encouragement", d: ["encourage", "encouraging", "encouraged"], tip: "口诀：形容词性物主代词 your 后接 [名词]，且与 and 后的名词 support 并列 → encouragement。" },
+      { q: "It is ______ to drink enough water every day. (benefit)", sub: "语法填空·词性秒杀", a: "beneficial", d: ["benefit", "beneficially", "benefited"], tip: "口诀：It is + [形容词] + to do sth，名词 benefit 变形容词 → beneficial。" },
+      { q: "The ______ of this ancient temple attracts thousands of visitors. (beautiful)", sub: "语法填空·词性秒杀", a: "beauty", d: ["beautiful", "beautifully", "beautify"], tip: "口诀：the + [名词] + of 是高考头号名词位置结构 → beauty。" },
+      { q: "You should check your answers ______ before handing in the paper. (care)", sub: "语法填空·词性秒杀", a: "carefully", d: ["care", "careful", "careless"], tip: "口诀：修饰动词 check（检查），用 [副词] → carefully。" },
+      { q: "The boy looked at the strange machine with ______. (curious)", sub: "语法填空·词性秒杀", a: "curiosity", d: ["curious", "curiously", "cure"], tip: "口诀：介词 with 后接 [名词]，curious 变名词去 u 加 ity → curiosity（高频拼写坑！）。" },
+      { q: "There is a big ______ between knowing a rule and using it. (different)", sub: "语法填空·词性秒杀", a: "difference", d: ["different", "differently", "differ"], tip: "口诀：a + 形容词 big + [名词]，-ent 变 -ence → difference。" },
+      { q: "Air ______ has become a serious problem in many big cities. (pollute)", sub: "语法填空·词性秒杀", a: "pollution", d: ["pollute", "polluted", "polluting"], tip: "口诀：作主语且被名词 Air 修饰，填 [名词 -tion] → pollution。" },
+      { q: "We should learn to stay calm when facing ______ situations. (stress)", sub: "语法填空·词性秒杀", a: "stressful", d: ["stress", "stressed", "stressfully"], tip: "口诀：修饰名词 situations（物/事）用 [形容词]；修饰事用 -ful（令人有压力的），修饰人用 stressed。" },
+      { q: "______, he caught the last bus and arrived on time. (lucky)", sub: "语法填空·词性秒杀", a: "Luckily", d: ["Lucky", "Luck", "Unlucky"], tip: "口诀：位于句首且后有逗号，修饰整个句子，必用 [副词] → Luckily（y 变 i 加 ly）。" },
+      { q: "This app provides a ______ way to review English words. (convenience)", sub: "语法填空·词性秒杀", a: "convenient", d: ["convenience", "conveniently", "inconvenience"], tip: "口诀：冠词 a + [形容词] + 名词 way，名词 convenience 变形容词 → convenient。" },
+      { q: "Her ______ in the math exam surprised everyone in the class. (succeed)", sub: "语法填空·词性秒杀", a: "success", d: ["succeed", "successful", "successfully"], tip: "口诀：物主代词 Her 后作主语，必须填 [名词] → success（动词 succeed，形容词 successful）。" },
+      { q: "The teacher gave a clear ______ of how the formula works. (explain)", sub: "语法填空·词性秒杀", a: "explanation", d: ["explain", "explained", "explanatory"], tip: "口诀：a + 形容词 clear + [名词]；注意拼写：explain 变名词丢掉 i → explanation！" },
+      { q: "To ensure your ______, please wear a seat belt while driving. (safe)", sub: "语法填空·词性秒杀", a: "safety", d: ["safe", "safely", "save"], tip: "口诀：物主代词 your 后接 [名词] → safety（safe 直接加 ty）。" },
+      { q: "Our school offers ______ after-class activities for students. (vary)", sub: "语法填空·词性秒杀", a: "various", d: ["vary", "variety", "variously"], tip: "口诀：修饰后面的复数名词 activities，填 [形容词 -ous] → various（各种各样的）。" },
+      { q: "He answered all the questions ______ and won first prize. (correct)", sub: "语法填空·词性秒杀", a: "correctly", d: ["correct", "correction", "incorrect"], tip: "口诀：修饰动词 answered，必用 [副词 -ly] → correctly。" },
+      { q: "The old town is famous for its ______ wooden buildings. (tradition)", sub: "语法填空·词性秒杀", a: "traditional", d: ["tradition", "traditionally", "traditions"], tip: "口诀：its + [形容词] + 名词 buildings，名词 tradition 加 -al 变形容词 → traditional。" },
+      { q: "Without ______, it is hard to stick to a long-term plan. (patient)", sub: "语法填空·词性秒杀", a: "patience", d: ["patient", "patiently", "impatient"], tip: "口诀：介词 Without 后接 [名词]，-ent 变 -ence → patience（耐心）。" },
+      { q: "This dictionary is very ______ for beginners learning English. (help)", sub: "语法填空·词性秒杀", a: "helpful", d: ["help", "helpless", "helpfully"], tip: "口诀：be + 副词 very + [形容词]，语境正面选 helpful（有帮助的）。" },
+      { q: "The ______ of the new library took nearly two years. (construct)", sub: "语法填空·词性秒杀", a: "construction", d: ["construct", "constructive", "constructed"], tip: "口诀：The + [名词] + of，动词 construct 加 -ion 变名词 → construction。" },
+      { q: "China has made ______ progress in space exploration. (remark)", sub: "语法填空·词性秒杀", a: "remarkable", d: ["remark", "remarkably", "remarked"], tip: "口诀：修饰名词 progress（进步），用 [形容词 -able] → remarkable（显著的、非凡的）。" }
+    ];
+
+    // 融合完整的英语核心 300 词 + 词性秒杀 25 题，直接混成一个池子无限连刷
+    let enAccent = 'US'; // 'US' | 'UK'
+    let passageVisible = false;
+    let currentPassageDay = 1;
+    const ipaCache = JSON.parse(localStorage.getItem('studyos_ipa_cache') || '{}');
+
+    function getEnVocabBank() {
+      const vocabList = [];
+      if (Array.isArray(window.VOCAB300_DATA) && window.VOCAB300_DATA.length > 0) {
+        const allEntries = [];
+        window.VOCAB300_DATA.forEach(d => {
+          d.words.forEach(w => {
+            allEntries.push({
+              word: w[0],
+              cn: w[1],
+              col: w[2],
+              colCn: w[3] || '',
+              ext: w[4] || '',
+              day: d.day,
+              theme: d.theme
+            });
+          });
+        });
+        allEntries.forEach(item => {
+          const distractors = [];
+          const pool = shuffle(allEntries.filter(x => x.word !== item.word && x.cn !== item.cn));
+          for (let i = 0; i < pool.length && distractors.length < 3; i++) {
+            if (!distractors.includes(pool[i].cn)) distractors.push(pool[i].cn);
+          }
+          const fam = WORD_FAMILY[item.word.toLowerCase()];
+          const tipLines = [
+            `<div><strong>📌 高频搭配：</strong><span style="font-family:Consolas,monospace; color:var(--fg);">${item.col}</span>${item.colCn ? ` <span style="color:var(--muted);">（${item.colCn}）</span>` : ''}</div>`
+          ];
+          if (item.ext) {
+            tipLines.push(`<div style="margin-top:5px;"><strong>💡 高考延伸：</strong>${item.ext}</div>`);
+          }
+          if (fam) {
+            tipLines.push(`<div style="margin-top:5px; color:var(--primary); font-weight:600;">🔄 同族词性：${fam}</div>`);
+          }
+          vocabList.push({
+            q: item.word,
+            isEnWord: true,
+            sub: `核心300词 · ${item.theme}`,
+            a: item.cn,
+            d: distractors,
+            tip: tipLines.join('')
+          });
+        });
+      }
+      return [...vocabList, ...POS_DRILL_BANK];
+    }
+
+    function speakWord(word) {
+      if (!word) return;
+      const type = enAccent === 'UK' ? 1 : 2;
+      const audio = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=${type}`);
+      audio.play().catch(() => {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(word);
+          u.lang = enAccent === 'UK' ? 'en-GB' : 'en-US';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        }
+      });
+    }
+
+    async function loadIpa(word, elId) {
+      const el = document.getElementById(elId);
+      if (!el || !word) return;
+      if (ipaCache[word]) {
+        el.textContent = ipaCache[word];
+        return;
+      }
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const entry = Array.isArray(data) ? data[0] : null;
+        let ipa = entry && entry.phonetic ? entry.phonetic : '';
+        if (!ipa && entry && Array.isArray(entry.phonetics)) {
+          const found = entry.phonetics.find(p => p.text);
+          if (found) ipa = found.text;
+        }
+        if (ipa) {
+          ipaCache[word] = ipa;
+          localStorage.setItem('studyos_ipa_cache', JSON.stringify(ipaCache));
+          const target = document.getElementById(elId);
+          if (target) target.textContent = ipa;
+        }
+      } catch (e) {}
+    }
+
+    function onEnDayChange(val) {
+      enSelectedDay = val;
+      localStorage.setItem('studyos_en_day', val);
+      pushQuizSync();
+      if (passageVisible) renderPassagePanel();
+      startRound(false);
+    }
+
+    function toggleAccent() {
+      enAccent = enAccent === 'US' ? 'UK' : 'US';
+      document.getElementById('btnAccent').textContent = enAccent === 'US' ? '🔊 美音' : '🔊 英音';
+      const cur = roundQuestions[currentIndex];
+      if (cur && cur.isEnWord) speakWord(cur.q);
+    }
+
+    function togglePassageBox() {
+      passageVisible = !passageVisible;
+      const panel = document.getElementById('passagePanel');
+      panel.style.display = passageVisible ? 'flex' : 'none';
+      if (passageVisible) renderPassagePanel();
+    }
+
+    function renderPassagePanel() {
+      const panel = document.getElementById('passagePanel');
+      if (!Array.isArray(window.VOCAB300_DATA)) return;
+      const d = window.VOCAB300_DATA.find(x => x.day === currentPassageDay) || window.VOCAB300_DATA[0];
+      const nextDay = (d.day % window.VOCAB300_DATA.length) + 1;
+      const enHtml = d.en.replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--primary); cursor:pointer;" onclick="speakWord(\'$1\')">$1</strong>').replace(/\n/g, '<br/>');
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong>📖 短文 ${d.day}/15 · ${d.title}（${d.cn_title}）</strong>
+          <div style="display:flex; gap:6px;">
+            <button class="btn" style="padding:3px 9px; font-size:12px;" onclick="currentPassageDay=${nextDay}; renderPassagePanel();">换一篇</button>
+            <button class="btn" style="padding:3px 9px; font-size:12px;" onclick="speakWord(window.VOCAB300_DATA.find(x=>x.day===${d.day}).en.replace(/\\*\\*/g,''))">🔊 朗读</button>
+            <button class="btn" style="padding:3px 9px; font-size:12px;" onclick="togglePassageBox()">收起</button>
+          </div>
+        </div>
+        <div>${enHtml}</div>
+        <div style="font-size:12.5px; color:var(--muted); border-top:1px dashed var(--border); padding-top:8px;">${d.cn.replace(/\n/g, '<br/>')}</div>
+      `;
+    }
+
+    // 跨天持久化错题本（随时自由复习，无定时限制）
+    const WRONG_BANK_KEY = 'studyos_abcd_wrong_bank';
+    let wrongFilter = 'all'; // 'all' | 'today' | 'prev'
+
+    function todayDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadWrongBank() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(WRONG_BANK_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // 手机 & 电脑通过 Supabase 云端数据库实时同步（同时兼容本地 /api/quiz-sync）
+    let syncTimer = null;
+    function pushQuizSync() {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        const payload = {
+          mastered,
+          wrongBank: loadWrongBank(),
+          updatedAt: new Date().toISOString()
+        };
+        if (window.StudyCloud) {
+          window.StudyCloud.push('quiz_sync', payload).catch(() => {});
+        }
+        fetch('/api/quiz-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }, 250);
+    }
+
+    async function pullQuizSync() {
+      let qs = null;
+      if (window.StudyCloud) {
+        try {
+          const row = await window.StudyCloud.pull('quiz_sync');
+          if (row && row.payload) qs = row.payload;
+        } catch (_) {}
+      }
+      if (!qs) {
+        try {
+          const res = await fetch('/api/quiz-sync', { cache: 'no-store' });
+          if (res.ok) {
+            const out = await res.json();
+            if (out && out.quizSync) qs = out.quizSync;
+          }
+        } catch (_) {}
+      }
+      if (!qs || typeof qs !== 'object') return;
+      if (typeof qs.mastered === 'number' && qs.mastered > mastered) {
+        mastered = qs.mastered;
+        localStorage.setItem('studyos_abcd_mastered', String(mastered));
+      }
+      if (Array.isArray(qs.wrongBank)) {
+        localStorage.setItem(WRONG_BANK_KEY, JSON.stringify(qs.wrongBank));
+      }
+      updateWrongTabBadge();
+    }
+
+    function saveWrongBank(arr) {
+      localStorage.setItem(WRONG_BANK_KEY, JSON.stringify(arr));
+      updateWrongTabBadge();
+      pushQuizSync();
+    }
+
+    function recordWrongItem(item) {
+      const bank = loadWrongBank();
+      const today = todayDateStr();
+      const idx = bank.findIndex(x => x.q === item.q && x.a === item.a);
+      const clean = {
+        q: item.q,
+        sub: item.sub,
+        a: item.a,
+        d: item.d,
+        tip: item.tip,
+        isEnWord: !!item.isEnWord,
+        wrongDate: today
+      };
+      if (idx >= 0) bank[idx] = clean;
+      else bank.unshift(clean);
+      saveWrongBank(bank);
+    }
+
+    function removeWrongItem(item) {
+      const bank = loadWrongBank().filter(x => !(x.q === item.q && x.a === item.a));
+      saveWrongBank(bank);
+    }
+
+    function getFilteredWrongBank() {
+      const bank = loadWrongBank();
+      const today = todayDateStr();
+      if (wrongFilter === 'today') return bank.filter(x => x.wrongDate === today);
+      if (wrongFilter === 'prev') return bank.filter(x => x.wrongDate < today);
+      return bank;
+    }
+
+    function updateWrongTabBadge() {
+      const btn = document.getElementById('tabWrong');
+      if (!btn) return;
+      const bank = loadWrongBank();
+      btn.textContent = `🔥 错题(${bank.length})`;
+      btn.classList.toggle('has-wrong', bank.length > 0 && mode !== 'wrong');
+    }
+
+    function setWrongFilter(f) {
+      wrongFilter = f;
+      ['all', 'today', 'prev'].forEach(k => {
+        const el = document.getElementById(k === 'all' ? 'wfAll' : (k === 'today' ? 'wfToday' : 'wfPrev'));
+        if (el) el.className = 'btn' + (wrongFilter === k ? ' primary' : '');
+      });
+      startRound(false);
+    }
+
+    const MODE_META = {
+      english:   { label: '英语(300词+词性)', tabId: 'tabEn', activeCls: 'active-en', color: 'var(--primary)', bank: () => getEnVocabBank() },
+      chinese:   { label: '语文核心',        tabId: 'tabCn', activeCls: 'active-cn', color: '#ec4899',        bank: () => CHINESE_BANK },
+      chemistry: { label: '化学方程式',      tabId: 'tabCh', activeCls: 'active-ch', color: 'var(--chem)',    bank: () => CHEM_BANK },
+      physics:   { label: '物理公式',        tabId: 'tabPh', activeCls: 'active-ph', color: '#f97316',        bank: () => PHYSICS_BANK },
+      math:      { label: '数学公式',        tabId: 'tabMa', activeCls: 'active-ma', color: '#8b5cf6',        bank: () => MATH_BANK },
+      biology:   { label: '生物核心',        tabId: 'tabBi', activeCls: 'active-bi', color: '#06b6d4',        bank: () => BIOLOGY_BANK },
+      all:       { label: '六科全混',        tabId: 'tabAll', activeCls: 'active-all', color: 'var(--primary)', bank: () => [...getEnVocabBank(), ...CHINESE_BANK, ...CHEM_BANK, ...PHYSICS_BANK, ...MATH_BANK, ...BIOLOGY_BANK] },
+      wrong:     { label: '错题自由复习',    tabId: 'tabWrong', activeCls: 'active-wrong', color: 'var(--error)', bank: () => getFilteredWrongBank() }
+    };
+
+    let mode = 'english';
+    let roundQuestions = [];
+    let roundTargetTotal = 20;
+    let roundCleared = 0;
+    let currentIndex = 0;
+    let answered = false;
+    let score = 0;
+    let wrongList = [];
+    let autoAdvanceTimer = null;
+    let mastered = parseInt(localStorage.getItem('studyos_abcd_mastered') || '0', 10);
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function switchMode(newMode) {
+      mode = newMode;
+      Object.entries(MODE_META).forEach(([k, meta]) => {
+        const el = document.getElementById(meta.tabId);
+        if (el) el.className = 'tab-btn' + (mode === k ? ' ' + meta.activeCls : '');
+      });
+      updateWrongTabBadge();
+      document.getElementById('progressFill').style.background = (MODE_META[mode] || MODE_META.english).color;
+      const enBar = document.getElementById('enSubBar');
+      if (enBar) enBar.style.display = mode === 'english' ? 'flex' : 'none';
+      const wBar = document.getElementById('wrongSubBar');
+      if (wBar) {
+        wBar.style.display = mode === 'wrong' ? 'flex' : 'none';
+        if (mode === 'wrong') {
+          ['all', 'today', 'prev'].forEach(k => {
+            const el = document.getElementById(k === 'all' ? 'wfAll' : (k === 'today' ? 'wfToday' : 'wfPrev'));
+            if (el) el.className = 'btn' + (wrongFilter === k ? ' primary' : '');
+          });
+        }
+      }
+      if (mode !== 'english') {
+        passageVisible = false;
+        const p = document.getElementById('passagePanel');
+        if (p) p.style.display = 'none';
+      }
+      startRound(false);
+    }
+
+    function startRound(retryWrong) {
+      if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+      const bank = (MODE_META[mode] || MODE_META.english).bank();
+      // 取消繁琐分局：直接把当前整科（或六科全混）打乱成一整个连续题流，随时想刷几题就刷几题
+      const source = (retryWrong && wrongList.length > 0) ? wrongList.slice() : shuffle(bank);
+      roundQuestions = source.map(item => {
+        const opts = shuffle([
+          { text: item.a, ok: true },
+          ...item.d.map(x => ({ text: x, ok: false }))
+        ]);
+        return { ...item, opts };
+      });
+      roundTargetTotal = roundQuestions.length;
+      roundCleared = 0;
+      currentIndex = 0;
+      score = 0;
+      wrongList = [];
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      document.getElementById('masteredCount').textContent = `累计答对：${mastered}`;
+      const total = roundQuestions.length;
+      if (total === 0) {
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('roundStat').textContent = '进度：0 / 0';
+        document.getElementById('progressFill').style.width = '0%';
+        document.getElementById('quizCard').innerHTML = `
+          <div class="summary">
+            <div style="font-size:28px;">🎉</div>
+            <div style="font-size:15px; font-weight:700;">当前没有错题！</div>
+            <div style="font-size:13px; color:var(--muted);">平时刷题只要点错，系统会自动存到这里；随时自由复习，无定时限制。</div>
+            <button class="btn primary" onclick="switchMode('all')">去刷六科全混</button>
+          </div>
+        `;
+        return;
+      }
+      if (currentIndex >= total) {
+        renderSummary();
+        return;
+      }
+      answered = false;
+      document.getElementById('nextBtn').style.display = 'none';
+      const pct = roundTargetTotal ? Math.round((roundCleared / roundTargetTotal) * 100) : 0;
+      document.getElementById('roundStat').textContent = `已过 ${roundCleared} / ${roundTargetTotal} 题`;
+      document.getElementById('progressFill').style.width = `${Math.max(4, pct)}%`;
+
+      const item = roundQuestions[currentIndex];
+      const keys = ['A', 'B', 'C', 'D'];
+      const meta = MODE_META[mode] || MODE_META.english;
+      const ipaId = `ipa_${currentIndex}`;
+
+      const card = document.getElementById('quizCard');
+      card.innerHTML = `
+        <div class="q-header">
+          <span class="badge" style="background:${meta.color}22; color:${meta.color};">${meta.label}</span>
+          <span>本局已对 ${score} 题</span>
+        </div>
+        <div>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div class="q-title" style="font-size:${item.q.length > 18 ? '17px' : '24px'};">${item.q}</div>
+            ${item.isEnWord ? `
+              <span id="${ipaId}" style="font-family:Consolas,monospace; font-size:14px; color:var(--primary); font-weight:600;">${ipaCache[item.q] || ''}</span>
+              <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="speakWord('${item.q.replace(/'/g, "\\'")}')">🔊 读音</button>
+            ` : ''}
+          </div>
+          <div class="q-sub">${item.sub}</div>
+        </div>
+        <div class="options" id="optsBox">
+          ${item.opts.map((o, idx) => `
+            <button class="opt-btn" data-idx="${idx}" onclick="choose(${idx})">
+              <span class="opt-key">${keys[idx]}</span>
+              <span>${o.text}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="fbBox" class="feedback"></div>
+      `;
+
+      if (item.isEnWord) {
+        loadIpa(item.q, ipaId);
+        const autoChk = document.getElementById('chkAutoSpeak');
+        if (autoChk && autoChk.checked) speakWord(item.q);
+      }
+    }
+
+    function choose(idx) {
+      if (answered) return;
+      answered = true;
+      const item = roundQuestions[currentIndex];
+      const btns = document.querySelectorAll('#optsBox .opt-btn');
+      const picked = item.opts[idx];
+
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (item.opts[i].ok) b.classList.add('correct');
+        else if (i === idx) b.classList.add('wrong');
+      });
+
+      const fb = document.getElementById('fbBox');
+      if (picked.ok) {
+        score++;
+        roundCleared++;
+        mastered++;
+        localStorage.setItem('studyos_abcd_mastered', String(mastered));
+        pushQuizSync();
+        document.getElementById('masteredCount').textContent = `累计答对：${mastered}`;
+        if (mode === 'wrong') {
+          removeWrongItem(item);
+          fb.innerHTML = `<div class="fb-status ok">✓ 答对了！已自动移出错题本</div><div>${item.tip}</div>`;
+        } else {
+          fb.innerHTML = `<div class="fb-status ok">✓ 答对了！</div><div>${item.tip}</div>`;
+        }
+      } else {
+        wrongList.push(item);
+        recordWrongItem(item);
+        // 全科统一开启本局错题自动回炉：答错重新洗牌插回本局队尾重复考，直到全部答对！
+        const retryCopy = {
+          ...item,
+          opts: shuffle([{ text: item.a, ok: true }, ...item.d.map(x => ({ text: x, ok: false }))])
+        };
+        roundQuestions.push(retryCopy);
+        fb.innerHTML = `<div class="fb-status bad">✕ 选错了（本局稍后会再次重复考，并已同步存入「🔥 复习错题」）· 正确答案：${item.a}</div><div>${item.tip}</div>`;
+      }
+      fb.classList.add('show');
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'inline-block';
+      nextBtn.textContent = currentIndex === roundQuestions.length - 1 ? '查看本局结果 →' : '下一题 →';
+    }
+
+    function nextQuestion() {
+      if (!answered) return;
+      currentIndex++;
+      renderQuestion();
+    }
+
+    function renderSummary() {
+      document.getElementById('nextBtn').style.display = 'none';
+      const card = document.getElementById('quizCard');
+      const order = ['english', 'chinese', 'chemistry', 'physics', 'math', 'biology', 'all'];
+      const nextMode = order[(order.indexOf(mode) + 1) % order.length];
+      const nextLabel = (MODE_META[nextMode] || MODE_META.english).label;
+      document.getElementById('progressFill').style.width = '100%';
+      card.innerHTML = `
+        <div class="summary">
+          <div style="font-size:32px;">🎉</div>
+          <div style="font-size:17px; font-weight:800; color:var(--success);">本池全部 ${roundTargetTotal} 题已全部通关！</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+            <button class="btn primary" onclick="startRound(false)">🔀 重新打乱再刷一轮</button>
+            <button class="btn" onclick="switchMode('${nextMode}')">切换到${nextLabel}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      const map = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+      if (!answered && k in map) {
+        const btn = document.querySelector(`#optsBox .opt-btn[data-idx="${map[k]}"]`);
+        if (btn) choose(map[k]);
+      } else if (answered && (k === 'enter' || k === ' ')) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    updateWrongTabBadge();
+    pullQuizSync().finally(() => startRound(false));
+  </script>
+</body>
+</html>

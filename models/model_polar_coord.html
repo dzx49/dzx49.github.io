@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方格纸转指针看懂 C(1, √3)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js">
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+        window.dispatchEvent(new Event('themechange'));
+      }
+    });
+
+  </script>
+  <style>
+    :root {
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light {
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    body { padding: 12px !important; background: var(--background) !important; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    input[type="range"] { height: 4px; cursor: pointer; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+
+    <!-- 左栏：方格纸 + 旋转指针 + 投影影子 -->
+    <div class="sm:col-span-7 flex flex-col gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+        <button id="btnAnim" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition cursor-pointer">
+          ▶ 演示从 0° 转到 60°
+        </button>
+        <div class="flex items-center gap-1">
+          <button data-deg="0" class="deg-btn px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">0°</button>
+          <button data-deg="30" class="deg-btn px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">30°</button>
+          <button data-deg="60" class="deg-btn px-2 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] font-semibold cursor-pointer">60°(本题)</button>
+          <button data-deg="90" class="deg-btn px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">90°</button>
+        </div>
+      </div>
+
+      <!-- 方格纸画布 -->
+      <div class="relative rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 274px;">
+        <canvas id="gridCanvas"></canvas>
+      </div>
+
+      <!-- 角度滑块 + 实时影子读数 -->
+      <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-xs space-y-1.5">
+        <div class="flex items-center gap-2">
+          <span class="shrink-0 font-medium">转角 θ</span>
+          <input id="sliderDeg" type="range" min="0" max="90" step="1" value="60" class="flex-1 accent-[var(--primary)]" />
+          <span id="valDeg" class="w-12 text-right mono tabular-nums font-bold text-[var(--primary)]">60°</span>
+        </div>
+        <div class="flex justify-between mono tabular-nums pt-1 border-t border-[var(--card-border)]">
+          <span class="text-[var(--success)] font-semibold">横坐标 x = <span id="outX">1.00</span></span>
+          <span class="text-[var(--chart-2)] font-semibold">纵坐标 y = <span id="outY">√3 ≈ 1.73</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：3 步最直白画面讲解 -->
+    <div class="sm:col-span-5 flex flex-col justify-between rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-xs" style="min-height: 386px;">
+      <div class="space-y-2">
+        <div class="grid grid-cols-3 gap-1 p-0.5 rounded-md border border-[var(--card-border)] bg-[var(--background)]/60">
+          <button id="tab0" class="py-1 rounded font-medium transition cursor-pointer text-center">① 转指针</button>
+          <button id="tab1" class="py-1 rounded font-medium transition cursor-pointer text-center">② 照影子</button>
+          <button id="tab2" class="py-1 rounded font-medium transition cursor-pointer text-center">③ 看公式</button>
+        </div>
+
+        <!-- Step 0 -->
+        <div id="panel0" class="space-y-2 leading-relaxed">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            画面 1：想象方格纸上有两根指针
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1.5 text-xs">
+            <div>• <strong>短针 OD（长 1，橙色）</strong>：直接平躺贴在 x 轴（0°）上，针尖正好踩在 <strong class="text-[var(--foreground)]">(1, 0)</strong>；</div>
+            <div>• <strong>长针 OC（长 2，蓝色）</strong>：从 x 轴开始，逆时针往上转过 <strong class="text-[var(--primary)]">60°</strong>，针尖停在点 C！</div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            👉 点左上角 <strong class="text-[var(--foreground)]">“▶ 演示从 0° 转到 60°”</strong> 看一遍，或自己拖左下角滑块转转看！
+          </p>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="panel1" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--success)]">
+            画面 2：从针尖 C 往下、往左“照影子”
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            什么叫点 C 的坐标？就是拿手电筒从 C 点往两条轴上垂直照影子，数一数落在方格纸第几格：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1.5 text-xs">
+            <div><strong class="text-[var(--success)]">↓ 往下照到 x 轴（绿边）：</strong>正好踩在网格线 <strong class="mono text-[var(--success)]">1</strong> 上 → 所以 <strong>x = 1</strong>！</div>
+            <div><strong class="text-[var(--chart-2)]">← 往左照到 y 轴（橙竖边）：</strong>正好落在 <strong class="mono text-[var(--chart-2)]">√3 ≈ 1.73</strong> 格 → 所以 <strong>y = √3</strong>！</div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            你看方格纸：C 点正好在 <strong class="text-[var(--foreground)]">D(1,0) 的正上方</strong>，这就是为什么 C 和 D 的 x 坐标都是 1！
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="panel2" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            画面 3：直角三角形算出 1 和 √3
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            盯紧左图那个带 <strong class="text-[var(--warning)]">90° 直角</strong> 的三角形（斜边=2，左下角=60°）：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 mono space-y-1.5 text-xs">
+            <div class="text-[var(--success)]">cos60° = 邻边 x / 斜边 2</div>
+            <div class="pl-3 font-bold text-[var(--success)]">⇒ x = 2·cos60° = 2×½ = 1</div>
+            <div class="pt-1 border-t border-[var(--card-border)] text-[var(--chart-2)]">sin60° = 对边 y / 斜边 2</div>
+            <div class="pl-3 font-bold text-[var(--chart-2)]">⇒ y = 2·sin60° = 2×(√3/2) = √3</div>
+          </div>
+          <div class="p-2 rounded border border-[var(--primary)]/40 bg-[var(--primary)]/10 text-[var(--foreground)]">
+            最后把 C 可任意上下移动的高度 <strong>s</strong> 补到第 3 位，就成了 <strong>C(1, √3, s)</strong>！
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部导航 -->
+      <div class="pt-2 mt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+        <button id="btnPrev" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40 transition cursor-pointer">
+          ← 上一步
+        </button>
+        <span id="stepIndicator" class="mono text-[var(--muted-foreground)]">1 / 3</span>
+        <button id="btnNext" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+          下一步 →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const state = {
+      deg: 60,
+      animating: false,
+      step: 0
+    };
+
+    const canvas = document.getElementById('gridCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      btnAnim: document.getElementById('btnAnim'),
+      sliderDeg: document.getElementById('sliderDeg'),
+      valDeg: document.getElementById('valDeg'),
+      outX: document.getElementById('outX'),
+      outY: document.getElementById('outY'),
+      tabs: [0, 1, 2].map(i => document.getElementById(`tab${i}`)),
+      panels: [0, 1, 2].map(i => document.getElementById(`panel${i}`)),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      stepIndicator: document.getElementById('stepIndicator')
+    };
+
+    function getColors() {
+      const s = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const v = (n, fb) => s.getPropertyValue(n).trim() || fb;
+      return {
+        fg: v('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: v('--muted-foreground', isLight ? '#52525b' : '#a1a1aa'),
+        border: v('--border', isLight ? '#d4d4d8' : '#3f3f46'),
+        primary: v('--primary', '#3b82f6'),
+        c1: v('--chart-1', '#3b82f6'),
+        c2: v('--chart-2', '#f97316'),
+        success: v('--success', '#22c55e'),
+        warning: v('--warning', '#eab308'),
+        isLight
+      };
+    }
+
+    function playSweep() {
+      state.deg = 0;
+      state.animating = true;
+    }
+
+    function setStep(idx) {
+      state.step = Math.max(0, Math.min(2, idx));
+      if (state.step === 0) {
+        playSweep();
+      } else {
+        state.animating = false;
+        state.deg = 60;
+      }
+      updateUI();
+    }
+
+    function updateUI() {
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const inactiveCls = 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+
+      el.tabs.forEach((b, i) => {
+        b.className = `py-1 rounded font-medium transition cursor-pointer text-center ${i === state.step ? activeCls : inactiveCls}`;
+        el.panels[i].classList.toggle('hidden', i !== state.step);
+      });
+      el.btnPrev.disabled = state.step === 0;
+      el.btnNext.disabled = state.step === 2;
+      el.stepIndicator.textContent = `${state.step + 1} / 3`;
+
+      const rad = (state.deg * Math.PI) / 180;
+      const x = 2 * Math.cos(rad);
+      const y = 2 * Math.sin(rad);
+
+      el.sliderDeg.value = String(Math.round(state.deg));
+      el.valDeg.textContent = `${Math.round(state.deg)}°`;
+
+      if (Math.abs(state.deg - 60) < 0.6) {
+        el.outX.textContent = '1（正好第1格）';
+        el.outY.textContent = '√3 ≈ 1.73';
+      } else if (Math.abs(state.deg - 30) < 0.6) {
+        el.outX.textContent = '√3 ≈ 1.73';
+        el.outY.textContent = '1（正好第1格）';
+      } else {
+        el.outX.textContent = x.toFixed(2);
+        el.outY.textContent = y.toFixed(2);
+      }
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+      const c = getColors();
+
+      // 干净的正方形方格纸：1 单位 = unit px
+      const unit = Math.min((W - 86) / 2.55, (H - 56) / 2.35);
+      const ox = 56;
+      const oy = H - 36;
+      const toPx = (x, y) => ({ x: ox + x * unit, y: oy - y * unit });
+
+      // 1. 方格纸网格（每 0.5 格细线，每 1 格粗线）
+      ctx.save();
+      for (let g = 0; g <= 2.5; g += 0.5) {
+        const isInt = Math.abs(g - Math.round(g)) < 0.01;
+        ctx.strokeStyle = c.border;
+        ctx.globalAlpha = isInt ? 0.65 : 0.25;
+        ctx.lineWidth = isInt ? 1 : 0.7;
+        // 竖线
+        const pvx = toPx(g, 0);
+        if (pvx.x <= W - 14) {
+          ctx.beginPath(); ctx.moveTo(pvx.x, 16); ctx.lineTo(pvx.x, oy); ctx.stroke();
+        }
+        // 横线
+        const phy = toPx(0, g);
+        if (phy.y >= 16) {
+          ctx.beginPath(); ctx.moveTo(ox, phy.y); ctx.lineTo(W - 14, phy.y); ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // 2. 半径 r=1 和 r=2 的四分之一圆弧（清楚展示“转指针”）
+      ctx.save();
+      ctx.strokeStyle = c.muted;
+      ctx.globalAlpha = 0.28;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(ox, oy, 1 * unit, -Math.PI / 2, 0); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ox, oy, 2 * unit, -Math.PI / 2, 0); ctx.stroke();
+      ctx.restore();
+
+      // 3. 坐标轴 x, y + 刻度数字
+      ctx.save();
+      ctx.strokeStyle = c.fg;
+      ctx.globalAlpha = 0.75;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy); ctx.lineTo(W - 16, oy);
+      ctx.moveTo(ox, oy); ctx.lineTo(ox, 16);
+      ctx.stroke();
+
+      ctx.fillStyle = c.muted;
+      ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      [0, 1, 2].forEach(n => {
+        const p = toPx(n, 0);
+        ctx.fillText(String(n), p.x, oy + 6);
+      });
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      [1, 2].forEach(n => {
+        const p = toPx(0, n);
+        ctx.fillText(String(n), ox - 8, p.y);
+      });
+      ctx.font = 'italic 700 12px Georgia, serif';
+      ctx.fillStyle = c.fg;
+      ctx.fillText('x', W - 12, oy + 14);
+      ctx.fillText('y', ox - 12, 18);
+      ctx.restore();
+
+      // 4. 计算指针 C 位置
+      const rad = (state.deg * Math.PI) / 180;
+      const cxVal = 2 * Math.cos(rad);
+      const cyVal = 2 * Math.sin(rad);
+      const pO = toPx(0, 0);
+      const pD = toPx(1, 0);
+      const pC = toPx(cxVal, cyVal);
+      const pFootX = toPx(cxVal, 0);
+      const pFootY = toPx(0, cyVal);
+
+      // 5. 高亮直角三角形填充
+      if (state.deg > 3 && state.deg < 89) {
+        ctx.save();
+        ctx.fillStyle = c.primary;
+        ctx.globalAlpha = 0.11;
+        ctx.beginPath();
+        ctx.moveTo(pO.x, pO.y); ctx.lineTo(pFootX.x, pFootX.y); ctx.lineTo(pC.x, pC.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 6. 阴影投影线 + 坐标轴上高亮的“影子长度”
+      // 向下虚线到 x 轴 + 橙色竖边 (y = 2sinθ)
+      ctx.save();
+      ctx.strokeStyle = c.c2;
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath(); ctx.moveTo(pC.x, pC.y); ctx.lineTo(pFootX.x, pFootX.y); ctx.stroke();
+      // 向左虚线到 y 轴
+      ctx.strokeStyle = c.c2;
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(pC.x, pC.y); ctx.lineTo(pFootY.x, pFootY.y); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // y 轴上的紫色/橙色高亮影子段
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = c.c2;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(pO.x, pO.y); ctx.lineTo(pFootY.x, pFootY.y); ctx.stroke();
+
+      // x 轴上的绿色高亮影子段 (x = 2cosθ)
+      ctx.strokeStyle = c.success;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(pO.x, pO.y); ctx.lineTo(pFootX.x, pFootX.y); ctx.stroke();
+      ctx.restore();
+
+      // 直角符号在垂足 pFootX
+      if (state.deg > 5 && state.deg < 88) {
+        const rs = 10;
+        ctx.save();
+        ctx.strokeStyle = c.warning;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(pFootX.x - rs, oy);
+        ctx.lineTo(pFootX.x - rs, oy - rs);
+        ctx.lineTo(pFootX.x, oy - rs);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 7. 角度弧 θ
+      if (state.deg > 2) {
+        ctx.save();
+        ctx.strokeStyle = c.primary;
+        ctx.fillStyle = c.primary;
+        ctx.globalAlpha = 0.2;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.arc(ox, oy, 32, -rad, 0, false);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 0.95;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(ox, oy, 32, -rad, 0, false);
+        ctx.stroke();
+
+        const mid = -rad * 0.5;
+        ctx.font = '700 11px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${Math.round(state.deg)}°`, ox + 46 * Math.cos(mid), oy + 46 * Math.sin(mid));
+        ctx.restore();
+      }
+
+      // 8. 蓝色长针 OC（长 2）
+      ctx.save();
+      ctx.strokeStyle = c.primary;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(pO.x, pO.y); ctx.lineTo(pC.x, pC.y); ctx.stroke();
+      // 标“斜边 = 2”
+      const midC = { x: (pO.x + pC.x) * 0.5, y: (pO.y + pC.y) * 0.5 };
+      ctx.fillStyle = c.primary;
+      ctx.font = '700 11px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('长 2', midC.x - 8, midC.y - 6);
+      ctx.restore();
+
+      // 9. 标注绿边 x 和 橙边 y 的长度
+      ctx.save();
+      ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+      if (cxVal > 0.25) {
+        ctx.fillStyle = c.success;
+        ctx.textAlign = 'center';
+        const xTxt = Math.abs(state.deg - 60) < 0.6 ? 'x=2cos60°=1' : `x=${cxVal.toFixed(2)}`;
+        ctx.fillText(xTxt, (pO.x + pFootX.x) * 0.5, oy + 20);
+      }
+      if (cyVal > 0.25) {
+        ctx.fillStyle = c.c2;
+        ctx.textAlign = 'left';
+        const yTxt = Math.abs(state.deg - 60) < 0.6 ? 'y=2sin60°=√3' : `y=${cyVal.toFixed(2)}`;
+        ctx.fillText(yTxt, pC.x + 8, (pC.y + pFootX.y) * 0.5);
+      }
+      ctx.restore();
+
+      // 10. 点 D(1,0) 和 点 C
+      const drawDot = (pt, col, txt, oxT, oyT, align = 'left') => {
+        ctx.save();
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 4.8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = c.isLight ? '#fff' : '#0f172a';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.font = '700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = align;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(txt, pt.x + oxT, pt.y + oyT);
+        ctx.restore();
+      };
+
+      drawDot(pD, c.warning, 'D(1,0)', 6, -12, 'left');
+      const cLabel = Math.abs(state.deg - 60) < 0.6 ? 'C(1, √3)' : `C(${cxVal.toFixed(1)}, ${cyVal.toFixed(1)})`;
+      drawDot(pC, c.primary, cLabel, 8, -8, 'left');
+
+      ctx.restore();
+    }
+
+    let last = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (state.animating) {
+        state.deg += dt * 36; // 约 1.7 秒从 0° 平滑转到 60°
+        if (state.deg >= 60) {
+          state.deg = 60;
+          state.animating = false;
+        }
+        updateUI();
+      }
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    el.btnAnim.addEventListener('click', () => { playSweep(); updateUI(); });
+    el.sliderDeg.addEventListener('input', (e) => {
+      state.animating = false;
+      state.deg = parseFloat(e.target.value);
+      updateUI();
+    });
+    document.querySelectorAll('.deg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        state.animating = false;
+        state.deg = parseFloat(b.dataset.deg);
+        updateUI();
+      });
+    });
+
+    el.tabs.forEach((b, i) => b.addEventListener('click', () => setStep(i)));
+    el.btnPrev.addEventListener('click', () => setStep(state.step - 1));
+    el.btnNext.addEventListener('click', () => setStep(state.step + 1));
+
+    window.addEventListener('themechange', draw);
+    playSweep(); // 首次加载直接演一遍 0° → 60°！
+    updateUI();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

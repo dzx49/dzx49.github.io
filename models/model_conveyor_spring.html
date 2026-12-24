@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第九题 · 传送带 + 弹簧双滑块（2025福建卷 多选）</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b23; --line:#242c38; --txt:#e6ebf2;
+    --dim:#8b96a5; --blue:#4da3ff; --orange:#ff9f43; --green:#37d67a;
+    --red:#ff5d5d; --yellow:#ffd93d; --cyan:#2dd4bf;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:18px 20px 40px}
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px}
+  .sub{color:var(--dim);font-size:13px;margin-bottom:14px}
+  .sub b{color:var(--txt);font-weight:600}
+  .stage{display:flex;gap:16px;align-items:flex-start}
+  canvas{background:#0a0d12;border:1px solid var(--line);border-radius:10px;flex:1 1 auto;max-width:100%}
+  .panel{
+    width:305px;flex:0 0 305px;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;
+  }
+  .panel h3{margin:0 0 8px;font-size:13px;color:var(--dim);font-weight:600;letter-spacing:1px}
+  .kv{display:flex;justify-content:space-between;padding:2.5px 0;font-variant-numeric:tabular-nums}
+  .kv span:first-child{color:var(--dim)}
+  .kv span:last-child{font-weight:600}
+  .bar{height:12px;border-radius:6px;background:#0a0d12;display:flex;overflow:hidden;margin:8px 0 4px;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;transition:width .05s linear}
+  .legend{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--dim);margin-top:4px}
+  .legend div{display:flex;justify-content:space-between}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .sep{height:1px;background:var(--line);margin:9px 0}
+  .controls{
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    margin-top:14px;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:10px 14px;
+  }
+  button{
+    background:#1e2733;color:var(--txt);border:1px solid #2c3644;border-radius:8px;
+    padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+  button:hover{background:#26313f}
+  button.primary{background:var(--blue);border-color:var(--blue);color:#04101f;font-weight:700}
+  button.primary:hover{filter:brightness(1.08)}
+  input[type=range]{flex:1 1 190px;accent-color:var(--blue)}
+  label.chk{display:flex;align-items:center;gap:6px;color:var(--dim);cursor:pointer;font-size:13px}
+  select{
+    background:#1e2733;color:var(--txt);border:1px solid #2c3644;border-radius:8px;
+    padding:6px 8px;font-size:13px;font-family:inherit;
+  }
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .card h4{margin:0 0 6px;font-size:13px;color:var(--yellow)}
+  .card p{margin:4px 0;color:#c3ccd8;font-size:13px}
+  .card code{color:var(--green);font-family:Consolas,monospace}
+  .ok{color:var(--green);font-weight:700}
+  .no{color:var(--red);font-weight:700}
+  @media (max-width:960px){.stage{flex-direction:column}.panel{width:100%;flex:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>第九题 · 传送带 + 弹簧双滑块 —— 精确简谐运动模型</h1>
+  <div class="sub">
+    2025福建卷（多选）· <b>v<sub>带</sub> = 1 m/s（顺时针）</b> ·
+    <b>m<sub>A</sub> = 1 kg, μ<sub>A</sub> = 0.5 (f<sub>A</sub>=5N←)</b> ·
+    <b>m<sub>B</sub> = 2 kg, μ<sub>B</sub> = 0.25 (f<sub>B</sub>=5N→)</b> ·
+    <b>外力之和 F<sub>外</sub> = 0 → 动量守恒！</b> ·
+    正确答案：<b style="color:var(--green)">BD</b>
+  </div>
+
+  <div class="stage">
+    <canvas id="cv" width="920" height="535"></canvas>
+
+    <aside class="panel">
+      <h3>实时精确物理量（k = 150 N/m）</h3>
+      <div class="kv"><span>时间 t（t₀ = 0.0721 s）</span><span id="tv">0.0000 s</span></div>
+      <div class="kv"><span>A 速度 v<sub>A</sub></span><span id="vav" style="color:var(--blue)">2.000 m/s</span></div>
+      <div class="kv"><span>B 速度 v<sub>B</sub></span><span id="vbv" style="color:var(--orange)">0.000 m/s</span></div>
+      <div class="kv"><span>A 加速度 |a<sub>A</sub>|</span><span id="aav" style="color:var(--blue)">5.00 m/s²</span></div>
+      <div class="kv"><span>B 加速度 |a<sub>B</sub>|</span><span id="abv" style="color:var(--orange)">2.50 m/s²</span></div>
+      <div class="kv"><span>弹簧压缩量 Δx</span><span id="dxv" style="color:var(--cyan)">0.0000 m</span></div>
+      <div class="kv"><span>弹簧弹力 F<sub>弹</sub></span><span id="fev" style="color:var(--yellow)">0.00 N</span></div>
+      <div class="kv"><span>A 留下的痕迹 s<sub>痕</sub></span><span id="trv" style="color:var(--red)">0.0000 m</span></div>
+
+      <div class="sep"></div>
+      <h3>系统能量（初始 E<sub>k0</sub> = 2.00 J）</h3>
+      <div class="bar">
+        <i id="bEk" style="background:var(--blue)"></i>
+        <i id="bEp" style="background:var(--green)"></i>
+        <i id="bWf" style="background:var(--red)"></i>
+      </div>
+      <div class="legend">
+        <div><span><i style="background:var(--blue)"></i>A+B 总动能 E<sub>k</sub></span><b id="ekv">2.00 J</b></div>
+        <div><span><i style="background:var(--green)"></i>弹簧弹性势能 E<sub>p</sub></span><b id="epv">0.00 J</b></div>
+        <div><span><i style="background:var(--red)"></i>摩擦力净消耗 5·Δx</span><b id="wfv">0.00 J</b></div>
+      </div>
+
+      <div class="sep"></div>
+      <h3>t = t₀ 第一次共速精确解</h3>
+      <div class="kv"><span>系统总动量</span><span style="color:var(--green)">恒为 2.0 kg·m/s</span></div>
+      <div class="kv"><span>B 速度 v<sub>B</sub>(t₀)</span><span style="color:var(--green)">0.50 m/s ✓</span></div>
+      <div class="kv"><span>压缩量 Δx(t₀)</span><span style="color:var(--cyan)">0.10 m (非 0.2)</span></div>
+      <div class="kv"><span>劲度系数 k</span><span>150 N/m</span></div>
+      <div class="kv"><span>痕迹长度 s<sub>痕</sub></span><span style="color:var(--green)">0.0426 m &lt; 0.05 ✓</span></div>
+    </aside>
+  </div>
+
+  <div class="controls">
+    <button id="btnPlay" class="primary">暂停</button>
+    <button id="btnReset">重播</button>
+    <button id="btnStart">t = 0</button>
+    <button id="btnMid">t = t₀/2</button>
+    <button id="btnEnd">t = t₀ (第一次共速)</button>
+    <input id="scrub" type="range" min="0" max="0.072056" step="0.0002" value="0">
+    <select id="speed">
+      <option value="0.01">慢放 100×</option>
+      <option value="0.02" selected>慢放 50×</option>
+      <option value="0.04">慢放 25×</option>
+      <option value="0.08">慢放 12.5×</option>
+    </select>
+    <label class="chk"><input id="chkVec" type="checkbox" checked>受力与速度箭头</label>
+  </div>
+
+  <div class="notes">
+    <div class="card">
+      <h4>选项 A：<span class="no">错误</span>（|a<sub>A</sub>| 始终等于 2|a<sub>B</sub>|）</h4>
+      <p>0~t₀ 内 <code>v_A &gt; 1 m/s</code>、<code>v_B &lt; 1 m/s</code>，故 <code>f_A = 5 N(左)</code>、<code>f_B = 5 N(右)</code>。</p>
+      <p>对 A：<code>|a_A| = (5 + F_弹)/1</code>；对 B：<code>|a_B| = (5 + F_弹)/2</code>。</p>
+      <p>任意时刻（含 <code>t₀/2</code>）都有 <code>|a_A| = 2|a_B| &gt; |a_B|</code>。</p>
+    </div>
+    <div class="card">
+      <h4>选项 B：<span class="ok">正确</span>（v<sub>B</sub> = 0.5 m/s）</h4>
+      <p>最核心突破口：<code>f_A = μ_A m_A g = 5 N</code>，<code>f_B = μ_B m_B g = 5 N</code>，方向相反 → <strong>系统合外力为 0，动量守恒！</strong></p>
+      <p><code>m_A v₀ = m_A v_A + m_B v_B ⇒ 1×2 = 1×1 + 2v_B ⇒ v_B = 0.5 m/s</code>。</p>
+    </div>
+    <div class="card">
+      <h4>选项 C：<span class="no">错误</span>（压缩量 Δx = 0.1 m，不是 0.2 m）</h4>
+      <p>对 A+B+弹簧用动能定理：<code>-f_A x_A + f_B x_B = ΔE_k + E_p</code>。</p>
+      <p>因 <code>f_A = f_B = 5 N</code>，左侧直接化成 <code>-5(x_A - x_B) = -5Δx</code>！</p>
+      <p>右侧：<code>(½×1×1² + ½×2×0.5² - ½×1×2²) + 0.75 = -0.5 J ⇒ Δx = 0.1 m</code>（顺带算出 <code>k = 150 N/m</code>）。</p>
+    </div>
+    <div class="card">
+      <h4>选项 D：<span class="ok">正确</span>（痕迹 0.0426 m &lt; 0.05 m）</h4>
+      <p><b>考场 3 行秒证</b>：① t₀ 时弹力最大 <code>F_弹 = 2E_p/Δx = 15 N</code>，故 <code>|a_A|_max = (5+15)/1 = 20 m/s²</code>，减速 1 m/s 必有 <code>t₀ &gt; 1/20 = 0.05 s</code>；</p>
+      <p>② 由动量守恒 <code>x_A + 2(x_A - 0.1) = 2t₀ ⇒ x_A = (2t₀ + 0.2)/3</code>；</p>
+      <p>③ 痕迹 <code>s_痕 = x_A - v_带 t₀ = (0.2 - t₀)/3 &lt; (0.2 - 0.05)/3 = 0.05 m</code>！（精确解 0.0426 m）。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = 920, H = 535;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  // Exact analytical solution:
+  // mA=1, mB=2, fA=fB=5N, v0=2, vBelt=1, k=150 N/m
+  // omega = sqrt(k*(1/mA + 1/mB)) = sqrt(150 * 1.5) = 15 rad/s
+  // u(t) = xA - xB = (1/30)cos(15t) + (4/30)sin(15t) - 1/30
+  // v_cm = 2/3 m/s
+  // xA(t) = (2/3)t + (2/3)u(t),  xB(t) = (2/3)t - (1/3)u(t)
+  const OMEGA = 15;
+  const K = 150;
+  const T0 = (2 * Math.atan(4) - Math.PI / 2) / OMEGA; // 0.0720559... s
+  const L0 = 0.24; // visual natural spring length in meters
+
+  function stateAt(t) {
+    const c = Math.cos(OMEGA * t), s = Math.sin(OMEGA * t);
+    const u = (c + 4 * s - 1) / 30;            // compression delta x (>=0)
+    const du = (-0.5 * s + 2 * c);             // vA - vB
+    const xA = (2 / 3) * t + (2 / 3) * u;
+    const xB = (2 / 3) * t - (1 / 3) * u;
+    const vA = (2 / 3) + (2 / 3) * du;
+    const vB = (2 / 3) - (1 / 3) * du;
+    const fEl = K * u;
+    const aA = -(5 + fEl) / 1;
+    const aB = +(5 + fEl) / 2;
+    const xBelt = 1.0 * t;
+    const trace = xA - xBelt;
+    const ek = 0.5 * 1 * vA * vA + 0.5 * 2 * vB * vB;
+    const ep = 0.5 * K * u * u;
+    const wf = 5 * u;
+    return { t, u, xA, xB, vA, vB, aA, aB, fEl, xBelt, trace, ek, ep, wf };
+  }
+
+  const el = id => document.getElementById(id);
+  const btnPlay = el('btnPlay'), scrub = el('scrub'), speedSel = el('speed'), chkVec = el('chkVec');
+  scrub.max = T0.toFixed(6);
+
+  let t = 0, playing = true, lastTs = null;
+  btnPlay.onclick = () => { playing = !playing; btnPlay.textContent = playing ? '暂停' : '播放'; };
+  el('btnReset').onclick = () => { t = 0; playing = true; btnPlay.textContent = '暂停'; };
+  el('btnStart').onclick = () => { t = 0; playing = false; btnPlay.textContent = '播放'; };
+  el('btnMid').onclick = () => { t = T0 / 2; playing = false; btnPlay.textContent = '播放'; };
+  el('btnEnd').onclick = () => { t = T0; playing = false; btnPlay.textContent = '播放'; };
+  scrub.oninput = () => { t = parseFloat(scrub.value); playing = false; btnPlay.textContent = '播放'; };
+
+  // World -> Screen mapping (amplified scale so 0.10m compression & 0.043m trace are crystal clear!)
+  const SCALE = 1500; // px per meter (0.10m = 150px!)
+  const OX = 175;     // xA(0) = 0 position
+  const BELT_Y = 205;
+  const BELT_H = 44;
+  const A_W = 54, A_H = 42;
+  const B_W = 70, B_H = 48;
+
+  const wx = m => OX + m * SCALE;
+
+  function drawArrow(x1, y1, x2, y2, color, label, pos = 'top') {
+    const dx = x2 - x1, dy = y2 - y1;
+    if (Math.hypot(dx, dy) < 4) return;
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.3;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(dy, dx), hl = 8;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    if (label) {
+      ctx.font = 'bold 11.5px "Microsoft YaHei",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, (x1 + x2) / 2, pos === 'top' ? Math.min(y1, y2) - 7 : Math.max(y1, y2) + 14);
+    }
+    ctx.restore();
+  }
+
+  function drawSpring(x1, x2, y, compRatio) {
+    const coils = 10, amp = 10 + compRatio * 4;
+    const len = x2 - x1;
+    const pad = 10;
+    const usable = Math.max(len - 2 * pad, 16);
+    ctx.save();
+    // Color transitions cyan -> yellow -> red as spring compresses
+    const r = Math.round(45 + compRatio * 210);
+    const g = Math.round(212 - compRatio * 100);
+    const b = Math.round(191 - compRatio * 140);
+    ctx.strokeStyle = `rgb(${r},${g},${b})`;
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x1, y);
+    ctx.lineTo(x1 + pad, y);
+    const seg = usable / (coils * 2);
+    for (let i = 0; i < coils * 2; i++) {
+      const px = x1 + pad + (i + 0.5) * seg;
+      const py = y + (i % 2 === 0 ? -amp : amp);
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(x2 - pad, y);
+    ctx.lineTo(x2, y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function render(st) {
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle vertical grid every 0.05 m
+    ctx.strokeStyle = '#131922'; ctx.lineWidth = 1;
+    for (let m = -0.05; m <= 0.45; m += 0.05) {
+      const px = wx(m);
+      ctx.beginPath(); ctx.moveTo(px, 24); ctx.lineTo(px, BELT_Y); ctx.stroke();
+    }
+
+    // Conveyor belt body
+    const beltL = 55, beltR = 865, r = BELT_H / 2;
+    ctx.fillStyle = '#171e29';
+    ctx.strokeStyle = '#364357'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(beltL, BELT_Y, beltR - beltL, BELT_H, r);
+    ctx.fill(); ctx.stroke();
+
+    // Rollers
+    for (const rx of [beltL + r, beltR - r]) {
+      ctx.fillStyle = '#0d1219'; ctx.strokeStyle = '#4e5f78'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(rx, BELT_Y + r, r - 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const ang = (st.xBelt * SCALE) / (r - 6);
+      ctx.strokeStyle = '#7b8ea8'; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(rx - 9 * Math.cos(ang), BELT_Y + r - 9 * Math.sin(ang));
+      ctx.lineTo(rx + 9 * Math.cos(ang), BELT_Y + r + 9 * Math.sin(ang));
+      ctx.stroke();
+    }
+
+    // Moving belt cleats (top moves right, bottom moves left)
+    const spacing = 42;
+    const shift = (st.xBelt * SCALE) % spacing;
+    ctx.fillStyle = '#313d4f';
+    for (let px = beltL + r + shift; px < beltR - r; px += spacing) {
+      ctx.fillRect(px, BELT_Y + 2, 3, 7);
+    }
+    for (let px = beltR - r - shift; px > beltL + r; px -= spacing) {
+      ctx.fillRect(px, BELT_Y + BELT_H - 9, 3, 7);
+    }
+    ctx.fillStyle = '#7e8da3'; ctx.font = '12px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('传送带顺时针匀速转动  v带 = 1.0 m/s →', (beltL + beltR) / 2, BELT_Y + BELT_H / 2 + 4);
+
+    // Paint glowing RED SKID TRACE (痕迹) on the belt!
+    // At t=0, A started at x=0; that exact belt point has moved to x = xBelt(t).
+    // Meanwhile A is currently at xA(t) > xBelt(t), so the trace stretches from wx(xBelt) to wx(xA)!
+    const beltStartPx = wx(st.xBelt);
+    const aCenterPx = wx(st.xA);
+    if (st.trace > 0.0005) {
+      ctx.save();
+      ctx.strokeStyle = '#ff4d4d';
+      ctx.lineWidth = 5;
+      ctx.shadowColor = '#ff4d4d';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(beltStartPx, BELT_Y + 1);
+      ctx.lineTo(aCenterPx, BELT_Y + 1);
+      ctx.stroke();
+      ctx.restore();
+
+      // Dimension annotation for trace s_痕
+      const dimY = BELT_Y + BELT_H + 22;
+      ctx.save();
+      ctx.strokeStyle = '#ff5d5d'; ctx.lineWidth = 1.4;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(beltStartPx, BELT_Y + 4); ctx.lineTo(beltStartPx, dimY);
+      ctx.moveTo(aCenterPx, BELT_Y + 4); ctx.lineTo(aCenterPx, dimY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(beltStartPx, dimY - 4); ctx.lineTo(aCenterPx, dimY - 4); ctx.stroke();
+      ctx.fillStyle = '#ff7b7b'; ctx.font = 'bold 12px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`痕迹 s痕 = ${st.trace.toFixed(4)} m (< 0.05 m)`, (beltStartPx + aCenterPx) / 2, dimY + 13);
+      ctx.restore();
+    }
+
+    // Block positions (natural spacing L0 between centers of A and B)
+    const bCenterPx = wx(L0 + st.xB);
+    const aLeft = aCenterPx - A_W / 2, aRight = aCenterPx + A_W / 2, aTop = BELT_Y - A_H;
+    const bLeft = bCenterPx - B_W / 2, bRight = bCenterPx + B_W / 2, bTop = BELT_Y - B_H;
+
+    // Spring between A right edge and B left edge
+    drawSpring(aRight, bLeft, BELT_Y - A_H / 2, st.u / 0.10);
+
+    // Compression delta x indicator above spring
+    const spMid = (aRight + bLeft) / 2;
+    ctx.fillStyle = '#2dd4bf'; ctx.font = 'bold 12px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`Δx = ${st.u.toFixed(3)} m`, spMid, BELT_Y - A_H - 12);
+    ctx.fillStyle = '#ffd93d'; ctx.font = '11.5px Consolas,monospace';
+    ctx.fillText(`F弹 = ${st.fEl.toFixed(1)} N`, spMid, BELT_Y - A_H + 3);
+
+    // Block A
+    ctx.fillStyle = '#1c3b63'; ctx.strokeStyle = '#4da3ff'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.roundRect(aLeft, aTop, A_W, A_H, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e0f0ff'; ctx.font = 'bold 13px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('A 1kg', aCenterPx, aTop + 26);
+
+    // Block B
+    ctx.fillStyle = '#5e3410'; ctx.strokeStyle = '#ff9f43'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.roundRect(bLeft, bTop, B_W, B_H, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff0dd';
+    ctx.fillText('B 2kg', bCenterPx, bTop + 29);
+
+    // Vectors (velocity & forces)
+    if (chkVec.checked) {
+      // Velocities above blocks
+      drawArrow(aCenterPx, aTop - 20, aCenterPx + st.vA * 42, aTop - 20, '#4da3ff', `vA=${st.vA.toFixed(2)}`);
+      drawArrow(bCenterPx, bTop - 20, bCenterPx + st.vB * 55, bTop - 20, '#ff9f43', `vB=${st.vB.toFixed(2)}`);
+      // Friction arrows (equal 5N, opposite directions!)
+      drawArrow(aLeft, BELT_Y - 8, aLeft - 48, BELT_Y - 8, '#ff5d5d', '←fA=5N', 'top');
+      drawArrow(bRight, BELT_Y - 8, bRight + 48, BELT_Y - 8, '#37d67a', 'fB=5N→', 'top');
+      // Center-of-mass momentum badge
+      ctx.fillStyle = 'rgba(55,214,122,0.14)';
+      ctx.strokeStyle = 'rgba(55,214,122,0.5)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.roundRect(30, 18, 255, 28, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#37d67a'; ctx.font = 'bold 12px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('F外 = fB - fA = 5 - 5 = 0  →  动量守恒！', 42, 36);
+    }
+
+    // Bottom section: Live v-t graph (y from 305..510)
+    const gx = 78, gy = 318, gw = 795, gh = 178;
+    ctx.fillStyle = '#0d1118';
+    ctx.strokeStyle = '#202836'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(gx - 48, gy - 20, gw + 68, gh + 40, 8); ctx.fill(); ctx.stroke();
+
+    const t2x = tt => gx + (tt / T0) * gw;
+    const v2y = vv => gy + ((2.2 - vv) / 2.35) * gh;
+
+    // Horizontal guide lines: v=2, v=1 (belt), v=0.5, v=0
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(255,217,61,0.45)'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(gx, v2y(1)); ctx.lineTo(gx + gw, v2y(1)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = '#384457'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(gx, v2y(0)); ctx.lineTo(gx + gw, v2y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, v2y(0)); ctx.stroke();
+
+    // Shaded area between vA(t) and vBelt=1 -> exact trace length s_痕!
+    ctx.fillStyle = 'rgba(255,93,93,0.18)';
+    ctx.beginPath();
+    ctx.moveTo(t2x(0), v2y(1));
+    const steps = 60;
+    for (let i = 0; i <= steps; i++) {
+      const tt = (i / steps) * st.t;
+      ctx.lineTo(t2x(tt), v2y(stateAt(tt).vA));
+    }
+    ctx.lineTo(t2x(st.t), v2y(1));
+    ctx.closePath();
+    ctx.fill();
+
+    // Full vA(t) curve (concave down!)
+    ctx.strokeStyle = '#4da3ff'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const tt = (i / 120) * T0;
+      const p = stateAt(tt);
+      if (i === 0) ctx.moveTo(t2x(tt), v2y(p.vA)); else ctx.lineTo(t2x(tt), v2y(p.vA));
+    }
+    ctx.stroke();
+
+    // Full vB(t) curve (concave up!)
+    ctx.strokeStyle = '#ff9f43'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const tt = (i / 120) * T0;
+      const p = stateAt(tt);
+      if (i === 0) ctx.moveTo(t2x(tt), v2y(p.vB)); else ctx.lineTo(t2x(tt), v2y(p.vB));
+    }
+    ctx.stroke();
+
+    // Cursor line & dots
+    const cx = t2x(st.t);
+    ctx.strokeStyle = '#ffd93d'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx, gy); ctx.lineTo(cx, v2y(0)); ctx.stroke();
+    ctx.fillStyle = '#4da3ff'; ctx.beginPath(); ctx.arc(cx, v2y(st.vA), 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff9f43'; ctx.beginPath(); ctx.arc(cx, v2y(st.vB), 4.5, 0, Math.PI * 2); ctx.fill();
+
+    // Graph labels
+    ctx.fillStyle = '#9aa6b8'; ctx.font = '11.5px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('v-t 图像（红色阴影 = A 相对传送带的痕迹 s痕 = 0.0426 m；vA 上凸因 |aA| 从 5 增至 20 m/s²）', gx + 6, gy - 4);
+    ctx.textAlign = 'right'; ctx.font = '11px Consolas,monospace';
+    for (const vv of [2.0, 1.0, 0.5, 0.0]) {
+      ctx.fillText(vv.toFixed(1), gx - 7, v2y(vv) + 4);
+    }
+    ctx.textAlign = 'center';
+    ctx.fillText('0', gx, v2y(0) + 15);
+    ctx.fillText('t₀/2', t2x(T0 / 2), v2y(0) + 15);
+    ctx.fillText(`t₀ = ${T0.toFixed(4)}s`, t2x(T0) - 20, v2y(0) + 15);
+    ctx.fillStyle = '#ffd93d'; ctx.textAlign = 'right';
+    ctx.fillText('v带 = 1.0 m/s', gx + gw - 6, v2y(1) - 6);
+    ctx.fillStyle = '#4da3ff'; ctx.textAlign = 'left';
+    ctx.fillText('vA (2 → 1)', t2x(T0 * 0.25), v2y(1.88));
+    ctx.fillStyle = '#ff9f43';
+    ctx.fillText('vB (0 → 0.5)', t2x(T0 * 0.55), v2y(0.32));
+
+    // Side panel updates
+    el('tv').textContent = st.t.toFixed(4) + ' s';
+    el('vav').textContent = st.vA.toFixed(3) + ' m/s';
+    el('vbv').textContent = st.vB.toFixed(3) + ' m/s';
+    el('aav').textContent = Math.abs(st.aA).toFixed(2) + ' m/s²';
+    el('abv').textContent = Math.abs(st.aB).toFixed(2) + ' m/s²';
+    el('dxv').textContent = st.u.toFixed(4) + ' m';
+    el('fev').textContent = st.fEl.toFixed(2) + ' N';
+    el('trv').textContent = st.trace.toFixed(4) + ' m';
+
+    el('ekv').textContent = st.ek.toFixed(2) + ' J';
+    el('epv').textContent = st.ep.toFixed(2) + ' J';
+    el('wfv').textContent = st.wf.toFixed(2) + ' J';
+    el('bEk').style.width = (st.ek / 2 * 100) + '%';
+    el('bEp').style.width = (st.ep / 2 * 100) + '%';
+    el('bWf').style.width = (st.wf / 2 * 100) + '%';
+    scrub.value = st.t.toFixed(6);
+  }
+
+  function loop(ts) {
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    if (playing) {
+      t += dt * parseFloat(speedSel.value);
+      if (t > T0) t = 0;
+    }
+    render(stateAt(t));
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

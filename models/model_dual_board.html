@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第八题 · 双板碰撞 + 滑块相对滑动（2025年1月浙江卷）</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b23; --line:#242c38; --txt:#e6ebf2;
+    --dim:#8b96a5; --blue:#4da3ff; --orange:#ff9f43; --green:#37d67a;
+    --red:#ff5d5d; --yellow:#ffd93d; --purple:#b388ff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:18px 20px 40px}
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px}
+  .sub{color:var(--dim);font-size:13px;margin-bottom:14px}
+  .sub b{color:var(--txt);font-weight:600}
+  .stage{display:flex;gap:16px;align-items:flex-start}
+  canvas{background:#0a0d12;border:1px solid var(--line);border-radius:10px;flex:1 1 auto;max-width:100%}
+  .panel{
+    width:295px;flex:0 0 295px;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;
+  }
+  .panel h3{margin:0 0 8px;font-size:13px;color:var(--dim);font-weight:600;letter-spacing:1px}
+  .kv{display:flex;justify-content:space-between;padding:3px 0;font-variant-numeric:tabular-nums}
+  .kv span:first-child{color:var(--dim)}
+  .kv span:last-child{font-weight:600}
+  .bar{height:12px;border-radius:6px;background:#0a0d12;display:flex;overflow:hidden;margin:8px 0 4px;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;transition:width .06s linear}
+  .legend{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--dim);margin-top:4px}
+  .legend div{display:flex;justify-content:space-between}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .sep{height:1px;background:var(--line);margin:10px 0}
+  .controls{
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    margin-top:14px;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:10px 14px;
+  }
+  button{
+    background:#1e2733;color:var(--txt);border:1px solid #2c3644;border-radius:8px;
+    padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+  button:hover{background:#26313f}
+  button.primary{background:var(--blue);border-color:var(--blue);color:#04101f;font-weight:700}
+  button.primary:hover{filter:brightness(1.08)}
+  input[type=range]{flex:1 1 200px;accent-color:var(--blue)}
+  label.chk{display:flex;align-items:center;gap:6px;color:var(--dim);cursor:pointer;font-size:13px}
+  select{
+    background:#1e2733;color:var(--txt);border:1px solid #2c3644;border-radius:8px;
+    padding:6px 8px;font-size:13px;font-family:inherit;
+  }
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .card h4{margin:0 0 6px;font-size:13px;color:var(--yellow)}
+  .card p{margin:4px 0;color:#c3ccd8;font-size:13px}
+  .card code{color:var(--green);font-family:Consolas,monospace}
+  .ok{color:var(--green);font-weight:700}
+  .no{color:var(--red);font-weight:700}
+  @media (max-width:960px){.stage{flex-direction:column}.panel{width:100%;flex:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>第八题 · 双板碰撞 + 滑块相对滑动 —— 可交互运动模型</h1>
+  <div class="sub">
+    2025年1月浙江卷 · <b>m<sub>A</sub> = m<sub>B</sub> = m<sub>C</sub> = 1 kg</b> ·
+    <b>L<sub>A</sub> = L<sub>B</sub> = 0.75 m</b> · <b>μ = 0.5</b> ·
+    碰前 <b>v<sub>A</sub> = +4 m/s</b>，<b>v<sub>B</sub> = v<sub>C</sub> = -2 m/s</b>（向右为正）·
+    正确答案：<b style="color:var(--green)">D</b>
+  </div>
+
+  <div class="stage">
+    <canvas id="cv" width="920" height="520"></canvas>
+
+    <aside class="panel">
+      <h3>实时运动数据（向右为正）</h3>
+      <div class="kv"><span>当前阶段</span><span id="phase" style="color:var(--yellow)">—</span></div>
+      <div class="kv"><span>时间 t（0 为碰撞）</span><span id="tv">0.000 s</span></div>
+      <div class="kv"><span>A / AB 速度</span><span id="vabv" style="color:var(--blue)">+4.00 m/s</span></div>
+      <div class="kv"><span>B 速度</span><span id="vbv" style="color:var(--purple)">-2.00 m/s</span></div>
+      <div class="kv"><span>C 速度</span><span id="vcv" style="color:var(--orange)">-2.00 m/s</span></div>
+      <div class="kv"><span>AB 碰后位移</span><span id="xabv">0.000 m</span></div>
+      <div class="kv"><span>C 碰后位移</span><span id="xcv">0.000 m</span></div>
+      <div class="kv"><span>C 相对板滑距</span><span id="xrelv" style="color:var(--green)">0.000 m</span></div>
+
+      <div class="sep"></div>
+      <h3>能量去向（总计 12.0 J）</h3>
+      <div class="bar">
+        <i id="bEk" style="background:var(--blue)"></i>
+        <i id="bQc" style="background:var(--yellow)"></i>
+        <i id="bQf" style="background:var(--red)"></i>
+      </div>
+      <div class="legend">
+        <div><span><i style="background:var(--blue)"></i>系统总动能 E<sub>k</sub></span><b id="ekv">12.00 J</b></div>
+        <div><span><i style="background:var(--yellow)"></i>A-B 碰撞生热 Q<sub>碰</sub></span><b id="qcv">0.00 J</b></div>
+        <div><span><i style="background:var(--red)"></i>C-B 摩擦生热 Q<sub>f</sub></span><b id="qfv">0.00 J</b></div>
+      </div>
+
+      <div class="sep"></div>
+      <h3>核心结论速查</h3>
+      <div class="kv"><span>碰后 AB 共速</span><span style="color:var(--blue)">+1.0 m/s</span></div>
+      <div class="kv"><span>碰后瞬间 C 速</span><span style="color:var(--orange)">-2.0 m/s（不变）</span></div>
+      <div class="kv"><span>三者最终共速</span><span style="color:var(--green)">0 m/s（总动量=0）</span></div>
+      <div class="kv"><span>共速用时 t</span><span>0.40 s</span></div>
+      <div class="kv"><span>相对滑距 x<sub>相</sub></span><span style="color:var(--green)">0.60 m（未过缝）</span></div>
+    </aside>
+  </div>
+
+  <div class="controls">
+    <button id="btnPlay" class="primary">暂停</button>
+    <button id="btnReset">重播</button>
+    <button id="btnPre">碰前</button>
+    <button id="btnCol">碰撞瞬间 (t=0)</button>
+    <button id="btnEnd">三者共速 (t=0.4s)</button>
+    <input id="scrub" type="range" min="-0.15" max="0.45" step="0.001" value="-0.15">
+    <select id="speed">
+      <option value="0.08">慢放 12.5×</option>
+      <option value="0.15" selected>慢放 6.7×</option>
+      <option value="0.3">慢放 3.3×</option>
+      <option value="0.6">慢放 1.7×</option>
+    </select>
+    <label class="chk"><input id="chkVec" type="checkbox" checked>速度/受力箭头</label>
+  </div>
+
+  <div class="notes">
+    <div class="card">
+      <h4>选项 A：<span class="no">错误</span>（碰瞬 C 并非静止）</h4>
+      <p>碰撞时间极短，摩擦力冲量可忽略，滑块 C 速度保持不变：<code>v_C = -2 m/s</code>（向左 2 m/s）。</p>
+      <p>A、B 碰撞动量守恒：<code>1×4 + 1×(-2) = 2v_AB ⇒ v_AB = +1 m/s</code>（向右）。</p>
+    </div>
+    <div class="card">
+      <h4>选项 B：<span class="no">错误</span>（经历 0.4 s，不是 0.2 s）</h4>
+      <p>系统总动量 <code>P = 1×4 + 2×(-2) = 0</code>，故三者最终共速 <code>v_共 = 0</code>。</p>
+      <p>摩擦力 <code>f = μmg = 5 N</code>：C 向右减速 <code>a_C = +5 m/s²</code>；AB 向左减速 <code>a_AB = -2.5 m/s²</code>。</p>
+      <p>停下用时：<code>t = (0 - (-2))/5 = 0.4 s</code>（AB 同样 <code>1/2.5 = 0.4 s</code>）。</p>
+    </div>
+    <div class="card">
+      <h4>选项 C：<span class="no">错误</span>（摩擦生热 3 J，12 J 是总损失）</h4>
+      <p>碰前总动能 <code>E_k0 = ½×1×16 + ½×2×4 = 12 J</code>；</p>
+      <p>A-B 碰撞瞬间已损失 <code>Q_碰 = 10 - ½×2×1² = 9 J</code>；</p>
+      <p>碰后剩余动能 <code>1 + 2 = 3 J</code> 全部转化为摩擦热：<code>Q_f = 3 J</code>（经典陷阱：把总损当摩擦热！）。</p>
+    </div>
+    <div class="card">
+      <h4>选项 D：<span class="ok">正确</span>（相对滑距 0.6 m）</h4>
+      <p>碰后 0~0.4 s 内：AB 向右移 <code>x_AB = (1+0)/2 × 0.4 = +0.2 m</code>；C 向左移 <code>x_C = (-2+0)/2 × 0.4 = -0.4 m</code>。</p>
+      <p>相对滑动距离 <code>x_相 = 0.2 - (-0.4) = 0.6 m</code>（也可由 <code>Q_f = f·x_相 ⇒ 3/5 = 0.6 m</code> 秒算）。</p>
+      <p>因为 <code>0.6 m &lt; L_B = 0.75 m</code>，C 全程停在 B 板上，距接缝还差 0.15 m，未滑上 A。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = 920, H = 520;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  // Physics constants
+  const T_MIN = -0.15, T_STOP = 0.40, T_MAX = 0.46;
+  const LA = 0.75, LB = 0.75;
+  const fMag = 5.0; // N
+
+  // State calculation at time t (t=0 is instant of A-B collision)
+  // Coordinate system: x=0 is the exact A-B contact seam at t=0.
+  function stateAt(t) {
+    let xARight, xBLeft, xC, vA, vB, vC, phase, ek, qc, qf, xABDisp, xCDisp, xRel;
+    if (t < 0) {
+      phase = '碰前相向运动';
+      vA = 4.0; vB = -2.0; vC = -2.0;
+      xARight = 4.0 * t;          // approaches 0 from left
+      xBLeft = -2.0 * t;          // approaches 0 from right
+      xC = xBLeft + LB;           // on right end of B
+      ek = 0.5 * 1 * 16 + 0.5 * 2 * 4; // 12 J
+      qc = 0; qf = 0;
+      xABDisp = 0; xCDisp = 0; xRel = 0;
+    } else if (t <= T_STOP) {
+      phase = t < 0.015 ? 'A-B 碰撞粘合！C 速度不变' : 'C 相对 AB 向左减速滑行';
+      vA = 1.0 - 2.5 * t;
+      vB = vA;
+      vC = -2.0 + 5.0 * t;
+      xABDisp = 1.0 * t - 1.25 * t * t;
+      xCDisp = -2.0 * t + 2.5 * t * t;
+      xARight = xABDisp;
+      xBLeft = xABDisp;
+      xC = LB + xCDisp;           // started at +0.75 at t=0
+      xRel = xABDisp - xCDisp;    // 3t - 3.75 t^2 -> 0.6 at t=0.4
+      qc = 9.0;
+      qf = fMag * xRel;
+      ek = 0.5 * 2 * vA * vA + 0.5 * 1 * vC * vC;
+    } else {
+      phase = '三者相对静止（v = 0）';
+      vA = 0; vB = 0; vC = 0;
+      xABDisp = 0.20;
+      xCDisp = -0.40;
+      xARight = 0.20;
+      xBLeft = 0.20;
+      xC = LB - 0.40;             // 0.35 m (seam at 0.20 -> 0.15m right of seam)
+      xRel = 0.60;
+      qc = 9.0; qf = 3.0; ek = 0;
+    }
+    return { t, xARight, xBLeft, xC, vA, vB, vC, phase, ek, qc, qf, xABDisp, xCDisp, xRel };
+  }
+
+  // UI refs
+  const el = id => document.getElementById(id);
+  const btnPlay = el('btnPlay'), scrub = el('scrub'), speedSel = el('speed'), chkVec = el('chkVec');
+
+  let t = T_MIN, playing = true, lastTs = null;
+
+  btnPlay.onclick = () => { playing = !playing; btnPlay.textContent = playing ? '暂停' : '播放'; };
+  el('btnReset').onclick = () => { t = T_MIN; playing = true; btnPlay.textContent = '暂停'; };
+  el('btnPre').onclick = () => { t = -0.10; playing = false; btnPlay.textContent = '播放'; };
+  el('btnCol').onclick = () => { t = 0.001; playing = false; btnPlay.textContent = '播放'; };
+  el('btnEnd').onclick = () => { t = 0.40; playing = false; btnPlay.textContent = '播放'; };
+  scrub.oninput = () => { t = parseFloat(scrub.value); playing = false; btnPlay.textContent = '播放'; };
+
+  // World -> Canvas mapping (top scene: y from 20..295)
+  const SCALE = 310; // px per meter
+  const OX = 460;    // x=0 seam position on screen
+  const GROUND_Y = 235;
+  const BOARD_H = 34;
+  const C_W = 28, C_H = 26;
+
+  function wx(m) { return OX + m * SCALE; }
+
+  function drawArrow(x1, y1, x2, y2, color, label, labelPos = 'top') {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 3) return;
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(dy, dx), hl = 8;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+    ctx.closePath(); ctx.fill();
+    if (label) {
+      ctx.font = 'bold 12px "Microsoft YaHei",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, (x1 + x2) / 2, labelPos === 'top' ? Math.min(y1, y2) - 7 : Math.max(y1, y2) + 15);
+    }
+    ctx.restore();
+  }
+
+  function render(s) {
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle grid in top scene
+    ctx.strokeStyle = '#141a22'; ctx.lineWidth = 1;
+    for (let m = -1.4; m <= 1.41; m += 0.2) {
+      const px = wx(m);
+      ctx.beginPath(); ctx.moveTo(px, 24); ctx.lineTo(px, GROUND_Y); ctx.stroke();
+    }
+
+    // Reference x=0 collision line
+    ctx.save();
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = 'rgba(255,217,61,0.35)';
+    ctx.beginPath(); ctx.moveTo(wx(0), 32); ctx.lineTo(wx(0), GROUND_Y + 26); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,217,61,0.75)';
+    ctx.font = '11px "Microsoft YaHei",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('碰撞点 x=0', wx(0), 26);
+    ctx.restore();
+
+    // Ground
+    ctx.fillStyle = '#1b222c';
+    ctx.fillRect(20, GROUND_Y, W - 40, 5);
+    ctx.strokeStyle = '#2d3746';
+    ctx.beginPath(); ctx.moveTo(20, GROUND_Y); ctx.lineTo(W - 20, GROUND_Y); ctx.stroke();
+    ctx.fillStyle = '#6f7c8e'; ctx.font = '11.5px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('光滑水平地面 (μ = 0)', 28, GROUND_Y + 20);
+
+    // Scale ticks
+    ctx.fillStyle = '#5a6678'; ctx.font = '11px Consolas,monospace'; ctx.textAlign = 'center';
+    for (let m = -1.2; m <= 1.21; m += 0.4) {
+      const px = wx(m);
+      ctx.fillRect(px - 0.5, GROUND_Y, 1, 6);
+      ctx.fillText((m > 0 ? '+' : '') + m.toFixed(1) + 'm', px, GROUND_Y + 19);
+    }
+
+    // Boards A and B
+    const aL = wx(s.xARight - LA), aR = wx(s.xARight);
+    const bL = wx(s.xBLeft), bR = wx(s.xBLeft + LB);
+    const boardY = GROUND_Y - BOARD_H;
+
+    // Board A
+    ctx.fillStyle = '#1c3b63';
+    ctx.strokeStyle = '#4da3ff';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(aL, boardY, aR - aL, BOARD_H, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#d7ebff'; ctx.font = 'bold 14px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('A (1 kg, 0.75 m)', (aL + aR) / 2, boardY + 22);
+
+    // Board B
+    ctx.fillStyle = '#332454';
+    ctx.strokeStyle = '#b388ff';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(bL, boardY, bR - bL, BOARD_H, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ece0ff';
+    ctx.fillText('B (1 kg, 0.75 m)', (bL + bR) / 2, boardY + 22);
+
+    // Glue highlight at seam after collision
+    if (s.t >= 0) {
+      ctx.fillStyle = '#ffd93d';
+      ctx.fillRect(aR - 2, boardY + 2, 4, BOARD_H - 4);
+      if (s.t < 0.04) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(255,217,61,${1 - s.t / 0.04})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(aR, boardY + BOARD_H / 2, 12 + s.t * 500, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // Sliding friction trace on top of Board B (from right end of B to C)
+    if (s.xRel > 0.002) {
+      const cX = wx(s.xC);
+      ctx.save();
+      ctx.strokeStyle = '#ff5d5d';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(cX, boardY);
+      ctx.lineTo(bR, boardY);
+      ctx.stroke();
+      // Dimension callout for x_rel
+      const dimY = boardY - 38;
+      ctx.strokeStyle = '#37d67a'; ctx.lineWidth = 1.4;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(cX, boardY - C_H - 2); ctx.lineTo(cX, dimY);
+      ctx.moveTo(bR, boardY - 2); ctx.lineTo(bR, dimY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(cX, dimY + 4); ctx.lineTo(bR, dimY + 4); ctx.stroke();
+      ctx.fillStyle = '#37d67a'; ctx.font = 'bold 12px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`相对滑距 x相 = ${s.xRel.toFixed(2)} m`, (cX + bR) / 2, dimY - 3);
+      ctx.restore();
+    }
+
+    // Block C (point mass shown centered at xC)
+    const cCenter = wx(s.xC);
+    const cY = boardY - C_H;
+    ctx.fillStyle = '#7a4511';
+    ctx.strokeStyle = '#ff9f43';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(cCenter - C_W / 2, cY, C_W, C_H, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff0dd'; ctx.font = 'bold 13px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('C', cCenter, cY + 18);
+
+    // Vectors
+    if (chkVec.checked) {
+      const vScale = 24;
+      if (s.t < 0) {
+        drawArrow((aL + aR) / 2, boardY - 12, (aL + aR) / 2 + s.vA * vScale, boardY - 12, '#4da3ff', 'vA = +4 m/s');
+        drawArrow((bL + bR) / 2, boardY - 12, (bL + bR) / 2 + s.vB * vScale, boardY - 12, '#b388ff', 'vB = -2 m/s');
+        drawArrow(cCenter, cY - 10, cCenter + s.vC * vScale, cY - 10, '#ff9f43', 'vC = -2 m/s');
+      } else if (s.t < T_STOP - 0.002) {
+        // Velocities
+        drawArrow(aR, boardY + BOARD_H + 14, aR + s.vA * 55, boardY + BOARD_H + 14, '#4da3ff', `vAB = +${s.vA.toFixed(2)}`, 'bottom');
+        drawArrow(cCenter, cY - 10, cCenter + s.vC * 42, cY - 10, '#ff9f43', `vC = ${s.vC.toFixed(2)}`);
+        // Friction forces
+        drawArrow(cCenter, cY + C_H / 2, cCenter + 46, cY + C_H / 2, '#ff5d5d', 'f=5N→', 'top');
+        drawArrow(cCenter, boardY + 10, cCenter - 46, boardY + 10, '#ff5d5d', '←f=5N', 'bottom');
+      }
+    }
+
+    // Bottom section: Live v-t graph (y from 305..495)
+    const gx = 75, gy = 315, gw = 795, gh = 175;
+    ctx.fillStyle = '#0d1118';
+    ctx.strokeStyle = '#202836'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(gx - 45, gy - 20, gw + 65, gh + 40, 8); ctx.fill(); ctx.stroke();
+
+    // Axes
+    const t2x = tt => gx + ((tt - T_MIN) / (T_MAX - T_MIN)) * gw;
+    const v2y = vv => gy + ((4.5 - vv) / 7.0) * gh; // v from -2.5 to +4.5
+    const y0 = v2y(0), x0 = t2x(0);
+
+    // Zero velocity axis
+    ctx.strokeStyle = '#394558'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(gx, y0); ctx.lineTo(gx + gw, y0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x0, gy + gh); ctx.stroke();
+
+    // Shaded relative displacement area between vAB and vC on [0, min(t, 0.4)]
+    if (s.t > 0) {
+      const te = Math.min(s.t, T_STOP);
+      const sEnd = stateAt(te);
+      ctx.fillStyle = 'rgba(55,214,122,0.16)';
+      ctx.beginPath();
+      ctx.moveTo(t2x(0), v2y(1));
+      ctx.lineTo(t2x(te), v2y(sEnd.vA));
+      ctx.lineTo(t2x(te), v2y(sEnd.vC));
+      ctx.lineTo(t2x(0), v2y(-2));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Plot vA/AB curve
+    ctx.strokeStyle = '#4da3ff'; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(t2x(T_MIN), v2y(4)); ctx.lineTo(t2x(0), v2y(4));
+    ctx.lineTo(t2x(0), v2y(1)); ctx.lineTo(t2x(T_STOP), v2y(0)); ctx.lineTo(t2x(T_MAX), v2y(0));
+    ctx.stroke();
+
+    // Plot vC curve
+    ctx.strokeStyle = '#ff9f43'; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(t2x(T_MIN), v2y(-2)); ctx.lineTo(t2x(0), v2y(-2));
+    ctx.lineTo(t2x(T_STOP), v2y(0)); ctx.lineTo(t2x(T_MAX), v2y(0));
+    ctx.stroke();
+
+    // Current time cursor
+    const cx = t2x(s.t);
+    ctx.strokeStyle = '#ffd93d'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(cx, gy); ctx.lineTo(cx, gy + gh); ctx.stroke();
+    ctx.fillStyle = '#4da3ff'; ctx.beginPath(); ctx.arc(cx, v2y(s.vA), 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff9f43'; ctx.beginPath(); ctx.arc(cx, v2y(s.vC), 4.5, 0, Math.PI * 2); ctx.fill();
+
+    // Graph labels
+    ctx.fillStyle = '#9aa6b8'; ctx.font = '11.5px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('v-t 图像（阴影面积 = 相对滑距 x相 = ½ × 3 × 0.4 = 0.6 m）', gx + 8, gy - 4);
+    ctx.textAlign = 'right'; ctx.font = '11px Consolas,monospace';
+    for (const vv of [4, 1, 0, -2]) {
+      ctx.fillText((vv > 0 ? '+' : '') + vv, gx - 6, v2y(vv) + 4);
+    }
+    ctx.textAlign = 'center';
+    ctx.fillText('0 (碰撞)', x0, gy + gh + 14);
+    ctx.fillText('0.40s (共速)', t2x(0.4), gy + gh + 14);
+    ctx.fillStyle = '#4da3ff'; ctx.fillText('v_A / v_AB', t2x(0.14), v2y(1.1));
+    ctx.fillStyle = '#ff9f43'; ctx.fillText('v_C', t2x(0.14), v2y(-1.7));
+
+    // Update side panel
+    el('phase').textContent = s.phase;
+    el('tv').textContent = (s.t >= 0 ? '+' : '') + s.t.toFixed(3) + ' s';
+    el('vabv').textContent = (s.vA >= 0 ? '+' : '') + s.vA.toFixed(2) + ' m/s';
+    el('vbv').textContent = (s.vB >= 0 ? '+' : '') + s.vB.toFixed(2) + ' m/s';
+    el('vcv').textContent = (s.vC >= 0 ? '+' : '') + s.vC.toFixed(2) + ' m/s';
+    el('xabv').textContent = '+' + s.xABDisp.toFixed(3) + ' m';
+    el('xcv').textContent = s.xCDisp.toFixed(3) + ' m';
+    el('xrelv').textContent = s.xRel.toFixed(3) + ' m';
+
+    el('ekv').textContent = s.ek.toFixed(2) + ' J';
+    el('qcv').textContent = s.qc.toFixed(2) + ' J';
+    el('qfv').textContent = s.qf.toFixed(2) + ' J';
+    el('bEk').style.width = (s.ek / 12 * 100) + '%';
+    el('bQc').style.width = (s.qc / 12 * 100) + '%';
+    el('bQf').style.width = (s.qf / 12 * 100) + '%';
+    scrub.value = s.t.toFixed(3);
+  }
+
+  function loop(ts) {
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    if (playing) {
+      t += dt * parseFloat(speedSel.value);
+      if (t > T_MAX) t = T_MIN;
+    }
+    render(stateAt(t));
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

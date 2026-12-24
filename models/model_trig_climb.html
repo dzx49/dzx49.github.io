@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>a=1,2,3 同步爬山对比图解</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js">
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+        window.dispatchEvent(new Event('themechange'));
+      }
+    });
+
+  </script>
+  <style>
+    :root {
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light {
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    body { padding: 12px !important; background: var(--background) !important; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    input[type="range"] { height: 4px; cursor: pointer; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+
+    <!-- 左栏：三轨并行爬山图 + 同步 x 滑块 -->
+    <div class="sm:col-span-7 flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5">
+          <button id="btnPlay" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition cursor-pointer">
+            暂停
+          </button>
+          <button id="btnReplay" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+            从 x=0 重爬
+          </button>
+        </div>
+        <span class="mono text-[var(--muted-foreground)]">绿线=上山(递增) · 红线=下山(递减)</span>
+      </div>
+
+      <!-- 三层对齐画布 -->
+      <div class="relative rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 286px;">
+        <canvas id="climbCanvas"></canvas>
+      </div>
+
+      <!-- 同步位置 x 滑块 -->
+      <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-xs space-y-1.5">
+        <div class="flex items-center gap-2">
+          <span class="shrink-0 font-medium text-[var(--foreground)]">同步走动 x</span>
+          <input id="sliderX" type="range" min="0" max="100" step="1" value="100" class="flex-1 accent-[var(--primary)]" />
+          <span id="valX" class="w-20 text-right mono tabular-nums font-semibold text-[var(--primary)]">x = 0.50π</span>
+        </div>
+        <div class="flex justify-between text-[var(--muted-foreground)] mono text-xs">
+          <span>起点 x = 0</span>
+          <span>关键点 x = π/3 (a=3山顶)</span>
+          <span>终点 x = π/2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：4 步对照讲解 -->
+    <div class="sm:col-span-5 flex flex-col justify-between rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-xs" style="min-height: 392px;">
+      <div class="space-y-2">
+        <div class="grid grid-cols-4 gap-1 p-0.5 rounded-md border border-[var(--card-border)] bg-[var(--background)]/60">
+          <button id="tab0" class="py-1 rounded font-medium transition cursor-pointer text-center">a=1</button>
+          <button id="tab1" class="py-1 rounded font-medium transition cursor-pointer text-center">a=2</button>
+          <button id="tab2" class="py-1 rounded font-medium transition cursor-pointer text-center">a=3</button>
+          <button id="tab3" class="py-1 rounded font-medium transition cursor-pointer text-center">总对比</button>
+        </div>
+
+        <!-- Tab 0: a=1 -->
+        <div id="panel0" class="space-y-2 leading-relaxed">
+          <div class="font-semibold text-sm text-[var(--success)]">✅ 第 1 轨：a = 1 → f(x) = -2cos(x)</div>
+          <p class="text-[var(--muted-foreground)]">
+            看左边最上面那条跑道：从 <strong class="text-[var(--foreground)]">x = 0</strong> 的谷底 (-2) 开始往上爬，一直走到终点 <strong class="text-[var(--foreground)]">x = π/2</strong>。
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 mono space-y-1">
+            <div>x = 0    → 括号 = 0    (谷底 -2)</div>
+            <div>x = π/2  → 括号 = 0.5π (半山腰 0)</div>
+            <div class="pt-1 border-t border-[var(--card-border)] text-[var(--success)] font-bold">
+              括号最大 0.5π ≤ π → 全程绿线上山！
+            </div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            离山顶（括号 = π）还远着呢，所以在 (0, π/2) 内 100% 单调递增！
+          </p>
+        </div>
+
+        <!-- Tab 1: a=2 -->
+        <div id="panel1" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--success)]">✅ 第 2 轨：a = 2 → f(x) = -2cos(2x)</div>
+          <p class="text-[var(--muted-foreground)]">
+            看左边中间那条跑道：因为乘了 2，坡更陡、爬得比 a=1 快一倍！
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 mono space-y-1">
+            <div>x = 0    → 括号 = 0   (谷底 -2)</div>
+            <div>x = π/2  → 括号 = 1π  (刚好山顶 +2)</div>
+            <div class="pt-1 border-t border-[var(--card-border)] text-[var(--success)] font-bold">
+              括号最大 1.0π ≤ π → 踩线合格！
+            </div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            它正好在终点线 x = π/2 这一步踩到山顶，一丁点都没开始下山，所以 <strong class="text-[var(--foreground)]">a = 2 是刚好合格的最大值</strong>！
+          </p>
+        </div>
+
+        <!-- Tab 2: a=3 -->
+        <div id="panel2" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--error)]">❌ 第 3 轨：a = 3 → f(x) = -2cos(3x)</div>
+          <p class="text-[var(--muted-foreground)]">
+            盯紧左边最下面那条跑道！乘了 3 之后波太密，爬得太快：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 mono space-y-1">
+            <div>x = 0    → 括号 = 0    (谷底 -2)</div>
+            <div class="text-[var(--warning)] font-semibold">x = π/3  → 括号 = 1.0π (提前到顶!)</div>
+            <div class="text-[var(--error)] font-bold">x = π/2  → 括号 = 1.5π &gt; π (滚下山!)</div>
+          </div>
+          <div class="p-2 rounded border border-[var(--error)]/40 bg-[var(--error)]/10 text-[var(--foreground)]">
+            在 <strong>(π/3, π/2)</strong> 这一段（图中粗红线），它翻过山顶往下掉了！不再满足全程递增 → <strong>直接淘汰</strong>！
+          </div>
+        </div>
+
+        <!-- Tab 3: 总对比 -->
+        <div id="panel3" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">🏆 一眼看穿：实时括号值对照表</div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 mono tabular-nums space-y-1">
+            <div class="grid grid-cols-3 pb-1 border-b border-[var(--card-border)] text-[var(--muted-foreground)] font-sans">
+              <span>曲线</span>
+              <span class="text-right">当前括号 ax</span>
+              <span class="text-right">状态</span>
+            </div>
+            <div class="grid grid-cols-3">
+              <span>a = 1</span>
+              <span id="tblB1" class="text-right">0.50π</span>
+              <span id="tblS1" class="text-right font-sans text-[var(--success)] font-semibold">上山</span>
+            </div>
+            <div class="grid grid-cols-3">
+              <span>a = 2</span>
+              <span id="tblB2" class="text-right">1.00π</span>
+              <span id="tblS2" class="text-right font-sans text-[var(--success)] font-semibold">到顶</span>
+            </div>
+            <div class="grid grid-cols-3">
+              <span>a = 3</span>
+              <span id="tblB3" class="text-right">1.50π</span>
+              <span id="tblS3" class="text-right font-sans text-[var(--error)] font-semibold">下山!</span>
+            </div>
+          </div>
+          <div class="p-2 rounded border border-[var(--primary)]/40 bg-[var(--primary)]/10 text-[var(--foreground)]">
+            <strong>终极铁律：</strong>只要终点处的括号值 <strong>|a|·(π/2) ≤ π</strong>，就绝不会翻过山顶出现红线！故 <strong>|a| ≤ 2</strong>（a = ±1, ±2）。
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部导航 -->
+      <div class="pt-2 mt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+        <button id="btnPrev" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40 transition cursor-pointer">
+          ← 上一步
+        </button>
+        <span id="stepIndicator" class="mono text-[var(--muted-foreground)]">4 / 4</span>
+        <button id="btnNext" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+          下一步 →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const state = {
+      t: 0,           // 0 ~ 1 对应 x 从 0 到 π/2
+      playing: true,
+      step: 3         // 默认进“总对比”边跑动画边看三轨
+    };
+
+    const canvas = document.getElementById('climbCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      btnPlay: document.getElementById('btnPlay'),
+      btnReplay: document.getElementById('btnReplay'),
+      sliderX: document.getElementById('sliderX'),
+      valX: document.getElementById('valX'),
+      tabs: [0, 1, 2, 3].map(i => document.getElementById(`tab${i}`)),
+      panels: [0, 1, 2, 3].map(i => document.getElementById(`panel${i}`)),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      stepIndicator: document.getElementById('stepIndicator'),
+      tblB: [null, document.getElementById('tblB1'), document.getElementById('tblB2'), document.getElementById('tblB3')],
+      tblS: [null, document.getElementById('tblS1'), document.getElementById('tblS2'), document.getElementById('tblS3')]
+    };
+
+    function getColors() {
+      const s = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const v = (n, fb) => s.getPropertyValue(n).trim() || fb;
+      return {
+        fg: v('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: v('--muted-foreground', isLight ? '#52525b' : '#a1a1aa'),
+        border: v('--border', isLight ? '#d4d4d8' : '#3f3f46'),
+        primary: v('--primary', '#3b82f6'),
+        success: v('--success', '#22c55e'),
+        error: v('--error', '#ef4444'),
+        warning: v('--warning', '#eab308'),
+        isLight
+      };
+    }
+
+    function setStep(idx) {
+      state.step = Math.max(0, Math.min(3, idx));
+      state.t = 0;
+      state.playing = true;
+      updateUI();
+    }
+
+    function updateUI() {
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const inactiveCls = 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+
+      el.btnPlay.textContent = state.playing ? '暂停' : '继续';
+      el.tabs.forEach((b, i) => {
+        b.className = `py-1 rounded font-medium transition cursor-pointer text-center ${i === state.step ? activeCls : inactiveCls}`;
+        el.panels[i].classList.toggle('hidden', i !== state.step);
+      });
+      el.btnPrev.disabled = state.step === 0;
+      el.btnNext.disabled = state.step === 3;
+      el.stepIndicator.textContent = `${state.step + 1} / 4`;
+    }
+
+    function syncReadouts() {
+      const xPi = state.t * 0.5; // 以 π 为单位: 0 ~ 0.5π
+      el.sliderX.value = Math.round(state.t * 100);
+      el.valX.textContent = `x = ${xPi.toFixed(2)}π`;
+
+      [1, 2, 3].forEach(a => {
+        const bracket = a * xPi; // 以 π 为单位
+        el.tblB[a].textContent = `${bracket.toFixed(2)}π`;
+        if (bracket > 1.001) {
+          el.tblS[a].textContent = '下山!';
+          el.tblS[a].style.color = 'var(--error)';
+        } else if (bracket >= 0.98) {
+          el.tblS[a].textContent = '到顶';
+          el.tblS[a].style.color = 'var(--success)';
+        } else {
+          el.tblS[a].textContent = '上山';
+          el.tblS[a].style.color = 'var(--success)';
+        }
+      });
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+      const c = getColors();
+
+      const padL = 54, padR = 76, padT = 16, padB = 18;
+      const plotW = W - padL - padR;
+      const rowH = (H - padT - padB) / 3;
+
+      const xMax = Math.PI / 2;
+      const xCur = state.t * xMax;
+      const xPx = x => padL + (x / xMax) * plotW;
+
+      // 竖直参考线：x = 0, x = π/3, x = π/2
+      ctx.save();
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(xPx(0), padT - 4);
+      ctx.lineTo(xPx(0), H - padB + 2);
+      ctx.stroke();
+
+      // x = π/3 虚线（a=3 提前到山顶的位置）
+      ctx.strokeStyle = c.warning;
+      ctx.globalAlpha = 0.45;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(xPx(Math.PI / 3), padT - 4);
+      ctx.lineTo(xPx(Math.PI / 3), H - padB + 2);
+      ctx.stroke();
+
+      // x = π/2 终点线
+      ctx.strokeStyle = c.primary;
+      ctx.globalAlpha = 0.65;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(xPx(xMax), padT - 4);
+      ctx.lineTo(xPx(xMax), H - padB + 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 同步扫描竖线 xCur
+      ctx.strokeStyle = c.primary;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(xPx(xCur), padT - 4);
+      ctx.lineTo(xPx(xCur), H - padB + 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // 顶部刻度标签
+      ctx.save();
+      ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = c.muted;
+      ctx.fillText('0', xPx(0), 11);
+      ctx.fillStyle = c.warning;
+      ctx.fillText('π/3', xPx(Math.PI / 3), 11);
+      ctx.fillStyle = c.primary;
+      ctx.fillText('π/2(终点)', xPx(xMax), 11);
+      ctx.restore();
+
+      // 绘制三条轨道：a = 1, 2, 3
+      [1, 2, 3].forEach((a, idx) => {
+        const yTop = padT + idx * rowH + 10;
+        const yBot = padT + (idx + 1) * rowH - 12;
+        const yMid = (yTop + yBot) * 0.5;
+        const amp = (yBot - yTop) * 0.44;
+        const yOf = val => yMid - (val / 2) * amp; // val in [-2, 2]
+
+        const isFocused = state.step === 3 || state.step === idx;
+        ctx.save();
+        ctx.globalAlpha = isFocused ? 1 : 0.28;
+
+        // 行底部分隔线
+        if (idx < 2) {
+          ctx.strokeStyle = c.border;
+          ctx.globalAlpha = 0.45;
+          ctx.beginPath();
+          ctx.moveTo(8, padT + (idx + 1) * rowH);
+          ctx.lineTo(W - 8, padT + (idx + 1) * rowH);
+          ctx.stroke();
+          ctx.globalAlpha = isFocused ? 1 : 0.28;
+        }
+
+        // 中线 y=0
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(padL, yMid);
+        ctx.lineTo(padL + plotW, yMid);
+        ctx.stroke();
+
+        // 左侧标签
+        ctx.fillStyle = c.fg;
+        ctx.font = '700 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`a=${a}`, padL - 10, yMid - 7);
+        ctx.fillStyle = c.muted;
+        ctx.font = '500 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText(`-2cos${a === 1 ? 'x' : a + 'x'}`, padL - 8, yMid + 8);
+
+        // 曲线底影（完整 [0, π/2] 淡色）
+        const steps = 120;
+        ctx.strokeStyle = c.muted;
+        ctx.globalAlpha = isFocused ? 0.25 : 0.12;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const xx = (i / steps) * xMax;
+          const yy = -2 * Math.cos(a * xx);
+          if (i === 0) ctx.moveTo(xPx(xx), yOf(yy));
+          else ctx.lineTo(xPx(xx), yOf(yy));
+        }
+        ctx.stroke();
+
+        // 已走过轨迹：括号 <= π 画绿线（上山），括号 > π 画粗红线（下山！）
+        ctx.globalAlpha = isFocused ? 1 : 0.28;
+        const walkedSteps = Math.max(1, Math.round(state.t * steps));
+        for (let i = 0; i < walkedSteps; i++) {
+          const x1 = (i / steps) * xMax;
+          const x2 = ((i + 1) / steps) * xMax;
+          const xm = (x1 + x2) * 0.5;
+          const falling = a * xm > Math.PI;
+          ctx.strokeStyle = falling ? c.error : c.success;
+          ctx.lineWidth = falling ? 3.4 : 2.6;
+          ctx.beginPath();
+          ctx.moveTo(xPx(x1), yOf(-2 * Math.cos(a * x1)));
+          ctx.lineTo(xPx(x2), yOf(-2 * Math.cos(a * x2)));
+          ctx.stroke();
+        }
+
+        // 若 a=3，在山顶 (π/3, +2) 标一颗小星/竖标记
+        if (a === 3) {
+          const pxPeak = xPx(Math.PI / 3);
+          const pyPeak = yOf(2);
+          ctx.fillStyle = c.warning;
+          ctx.beginPath();
+          ctx.arc(pxPeak, pyPeak, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '600 9.5px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('山顶(括号=π)', pxPeak, pyPeak - 9);
+        }
+
+        // 当前爬山小圆点
+        const yVal = -2 * Math.cos(a * xCur);
+        const cx = xPx(xCur), cy = yOf(yVal);
+        const isDown = a * xCur > Math.PI + 1e-4;
+        ctx.fillStyle = isDown ? c.error : c.success;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = c.isLight ? '#fff' : '#0f172a';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // 小点旁实时括号值气泡
+        const brPi = (a * xCur) / Math.PI;
+        ctx.fillStyle = isDown ? c.error : c.fg;
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = state.t > 0.72 ? 'right' : 'left';
+        const tx = state.t > 0.72 ? cx - 8 : cx + 8;
+        ctx.fillText(`括号=${brPi.toFixed(2)}π`, tx, cy + (yVal > 0.6 ? 12 : -10));
+
+        // 右侧结论章
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 11px system-ui, sans-serif';
+        if (a <= 2) {
+          ctx.fillStyle = c.success;
+          ctx.fillText(a === 1 ? '✅ 合格' : '✅ 刚到顶', padL + plotW + 8, yMid - 6);
+          ctx.fillStyle = c.muted;
+          ctx.font = '500 9.5px system-ui, sans-serif';
+          ctx.fillText(a === 1 ? '半山腰' : '极限值', padL + plotW + 8, yMid + 8);
+        } else {
+          ctx.fillStyle = c.error;
+          ctx.fillText('❌ 淘汰', padL + plotW + 8, yMid - 6);
+          ctx.fillStyle = c.error;
+          ctx.font = '500 9.5px system-ui, sans-serif';
+          ctx.fillText('翻顶下坡!', padL + plotW + 8, yMid + 8);
+        }
+
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    let lastTime = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (state.playing) {
+        state.t += dt * 0.24; // 约 4.2 秒走完 0 → π/2
+        if (state.t >= 1) {
+          state.t = 1;
+          state.playing = false;
+          updateUI();
+        }
+      }
+      syncReadouts();
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    el.btnPlay.addEventListener('click', () => {
+      if (!state.playing && state.t >= 0.99) state.t = 0;
+      state.playing = !state.playing;
+      updateUI();
+    });
+    el.btnReplay.addEventListener('click', () => {
+      state.t = 0;
+      state.playing = true;
+      updateUI();
+    });
+    el.sliderX.addEventListener('input', (e) => {
+      state.playing = false;
+      state.t = parseFloat(e.target.value) / 100;
+      updateUI();
+    });
+
+    el.tabs.forEach((b, i) => b.addEventListener('click', () => setStep(i)));
+    el.btnPrev.addEventListener('click', () => setStep(state.step - 1));
+    el.btnNext.addEventListener('click', () => setStep(state.step + 1));
+
+    window.addEventListener('themechange', draw);
+    updateUI();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

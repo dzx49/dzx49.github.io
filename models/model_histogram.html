@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>频率分布直方图四宝交互速成</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js">
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+        window.dispatchEvent(new Event('themechange'));
+      }
+    });
+
+  </script>
+  <style>
+    :root {
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light {
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    body { padding: 12px !important; background: var(--background) !important; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    input[type="range"] { height: 4px; cursor: pointer; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+
+    <!-- 左栏：交互直方图 + 百分位切刀 -->
+    <div class="sm:col-span-7 flex flex-col gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+        <div class="flex flex-wrap items-center gap-1">
+          <button data-p="25" class="p-btn px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">25%(Q₁)</button>
+          <button data-p="50" class="p-btn px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">50%(中位数)</button>
+          <button data-p="75" class="p-btn px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">75%(Q₃)</button>
+          <button data-p="80" class="p-btn px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">80%分位</button>
+        </div>
+        <span class="mono text-[var(--muted-foreground)]">组距 = 10</span>
+      </div>
+
+      <!-- 直方图画布 -->
+      <div class="relative rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 274px;">
+        <canvas id="histCanvas"></canvas>
+        <div id="topBadge" class="absolute top-2 right-2 px-2 py-0.5 rounded text-xs mono font-bold bg-[var(--background)]/88 border border-[var(--card-border)] text-[var(--success)]">
+          绿色面积 = 0.50 → x = 381.0
+        </div>
+      </div>
+
+      <!-- 百分位切刀滑块 -->
+      <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-xs space-y-1.5">
+        <div class="flex items-center gap-2">
+          <span class="shrink-0 font-medium">目标百分位 p</span>
+          <input id="sliderP" type="range" min="5" max="95" step="5" value="50" class="flex-1 accent-[var(--primary)]" />
+          <span id="valP" class="w-12 text-right mono tabular-nums font-bold text-[var(--primary)]">50%</span>
+        </div>
+        <div class="flex justify-between mono tabular-nums pt-1 border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+          <span>众数 = <strong class="text-[var(--warning)]">380</strong></span>
+          <span>平均数 = <strong class="text-[var(--foreground)]">382.5</strong></span>
+          <span>当前分位 = <strong id="outQuant" class="text-[var(--success)]">381.0</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：4 步速成讲解 -->
+    <div class="sm:col-span-5 flex flex-col justify-between rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-xs" style="min-height: 392px;">
+      <div class="space-y-2">
+        <div class="grid grid-cols-4 gap-1 p-0.5 rounded-md border border-[var(--card-border)] bg-[var(--background)]/60">
+          <button id="tab0" class="py-1 rounded font-medium transition cursor-pointer text-center">① 面积</button>
+          <button id="tab1" class="py-1 rounded font-medium transition cursor-pointer text-center">② 众/均</button>
+          <button id="tab2" class="py-1 rounded font-medium transition cursor-pointer text-center">③ 分位数</button>
+          <button id="tab3" class="py-1 rounded font-medium transition cursor-pointer text-center">④ 求未知</button>
+        </div>
+
+        <!-- Step 0: 面积=频率 -->
+        <div id="panel0" class="space-y-2 leading-relaxed">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            铁律 1：每根柱子的“面积”才是频率！
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            千万盯紧纵轴写的不是频率，而是 <strong class="text-[var(--foreground)]">频率 / 组距</strong>！所以：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 mono space-y-1 text-xs">
+            <div class="font-bold text-[var(--primary)]">单柱频率 = 柱高 × 组距（= 面积）</div>
+            <div>例如第 3 柱 [365,375)：</div>
+            <div>面积 = 0.020 × 10 = 0.20（占 20%）</div>
+            <div class="pt-1 border-t border-[var(--card-border)] font-bold text-[var(--success)]">
+              全部柱子面积相加 = 1
+            </div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            看左图每根柱子顶上标的小数，就是做题第一步立刻要标上去的“柱子面积”！
+          </p>
+        </div>
+
+        <!-- Step 1: 众数与平均数 -->
+        <div id="panel1" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            铁律 2：众数看最高，平均数“中点×面积”
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1.5 text-xs">
+            <div><strong class="text-[var(--warning)]">① 众数（1 秒送分）：</strong>最高那根柱子的底边中点！</div>
+            <div class="pl-3 mono">最高柱 [375, 385) ⇒ 众数 = (375+385)/2 = <strong>380</strong></div>
+            <div class="pt-1 border-t border-[var(--card-border)]"><strong class="text-[var(--primary)]">② 平均数（每组中点 × 面积求和）：</strong></div>
+            <div class="pl-3 mono text-[var(--muted-foreground)]">
+              350×0.05 + 360×0.10 + 370×0.20 + 380×0.25 + 390×0.15 + 400×0.15 + 410×0.05 + 420×0.05 = <strong class="text-[var(--foreground)]">382.5</strong>
+            </div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            左图已标出橙色最高柱中点（380）和各组底边中点！
+          </p>
+        </div>
+
+        <!-- Step 2: 切面积求分位数 -->
+        <div id="panel2" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--success)]">
+            铁律 3：一刀切出目标绿色面积（百分位数）
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            拖左下角滑块看红线切刀：<strong class="text-[var(--foreground)]">第 p 百分位数 = 让左边绿色面积刚好等于 p% 的横坐标</strong>！
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 mono space-y-1 text-xs">
+            <div id="liveQGroup" class="text-[var(--primary)] font-semibold">落在 [375, 385)（前面积 0.35，本柱 0.25）</div>
+            <div>左端点 + [(目标 - 前面积) / 本柱面积] × 组距</div>
+            <div id="liveQFormula" class="pt-1 border-t border-[var(--card-border)] font-bold text-[var(--success)]">
+              = 375 + [(0.50 - 0.35) / 0.25] × 10 = 381.0
+            </div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            记住 3 个常用叫法：<strong>Q₁ = 25%</strong>、<strong>中位数 = 50%</strong>、<strong>Q₃ = 75%</strong>。
+          </p>
+        </div>
+
+        <!-- Step 3: 求未知柱高 a -->
+        <div id="panel3" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            铁律 4：高考选填常考“求未知柱高 a”
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            如果直方图有一根柱子不给具体高度、写成字母 <strong class="text-[var(--foreground)]">a</strong>，用面积总和 $= 1$ 一秒解出：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 mono space-y-1 text-xs">
+            <div class="font-bold text-[var(--primary)]">(所有柱子高度之和) × 组距 = 1</div>
+            <div>等价于：所有柱高之和 = 1 / 组距</div>
+            <div class="pt-1 border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+              例：组距 10，柱高为 0.01, 0.03, a, 0.02<br/>
+              ⇒ (0.06 + a) × 10 = 1 ⇒ a = 0.04
+            </div>
+          </div>
+          <div class="p-2 rounded border border-[var(--success)]/40 bg-[var(--success)]/10 text-[var(--foreground)]">
+            掌握这 4 条铁律，高考所有直方图题你已经 <strong>100% 通关</strong>！试着做回复下面那 3 道小验收题吧！
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部步骤导航 -->
+      <div class="pt-2 mt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+        <button id="btnPrev" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40 transition cursor-pointer">
+          ← 上一步
+        </button>
+        <span id="stepIndicator" class="mono text-[var(--muted-foreground)]">3 / 4</span>
+        <button id="btnNext" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+          下一步 →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const BINS = [
+      { l: 345, r: 355, h: 0.005, area: 0.05 },
+      { l: 355, r: 365, h: 0.010, area: 0.10 },
+      { l: 365, r: 375, h: 0.020, area: 0.20 },
+      { l: 375, r: 385, h: 0.025, area: 0.25 },
+      { l: 385, r: 395, h: 0.015, area: 0.15 },
+      { l: 395, r: 405, h: 0.015, area: 0.15 },
+      { l: 405, r: 415, h: 0.005, area: 0.05 },
+      { l: 415, r: 425, h: 0.005, area: 0.05 }
+    ];
+
+    const state = {
+      p: 50,
+      step: 2 // 默认停在最核心的“切面积求百分位数”
+    };
+
+    const canvas = document.getElementById('histCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      sliderP: document.getElementById('sliderP'),
+      valP: document.getElementById('valP'),
+      outQuant: document.getElementById('outQuant'),
+      topBadge: document.getElementById('topBadge'),
+      liveQGroup: document.getElementById('liveQGroup'),
+      liveQFormula: document.getElementById('liveQFormula'),
+      tabs: [0, 1, 2, 3].map(i => document.getElementById(`tab${i}`)),
+      panels: [0, 1, 2, 3].map(i => document.getElementById(`panel${i}`)),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      stepIndicator: document.getElementById('stepIndicator')
+    };
+
+    function getColors() {
+      const s = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const v = (n, fb) => s.getPropertyValue(n).trim() || fb;
+      return {
+        fg: v('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: v('--muted-foreground', isLight ? '#52525b' : '#a1a1aa'),
+        border: v('--border', isLight ? '#d4d4d8' : '#3f3f46'),
+        primary: v('--primary', '#3b82f6'),
+        success: v('--success', '#22c55e'),
+        warning: v('--warning', '#eab308'),
+        error: v('--error', '#ef4444'),
+        isLight
+      };
+    }
+
+    function calcQuantile(pPercent) {
+      const target = pPercent / 100;
+      let cum = 0;
+      for (let i = 0; i < BINS.length; i++) {
+        const b = BINS[i];
+        if (cum + b.area >= target - 1e-9) {
+          const frac = (target - cum) / b.area;
+          const x = b.l + frac * (b.r - b.l);
+          return { x, binIdx: i, bin: b, prevCum: cum, target };
+        }
+        cum += b.area;
+      }
+      const last = BINS[BINS.length - 1];
+      return { x: last.r, binIdx: BINS.length - 1, bin: last, prevCum: 1 - last.area, target };
+    }
+
+    function setStep(idx) {
+      state.step = Math.max(0, Math.min(3, idx));
+      updateUI();
+      draw();
+    }
+
+    function updateUI() {
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const inactiveCls = 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+
+      el.tabs.forEach((b, i) => {
+        b.className = `py-1 rounded font-medium transition cursor-pointer text-center ${i === state.step ? activeCls : inactiveCls}`;
+        el.panels[i].classList.toggle('hidden', i !== state.step);
+      });
+      el.btnPrev.disabled = state.step === 0;
+      el.btnNext.disabled = state.step === 3;
+      el.stepIndicator.textContent = `${state.step + 1} / 4`;
+
+      document.querySelectorAll('.p-btn').forEach(btn => {
+        const isAct = Number(btn.dataset.p) === state.p;
+        btn.className = `p-btn px-2 py-1 rounded cursor-pointer transition ${isAct ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-medium' : 'border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+
+      const q = calcQuantile(state.p);
+      el.sliderP.value = String(state.p);
+      el.valP.textContent = `${state.p}%`;
+      el.outQuant.textContent = q.x.toFixed(1);
+      el.topBadge.textContent = `绿色面积 = ${q.target.toFixed(2)} → 分位数 = ${q.x.toFixed(1)}`;
+
+      el.liveQGroup.textContent = `落在 [${q.bin.l}, ${q.bin.r})（前面积 ${q.prevCum.toFixed(2)}，本柱 ${q.bin.area.toFixed(2)}）`;
+      el.liveQFormula.textContent = `= ${q.bin.l} + [(${q.target.toFixed(2)} - ${q.prevCum.toFixed(2)}) / ${q.bin.area.toFixed(2)}] × 10 = ${q.x.toFixed(1)}`;
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+      const c = getColors();
+
+      const padL = 42, padR = 16, padT = 34, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const xMin = 345, xMax = 425, yMax = 0.030;
+      const xPx = x => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+      const yPx = y => padT + (1 - y / yMax) * plotH;
+
+      // 1. 水平虚线刻度
+      ctx.save();
+      ctx.strokeStyle = c.border;
+      ctx.fillStyle = c.muted;
+      ctx.font = '500 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      [0.005, 0.010, 0.015, 0.020, 0.025].forEach(yv => {
+        const py = yPx(yv);
+        ctx.save();
+        ctx.globalAlpha = 0.35;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(W - padR, py); ctx.stroke();
+        ctx.restore();
+        ctx.fillText(yv.toFixed(3), padL - 5, py);
+      });
+      ctx.restore();
+
+      const q = calcQuantile(state.p);
+
+      // 2. 绘制 8 根柱子 + 绿色切分填充
+      BINS.forEach((b, i) => {
+        const x1 = xPx(b.l), x2 = xPx(b.r), y1 = yPx(b.h), y0 = yPx(0);
+        const bw = x2 - x1, bh = y0 - y1;
+
+        // 柱子底色
+        ctx.save();
+        ctx.fillStyle = state.step === 1 && i === 3 ? c.warning : c.primary;
+        ctx.globalAlpha = state.step === 1 && i === 3 ? 0.25 : 0.14;
+        ctx.fillRect(x1, y1, bw, bh);
+
+        // 在步骤 2（或默认）时，切割线左侧全部涂绿！
+        if (state.step === 2 || state.step === 0) {
+          if (b.r <= q.x) {
+            ctx.fillStyle = c.success;
+            ctx.globalAlpha = 0.32;
+            ctx.fillRect(x1, y1, bw, bh);
+          } else if (b.l < q.x && q.x < b.r) {
+            const cutW = xPx(q.x) - x1;
+            ctx.fillStyle = c.success;
+            ctx.globalAlpha = 0.48;
+            ctx.fillRect(x1, y1, cutW, bh);
+          }
+        }
+
+        // 柱子边框
+        ctx.globalAlpha = 0.85;
+        ctx.strokeStyle = state.step === 1 && i === 3 ? c.warning : c.primary;
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(x1, y1, bw, bh);
+
+        // 柱顶面积文字
+        ctx.fillStyle = c.fg;
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(b.area.toFixed(2), (x1 + x2) * 0.5, y1 - 3);
+
+        // 步骤 1：在柱子底边标出组中值点
+        if (state.step === 1) {
+          const midX = (x1 + x2) * 0.5;
+          ctx.fillStyle = i === 3 ? c.warning : c.muted;
+          ctx.beginPath(); ctx.arc(midX, y0, i === 3 ? 4 : 2.5, 0, Math.PI * 2); ctx.fill();
+          if (i === 3) {
+            ctx.font = '700 10px system-ui, sans-serif';
+            ctx.fillStyle = c.warning;
+            ctx.fillText('众数 380', midX, y1 - 15);
+          }
+        }
+        ctx.restore();
+      });
+
+      // 3. 坐标轴与 x 轴刻度
+      ctx.save();
+      ctx.strokeStyle = c.fg;
+      ctx.globalAlpha = 0.75;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT - 6); ctx.lineTo(padL, yPx(0)); ctx.lineTo(W - padR + 4, yPx(0));
+      ctx.stroke();
+
+      ctx.fillStyle = c.muted;
+      ctx.font = '500 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (let xv = 345; xv <= 425; xv += 10) {
+        ctx.fillText(String(xv), xPx(xv), yPx(0) + 6);
+      }
+      ctx.restore();
+
+      // 4. 红色竖直切刀线（在步骤 0 和 2 显示）
+      if (state.step === 2 || state.step === 0) {
+        const qx = xPx(q.x);
+        ctx.save();
+        ctx.strokeStyle = c.error;
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(qx, padT - 4);
+        ctx.lineTo(qx, yPx(0));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = c.error;
+        ctx.beginPath(); ctx.arc(qx, yPx(0), 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`切刀 x=${q.x.toFixed(1)}`, Math.max(padL + 36, Math.min(W - 44, qx)), padT - 6);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    el.sliderP.addEventListener('input', (e) => {
+      state.p = parseInt(e.target.value, 10);
+      if (state.step === 1 || state.step === 3) state.step = 2;
+      updateUI(); draw();
+    });
+    document.querySelectorAll('.p-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.p = parseInt(btn.dataset.p, 10);
+        state.step = 2;
+        updateUI(); draw();
+      });
+    });
+
+    el.tabs.forEach((b, i) => b.addEventListener('click', () => setStep(i)));
+    el.btnPrev.addEventListener('click', () => setStep(state.step - 1));
+    el.btnNext.addEventListener('click', () => setStep(state.step + 1));
+
+    window.addEventListener('resize', draw);
+    window.addEventListener('themechange', draw);
+
+    updateUI();
+    draw();
+  </script>
+</body>
+</html>

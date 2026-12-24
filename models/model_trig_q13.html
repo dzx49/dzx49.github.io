@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三角函数图像与性质交互讲解</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js">
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+        window.dispatchEvent(new Event('themechange'));
+      }
+    });
+
+  </script>
+  <style>
+    :root {
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light {
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    body { padding: 12px !important; background: var(--background) !important; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    input[type="range"] { height: 4px; cursor: pointer; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .formula-box { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+
+    <!-- 左栏：实时交互波形图 + 参数滑块 -->
+    <div class="sm:col-span-6 flex flex-col gap-2">
+      <!-- 顶部快捷场景按钮 -->
+      <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+        <div class="flex flex-wrap items-center gap-1">
+          <button id="preWrong" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+            θ=π/2 (错例)
+          </button>
+          <button id="preA1" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+            a=1
+          </button>
+          <button id="preA2" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+            a=2
+          </button>
+          <button id="preA3" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+            a=3 (太密)
+          </button>
+        </div>
+        <label class="flex items-center gap-1 cursor-pointer text-[var(--primary)] font-medium">
+          <input id="chkCompare" type="checkbox" class="accent-[var(--primary)] cursor-pointer" />
+          <span>叠画 a=1&amp;2</span>
+        </label>
+      </div>
+
+      <!-- 波形画布 -->
+      <div class="relative rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 244px;">
+        <canvas id="trigCanvas"></canvas>
+        <div id="eqBadge" class="absolute top-2 left-2 px-2 py-0.5 rounded text-xs font-mono bg-[var(--background)]/85 border border-[var(--card-border)] text-[var(--foreground)]">
+          f(x) = 2sin(x + 3π/2)
+        </div>
+        <div id="checkBadges" class="absolute top-2 right-2 flex flex-col items-end gap-1 text-xs"></div>
+      </div>
+
+      <!-- 参数滑块与实时判定 -->
+      <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-16 shrink-0 font-medium">整数 a</span>
+          <input id="sliderA" type="range" min="-4" max="4" step="1" value="1" class="flex-1 accent-[var(--primary)]" />
+          <span id="valA" class="w-14 text-right font-mono tabular-nums font-semibold">a = 1</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="w-16 shrink-0 font-medium">相位 θ</span>
+          <input id="sliderTh" type="range" min="0" max="11" step="1" value="9" class="flex-1 accent-[var(--primary)]" />
+          <span id="valTh" class="w-14 text-right font-mono tabular-nums font-semibold">3π/2</span>
+        </div>
+
+        <div class="pt-1 border-t border-[var(--card-border)] flex items-center justify-between font-mono tabular-nums">
+          <span class="font-sans text-[var(--muted-foreground)]">半周期 T/2 = <strong id="outHalfT" class="text-[var(--foreground)]">π</strong></span>
+          <span>f(2π/3) = <strong id="outVal" class="text-[var(--success)]">1.00</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：4 步零基础扫盲讲解 -->
+    <div class="sm:col-span-6 flex flex-col justify-between rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-xs" style="min-height: 394px;">
+      <div class="space-y-2">
+        <!-- 4 个步骤标签 -->
+        <div class="grid grid-cols-4 gap-1 p-0.5 rounded-md border border-[var(--card-border)] bg-[var(--background)]/60">
+          <button id="tab0" class="py-1 px-1 rounded font-medium transition cursor-pointer text-center">① 偶函数</button>
+          <button id="tab1" class="py-1 px-1 rounded font-medium transition cursor-pointer text-center">② 筛出θ</button>
+          <button id="tab2" class="py-1 px-1 rounded font-medium transition cursor-pointer text-center">③ 卡出a</button>
+          <button id="tab3" class="py-1 px-1 rounded font-medium transition cursor-pointer text-center">④ 秒杀法</button>
+        </div>
+
+        <!-- 步骤 0：奇偶性口诀 -->
+        <div id="panel0" class="space-y-2 leading-relaxed">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            基础第 1 关：怎么一眼看懂“偶函数”？
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">偶函数 = 图像关于 y 轴左右对称</strong>。对于正弦波 y = A·sin(ωx + θ)，必须把<strong class="text-[var(--foreground)]">波峰或波谷正好踩在 y 轴上</strong>才能对称！
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 formula-box text-xs">
+            <div class="font-semibold text-[var(--primary)]">必背口诀（100% 高频）：</div>
+            <div>• 偶函数（y轴对称）⇔ θ = kπ + π/2</div>
+            <div class="pl-3 text-[var(--muted-foreground)]">（0≤θ&lt;2π 时只有 π/2 和 3π/2！）</div>
+            <div>• 奇函数（原点对称）⇔ θ = kπ</div>
+            <div class="pl-3 text-[var(--muted-foreground)]">（0≤θ&lt;2π 时只有 0 和 π）</div>
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/40 text-[var(--muted-foreground)]">
+            👉 <strong class="text-[var(--foreground)]">动手试一下：</strong>拖动左侧“相位 θ”滑块，只有滑到 <strong class="text-[var(--foreground)]">π/2</strong>（波峰在y轴）或 <strong class="text-[var(--foreground)]">3π/2</strong>（波谷在y轴）时，右上角才会亮起“✅ 偶函数”！
+          </div>
+        </div>
+
+        <!-- 步骤 1：为何舍 π/2 选 3π/2 -->
+        <div id="panel1" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 2 关：π/2 和 3π/2 都是偶函数，怎么二选一？
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            看题目第二个条件：<strong class="text-[var(--foreground)]">在 (0, π/2) 单调递增</strong>（绿色阴影区必须全程上坡！）。
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1.5 formula-box text-xs">
+            <div><span class="text-[var(--error)] font-bold">✕ 若 θ = π/2：</span>f(x) = 2cos(ax)</div>
+            <div class="pl-3 font-sans text-[var(--muted-foreground)]">x=0 处已经是<strong class="text-[var(--foreground)]">最高点(山顶 2)</strong>，往右走必然<strong class="text-[var(--error)]">先下坡(递减)</strong>，看左图红线！直接淘汰！</div>
+            <div class="pt-1 border-t border-[var(--card-border)]"><span class="text-[var(--success)] font-bold">✓ 若 θ = 3π/2：</span>f(x) = -2cos(ax)</div>
+            <div class="pl-3 font-sans text-[var(--muted-foreground)]">x=0 处是<strong class="text-[var(--foreground)]">最低点(谷底 -2)</strong>，往右走正好开始<strong class="text-[var(--success)]">上坡(递增)</strong>！</div>
+          </div>
+          <div class="p-2 rounded border border-[var(--success)]/40 bg-[var(--success)]/10 text-[var(--foreground)]">
+            <strong>第一空锁定：</strong>θ = <strong>3π/2</strong>（点左侧“θ=π/2 (错例)”和“a=1”来回对比，一眼记住！）
+          </div>
+        </div>
+
+        <!-- 步骤 2：怎么卡出 a 的范围 -->
+        <div id="panel2" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 3 关：怎么用“在 (0, π/2) 递增”卡出整数 a？
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            由 cos(-ax)=cos(ax)，a 正负不影响偶函数图像，记 |a| 为频率。波越密（|a| 越大），爬到山顶越早！
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 formula-box text-xs">
+            <div class="font-semibold text-[var(--primary)]">通法（整体代入 / 半周期法则）：</div>
+            <div>-2cos(|a|x) 从谷底爬到山顶走完半个周期：</div>
+            <div>要求 x∈(0, π/2) 时，|a|x 全部落在 (0, π] 内</div>
+            <div class="font-bold text-[var(--success)]">⇒ |a|·(π/2) ≤ π ⇒ |a| ≤ 2</div>
+            <div class="text-[var(--muted-foreground)]">（等价记法：区间长度 π/2 ≤ 半周期 T/2 = π/|a|）</div>
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/40 text-[var(--muted-foreground)]">
+            <div id="liveStep2">当前 |a| = 3：半周期 π/3 &lt; π/2，还没走到 π/2 就开始下坡（红线）！</div>
+            <div class="pt-0.5">又 a∈Z 且 a≠0（a=0 是水平直线不递增）⇒ <strong class="text-[var(--foreground)]">|a| = 1 或 2</strong>。</div>
+          </div>
+        </div>
+
+        <!-- 步骤 3：秒求值 & 3步通法 -->
+        <div id="panel3" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 4 关：为什么 a=1 和 a=2 算出来都是 1？
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 formula-box text-xs">
+            <div>|a|=1：f(2π/3) = -2cos(2π/3) = -2×(-½) = <strong class="text-[var(--success)]">1</strong></div>
+            <div>|a|=2：f(2π/3) = -2cos(4π/3) = -2×(-½) = <strong class="text-[var(--success)]">1</strong></div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            看左图叠加的两条波（蓝线 a=1，橙线 a=2）：它们在 <strong class="text-[var(--foreground)]">x = 2π/3</strong> 处精准相交于同一点 <strong class="text-[var(--success)]">(2π/3, 1)</strong>！
+          </p>
+          <div class="p-2 rounded border border-[var(--primary)]/40 bg-[var(--primary)]/10 space-y-1 text-[var(--foreground)]">
+            <div class="font-bold">🏆 以后遇此类题通用 3 步模板：</div>
+            <div>1. <strong>奇偶定 θ</strong>：偶→kπ+π/2，奇→kπ；</div>
+            <div>2. <strong>峰谷筛 θ</strong>：看 x=0 在山顶(减)还是谷底(增)；</div>
+            <div>3. <strong>半周期卡 ω</strong>：单调区间长度 ≤ T/2（或整体代入）。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部步骤导航 -->
+      <div class="pt-2 mt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+        <button id="btnPrev" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40 transition cursor-pointer">
+          ← 上一步
+        </button>
+        <span id="stepIndicator" class="font-mono text-[var(--muted-foreground)]">1 / 4</span>
+        <button id="btnNext" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+          下一步 →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const TH_LABELS = ['0', 'π/6', 'π/3', 'π/2', '2π/3', '5π/6', 'π', '7π/6', '4π/3', '3π/2', '5π/3', '11π/6'];
+
+    const state = {
+      a: 1,
+      thIdx: 9,        // 9 => 3π/2
+      compareMode: false,
+      step: 0
+    };
+
+    const canvas = document.getElementById('trigCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      sliderA: document.getElementById('sliderA'),
+      sliderTh: document.getElementById('sliderTh'),
+      valA: document.getElementById('valA'),
+      valTh: document.getElementById('valTh'),
+      eqBadge: document.getElementById('eqBadge'),
+      checkBadges: document.getElementById('checkBadges'),
+      outHalfT: document.getElementById('outHalfT'),
+      outVal: document.getElementById('outVal'),
+      chkCompare: document.getElementById('chkCompare'),
+      liveStep2: document.getElementById('liveStep2'),
+      tabs: [0, 1, 2, 3].map(i => document.getElementById(`tab${i}`)),
+      panels: [0, 1, 2, 3].map(i => document.getElementById(`panel${i}`)),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      stepIndicator: document.getElementById('stepIndicator')
+    };
+
+    function getColors() {
+      const s = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const v = (n, fb) => s.getPropertyValue(n).trim() || fb;
+      return {
+        fg: v('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: v('--muted-foreground', isLight ? '#52525b' : '#a1a1aa'),
+        border: v('--border', isLight ? '#d4d4d8' : '#3f3f46'),
+        primary: v('--primary', '#3b82f6'),
+        curve1: v('--chart-1', '#3b82f6'),
+        curve2: v('--chart-2', '#f97316'),
+        success: v('--success', '#22c55e'),
+        error: v('--error', '#ef4444'),
+        warning: v('--warning', '#eab308'),
+        isLight
+      };
+    }
+
+    function fEval(x, a, theta) {
+      return 2 * Math.sin(a * x + theta);
+    }
+
+    function fDeriv(x, a, theta) {
+      return 2 * a * Math.cos(a * x + theta);
+    }
+
+    function checkProperties(a, thIdx) {
+      const theta = (thIdx * Math.PI) / 6;
+      // 偶函数条件：a=0 或 cos(theta)=0 (thIdx===3 or 9)
+      const isEven = a === 0 || thIdx === 3 || thIdx === 9;
+      // 在 (0, π/2) 单调递增：a !== 0 且区间内导数恒 >= 0
+      let isInc = a !== 0;
+      if (isInc) {
+        const N = 120;
+        for (let i = 1; i < N; i++) {
+          const x = (i / N) * (Math.PI / 2);
+          if (fDeriv(x, a, theta) < -1e-5) {
+            isInc = false;
+            break;
+          }
+        }
+      }
+      return { isEven, isInc, theta };
+    }
+
+    function setStep(idx) {
+      state.step = Math.max(0, Math.min(3, idx));
+      if (state.step === 0) {
+        state.compareMode = false;
+        state.a = 1; state.thIdx = 9;
+      } else if (state.step === 1) {
+        state.compareMode = false;
+        state.a = 1; state.thIdx = 3; // 先展示 θ=π/2 错例让红线跳出来！
+      } else if (state.step === 2) {
+        state.compareMode = false;
+        state.a = 3; state.thIdx = 9; // 展示 a=3 波太密导致红线下坡！
+      } else if (state.step === 3) {
+        state.a = 1; state.thIdx = 9;
+        state.compareMode = true;     // 叠画 a=1 与 a=2 交汇在 (2π/3, 1)
+      }
+      syncInputs();
+      updateUI();
+      draw();
+    }
+
+    function syncInputs() {
+      el.sliderA.value = String(state.a);
+      el.sliderTh.value = String(state.thIdx);
+      el.chkCompare.checked = state.compareMode;
+    }
+
+    function updateUI() {
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const inactiveCls = 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+
+      el.tabs.forEach((btn, i) => {
+        btn.className = `py-1 px-1 rounded font-medium transition cursor-pointer text-center ${i === state.step ? activeCls : inactiveCls}`;
+        el.panels[i].classList.toggle('hidden', i !== state.step);
+      });
+      el.btnPrev.disabled = state.step === 0;
+      el.btnNext.disabled = state.step === 3;
+      el.stepIndicator.textContent = `${state.step + 1} / 4`;
+
+      el.valA.textContent = `a = ${state.a}`;
+      el.valTh.textContent = TH_LABELS[state.thIdx];
+
+      const { isEven, isInc, theta } = checkProperties(state.a, state.thIdx);
+      const aStr = state.a === 1 ? 'x' : (state.a === -1 ? '-x' : `${state.a}x`);
+      const thStr = state.thIdx === 0 ? '' : ` + ${TH_LABELS[state.thIdx]}`;
+      el.eqBadge.textContent = state.compareMode
+        ? '蓝: -2cos(x) ｜ 橙: -2cos(2x)'
+        : (state.a === 0 ? `f(x) = 2sin(${TH_LABELS[state.thIdx]}) (常函数)` : `f(x) = 2sin(${aStr}${thStr})`);
+
+      const halfT = state.a === 0 ? '∞' : (Math.abs(state.a) === 1 ? 'π' : `π/${Math.abs(state.a)}`);
+      el.outHalfT.textContent = halfT;
+
+      const valAt = fEval((2 * Math.PI) / 3, state.a, theta);
+      el.outVal.textContent = valAt.toFixed(2);
+
+      // 判定徽章
+      const mkBadge = (ok, txt) => `<span class="px-1.5 py-0.5 rounded font-medium border ${ok ? 'bg-[var(--success)]/15 border-[var(--success)]/40 text-[var(--success)]' : 'bg-[var(--error)]/15 border-[var(--error)]/40 text-[var(--error)]'}">${ok ? '✓' : '✕'} ${txt}</span>`;
+      el.checkBadges.innerHTML = state.compareMode
+        ? mkBadge(true, '两者均满足全部条件')
+        : (mkBadge(isEven, isEven ? '偶函数' : '非偶函数') + mkBadge(isInc, isInc ? '(0,π/2)递增' : '(0,π/2)非递增'));
+
+      const absA = Math.abs(state.a);
+      if (absA === 0) {
+        el.liveStep2.textContent = '当前 a = 0：图像是水平直线，在 (0, π/2) 上不单调递增！';
+      } else if (absA <= 2 && state.thIdx === 9) {
+        el.liveStep2.textContent = `当前 |a| = ${absA}：半周期 ${halfT} ≥ π/2，绿色区内全程上坡，完全合格！`;
+      } else if (absA > 2) {
+        el.liveStep2.textContent = `当前 |a| = ${absA}：半周期 π/${absA} < π/2，波太密，在绿色区内出现红线下坡！`;
+      } else {
+        el.liveStep2.textContent = `当前 θ = ${TH_LABELS[state.thIdx]}，请先切到 θ = 3π/2 观察 |a| 对半周期的影响。`;
+      }
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+      const c = getColors();
+
+      const xMin = -Math.PI * 1.05;
+      const xMax = Math.PI * 1.05;
+      const yMin = -2.7;
+      const yMax = 2.8;
+      const padL = 24, padR = 14, padT = 32, padB = 24;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const xPx = x => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+      const yPx = y => padT + ((yMax - y) / (yMax - yMin)) * plotH;
+
+      // 1. 高亮题目单调区间 (0, π/2)
+      ctx.save();
+      ctx.fillStyle = c.success;
+      ctx.globalAlpha = 0.11;
+      ctx.fillRect(xPx(0), padT, xPx(Math.PI / 2) - xPx(0), plotH);
+      ctx.globalAlpha = 0.7;
+      ctx.fillStyle = c.success;
+      ctx.font = '600 10px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('目标递增区 (0, π/2)', (xPx(0) + xPx(Math.PI / 2)) * 0.5, padT + 11);
+      ctx.restore();
+
+      // 2. 坐标轴与网格刻度
+      ctx.save();
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1;
+      // 水平参考线 y = -2, 0, 1, 2
+      [-2, 1, 2].forEach(yv => {
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.globalAlpha = 0.45;
+        ctx.beginPath();
+        ctx.moveTo(padL, yPx(yv));
+        ctx.lineTo(W - padR, yPx(yv));
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // x 轴 & y 轴
+      ctx.strokeStyle = c.muted;
+      ctx.globalAlpha = 0.75;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(padL, yPx(0));
+      ctx.lineTo(W - padR, yPx(0));
+      ctx.moveTo(xPx(0), padT);
+      ctx.lineTo(xPx(0), H - padB);
+      ctx.stroke();
+
+      // x 轴刻度
+      const xTicks = [
+        { x: -Math.PI, l: '-π' },
+        { x: -Math.PI / 2, l: '-π/2' },
+        { x: Math.PI / 2, l: 'π/2' },
+        { x: (2 * Math.PI) / 3, l: '2π/3' },
+        { x: Math.PI, l: 'π' }
+      ];
+      ctx.fillStyle = c.muted;
+      ctx.font = '500 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      xTicks.forEach(t => {
+        const px = xPx(t.x);
+        ctx.beginPath();
+        ctx.moveTo(px, yPx(0) - 3);
+        ctx.lineTo(px, yPx(0) + 3);
+        ctx.stroke();
+        ctx.fillText(t.l, px, yPx(0) + 5);
+      });
+
+      // y 轴刻度
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      [-2, 1, 2].forEach(yv => {
+        ctx.fillText(String(yv), xPx(0) - 5, yPx(yv));
+      });
+      ctx.restore();
+
+      // 辅助函数：画曲线
+      const drawCurve = (a, theta, color, highlightViolations) => {
+        const steps = 260;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const x = xMin + (i / steps) * (xMax - xMin);
+          const y = fEval(x, a, theta);
+          if (i === 0) ctx.moveTo(xPx(x), yPx(y));
+          else ctx.lineTo(xPx(x), yPx(y));
+        }
+        ctx.stroke();
+
+        // 在 (0, π/2) 内如果导数 < 0（下坡），用粗红线醒目标出！
+        if (highlightViolations && a !== 0) {
+          ctx.strokeStyle = c.error;
+          ctx.lineWidth = 3.2;
+          const nSeg = 100;
+          for (let i = 0; i < nSeg; i++) {
+            const x1 = (i / nSeg) * (Math.PI / 2);
+            const x2 = ((i + 1) / nSeg) * (Math.PI / 2);
+            const xm = (x1 + x2) * 0.5;
+            if (fDeriv(xm, a, theta) < -1e-4) {
+              ctx.beginPath();
+              ctx.moveTo(xPx(x1), yPx(fEval(x1, a, theta)));
+              ctx.lineTo(xPx(x2), yPx(fEval(x2, a, theta)));
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.restore();
+      };
+
+      const targetX = (2 * Math.PI) / 3;
+      // 垂直虚线 x = 2π/3
+      ctx.save();
+      ctx.strokeStyle = c.warning;
+      ctx.globalAlpha = 0.55;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(xPx(targetX), padT);
+      ctx.lineTo(xPx(targetX), H - padB);
+      ctx.stroke();
+      ctx.restore();
+
+      if (state.compareMode) {
+        drawCurve(1, 1.5 * Math.PI, c.curve1, false);
+        drawCurve(2, 1.5 * Math.PI, c.curve2, false);
+        // 共同交汇点 (2π/3, 1)
+        const px = xPx(targetX), py = yPx(1);
+        ctx.save();
+        ctx.fillStyle = c.success;
+        ctx.beginPath();
+        ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = c.isLight ? '#fff' : '#18181b';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.fillStyle = c.success;
+        ctx.font = '700 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('交汇点 (2π/3, 1)', px + 7, py - 8);
+        ctx.restore();
+      } else {
+        const theta = (state.thIdx * Math.PI) / 6;
+        drawCurve(state.a, theta, c.curve1, true);
+
+        // 标注 x = 0 处波峰/波谷点
+        const y0 = fEval(0, state.a, theta);
+        ctx.save();
+        ctx.fillStyle = c.primary;
+        ctx.beginPath();
+        ctx.arc(xPx(0), yPx(y0), 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 标注 x = 2π/3 处的函数值点
+        const yt = fEval(targetX, state.a, theta);
+        ctx.fillStyle = c.warning;
+        ctx.beginPath();
+        ctx.arc(xPx(targetX), yPx(yt), 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = c.fg;
+        ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`y=${yt.toFixed(1)}`, xPx(targetX) + 6, yPx(yt) - 5);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    // 绑定事件
+    el.sliderA.addEventListener('input', (e) => {
+      state.a = parseInt(e.target.value, 10);
+      state.compareMode = false;
+      el.chkCompare.checked = false;
+      updateUI(); draw();
+    });
+    el.sliderTh.addEventListener('input', (e) => {
+      state.thIdx = parseInt(e.target.value, 10);
+      state.compareMode = false;
+      el.chkCompare.checked = false;
+      updateUI(); draw();
+    });
+    el.chkCompare.addEventListener('change', (e) => {
+      state.compareMode = e.target.checked;
+      updateUI(); draw();
+    });
+
+    document.getElementById('preWrong').addEventListener('click', () => {
+      state.a = 1; state.thIdx = 3; state.compareMode = false;
+      syncInputs(); updateUI(); draw();
+    });
+    document.getElementById('preA1').addEventListener('click', () => {
+      state.a = 1; state.thIdx = 9; state.compareMode = false;
+      syncInputs(); updateUI(); draw();
+    });
+    document.getElementById('preA2').addEventListener('click', () => {
+      state.a = 2; state.thIdx = 9; state.compareMode = false;
+      syncInputs(); updateUI(); draw();
+    });
+    document.getElementById('preA3').addEventListener('click', () => {
+      state.a = 3; state.thIdx = 9; state.compareMode = false;
+      syncInputs(); updateUI(); draw();
+    });
+
+    el.tabs.forEach((btn, i) => btn.addEventListener('click', () => setStep(i)));
+    el.btnPrev.addEventListener('click', () => setStep(state.step - 1));
+    el.btnNext.addEventListener('click', () => setStep(state.step + 1));
+
+    window.addEventListener('resize', draw);
+    window.addEventListener('themechange', () => { updateUI(); draw(); });
+
+    syncInputs();
+    updateUI();
+    draw();
+  </script>
+</body>
+</html>

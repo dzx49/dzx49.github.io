@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>双圆锥摆图文联动讲解</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light {
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    body { padding: 12px !important; background: var(--background) !important; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    input[type="range"] {
+      height: 4px;
+      cursor: pointer;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .formula-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+
+    <!-- 左栏：交互模型 + 参数控制 -->
+    <div class="sm:col-span-6 flex flex-col gap-2">
+      <!-- 顶栏控制按钮 -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+        <div class="flex items-center gap-1">
+          <button id="btnPlay" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition cursor-pointer">
+            暂停
+          </button>
+          <div class="inline-flex rounded border border-[var(--border)] overflow-hidden">
+            <button id="btn3D" class="px-2 py-1 font-medium transition cursor-pointer">3D</button>
+            <button id="btnFront" class="px-2 py-1 font-medium transition cursor-pointer">正视</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="flex items-center gap-1 cursor-pointer">
+            <input id="chkForces" type="checkbox" checked class="accent-[var(--primary)] cursor-pointer" />
+            <span>受力</span>
+          </label>
+          <button id="btnReset" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+            重置
+          </button>
+        </div>
+      </div>
+
+      <!-- 动画画布 -->
+      <div class="relative rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 248px;">
+        <canvas id="simCanvas"></canvas>
+        <div class="absolute top-2 left-2 px-1.5 py-0.5 rounded text-xs font-mono bg-[var(--background)]/80 border border-[var(--card-border)] text-[var(--muted-foreground)]">
+          L总=3.2m · g=10
+        </div>
+      </div>
+
+      <!-- 紧凑滑块控制区 -->
+      <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-16 shrink-0 flex items-center gap-1 font-medium">
+            <span class="inline-block w-2 h-2 rounded-full" id="dotA"></span>
+            m<sub>A</sub>
+          </span>
+          <input id="sliderMa" type="range" min="0.8" max="2.5" step="0.1" value="1.0" class="flex-1 accent-[var(--primary)]" />
+          <span id="valMa" class="w-14 text-right font-mono tabular-nums font-semibold">1.0 kg</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="w-16 shrink-0 flex items-center gap-1 font-medium">
+            <span class="inline-block w-2 h-2 rounded-full" id="dotB"></span>
+            m<sub>B</sub>
+          </span>
+          <input id="sliderMb" type="range" min="0.8" max="2.5" step="0.1" value="2.0" class="flex-1 accent-[var(--primary)]" />
+          <span id="valMb" class="w-14 text-right font-mono tabular-nums font-semibold">2.0 kg</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="w-16 shrink-0 font-medium text-[var(--muted-foreground)]">角速度 ω</span>
+          <input id="sliderW" type="range" min="3.6" max="6.5" step="0.1" value="4.0" class="flex-1 accent-[var(--primary)]" />
+          <span id="valW" class="w-14 text-right font-mono tabular-nums font-semibold">4.0 r/s</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：分步讲解（与左侧实时同步，无需上下翻） -->
+    <div class="sm:col-span-6 flex flex-col justify-between rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-xs" style="min-height: 392px;">
+      <div class="space-y-2.5">
+        <!-- 步骤切换栏 -->
+        <div class="grid grid-cols-3 gap-1 p-0.5 rounded-md border border-[var(--card-border)] bg-[var(--background)]/60">
+          <button id="tab0" class="py-1 px-1.5 rounded font-medium transition cursor-pointer text-center">① 必同高</button>
+          <button id="tab1" class="py-1 px-1.5 rounded font-medium transition cursor-pointer text-center">② mL反比</button>
+          <button id="tab2" class="py-1 px-1.5 rounded font-medium transition cursor-pointer text-center">③ 选 C</button>
+        </div>
+
+        <!-- 步骤 1 内容 -->
+        <div id="panel0" class="space-y-2 leading-relaxed">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 1 步：为何两球必在同一水平面？
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            对任意一球列平衡与向心力方程：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 formula-box text-xs">
+            <div>竖直：T·cosθ = m·g</div>
+            <div>水平：T·sinθ = m·ω²·r</div>
+            <div class="pt-1 border-t border-[var(--card-border)]">
+              两式相除 → tanθ = ω²r / g，又 tanθ = r / h
+            </div>
+            <div class="font-bold text-[var(--success)]">
+              消去 m 和 r 得：h = g / ω²
+            </div>
+          </div>
+
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/40 space-y-1">
+            <div class="flex justify-between font-mono tabular-nums">
+              <span class="font-sans text-[var(--muted-foreground)]">当前代入：</span>
+              <span id="liveHCalc" class="font-semibold text-[var(--success)]">h = 10 / 4.0² = 0.63 m</span>
+            </div>
+            <p class="text-[var(--muted-foreground)]">
+              高度 <strong class="text-[var(--foreground)]">h 只与 ω 有关</strong>，与质量无关。所以 h<sub>A</sub> = h<sub>B</sub>，直接排除 A、B、D！
+            </p>
+          </div>
+
+          <div class="text-[var(--muted-foreground)] pt-0.5">
+            👉 试着拖左侧 <strong class="text-[var(--foreground)]">m<sub>A</sub> / m<sub>B</sub></strong>：绿虚线纹丝不动；拖 <strong class="text-[var(--foreground)]">ω</strong>：两球一起升降。
+          </div>
+        </div>
+
+        <!-- 步骤 2 内容 -->
+        <div id="panel1" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 2 步：m<sub>A</sub>L<sub>A</sub> = m<sub>B</sub>L<sub>B</sub> 是怎么来的？
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 formula-box text-xs">
+            <div>1. 水平向心力：T·sinθ = m·ω²·r</div>
+            <div>2. 几何关系：r = L·sinθ，代入约掉 sinθ：</div>
+            <div class="pl-3 font-semibold text-[var(--foreground)]">T = m·ω²·L</div>
+            <div>3. 同一光滑细绳拉力相等（T<sub>A</sub> = T<sub>B</sub>）：</div>
+            <div class="pl-3">m<sub>A</sub>·ω²·L<sub>A</sub> = m<sub>B</sub>·ω²·L<sub>B</sub></div>
+            <div class="pt-1 border-t border-[var(--card-border)] font-bold text-[var(--primary)]">
+              约掉 ω² 得：m<sub>A</sub>·L<sub>A</sub> = m<sub>B</sub>·L<sub>B</sub>  (L 与 m 成反比)
+            </div>
+          </div>
+
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/40 space-y-1">
+            <div class="font-mono tabular-nums text-xs space-y-0.5">
+              <div class="flex justify-between">
+                <span class="font-sans text-[var(--muted-foreground)]">实时验证 m·L：</span>
+                <span id="liveMLCalc" class="font-semibold text-[var(--foreground)]">1.0×2.13 = 2.0×1.07 = 2.13</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="font-sans text-[var(--muted-foreground)]">实时拉力 T：</span>
+                <span id="liveTCalc" class="font-semibold text-[var(--success)]">T_A = T_B = 34.1 N</span>
+              </div>
+            </div>
+            <p class="text-[var(--muted-foreground)] pt-0.5">
+              <strong class="text-[var(--foreground)]">拔河直觉：</strong>轻球 A 必须放更长的绳子，转起来才能产生和重球 B 一样大的拉力 T。
+            </p>
+          </div>
+        </div>
+
+        <!-- 步骤 3 内容 -->
+        <div id="panel2" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 3 步：核对各物理量，锁定选项 C
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50">
+            <div class="grid grid-cols-4 gap-1 pb-1 mb-1 border-b border-[var(--card-border)] text-[var(--muted-foreground)] font-medium">
+              <span>物理量</span>
+              <span class="text-right">A 球</span>
+              <span class="text-right">B 球</span>
+              <span class="text-right">关系</span>
+            </div>
+            <div class="space-y-1 font-mono tabular-nums">
+              <div class="grid grid-cols-4 gap-1">
+                <span class="font-sans text-[var(--muted-foreground)]">高度 h</span>
+                <span id="outHa" class="text-right">0.63m</span>
+                <span id="outHb" class="text-right">0.63m</span>
+                <span class="text-right font-sans font-semibold text-[var(--success)]">恒等</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1">
+                <span class="font-sans text-[var(--muted-foreground)]">拉力 T</span>
+                <span id="outTa" class="text-right">34.1N</span>
+                <span id="outTb" class="text-right">34.1N</span>
+                <span class="text-right font-sans font-semibold text-[var(--success)]">恒等</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1">
+                <span class="font-sans text-[var(--muted-foreground)]">绳长 L</span>
+                <span id="outLa" class="text-right">2.13m</span>
+                <span id="outLb" class="text-right">1.07m</span>
+                <span id="relL" class="text-right font-semibold">A &gt; B</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1">
+                <span class="font-sans text-[var(--muted-foreground)]">夹角 θ</span>
+                <span id="outThA" class="text-right">73.0°</span>
+                <span id="outThB" class="text-right">54.1°</span>
+                <span id="relTh" class="text-right font-semibold">A &gt; B</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1">
+                <span class="font-sans text-[var(--muted-foreground)]">半径 r</span>
+                <span id="outRa" class="text-right">2.04m</span>
+                <span id="outRb" class="text-right">0.86m</span>
+                <span id="relR" class="text-right font-semibold">A &gt; B</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="finalConclusion" class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/40 text-[var(--muted-foreground)]">
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部步骤导航 -->
+      <div class="pt-2 mt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+        <button id="btnPrev" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40 transition cursor-pointer">
+          ← 上一步
+        </button>
+        <span id="stepIndicator" class="font-mono text-[var(--muted-foreground)]">1 / 3</span>
+        <button id="btnNext" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+          下一步 →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const g = 10.0;
+    const L_TOTAL = 3.2;
+
+    const state = {
+      mA: 1.0,
+      mB: 2.0,
+      omega: 4.0,
+      playing: true,
+      view: '3d',      // '3d' | 'front'
+      showForces: true,
+      step: 0,         // 0: 同高, 1: mL反比, 2: 总结选C
+      phi: 0.35
+    };
+
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      btnPlay: document.getElementById('btnPlay'),
+      btn3D: document.getElementById('btn3D'),
+      btnFront: document.getElementById('btnFront'),
+      chkForces: document.getElementById('chkForces'),
+      btnReset: document.getElementById('btnReset'),
+      sliderMa: document.getElementById('sliderMa'),
+      sliderMb: document.getElementById('sliderMb'),
+      sliderW: document.getElementById('sliderW'),
+      valMa: document.getElementById('valMa'),
+      valMb: document.getElementById('valMb'),
+      valW: document.getElementById('valW'),
+      dotA: document.getElementById('dotA'),
+      dotB: document.getElementById('dotB'),
+      tabs: [document.getElementById('tab0'), document.getElementById('tab1'), document.getElementById('tab2')],
+      panels: [document.getElementById('panel0'), document.getElementById('panel1'), document.getElementById('panel2')],
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      stepIndicator: document.getElementById('stepIndicator'),
+      liveHCalc: document.getElementById('liveHCalc'),
+      liveMLCalc: document.getElementById('liveMLCalc'),
+      liveTCalc: document.getElementById('liveTCalc'),
+      outHa: document.getElementById('outHa'),
+      outHb: document.getElementById('outHb'),
+      outTa: document.getElementById('outTa'),
+      outTb: document.getElementById('outTb'),
+      outLa: document.getElementById('outLa'),
+      outLb: document.getElementById('outLb'),
+      outThA: document.getElementById('outThA'),
+      outThB: document.getElementById('outThB'),
+      outRa: document.getElementById('outRa'),
+      outRb: document.getElementById('outRb'),
+      relL: document.getElementById('relL'),
+      relTh: document.getElementById('relTh'),
+      relR: document.getElementById('relR'),
+      finalConclusion: document.getElementById('finalConclusion')
+    };
+
+    function getThemeColors() {
+      const style = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const v = (name, fallback) => style.getPropertyValue(name).trim() || fallback;
+      return {
+        fg: v('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: v('--muted-foreground', isLight ? '#52525b' : '#a1a1aa'),
+        border: v('--border', isLight ? '#d4d4d8' : '#3f3f46'),
+        primary: v('--primary', '#3b82f6'),
+        ballA: v('--chart-1', '#3b82f6'),
+        ballB: v('--chart-2', '#f97316'),
+        tension: v('--success', '#22c55e'),
+        gravity: v('--error', '#ef4444'),
+        centripetal: v('--warning', '#eab308'),
+        rodFill: isLight ? '#cbd5e1' : '#52525b',
+        rodStroke: isLight ? '#64748b' : '#a1a1aa',
+        isLight
+      };
+    }
+
+    function computePhysics() {
+      const { mA, mB, omega } = state;
+      const LA = L_TOTAL * (mB / (mA + mB));
+      const LB = L_TOTAL * (mA / (mA + mB));
+      const h = g / (omega * omega);
+      const cosA = Math.min(0.999, h / LA);
+      const cosB = Math.min(0.999, h / LB);
+      const thA = Math.acos(cosA);
+      const thB = Math.acos(cosB);
+      const rA = Math.sqrt(Math.max(0, LA * LA - h * h));
+      const rB = Math.sqrt(Math.max(0, LB * LB - h * h));
+      const T = mA * omega * omega * LA;
+      const FcA = mA * omega * omega * rA;
+      const FcB = mB * omega * omega * rB;
+      return { LA, LB, h, thA, thB, rA, rB, T, FcA, FcB };
+    }
+
+    function setStep(idx) {
+      state.step = Math.max(0, Math.min(2, idx));
+      // 切到步骤 2（mL反比）时自动切正视剖面+显示受力，方便看清 T_A = T_B 和 L_A / L_B
+      if (state.step === 1) {
+        state.view = 'front';
+        state.showForces = true;
+        el.chkForces.checked = true;
+      } else if (state.step === 0 || state.step === 2) {
+        state.view = '3d';
+      }
+      updateUI();
+    }
+
+    function updateUI() {
+      const colors = getThemeColors();
+      el.dotA.style.backgroundColor = colors.ballA;
+      el.dotB.style.backgroundColor = colors.ballB;
+
+      el.btnPlay.textContent = state.playing ? '暂停' : '继续';
+
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const inactiveCls = 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      el.btn3D.className = `px-2 py-1 font-medium transition cursor-pointer ${state.view === '3d' ? activeCls : inactiveCls}`;
+      el.btnFront.className = `px-2 py-1 font-medium transition cursor-pointer ${state.view === 'front' ? activeCls : inactiveCls}`;
+
+      el.tabs.forEach((btn, i) => {
+        btn.className = `py-1 px-1.5 rounded font-medium transition cursor-pointer text-center ${i === state.step ? activeCls : inactiveCls}`;
+        el.panels[i].classList.toggle('hidden', i !== state.step);
+      });
+
+      el.btnPrev.disabled = state.step === 0;
+      el.btnNext.disabled = state.step === 2;
+      el.stepIndicator.textContent = `${state.step + 1} / 3`;
+
+      el.valMa.textContent = `${state.mA.toFixed(1)} kg`;
+      el.valMb.textContent = `${state.mB.toFixed(1)} kg`;
+      el.valW.textContent = `${state.omega.toFixed(1)} r/s`;
+
+      const p = computePhysics();
+      el.liveHCalc.textContent = `h = 10 / ${state.omega.toFixed(1)}² = ${p.h.toFixed(2)} m`;
+      const mL = state.mA * p.LA;
+      el.liveMLCalc.textContent = `${state.mA.toFixed(1)}×${p.LA.toFixed(2)} = ${state.mB.toFixed(1)}×${p.LB.toFixed(2)} = ${mL.toFixed(2)}`;
+      el.liveTCalc.textContent = `T_A = T_B = ${p.T.toFixed(1)} N`;
+
+      el.outHa.textContent = `${p.h.toFixed(2)}m`;
+      el.outHb.textContent = `${p.h.toFixed(2)}m`;
+      el.outTa.textContent = `${p.T.toFixed(1)}N`;
+      el.outTb.textContent = `${p.T.toFixed(1)}N`;
+      el.outLa.textContent = `${p.LA.toFixed(2)}m`;
+      el.outLb.textContent = `${p.LB.toFixed(2)}m`;
+      el.outThA.textContent = `${(p.thA * 180 / Math.PI).toFixed(1)}°`;
+      el.outThB.textContent = `${(p.thB * 180 / Math.PI).toFixed(1)}°`;
+      el.outRa.textContent = `${p.rA.toFixed(2)}m`;
+      el.outRb.textContent = `${p.rB.toFixed(2)}m`;
+
+      const cmp = Math.abs(state.mA - state.mB) < 0.05 ? 'A = B' : (state.mA < state.mB ? 'A > B' : 'A < B');
+      el.relL.textContent = cmp;
+      el.relTh.textContent = cmp;
+      el.relR.textContent = cmp;
+
+      if (Math.abs(state.mA - state.mB) < 0.05) {
+        el.finalConclusion.innerHTML = `<strong style="color:${colors.fg}">当前 m<sub>A</sub> = m<sub>B</sub>：</strong>两球完全对称，在同一高度、同一圆轨道上转动。`;
+      } else if (state.mA < state.mB) {
+        el.finalConclusion.innerHTML = `<strong style="color:${colors.fg}">符合题意 (m<sub>A</sub> &lt; m<sub>B</sub>)：</strong>两球同高（排除 A/B/D），轻球 A 绳更长、张角和半径更大 → <strong style="color:${colors.tension}">答案选 C</strong>。`;
+      } else {
+        el.finalConclusion.innerHTML = `<strong style="color:${colors.fg}">反向实验 (m<sub>A</sub> &gt; m<sub>B</sub>)：</strong>两球依然同高，但改为更轻的 B 球甩在外圈。点“重置”可回到题意状态。`;
+      }
+    }
+
+    function drawArrow(x1, y1, x2, y2, color, label, offset = { x: 5, y: -4 }) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const angle = Math.atan2(dy, dx);
+      const headLen = Math.min(7, len * 0.35);
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - headLen * Math.cos(angle - 0.45), y2 - headLen * Math.sin(angle - 0.45));
+      ctx.lineTo(x2 - headLen * Math.cos(angle + 0.45), y2 - headLen * Math.sin(angle + 0.45));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x2 + offset.x, y2 + offset.y);
+      }
+      ctx.restore();
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const colors = getThemeColors();
+      const p = computePhysics();
+
+      const cx = W * 0.5;
+      const originY = 52;
+      const maxR = Math.max(p.rA, p.rB, 1.8);
+      const scaleX = (W * 0.38) / maxR;
+      const scaleY = (H - originY - 68) / Math.max(p.h, 0.85);
+      const scale = Math.min(scaleX, scaleY, 82);
+
+      const tilt = state.view === 'front' ? 0 : 0.30;
+      const sinTilt = Math.sin(tilt);
+      const phi = state.view === 'front' ? 0 : state.phi;
+
+      const project = (x, y, z) => ({
+        sx: cx + x * scale,
+        sy: originY + y * scale + z * scale * sinTilt
+      });
+
+      const planeY = originY + p.h * scale;
+
+      // 1. 水平等高线（步骤 0 时加粗高亮）
+      ctx.save();
+      ctx.strokeStyle = colors.tension;
+      ctx.globalAlpha = state.step === 0 ? 0.85 : 0.4;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = state.step === 0 ? 1.8 : 1.1;
+      ctx.beginPath();
+      ctx.moveTo(14, planeY);
+      ctx.lineTo(W - 14, planeY);
+      ctx.stroke();
+      ctx.restore();
+
+      const drawOrbitHalf = (r, color, isBack) => {
+        if (r < 0.02) return;
+        const rx = r * scale;
+        const ry = Math.max(0.5, r * scale * sinTilt);
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = isBack ? 0.3 : (state.step === 2 ? 0.85 : 0.6);
+        ctx.lineWidth = state.step === 2 && !isBack ? 1.8 : 1.3;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        if (state.view === 'front') {
+          if (!isBack) {
+            ctx.moveTo(cx - rx, planeY);
+            ctx.lineTo(cx + rx, planeY);
+          }
+        } else {
+          ctx.ellipse(cx, planeY, rx, ry, 0, isBack ? Math.PI : 0, isBack ? Math.PI * 2 : Math.PI);
+        }
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      drawOrbitHalf(p.rA, colors.ballA, true);
+      drawOrbitHalf(p.rB, colors.ballB, true);
+
+      const ballA = {
+        id: 'A', m: state.mA, L: p.LA, r: p.rA, th: p.thA, Fc: p.FcA, color: colors.ballA,
+        x: -p.rA * Math.cos(phi), y: p.h, z: -p.rA * Math.sin(phi)
+      };
+      const ballB = {
+        id: 'B', m: state.mB, L: p.LB, r: p.rB, th: p.thB, Fc: p.FcB, color: colors.ballB,
+        x: p.rB * Math.cos(phi), y: p.h, z: p.rB * Math.sin(phi)
+      };
+      ballA.pos = project(ballA.x, ballA.y, ballA.z);
+      ballB.pos = project(ballB.x, ballB.y, ballB.z);
+
+      const drawBallSystem = (b) => {
+        // 细绳（步骤 1 高亮绳长标注）
+        ctx.save();
+        ctx.strokeStyle = state.step === 1 ? b.color : colors.fg;
+        ctx.globalAlpha = state.step === 1 ? 0.95 : 0.82;
+        ctx.lineWidth = state.step === 1 ? 2.3 : 1.7;
+        ctx.beginPath();
+        ctx.moveTo(cx, originY);
+        ctx.lineTo(b.pos.sx, b.pos.sy);
+        ctx.stroke();
+
+        if (state.view === 'front') {
+          // 标出绳长 L
+          const mx = (cx + b.pos.sx) * 0.5;
+          const my = (originY + b.pos.sy) * 0.5;
+          ctx.fillStyle = b.color;
+          ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.textAlign = b.id === 'A' ? 'right' : 'left';
+          ctx.fillText(`L${b.id}=${b.L.toFixed(2)}`, mx + (b.id === 'A' ? -6 : 6), my - 6);
+
+          // 夹角弧线 θ
+          const arcR = b.id === 'A' ? 24 : 17;
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          if (b.id === 'A') {
+            ctx.arc(cx, originY, arcR, Math.PI / 2, Math.PI / 2 + b.th, false);
+          } else {
+            ctx.arc(cx, originY, arcR, Math.PI / 2 - b.th, Math.PI / 2, false);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // 受力矢量
+        if (state.showForces) {
+          const fScale = Math.min(1.4, 50 / Math.max(p.T, 20));
+          const ux = -b.x / b.L;
+          const uy = -b.y / b.L;
+          const uz = -b.z / b.L;
+          const tEnd = {
+            sx: b.pos.sx + ux * p.T * fScale,
+            sy: b.pos.sy + (uy + uz * sinTilt) * p.T * fScale
+          };
+          drawArrow(b.pos.sx, b.pos.sy, tEnd.sx, tEnd.sy, colors.tension, `T${b.id}`, { x: b.x < 0 ? -18 : 5, y: -5 });
+
+          const mgLen = b.m * g * fScale;
+          drawArrow(b.pos.sx, b.pos.sy, b.pos.sx, b.pos.sy + mgLen, colors.gravity, `m${b.id}g`, { x: b.x < 0 ? -25 : 5, y: 2 });
+
+          const fxDirX = -b.x / (b.r || 1);
+          const fxDirZ = -b.z / (b.r || 1);
+          const fcEnd = {
+            sx: b.pos.sx + fxDirX * b.Fc * fScale,
+            sy: b.pos.sy + fxDirZ * sinTilt * b.Fc * fScale
+          };
+          drawArrow(b.pos.sx, b.pos.sy, fcEnd.sx, fcEnd.sy, colors.centripetal, 'F向', { x: b.x < 0 ? 3 : -22, y: 10 });
+        }
+
+        // 小球
+        const rad = 5.5 + Math.sqrt(b.m) * 2.8;
+        ctx.save();
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.arc(b.pos.sx, b.pos.sy, rad, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = colors.isLight ? '#ffffff' : '#18181b';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 10.5px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.id, b.pos.sx, b.pos.sy + 0.5);
+        ctx.restore();
+      };
+
+      const balls = [ballA, ballB];
+      balls.filter(b => b.z < 0).sort((a, b) => a.z - b.z).forEach(drawBallSystem);
+
+      // 竖直圆杆
+      const rodTop = 22;
+      const rodBottom = H - 14;
+      ctx.save();
+      ctx.fillStyle = colors.rodFill;
+      ctx.strokeStyle = colors.rodStroke;
+      ctx.lineWidth = 1;
+      ctx.fillRect(cx - 3, rodTop, 6, rodBottom - rodTop);
+      ctx.strokeRect(cx - 3, rodTop, 6, rodBottom - rodTop);
+
+      // 顶部 ω 箭头
+      ctx.strokeStyle = colors.fg;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.ellipse(cx, rodTop + 4, 15, 5, 0, -Math.PI * 0.85, Math.PI * 0.45);
+      ctx.stroke();
+      const ax = cx + 15 * Math.cos(Math.PI * 0.45);
+      const ay = rodTop + 4 + 5 * Math.sin(Math.PI * 0.45);
+      ctx.fillStyle = colors.fg;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(ax + 4.5, ay - 2.5);
+      ctx.lineTo(ax + 3.5, ay + 3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.font = 'italic 600 11.5px Georgia, serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('ω', cx + 19, rodTop + 6);
+
+      // 小孔
+      ctx.fillStyle = colors.fg;
+      ctx.beginPath();
+      ctx.arc(cx, originY, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      drawOrbitHalf(p.rA, colors.ballA, false);
+      drawOrbitHalf(p.rB, colors.ballB, false);
+      balls.filter(b => b.z >= 0).sort((a, b) => a.z - b.z).forEach(drawBallSystem);
+
+      // 高度 h 标尺
+      const hX = W - 18;
+      ctx.save();
+      ctx.strokeStyle = colors.tension;
+      ctx.fillStyle = colors.tension;
+      ctx.lineWidth = state.step === 0 ? 1.8 : 1.1;
+      ctx.beginPath();
+      ctx.moveTo(hX, originY);
+      ctx.lineTo(hX, planeY);
+      ctx.moveTo(hX - 3.5, originY);
+      ctx.lineTo(hX + 3.5, originY);
+      ctx.moveTo(hX - 3.5, planeY);
+      ctx.lineTo(hX + 3.5, planeY);
+      ctx.stroke();
+
+      ctx.font = '600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`h=${p.h.toFixed(2)}`, hX - 5, (originY + planeY) * 0.5);
+      ctx.restore();
+
+      // 左下角力图例
+      if (state.showForces) {
+        ctx.save();
+        ctx.font = '500 10.5px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        const items = [
+          { color: colors.tension, text: 'T(等大)' },
+          { color: colors.gravity, text: 'mg' },
+          { color: colors.centripetal, text: 'F向' }
+        ];
+        let lx = 8;
+        const ly = H - 10;
+        items.forEach(it => {
+          ctx.fillStyle = it.color;
+          ctx.fillRect(lx, ly - 2.5, 7, 3);
+          ctx.fillStyle = colors.muted;
+          ctx.fillText(it.text, lx + 10, ly - 0.5);
+          lx += ctx.measureText(it.text).width + 18;
+        });
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    let lastTime = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      if (state.playing && state.view === '3d') {
+        state.phi = (state.phi + state.omega * 0.45 * dt) % (Math.PI * 2);
+      }
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    el.btnPlay.addEventListener('click', () => { state.playing = !state.playing; updateUI(); });
+    el.btn3D.addEventListener('click', () => { state.view = '3d'; updateUI(); });
+    el.btnFront.addEventListener('click', () => { state.view = 'front'; updateUI(); });
+    el.chkForces.addEventListener('change', (e) => { state.showForces = e.target.checked; });
+    el.btnReset.addEventListener('click', () => {
+      state.mA = 1.0; state.mB = 2.0; state.omega = 4.0;
+      state.playing = true; state.showForces = true;
+      el.sliderMa.value = '1.0'; el.sliderMb.value = '2.0'; el.sliderW.value = '4.0';
+      el.chkForces.checked = true;
+      setStep(state.step);
+    });
+
+    el.tabs.forEach((btn, i) => btn.addEventListener('click', () => setStep(i)));
+    el.btnPrev.addEventListener('click', () => setStep(state.step - 1));
+    el.btnNext.addEventListener('click', () => setStep(state.step + 1));
+
+    el.sliderMa.addEventListener('input', (e) => { state.mA = parseFloat(e.target.value); updateUI(); });
+    el.sliderMb.addEventListener('input', (e) => { state.mB = parseFloat(e.target.value); updateUI(); });
+    el.sliderW.addEventListener('input', (e) => { state.omega = parseFloat(e.target.value); updateUI(); });
+
+    window.addEventListener('resize', draw);
+    window.addEventListener('themechange', () => { updateUI(); draw(); });
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+        updateUI(); draw();
+      }
+    });
+
+    updateUI();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

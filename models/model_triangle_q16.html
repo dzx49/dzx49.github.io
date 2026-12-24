@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第16题(2)解三角形画图与正弦定理解释</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js">
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+        window.dispatchEvent(new Event('themechange'));
+      }
+    });
+
+  </script>
+  <style>
+    :root {
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light {
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    body { padding: 12px !important; background: var(--background) !important; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    input[type="range"] { height: 4px; cursor: pointer; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1 grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+
+    <!-- 左栏：精确比例几何画布 + 控制区 -->
+    <div class="sm:col-span-7 flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <span class="font-medium text-[var(--muted-foreground)]">按真实比例绘制 · 无畸变几何图</span>
+        <div class="flex items-center gap-2">
+          <label class="flex items-center gap-1 cursor-pointer">
+            <input id="chkAngles" type="checkbox" checked class="accent-[var(--primary)] cursor-pointer" />
+            <span>角度标注</span>
+          </label>
+          <button id="btnReset" class="px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+            恢复 DE=√6
+          </button>
+        </div>
+      </div>
+
+      <!-- 几何画布 -->
+      <div class="relative rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden" style="height: 282px;">
+        <canvas id="geoCanvas"></canvas>
+        <div id="stepBadge" class="absolute top-2 left-2 px-2 py-0.5 rounded text-xs font-medium bg-[var(--background)]/85 border border-[var(--card-border)] text-[var(--foreground)]">
+          步骤 1：先把无图题画准确
+        </div>
+      </div>
+
+      <!-- 底部 DE 缩放验证滑块 + 实时边长读数 -->
+      <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-xs space-y-1.5">
+        <div class="flex items-center gap-2">
+          <span class="shrink-0 font-medium">缩放 DE</span>
+          <input id="sliderDE" type="range" min="1.2" max="3.2" step="0.05" value="2.45" class="flex-1 accent-[var(--primary)]" />
+          <span id="valDE" class="w-24 text-right mono tabular-nums font-semibold text-[var(--primary)]">DE = √6</span>
+        </div>
+        <div class="flex justify-between mono tabular-nums text-[var(--muted-foreground)] pt-0.5 border-t border-[var(--card-border)]">
+          <span>AC = 3</span>
+          <span id="outAE">AE = 6.00</span>
+          <span id="outCE" class="font-bold text-[var(--success)]">CE = 3√5 ≈ 6.71</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：4 步联动拆解 -->
+    <div class="sm:col-span-5 flex flex-col justify-between rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-xs" style="min-height: 394px;">
+      <div class="space-y-2">
+        <div class="grid grid-cols-4 gap-1 p-0.5 rounded-md border border-[var(--card-border)] bg-[var(--background)]/60">
+          <button id="tab0" class="py-1 rounded font-medium transition cursor-pointer text-center">① 画图</button>
+          <button id="tab1" class="py-1 rounded font-medium transition cursor-pointer text-center">② 找两角</button>
+          <button id="tab2" class="py-1 rounded font-medium transition cursor-pointer text-center">③ 求AE</button>
+          <button id="tab3" class="py-1 rounded font-medium transition cursor-pointer text-center">④ 求CE</button>
+        </div>
+
+        <!-- Step 0 -->
+        <div id="panel0" class="space-y-2 leading-relaxed">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 1 步：把“无图题”按条件画出来
+          </div>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 text-xs">
+            <div>1. 画底边 <strong class="text-[var(--foreground)]">BA</strong>（长 3），向左上方画 <strong class="text-[var(--foreground)]">BC = 2√3</strong>，第 (1) 问已得 <strong class="text-[var(--foreground)]">AC = 3</strong>；</div>
+            <div>2. <strong>D 在 BA 的延长线上</strong> → 从 B 穿过 A 往右继续延长；</div>
+            <div>3. <strong>AE ⊥ AC</strong> → 过 A 作 AC 的垂线（黄色直角）；</div>
+            <div>4. <strong>DE ∥ BC</strong> → 过 D 作 BC 的平行线（双箭头），交垂线于 E！</div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            画完立刻看出：目标线段 <strong class="text-[var(--success)]">CE</strong> 在直角三角形 <strong class="text-[var(--foreground)]">Rt△ACE</strong> 里，已知 AC = 3，只要算出 <strong class="text-[var(--primary)]">AE</strong> 就大功告成！
+          </p>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="panel1" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 2 步：在 △ADE 里一眼找出两个角
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            盯紧左图的两组彩色角弧（超级直观）：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1.5 mono text-xs">
+            <div><strong class="text-[var(--primary)]">① 看蓝弧（平行同旁内角互补）：</strong></div>
+            <div class="pl-2 font-sans text-[var(--muted-foreground)]">因为 DE ∥ BC 且 B-A-D 共线：</div>
+            <div class="pl-2 font-bold text-[var(--primary)]">∠ADE = 180° - B ⇒ sin∠ADE = sinB = √6/3</div>
+            <div class="pt-1 border-t border-[var(--card-border)]"><strong class="text-[var(--success)]">② 看点 A 处平角 180° 拆三块：</strong></div>
+            <div class="pl-2 font-sans text-[var(--muted-foreground)]">∠A + 90°(黄) + ∠DAE(绿) = 180°</div>
+            <div class="pl-2 font-bold text-[var(--success)]">∠DAE = 90° - A ⇒ sin∠DAE = cosA = 1/3</div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="panel2" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--foreground)]">
+            第 3 步：在 △ADE 中用正弦定理秒出 AE
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            看左图高亮的 <strong class="text-[var(--foreground)]">△ADE</strong>：刚好凑齐<strong class="text-[var(--foreground)]">“两角 + 一边”</strong>，直接找“边对角”配对！
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 mono text-xs">
+            <div><span class="text-[var(--primary)] font-bold">蓝边 AE</span> ↔ 对角 <span class="text-[var(--primary)] font-bold">∠ADE</span> (sin = √6/3)</div>
+            <div><span class="text-[var(--success)] font-bold">绿边 DE</span> ↔ 对角 <span class="text-[var(--success)] font-bold">∠DAE</span> (sin = 1/3)</div>
+            <div class="pt-1 border-t border-[var(--card-border)]">AE / sin∠ADE = DE / sin∠DAE</div>
+            <div id="liveSineFormula" class="font-bold text-[var(--primary)]">
+              AE = (√6 × √6/3) / (1/3) = 6
+            </div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            拖一下左下的“缩放 DE”试试：无论 DE 怎么变，两个角都不变，AE 永远按正弦比缩放！
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="panel3" class="space-y-2 leading-relaxed hidden">
+          <div class="font-semibold text-sm text-[var(--success)]">
+            第 4 步：回到 Rt△ACE，勾股定理收尾！
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            左图已高亮直角三角形 <strong class="text-[var(--foreground)]">Rt△ACE</strong>（因为 AE ⊥ AC）：
+          </p>
+          <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)]/50 space-y-1 mono text-xs">
+            <div>直角边 1：AC = 3（第(1)问已求）</div>
+            <div id="liveAE2">直角边 2：AE = 6（刚才正弦定理求出）</div>
+            <div id="liveCEFormula" class="pt-1 border-t border-[var(--card-border)] font-bold text-[var(--success)]">
+              CE = √(3² + 6²) = √45 = 3√5
+            </div>
+          </div>
+          <div class="p-2 rounded border border-[var(--primary)]/40 bg-[var(--primary)]/10 text-[var(--foreground)]">
+            <strong>💡 核心记忆点：</strong>无图解三角形第 (2) 问，画完图就盯紧两点——① 平行线转角（互补/相等）；② 平角 180° 减 90° 立刻用上第 (1) 问的 cosA！
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部步骤导航 -->
+      <div class="pt-2 mt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+        <button id="btnPrev" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40 transition cursor-pointer">
+          ← 上一步
+        </button>
+        <span id="stepIndicator" class="mono text-[var(--muted-foreground)]">1 / 4</span>
+        <button id="btnNext" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+          下一步 →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const SQRT2 = Math.sqrt(2);
+    const SQRT6 = Math.sqrt(6);
+
+    const state = {
+      de: SQRT6,       // 默认精确值 √6 ≈ 2.4495
+      showAngles: true,
+      step: 0
+    };
+
+    const canvas = document.getElementById('geoCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      sliderDE: document.getElementById('sliderDE'),
+      valDE: document.getElementById('valDE'),
+      outAE: document.getElementById('outAE'),
+      outCE: document.getElementById('outCE'),
+      chkAngles: document.getElementById('chkAngles'),
+      btnReset: document.getElementById('btnReset'),
+      stepBadge: document.getElementById('stepBadge'),
+      liveSineFormula: document.getElementById('liveSineFormula'),
+      liveAE2: document.getElementById('liveAE2'),
+      liveCEFormula: document.getElementById('liveCEFormula'),
+      tabs: [0, 1, 2, 3].map(i => document.getElementById(`tab${i}`)),
+      panels: [0, 1, 2, 3].map(i => document.getElementById(`panel${i}`)),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      stepIndicator: document.getElementById('stepIndicator')
+    };
+
+    function getColors() {
+      const s = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const v = (n, fb) => s.getPropertyValue(n).trim() || fb;
+      return {
+        fg: v('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: v('--muted-foreground', isLight ? '#52525b' : '#a1a1aa'),
+        border: v('--border', isLight ? '#d4d4d8' : '#3f3f46'),
+        primary: v('--primary', '#3b82f6'),
+        c1: v('--chart-1', '#3b82f6'),
+        c2: v('--chart-2', '#f97316'),
+        success: v('--success', '#22c55e'),
+        warning: v('--warning', '#eab308'),
+        error: v('--error', '#ef4444'),
+        isLight
+      };
+    }
+
+    function computePoints() {
+      // 严格按比例：λ = DE / (2√3) = DE / √12
+      const lam = state.de / Math.sqrt(12);
+      const t = 2 * SQRT2 * lam;
+      const d = 6 * lam;
+      const AE = SQRT6 * state.de; // 精确：sinB/cosA = (√6/3)/(1/3) = √6
+      const CE = Math.sqrt(9 + AE * AE);
+      return {
+        B: [-3, 0],
+        A: [0, 0],
+        C: [-1, 2 * SQRT2],
+        D: [d, 0],
+        E: [2 * SQRT2 * t, t],
+        AE, CE
+      };
+    }
+
+    function setStep(idx) {
+      state.step = Math.max(0, Math.min(3, idx));
+      updateUI();
+      draw();
+    }
+
+    function updateUI() {
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const inactiveCls = 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+
+      el.tabs.forEach((b, i) => {
+        b.className = `py-1 rounded font-medium transition cursor-pointer text-center ${i === state.step ? activeCls : inactiveCls}`;
+        el.panels[i].classList.toggle('hidden', i !== state.step);
+      });
+      el.btnPrev.disabled = state.step === 0;
+      el.btnNext.disabled = state.step === 3;
+      el.stepIndicator.textContent = `${state.step + 1} / 4`;
+
+      const badges = [
+        '步骤 1：先把无图题画准确（DE∥BC，AE⊥AC）',
+        '步骤 2：盯紧蓝弧(互补)与点A平角拆三块',
+        '步骤 3：△ADE 正弦定理（蓝配蓝、绿配绿）',
+        '步骤 4：Rt△ACE 勾股定理求斜边 CE'
+      ];
+      el.stepBadge.textContent = badges[state.step];
+
+      const isExact = Math.abs(state.de - SQRT6) < 0.03;
+      const p = computePoints();
+      el.valDE.textContent = isExact ? 'DE = √6' : `DE = ${state.de.toFixed(2)}`;
+      el.outAE.textContent = isExact ? 'AE = 6' : `AE = ${p.AE.toFixed(2)}`;
+      el.outCE.textContent = isExact ? 'CE = 3√5 ≈ 6.71' : `CE = ${p.CE.toFixed(2)}`;
+
+      el.liveSineFormula.textContent = isExact
+        ? 'AE = (√6 × √6/3) / (1/3) = 6'
+        : `AE = (${state.de.toFixed(2)} × √6/3) / (1/3) = ${p.AE.toFixed(2)}`;
+      el.liveAE2.textContent = isExact
+        ? '直角边 2：AE = 6（刚才正弦定理求出）'
+        : `直角边 2：AE = ${p.AE.toFixed(2)}`;
+      el.liveCEFormula.textContent = isExact
+        ? 'CE = √(3² + 6²) = √45 = 3√5'
+        : `CE = √(3² + ${p.AE.toFixed(2)}²) = ${p.CE.toFixed(2)}`;
+    }
+
+    function drawAngleArc(cx, cy, r, a1, a2, color, fillAlpha = 0.22, label = '', labelR = r + 13) {
+      // canvas 坐标系 y 向下，确保沿最短弧绘制
+      let start = a1, end = a2;
+      let diff = end - start;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+      const anticlockwise = diff < 0;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, start, start + diff, anticlockwise);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.globalAlpha = fillAlpha;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, start, start + diff, anticlockwise);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.95;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      if (label) {
+        const mid = start + diff * 0.5;
+        ctx.fillStyle = color;
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, cx + labelR * Math.cos(mid), cy + labelR * Math.sin(mid));
+      }
+      ctx.restore();
+    }
+
+    function drawParallelMarks(p1, p2, color) {
+      const mx = (p1.x + p2.x) * 0.5;
+      const my = (p1.y + p2.y) * 0.5;
+      const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.6;
+      [-4, 2].forEach(off => {
+        const bx = mx + off * Math.cos(ang);
+        const by = my + off * Math.sin(ang);
+        ctx.beginPath();
+        ctx.moveTo(bx - 5 * Math.cos(ang - 0.55), by - 5 * Math.sin(ang - 0.55));
+        ctx.lineTo(bx, by);
+        ctx.lineTo(bx - 5 * Math.cos(ang + 0.55), by - 5 * Math.sin(ang + 0.55));
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+      const c = getColors();
+      const raw = computePoints();
+
+      // 动态视野适配，保证 DE 调大也不出界
+      const xMin = -3.7, xMax = Math.max(6.4, raw.E[0] + 0.9);
+      const yMin = -0.8, yMax = Math.max(3.6, raw.E[1] + 1.0);
+      const padL = 16, padR = 16, padT = 32, padB = 18;
+      const scale = Math.min((W - padL - padR) / (xMax - xMin), (H - padT - padB) / (yMax - yMin));
+      const midX = (xMin + xMax) * 0.5;
+      const midY = (yMin + yMax) * 0.5;
+      const toPx = pt => ({
+        x: W * 0.5 + (pt[0] - midX) * scale,
+        y: H * 0.54 - (pt[1] - midY) * scale
+      });
+
+      const P = {};
+      ['A', 'B', 'C', 'D', 'E'].forEach(k => { P[k] = toPx(raw[k]); });
+
+      // 1. 按步骤填充重点三角形
+      if (state.step === 2) {
+        ctx.save();
+        ctx.fillStyle = c.primary;
+        ctx.globalAlpha = 0.14;
+        ctx.beginPath();
+        ctx.moveTo(P.A.x, P.A.y); ctx.lineTo(P.D.x, P.D.y); ctx.lineTo(P.E.x, P.E.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      } else if (state.step === 3) {
+        ctx.save();
+        ctx.fillStyle = c.success;
+        ctx.globalAlpha = 0.16;
+        ctx.beginPath();
+        ctx.moveTo(P.A.x, P.A.y); ctx.lineTo(P.C.x, P.C.y); ctx.lineTo(P.E.x, P.E.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. 角度标注（底图之上、线段之下）
+      if (state.showAngles) {
+        const ang = (pFrom, pTo) => Math.atan2(pTo.y - pFrom.y, pTo.x - pFrom.x);
+
+        // 点 A 处直角标记 AE ⊥ AC
+        const uAC = [raw.C[0] / 3, raw.C[1] / 3];
+        const lenAE = Math.hypot(raw.E[0], raw.E[1]);
+        const uAE = [raw.E[0] / lenAE, raw.E[1] / lenAE];
+        const rs = 0.42;
+        const r1 = toPx([uAC[0] * rs, uAC[1] * rs]);
+        const r2 = toPx([(uAC[0] + uAE[0]) * rs, (uAC[1] + uAE[1]) * rs]);
+        const r3 = toPx([uAE[0] * rs, uAE[1] * rs]);
+        ctx.save();
+        ctx.strokeStyle = c.warning;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(r1.x, r1.y); ctx.lineTo(r2.x, r2.y); ctx.lineTo(r3.x, r3.y);
+        ctx.stroke();
+        ctx.fillStyle = c.warning;
+        ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText('90°', r2.x + 2, r2.y - 6);
+        ctx.restore();
+
+        // ∠B 与 ∠ADE（同旁内角互补，同蓝色）
+        if (state.step === 1 || state.step === 2) {
+          drawAngleArc(P.B.x, P.B.y, 24, ang(P.B, P.A), ang(P.B, P.C), c.primary, 0.22, 'B', 34);
+          drawAngleArc(P.D.x, P.D.y, 22, ang(P.D, P.A), ang(P.D, P.E), c.primary, 0.26, 'π-B', 35);
+        }
+        // 点 A 处平角拆解：∠BAC (橙) + 90° (黄) + ∠DAE (绿)
+        if (state.step === 1) {
+          drawAngleArc(P.A.x, P.A.y, 24, ang(P.A, P.B), ang(P.A, P.C), c.c2, 0.2, 'A', 34);
+        }
+        if (state.step === 1 || state.step === 2) {
+          drawAngleArc(P.A.x, P.A.y, 38, ang(P.A, P.D), ang(P.A, P.E), c.success, 0.28, '90°-A', 58);
+        }
+      }
+
+      // 3. 绘制所有线段
+      const drawSeg = (k1, k2, color, width = 1.8, dashed = false, alpha = 0.9) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = width;
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(P[k1].x, P[k1].y);
+        ctx.lineTo(P[k2].x, P[k2].y);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      // 基础轮廓
+      drawSeg('B', 'A', c.fg, 1.8, false, 0.85);
+      drawSeg('A', 'D', c.fg, 1.6, true, 0.75); // BA 延长线
+      drawSeg('B', 'C', state.step === 1 ? c.primary : c.fg, state.step === 1 ? 2.4 : 1.8, false, 0.88);
+      drawSeg('A', 'C', state.step === 3 ? c.success : c.fg, state.step === 3 ? 2.6 : 1.8, false, 0.9);
+      drawSeg('D', 'E', state.step === 2 ? c.success : (state.step === 1 ? c.primary : c.fg), (state.step === 1 || state.step === 2) ? 2.6 : 1.8, false, 0.95);
+      drawSeg('A', 'E', (state.step === 2 || state.step === 3) ? c.primary : c.fg, (state.step === 2 || state.step === 3) ? 2.6 : 1.8, false, 0.95);
+      drawSeg('C', 'E', state.step === 3 ? c.error : c.muted, state.step === 3 ? 3.0 : 1.5, state.step !== 3, state.step === 3 ? 1 : 0.7);
+
+      // 平行双箭头记号 BC ∥ DE
+      drawParallelMarks(P.B, P.C, state.step === 1 ? c.primary : c.muted);
+      drawParallelMarks(P.D, P.E, state.step === 1 ? c.primary : c.muted);
+
+      // 4. 边长标注
+      const putLabel = (k1, k2, text, ox, oy, color) => {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.font = '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, (P[k1].x + P[k2].x) * 0.5 + ox, (P[k1].y + P[k2].y) * 0.5 + oy);
+        ctx.restore();
+      };
+
+      putLabel('B', 'A', '3', 0, 13, c.muted);
+      putLabel('B', 'C', '2√3', -16, -4, c.muted);
+      putLabel('A', 'C', '3', 11, -3, state.step === 3 ? c.success : c.muted);
+      const isExact = Math.abs(state.de - SQRT6) < 0.03;
+      putLabel('D', 'E', isExact ? '√6' : state.de.toFixed(1), 16, 4, state.step === 2 ? c.success : c.fg);
+      if (state.step >= 2) {
+        putLabel('A', 'E', isExact ? 'AE=6' : `AE=${raw.AE.toFixed(1)}`, 4, -12, c.primary);
+      }
+      if (state.step === 3) {
+        putLabel('C', 'E', isExact ? 'CE=3√5' : `CE=${raw.CE.toFixed(2)}`, 4, -13, c.error);
+      } else {
+        putLabel('C', 'E', 'CE=?', 4, -11, c.muted);
+      }
+
+      // 5. 顶点圆点与字母
+      const vMeta = [
+        { k: 'B', ox: -12, oy: 12 },
+        { k: 'A', ox: -2, oy: 15 },
+        { k: 'C', ox: -8, oy: -12 },
+        { k: 'D', ox: 4, oy: 15 },
+        { k: 'E', ox: 12, oy: -8 }
+      ];
+      vMeta.forEach(m => {
+        const pt = P[m.k];
+        ctx.save();
+        ctx.fillStyle = c.fg;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '700 12px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(m.k, pt.x + m.ox, pt.y + m.oy);
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    el.sliderDE.addEventListener('input', (e) => {
+      state.de = parseFloat(e.target.value);
+      updateUI(); draw();
+    });
+    el.chkAngles.addEventListener('change', (e) => {
+      state.showAngles = e.target.checked;
+      draw();
+    });
+    el.btnReset.addEventListener('click', () => {
+      state.de = SQRT6;
+      el.sliderDE.value = SQRT6.toFixed(2);
+      updateUI(); draw();
+    });
+
+    el.tabs.forEach((b, i) => b.addEventListener('click', () => setStep(i)));
+    el.btnPrev.addEventListener('click', () => setStep(state.step - 1));
+    el.btnNext.addEventListener('click', () => setStep(state.step + 1));
+
+    window.addEventListener('resize', draw);
+    window.addEventListener('themechange', draw);
+
+    updateUI();
+    draw();
+  </script>
+</body>
+</html>
