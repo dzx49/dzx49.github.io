@@ -386,44 +386,80 @@ window.copyCloudKey = function() {
   showToast('已内置自动同步，不用复制同步码');
 };
 
+function isLocalServerHost() {
+  const h = location.hostname || '';
+  return h === '127.0.0.1' || h === 'localhost' || h.startsWith('192.168.') || h.startsWith('10.');
+}
+
 async function loadData() {
-  let localApiData = null;
-  try {
-    const res = await fetch('/api/data', { cache: 'no-store' });
-    if (res.ok) {
-      localApiData = await res.json();
-      isOfflineMode = false;
-    } else {
-      isOfflineMode = true;
-    }
-  } catch (_) {
-    isOfflineMode = true;
+  // 阶段一：0 毫秒极速首屏 —— 优先直接读本机缓存立刻渲染，绝不死等网络！
+  const cachedRaw = localStorage.getItem(OFFLINE_STORE_KEY);
+  if (cachedRaw) {
+    try {
+      store = JSON.parse(cachedRaw);
+      isOfflineMode = !isLocalServerHost();
+      setSyncText('⚡ 秒开就绪 · 后台同步云端中...');
+      return;
+    } catch (_) {}
   }
 
-  let cloudData = null;
-  if (window.StudyCloud) {
+  // 首次无缓存时，优先读同域极速静态 JSON（或本地 /api/data），不阻塞等跨国云端
+  if (isLocalServerHost()) {
     try {
-      const row = await window.StudyCloud.pull('main_store');
-      if (row && row.payload && typeof row.payload === 'object') {
-        cloudData = row.payload;
+      const res = await fetch('/api/data', { cache: 'no-store' });
+      if (res.ok) {
+        store = await res.json();
+        isOfflineMode = false;
+        try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(store)); } catch (_) {}
+        setSyncText('本地已同步 · 后台检查云端...');
+        return;
       }
     } catch (_) {}
   }
 
-  const cachedRaw = localStorage.getItem(OFFLINE_STORE_KEY);
-  const cachedData = cachedRaw ? JSON.parse(cachedRaw) : null;
-  const candidates = [localApiData, cloudData, cachedData].filter(Boolean);
+  isOfflineMode = true;
+  const resStatic = await fetch('/data/study_data.json', { cache: 'no-store' });
+  if (!resStatic.ok) throw new Error('加载数据失败');
+  store = await resStatic.json();
+  try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(store)); } catch (_) {}
+  setSyncText('⚡ 已秒开 · 后台同步云端中...');
+}
 
-  if (candidates.length > 0) {
-    candidates.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
-    store = candidates[0];
-  } else {
-    const resStatic = await fetch('/data/study_data.json', { cache: 'no-store' });
-    if (!resStatic.ok) throw new Error('加载离线数据失败');
-    store = await resStatic.json();
+// 阶段二：首屏渲染完成后在后台静默拉取最新数据（有更新才无感刷新，绝不白屏卡顿）
+async function syncDataInBackground() {
+  let localApiData = null;
+  let cloudData = null;
+  const tasks = [];
+
+  if (isLocalServerHost()) {
+    tasks.push(
+      fetch('/api/data', { cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => { if (d) { localApiData = d; isOfflineMode = false; } })
+        .catch(() => { isOfflineMode = true; })
+    );
+  }
+  if (window.StudyCloud) {
+    tasks.push(
+      window.StudyCloud.pull('main_store')
+        .then(row => { if (row && row.payload && typeof row.payload === 'object') cloudData = row.payload; })
+        .catch(() => {})
+    );
   }
 
-  try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(store)); } catch (_) {}
+  await Promise.all(tasks);
+
+  const curStamp = String((store && store.updatedAt) || '');
+  const candidates = [localApiData, cloudData].filter(Boolean);
+  if (candidates.length > 0) {
+    candidates.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+    const newest = candidates[0];
+    if (String(newest.updatedAt || '') > curStamp) {
+      store = newest;
+      try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(store)); } catch (_) {}
+      renderCurrentView();
+    }
+  }
 
   if (!isOfflineMode && cloudData && localApiData && String(cloudData.updatedAt || '') > String(localApiData.updatedAt || '')) {
     fetch('/api/data', {
@@ -2369,6 +2405,8 @@ async function init() {
     await loadData();
     renderCurrentView();
     appInitialized = true;
+    // 首屏已秒开，后台静默同步最新云端数据，不阻塞任何点击
+    syncDataInBackground();
     if (getCloudKey()) {
       cloudSyncNow(false);
       setInterval(() => {

@@ -15,12 +15,22 @@
     }, extra || {});
   }
 
+  async function fetchWithTimeout(url, opts, ms = 4000) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    try {
+      return await fetch(url, Object.assign({}, opts, { signal: ctrl.signal }));
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
   async function pull(id) {
-    const res = await fetch(`${ENDPOINT}?id=eq.${encodeURIComponent(id)}&select=payload,updated_at`, {
+    const res = await fetchWithTimeout(`${ENDPOINT}?id=eq.${encodeURIComponent(id)}&select=payload,updated_at`, {
       method: 'GET',
       headers: headers(),
       cache: 'no-store'
-    });
+    }, 4500);
     if (!res.ok) throw new Error('Cloud pull HTTP ' + res.status);
     const rows = await res.json();
     if (!Array.isArray(rows) || rows.length === 0) return null;
@@ -33,11 +43,11 @@
       payload,
       updated_at: new Date().toISOString()
     };
-    const res = await fetch(`${ENDPOINT}?on_conflict=id`, {
+    const res = await fetchWithTimeout(`${ENDPOINT}?on_conflict=id`, {
       method: 'POST',
       headers: headers({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
       body: JSON.stringify(body)
-    });
+    }, 5000);
     if (!res.ok) throw new Error('Cloud push HTTP ' + res.status);
     return true;
   }

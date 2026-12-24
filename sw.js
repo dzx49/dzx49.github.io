@@ -1,11 +1,11 @@
 // 三年之约 PWA 离线缓存服务（HTTPS 环境下自动开启，断网/电脑关机照常秒开）
-const CACHE_NAME = 'sannian-zhiyue-v8';
+const CACHE_NAME = 'sannian-zhiyue-v9';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/styles.css?v=ios3',
-  '/cloud_sync.js?v=sb1',
-  '/app.js?v=sb2',
+  '/cloud_sync.js?v=fast1',
+  '/app.js?v=fast1',
   '/studyos.webmanifest?v=hand2',
   '/manifest.json?v=hand2',
   '/icon-xiaoyan-180.png?v=hand2',
