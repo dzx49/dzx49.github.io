@@ -744,7 +744,7 @@
     }
   ],
   "quizSync": {
-    "mastered": 131,
+    "mastered": 133,
     "seenKeys": [
       "travel||旅行",
       "generous||慷慨的，大方的",
@@ -787,7 +787,11 @@
       "danger||危险",
       "certain||确定的；某个",
       "grateful||感激的",
-      "consider||考虑；认为"
+      "consider||考虑；认为",
+      "argue||争吵，争论",
+      "especially||尤其，特别",
+      "worried||担心的",
+      "value||价值；v. 重视"
     ],
     "doneKeys": [
       "travel||旅行",
@@ -825,83 +829,111 @@
       "tradition||传统",
       "accept||接受",
       "activity||活动",
-      "danger||危险"
+      "danger||危险",
+      "especially||尤其，特别",
+      "worried||担心的"
     ],
     "wrongBank": [
       {
-        "q": "consider",
+        "q": "value",
         "sub": "核心300词 · 观点与选择",
+        "a": "价值；v. 重视",
+        "d": [
+          "目的",
+          "意义，意思",
+          "观点，意见"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 价值；v. 重视</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">high value</span> <span style=\"color:var(--muted);\">（高价值）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>v. 重视、珍视；搭配 be of great value = be very valuable（很有价值）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：valuable (adj. 有价值的)</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "q": "argue",
+        "sub": "核心300词 · 家庭与沟通",
+        "a": "争吵，争论",
+        "d": [
+          "尊重",
+          "倾听",
+          "承诺，答应"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 争吵，争论</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">argue about</span> <span style=\"color:var(--muted);\">（就某事争论）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：argue with sb about sth（就某事与某人争吵）；名词 argument（去e）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：argument (n. 争论；论点)</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
         "a": "考虑；认为",
         "d": [
           "相信，认为",
           "怀疑",
           "假设，猜想"
         ],
+        "q": "consider",
+        "sub": "核心300词 · 观点与选择",
         "tip": "<div><strong>📖 词性与完整释义：</strong>v. 考虑；认为</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">consider carefully</span> <span style=\"color:var(--muted);\">（仔细考虑）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>语法双必考：① consider doing（考虑做）；② consider ... as/to be（把……看作）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：consideration (n. 考虑) / considerate (adj. 体贴的)</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
       },
       {
-        "q": "grateful",
-        "sub": "核心300词 · 情绪与心态",
         "a": "感激的",
         "d": [
           "兴奋的",
           "孤独的",
           "惊讶的"
         ],
+        "q": "grateful",
+        "sub": "核心300词 · 情绪与心态",
         "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 感激的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be grateful to</span> <span style=\"color:var(--muted);\">（感激某人）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>写作高分替代 thank：be grateful to sb for sth（因某事感激某人）。</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
       },
       {
-        "q": "certain",
-        "sub": "核心300词 · 观点与选择",
         "a": "确定的；某个",
         "d": [
           "必要的",
           "公平的",
           "重要的"
         ],
+        "q": "certain",
+        "sub": "核心300词 · 观点与选择",
         "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 确定的；某个</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be certain of</span> <span style=\"color:var(--muted);\">（确信……）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>熟词生义：① 确定的（be certain of）；② 某一个（a certain person 某人）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：certainly (adv. 当然) / certainty (n.)</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
       },
       {
-        "q": "step",
-        "sub": "核心300词 · 计划与努力",
         "a": "步骤，一步",
         "d": [
           "技能，技巧",
           "能力",
           "进步"
         ],
+        "q": "step",
+        "sub": "核心300词 · 计划与努力",
         "tip": "<div><strong>📖 词性与完整释义：</strong>n. 步骤，一步</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">step by step</span> <span style=\"color:var(--muted);\">（一步一步地）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：take steps to do = take measures to do（采取措施做某事）。</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
       },
       {
-        "q": "wise",
-        "sub": "核心300词 · 观点与选择",
         "a": "明智的",
         "d": [
           "重要的",
           "必要的",
           "确定的；某个"
         ],
+        "q": "wise",
+        "sub": "核心300词 · 观点与选择",
         "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 明智的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">a wise choice</span> <span style=\"color:var(--muted);\">（明智的选择）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>名词 wisdom（智慧）；反义 foolish / unwise。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：wisdom (n. 智慧) / wisely (adv. 明智地)</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
       },
       {
-        "q": "She decided ______ (study) harder to enter her dream university.",
-        "sub": "非谓语 · 固定搭配",
         "a": "to study",
         "d": [
           "studying",
           "studied",
           "study"
         ],
+        "q": "She decided ______ (study) harder to enter her dream university.",
+        "sub": "非谓语 · 固定搭配",
         "tip": "口诀：decide / want / plan / hope / manage / refuse 后面一律接 to do！",
         "isEnWord": false,
         "wrongDate": "2026-12-24"
@@ -1976,9 +2008,69 @@
         "stage": 0,
         "nextDate": "2026-12-25",
         "lastWrong": true
+      },
+      "argue||争吵，争论": {
+        "q": "argue",
+        "sub": "核心300词 · 家庭与沟通",
+        "a": "争吵，争论",
+        "d": [
+          "尊重",
+          "倾听",
+          "承诺，答应"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 争吵，争论</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">argue about</span> <span style=\"color:var(--muted);\">（就某事争论）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：argue with sb about sth（就某事与某人争吵）；名词 argument（去e）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：argument (n. 争论；论点)</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "especially||尤其，特别": {
+        "q": "especially",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "尤其，特别",
+        "d": [
+          "因此，所以",
+          "相反，代替",
+          "几乎不"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adv. 尤其，特别</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">especially in the morning</span> <span style=\"color:var(--muted);\">（尤其是在早上）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>表强调突出（= in particular），听力与阅读细节题常在这里设考点。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "worried||担心的": {
+        "q": "worried",
+        "sub": "核心300词 · 情绪与心态",
+        "a": "担心的",
+        "d": [
+          "勇敢的",
+          "感动的",
+          "失望的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 担心的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">be worried about</span> <span style=\"color:var(--muted);\">（担心……）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：be worried about = be concerned about（担心）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "value||价值；v. 重视": {
+        "q": "value",
+        "sub": "核心300词 · 观点与选择",
+        "a": "价值；v. 重视",
+        "d": [
+          "目的",
+          "意义，意思",
+          "观点，意见"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 价值；v. 重视</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">high value</span> <span style=\"color:var(--muted);\">（高价值）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>v. 重视、珍视；搭配 be of great value = be very valuable（很有价值）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：valuable (adj. 有价值的)</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
       }
     },
-    "updatedAt": "2026-12-24T12:00:14.051Z"
+    "updatedAt": "2026-12-24T13:37:58.965Z"
   },
   "subjects": [
     {
@@ -2269,7 +2361,7 @@
       ]
     }
   },
-  "updatedAt": "2026-12-24 20:00:14",
+  "updatedAt": "2026-12-25 14:23:54",
   "examScores": [
     {
       "id": "sc_baseline",
@@ -2650,7 +2742,7 @@
       "tip": "降幂公式由 cos2α 反推：cos²α = (1+cos2α)/2，sin²α = (1-cos2α)/2，大题极常用。",
       "answer": "sin(α±β) = sinαcosβ ± cosαsinβ\ncos(α±β) = cosαcosβ ∓ sinαsinβ（⚠️余弦符号相反！）\nsin2α = 2sinαcosα\ncos2α = cos²α - sin²α = 2cos²α - 1 = 1 - 2sin²α",
       "prompt": "默写两角和差正余弦公式，以及 sin2α、cos2α（全部三种形式）二倍角公式。",
-      "status": "unseen",
+      "status": "missed",
       "subject": "math",
       "category": "七组核心公式"
     },
@@ -3262,7 +3354,7 @@
     "normal": [
       {
         "id": "t_01_ignite",
-        "title": "打开「单选」：刷英语300词 25 题（听发音+看搭配中文延伸）+ 语文/化学 10 题 + 清空「🔥 错题」",
+        "title": "打开「单选」：直冲英语核心300词 25 题（不啃课本）+ 语文/化学 10 题 + 清空「🧠 到期抽查」与「🔥 错题」",
         "period": "09:00–09:30（30′ · 零阻力点火）",
         "subject": "单选"
       },
@@ -3274,7 +3366,7 @@
       },
       {
         "id": "t_03_english",
-        "title": "15′读1篇极简短文跟读 + 25′只做 1 篇真题A篇 + 1 篇B篇（禁碰C/D篇）+ 10′只查题干选项生词",
+        "title": "15′读1篇极简短文 + 25′限时精做真题A+B篇（稳准确率一次做对，进阶练C篇二次定位：先划背景/实验/结论再找句）+ 10′查题干选项生词",
         "period": "14:30–15:20（50′ · 英语头号提分）",
         "subject": "英语"
       },
@@ -3359,7 +3451,7 @@
       "1": [
         {
           "id": "w1_01",
-          "title": "「单选」刷英语300词 25 题 + 物理公式 10 题 + 清空「🔥 错题」",
+          "title": "「单选」直冲英语核心300词 25 题 + 物理公式 10 题 + 清空「🧠 到期抽查」与「🔥 错题」",
           "period": "09:00–09:30（30′ · 点火）",
           "subject": "单选"
         },
@@ -3371,7 +3463,7 @@
         },
         {
           "id": "w1_03",
-          "title": "15′读1篇极简短文跟读 + 25′精做 1 篇真题A篇 + 1 篇B篇（禁碰C/D）+ 10′查生词",
+          "title": "15′读1篇极简短文跟读 + 25′限时精做真题A+B篇（不赶时间检查、稳准一次做对）+ 10′查生词",
           "period": "14:30–15:20（50′ · 英语阅读）",
           "subject": "英语"
         },
@@ -3403,7 +3495,7 @@
       "2": [
         {
           "id": "w2_01",
-          "title": "「单选」刷英语300词 25 题 + 化学方程式 15 题 + 清空「🔥 错题」",
+          "title": "「单选」直冲英语核心300词 25 题 + 化学方程式 15 题 + 清空「🧠 到期抽查」与「🔥 错题」",
           "period": "09:00–09:30（30′ · 点火）",
           "subject": "单选"
         },
@@ -3415,7 +3507,7 @@
         },
         {
           "id": "w2_03",
-          "title": "20′刷15道语法填空词性秒杀 + 20′读1篇300词短文跟读 + 10′背5句应用文模板句",
+          "title": "20′刷15道语法填空词性秒杀 + 20′读1篇300词短文 + 10′精学1套「五育」应用文万能句型（记句型结构灵活套用，不死背整段）",
           "period": "14:30–15:20（50′ · 英语词性与短文）",
           "subject": "英语"
         },
@@ -3447,7 +3539,7 @@
       "3": [
         {
           "id": "w3_01",
-          "title": "「单选」刷英语300词 25 题 + 生物核心 10 题 + 清空「🔥 错题」",
+          "title": "「单选」直冲英语核心300词 25 题 + 生物核心 10 题 + 清空「🧠 到期抽查」与「🔥 错题」",
           "period": "09:00–09:30（30′ · 点火）",
           "subject": "单选"
         },
@@ -3459,7 +3551,7 @@
         },
         {
           "id": "w3_03",
-          "title": "15′读1篇极简短文 + 25′精做 1 篇真题A篇 + 1 篇B篇 + 10′整理同义替换词",
+          "title": "15′读1篇极简短文 + 25′做1篇B篇+1篇C篇（练二次定位：先划背景/实验/对比结论缩小到1-2段再找句）+ 10′整理同义替换词",
           "period": "14:30–15:20（50′ · 英语阅读）",
           "subject": "英语"
         },
@@ -3491,7 +3583,7 @@
       "4": [
         {
           "id": "w4_01",
-          "title": "「单选」刷英语300词 25 题 + 语文核心 10 题 + 清空「🔥 错题」",
+          "title": "「单选」直冲英语核心300词 25 题 + 数学公式 10 题 + 清空「🧠 到期抽查」与「🔥 错题」",
           "period": "09:00–09:30（30′ · 点火）",
           "subject": "单选"
         },
@@ -3535,7 +3627,7 @@
       "5": [
         {
           "id": "w5_01",
-          "title": "「单选」刷英语300词 25 题 + 化学方程式 15 题 + 清空「🔥 错题」",
+          "title": "「单选」直冲英语核心300词 25 题 + 化学方程式 15 题 + 清空「🧠 到期抽查」与「🔥 错题」",
           "period": "09:00–09:30（30′ · 点火）",
           "subject": "单选"
         },
@@ -3547,7 +3639,7 @@
         },
         {
           "id": "w5_03",
-          "title": "限时 20′ 做 1 套真题 A+B 篇 + 15′核对干扰项陷阱 + 15′刷15道词性秒杀",
+          "title": "限时 25′ 做真题A+B篇（+选做1篇C篇二次定位，平衡速度与准确率、一次为胜不刻意赶检查）+ 15′核对陷阱 + 10′刷词性秒杀",
           "period": "14:30–15:20（50′ · 英语A/B篇实战）",
           "subject": "英语"
         },
