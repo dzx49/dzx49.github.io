@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="/icon-xiaoyan-192.png?v=hand2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-xiaoyan-180.png?v=hand2" />
   <title>三年之约 · 冲 500 保 450 高考作战台</title>
-  <link rel="stylesheet" href="/styles.css?v=ios4" />
+  <link rel="stylesheet" href="/styles.css?v=rise33" />
   <style>
     #nl-badge-frame, iframe[id*="nl-badge"], iframe[src*=".netlify/scripts"] { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
     #splashScreen {
@@ -122,7 +122,7 @@
 
       <div class="sidebar-footer">
         <button class="quick-link-btn" onclick="forceRefreshApp()" style="margin-bottom:6px;">
-          <span id="sidebarSyncBtn">☁️ 云端自动同步中</span>
+          <span id="sidebarSyncBtn">刷新同步</span>
         </button>
         <button class="quick-link-btn" id="btnTheme">
           <span id="themeLabel">☀️ 切换浅色模式</span>
@@ -155,7 +155,7 @@
         <div class="dash-mobile-tabs" id="dashMobileTabs">
           <button class="dash-mtab active" data-dp="tasks" onclick="switchDashPage('tasks')">✅ 今日打卡</button>
           <button class="dash-mtab" data-dp="overview" onclick="switchDashPage('overview')">📊 状态概览</button>
-          <button class="dash-mtab" data-dp="tools" onclick="switchDashPage('tools')">🔥 今日错题</button>
+          <button class="dash-mtab" data-dp="tools" onclick="switchDashPage('tools')">🔥 复习与报告</button>
         </div>
 
         <!-- 今日安排横幅 -->
@@ -175,15 +175,15 @@
         <div class="grid-4 dash-block" data-dash-page="overview">
           <div class="card">
             <div class="stat-label">当前总分 / 目标线</div>
-            <div class="stat-value" id="statScore">290 / 450</div>
+            <div class="stat-value" id="statScore">290 / 500</div>
             <div class="progress-track" style="margin-top:8px;">
               <div class="progress-fill" id="statScoreBar" style="background:var(--primary); width:0%;"></div>
             </div>
           </div>
           <div class="card">
-            <div class="stat-label">今日到期错题</div>
+            <div class="stat-label">今日复习剩余</div>
             <div class="stat-value" id="statDue" style="color:var(--danger);">0 道</div>
-            <div class="stat-sub">按艾宾浩斯遗忘曲线排期</div>
+            <div class="stat-sub"><span id="dueInfo"></span></div>
           </div>
           <div class="card">
             <div class="stat-label">今日打卡进度</div>
@@ -191,9 +191,9 @@
             <div class="stat-sub" id="statDailySub">0 / 8 项已完成</div>
           </div>
           <div class="card">
-            <div class="stat-label">已沉淀交互模型</div>
+            <div class="stat-label">交互模型</div>
             <div class="stat-value" id="statModels">0 个</div>
-            <div class="stat-sub">物理动图 + 英语自测工具</div>
+            <div class="stat-sub"><span id="modelInfo"></span></div>
           </div>
         </div>
 
@@ -201,14 +201,14 @@
         <div class="grid-main-aside">
           <div class="card dash-block dash-active" data-dash-page="tasks">
             <div class="card-title">
-              <span>✅ 今日执行打卡卡（23:00 必关灯睡）</span>
+              <span>✅ 今日任务（23:00 必关灯睡）</span>
               <div style="display:flex; gap:6px;">
                 <button class="btn btn-sm" id="btnModeNormal">常规作战</button>
                 <button class="btn btn-sm" id="btnModeFallback">崩盘日保底</button>
               </div>
             </div>
             <div id="weekdayTaskBar" class="pill-bar" style="margin-bottom:10px; gap:6px;"></div>
-            <div id="dailyTaskList"></div>
+            <div id="studyNext"></div><div id="dailyTaskList"></div>
             <div style="margin-top:12px;">
               <label class="form-label">今晚复盘一句话（自动保存）</label>
               <input class="input" id="dailyNoteInput" placeholder="记录今天最卡的一个知识点或明日一对一要问的问题..." />
@@ -216,14 +216,14 @@
           </div>
 
           <div class="dash-block" data-dash-page="tools" style="display:flex; flex-direction:column; gap:16px;">
-            <!-- 今日待复习错题速览 -->
+            <div class="card" id="growth"></div>
             <div class="card">
               <div class="card-title">
-                <span>🔥 今日必刷错题</span>
+                <span id="duePreview">今日复习</span>
                 <button class="btn btn-sm" onclick="switchView('review')">去闭卷重做 →</button>
               </div>
               <div id="dashDueList"></div>
-            </div>
+            </div><div class="card" id="report"></div>
           </div>
         </div>
 
@@ -253,19 +253,19 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">错题与遗忘曲线复习</h1>
-            <p class="page-desc">默认每天固定定额复习、绝不叠加堆积；需要查历史错题时一键切换「查看全部错题库」。</p>
+            <p class="page-desc">按科限量，优先安排逾期较久、近期反复做错的题；需要查历史错题时一键切换「查看全部错题库」。</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <div style="display:inline-flex; gap:4px; background:var(--card); padding:3px; border-radius:9px; border:1px solid var(--border);">
               <button class="btn btn-sm btn-primary" id="btnReviewTabDue" onclick="switchReviewSubTab('due')">🔥 今日定额复习</button>
               <button class="btn btn-sm" id="btnReviewTabAll" style="border:none;" onclick="switchReviewSubTab('all')">📕 查看全部错题库 (<span id="badgeMistakes">0</span>)</button>
             </div>
-            <button class="btn btn-primary" id="btnNewMistake">+ 录入新错题</button>
+            <button class="btn btn-sm" onclick="SnySound.settings()">提示音</button><button class="btn btn-primary" id="btnNewMistake">+ 录入新错题</button>
           </div>
         </div>
 
         <!-- 子面板 A：今日定额复习 -->
-        <div id="reviewPanelDue" class="grid-main-aside">
+        <div id="reviewStats"></div><div id="reviewPanelDue" class="grid-main-aside">
           <div>
             <h2 style="font-size:15px; font-weight:700; margin-bottom:10px;" id="reviewDueHeading">今日必刷队列</h2>
             <div id="reviewDueContainer"></div>
@@ -357,16 +357,16 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">六科一轮进度 &amp; 周测成绩看板</h1>
-            <p class="page-desc">河南物理类本科线 419–427 分，安全目标 450 分。每周日下午真题限时周测后录入真实卷面分。</p>
+            <p class="page-desc">参考线仅用于对照。每周日下午真题限时周测后录入真实卷面分。</p>
           </div>
           <button class="btn btn-primary" id="btnNewScore">+ 录入周测 / 模考成绩</button>
         </div>
 
-        <!-- 趋势图 + 历次记录 -->
+        <div id="insights"></div><details class="card" style="margin-bottom:14px" id="recovery"><summary>数据备份与同步副本</summary><div id="recoveryList"></div></details>
         <div class="grid-main-aside" style="margin-bottom:16px;">
           <div class="card">
             <div class="card-title">
-              <span>📈 总分提分曲线（目标 450 · 本科线 427）</span>
+              <select id="chartSubject" aria-label="选择趋势科目"><option value="">总分趋势</option><option value="chinese">语文趋势</option><option value="math">数学趋势</option><option value="english">英语趋势</option><option value="physics">物理趋势</option><option value="chemistry">化学趋势</option><option value="biology">生物趋势</option></select><button class="btn btn-sm" id="adjustLine">设置参考线</button>
               <span style="font-size:12px; color:var(--text-muted);" id="scoreGapSummary"></span>
             </div>
             <div style="height:230px; position:relative;">
@@ -500,7 +500,7 @@
       </div>
       <div class="form-field">
         <label class="form-label">本轮复盘备注</label>
-        <input class="input" id="sNote" placeholder="记录本次最大失分点与下周一对一主攻目标..." />
+        <select class="input" id="lossSubject" aria-label="主要失分科目"><option value="">主要失分科目（选填）</option><option value="chinese">语文</option><option value="math">数学</option><option value="english">英语</option><option value="physics">物理</option><option value="chemistry">化学</option><option value="biology">生物</option></select><input class="input" id="sNote" placeholder="记录本次最大失分点与下周一对一主攻目标..." />
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
         <button class="btn" onclick="closeModal('scoreModal')">取消</button>
@@ -591,12 +591,14 @@
     </button>
   </nav>
 
-  <script src="/cloud_sync.js?v=fast3"></script>
-  <script src="/app.js?v=fast4"></script>
+  <script src="/cloud_sync.js?v=rise33"></script>
+  <script src="/feedback.js?v=rise33"></script>
+  <script src="/growth.js?v=rise33"></script>
+  <script src="/app.js?v=rise33"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js?v=19').then(function(reg) {
+        navigator.serviceWorker.register('/sw.js?v=33', {updateViaCache:'none'}).then(function(reg) {
           reg.update().catch(function() {});
         }).catch(function() {});
       });

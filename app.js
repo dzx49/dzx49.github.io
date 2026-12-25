@@ -19,6 +19,7 @@ let store = null;
 let currentView = 'dashboard';
 let reviewSubTab = 'due';      // 'due' | 'all'
 let mistakeFilterSubject = 'all';
+let topicOnly=false;
 let mistakeSearchQuery = '';
 let modelFilterSubject = 'all';
 let activeModelId = '';
@@ -426,70 +427,6 @@ async function loadData() {
 }
 
 // 轻量化无感同步（绝不白屏、绝不清缓存重载，只局部拉最新云端数据并即时重绘）
-let _bgSyncRunning = false;
-async function syncDataInBackground(forceApply = false) {
-  if (_bgSyncRunning) return false;
-  _bgSyncRunning = true;
-  const pill = document.getElementById('btnManualRefresh');
-  if (pill && forceApply) pill.textContent = '☁️ 同步中...';
-
-  try {
-    let localApiData = null;
-    let cloudData = null;
-    const tasks = [];
-
-    if (isLocalServerHost()) {
-      tasks.push(
-        fetch('/api/data', { cache: 'no-store' })
-          .then(r => (r.ok ? r.json() : null))
-          .then(d => { if (d) { localApiData = d; isOfflineMode = false; } })
-          .catch(() => { isOfflineMode = true; })
-      );
-    }
-    if (window.StudyCloud) {
-      tasks.push(
-        window.StudyCloud.pull('main_store')
-          .then(row => { if (row && row.payload && typeof row.payload === 'object') cloudData = row.payload; })
-          .catch(() => {})
-      );
-    }
-
-    await Promise.race([
-      Promise.all(tasks),
-      new Promise(resolve => setTimeout(resolve, 4200))
-    ]);
-
-    const curStamp = String((store && store.updatedAt) || '');
-    const candidates = [localApiData, cloudData].filter(Boolean);
-    let updated = false;
-    if (candidates.length > 0) {
-      candidates.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
-      const newest = candidates[0];
-      if (forceApply || String(newest.updatedAt || '') > curStamp) {
-        store = newest;
-        try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(store)); } catch (_) {}
-        renderCurrentView();
-        updated = true;
-      }
-    }
-
-    if (!isOfflineMode && cloudData && localApiData && String(cloudData.updatedAt || '') > String(localApiData.updatedAt || '')) {
-      fetch('/api/data', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(store)
-      }).catch(() => {});
-    }
-
-    const ok = Boolean(cloudData || localApiData);
-    setSyncText(cloudData ? '☁️ 云端已同步' : (isOfflineMode ? '📱 离线缓存' : '本地已同步'));
-    if (pill) pill.textContent = ok ? '☁️ 已同步' : '📱 离线';
-    return ok || updated;
-  } finally {
-    _bgSyncRunning = false;
-  }
-}
-
 // 点状态胶囊即可瞬时无感同步（不重载页面、不卡转圈，最多 4 秒自动收口）
 window.forceRefreshApp = async function() {
   const pill = document.getElementById('btnManualRefresh');
@@ -501,7 +438,7 @@ window.forceRefreshApp = async function() {
       .then(regs => regs.forEach(r => r.update().catch(() => {})))
       .catch(() => {});
   }
-  if (pill) pill.textContent = ok ? '✅ 已最新' : '📱 离线';
+  if (pill && ok) pill.textContent = '✅ 已最新';
   setTimeout(() => {
     const p = document.getElementById('btnManualRefresh');
     if (p && p.textContent === '✅ 已最新') p.textContent = '☁️ 已同步';
@@ -522,43 +459,6 @@ setInterval(() => {
     syncDataInBackground(false);
   }
 }, 35000);
-
-async function saveData(toastMsg) {
-  store.updatedAt = nowStamp();
-  try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(store)); } catch (_) {}
-
-  setSyncText('☁️ 正在同步云端...');
-  let cloudOk = false;
-  let localOk = false;
-
-  const tasks = [];
-  if (window.StudyCloud) {
-    tasks.push(
-      window.StudyCloud.push('main_store', store)
-        .then(() => { cloudOk = true; })
-        .catch(() => {})
-    );
-  }
-  if (!isOfflineMode) {
-    tasks.push(
-      fetch('/api/data', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(store)
-      })
-        .then(r => r.json())
-        .then(out => { if (out && out.ok) localOk = true; })
-        .catch(() => {})
-    );
-  }
-  await Promise.all(tasks);
-
-  if (cloudOk) setSyncText(`☁️ 云端已同步 ${store.updatedAt.slice(11, 16)}`);
-  else if (localOk) setSyncText(`本地已同步 ${store.updatedAt.slice(11, 16)}`);
-  else setSyncText('📱 已存本机（联网后自动同步）');
-
-  if (toastMsg) showToast(toastMsg);
-}
 
 const DEFAULT_SUBJ_REVIEW_LIMITS = {
   physics: 1,
@@ -688,7 +588,7 @@ function getAllDueMistakesPool() {
 function getDueMistakes() {
   const limits = getSubjectReviewLimits();
   const doneBySubj = getTodayReviewedCountBySubject();
-  const pool = getAllDueMistakesPool();
+  const pool = getAllDueMistakesPool().sort((a,b)=>reviewWeight(b)-reviewWeight(a)||a.nextReviewDate.localeCompare(b.nextReviewDate));
   const picked = [];
   const usedBySubj = {};
 
@@ -759,6 +659,7 @@ function getTodayLog() {
 
 // 视图切换
 window.switchView = function(view) {
+  if (view === 'review' && currentView === 'dashboard') reviewSubTab='due';
   if (view === 'mistakes') {
     reviewSubTab = 'all';
     view = 'review';
@@ -893,7 +794,7 @@ function renderDashboard() {
   document.getElementById('heroDays').textContent = `${daysLeft} 天`;
 
   const totalScore = getLatestTotalScore();
-  const target = store.profile.targetTotal || 450;
+  const target = store.profile.targetTotal || 500;
   const base = store.profile.baselineTotal || 290;
   const scorePct = Math.max(4, Math.min(100, Math.round(((totalScore - base) / (target - base)) * 100)));
   document.getElementById('statScore').textContent = `${totalScore} / ${target}`;
@@ -934,6 +835,12 @@ function renderDashboard() {
     grouped[t.period].push(t);
   });
 
+  focusHome(tasks,log);
+  dashboardPlus();
+  el('dueInfo').textContent=`全部到期 ${getAllDueMistakesPool().length} 道 · 按科限量`;
+  el('statModels').textContent=`${store.models.filter(m=>!RECITE_MODEL_IDS.has(m.id)).length} 个`;
+  el('modelInfo').textContent=`另有 ${store.models.filter(m=>RECITE_MODEL_IDS.has(m.id)).length} 个背诵工具`;
+  el('duePreview').textContent=due.length>4?'今日复习 · 前 4 / '+due.length+' 道':'今日复习';
   const listEl = document.getElementById('dailyTaskList');
   listEl.innerHTML = Object.entries(grouped).map(([period, items]) => `
     <div class="task-group-title">${esc(period)}</div>
@@ -971,12 +878,12 @@ function renderDashboard() {
   // 今日必刷错题速览
   const dashDueEl = document.getElementById('dashDueList');
   if (due.length === 0) {
-    dashDueEl.innerHTML = `<div style="color:var(--success); font-size:13px; padding:8px 0;">🎉 今日到期错题已全部清零！</div>`;
+    dashDueEl.innerHTML = `<div style="color:var(--success); font-size:13px; padding:8px 0;">🎉 今天的定额复习已完成！</div>`;
   } else {
     dashDueEl.innerHTML = due.slice(0, 4).map(m => {
       const sm = SUBJECT_META[m.subject] || { name: m.subject, color: '#64748b' };
       return `
-        <div class="chapter-row" onclick="switchView('review')">
+        <div class="chapter-row" data-review="${esc(m.id)}">
           <div style="display:flex; align-items:center; gap:8px; min-width:0;">
             <span class="tag" style="background:${sm.color}22; color:${sm.color}; flex-shrink:0;">${sm.name}</span>
             <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(m.title)}</span>
@@ -997,6 +904,7 @@ function renderMistakes() {
   `).join('');
   pillsEl.querySelectorAll('.pill').forEach(btn => {
     btn.addEventListener('click', () => {
+      if(topicOnly){topicOnly=false;mistakeSearchQuery='';el('mistakeSearch').value='';}
       mistakeFilterSubject = btn.dataset.subj;
       renderMistakes();
     });
@@ -1005,6 +913,7 @@ function renderMistakes() {
   const q = mistakeSearchQuery.trim().toLowerCase();
   const filtered = (store.mistakes || []).filter(m => {
     if (mistakeFilterSubject !== 'all' && m.subject !== mistakeFilterSubject) return false;
+    if(topicOnly)return m.status!=='mastered' && (m.chapter||'未分类').split('·')[0].trim()===mistakeSearchQuery;
     if (!q) return true;
     const blob = `${m.title} ${m.chapter} ${m.source} ${m.question} ${m.myMistake} ${m.pitfall}`.toLowerCase();
     return blob.includes(q);
@@ -1031,7 +940,7 @@ function renderMistakes() {
       : '';
 
     return `
-      <div class="mistake-card">
+      <div class="mistake-card" data-mid="${esc(m.id)}">
         <div class="mistake-head">
           <div>
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:5px;">
@@ -1043,14 +952,14 @@ function renderMistakes() {
             <div class="mistake-title">${esc(m.title)}</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            ${modelBtn}
+            ${practiceButton(m)}${modelBtn}
             <button class="btn btn-sm" onclick="openMistakeModal('${esc(m.id)}')">编辑</button>
             <button class="btn btn-danger btn-sm" onclick="deleteMistake('${esc(m.id)}')">删除</button>
           </div>
         </div>
 
         <div style="font-size:13px; color:var(--text-muted); margin-bottom:6px; white-space:pre-wrap;">${esc(m.question)}</div>
-        ${renderMistakeImagesHtml(m.images)}
+        ${renderMistakeImagesHtml(m.images)}${reviewFacts(m)}
 
         ${m.myMistake ? `<div class="callout callout-danger"><strong>❌ 我的真实错因：</strong>${esc(m.myMistake)}</div>` : ''}
         ${m.pitfall ? `<div class="callout callout-warning"><strong>💡 避坑口诀：</strong>${esc(m.pitfall)}</div>` : ''}
@@ -1243,6 +1152,7 @@ function autoResizeIframe(iframe) {
 
 // ======================== 4. 错题与遗忘曲线复习（二合一） ========================
 function renderReview() {
+  reviewStats();
   const tabDueBtn = document.getElementById('btnReviewTabDue');
   const tabAllBtn = document.getElementById('btnReviewTabAll');
   const panelDue = document.getElementById('reviewPanelDue');
@@ -1278,7 +1188,7 @@ function renderReview() {
   const headingEl = document.getElementById('reviewDueHeading');
   const subjOrder = ['math', 'english', 'physics', 'chemistry', 'biology', 'chinese'];
   headingEl.innerHTML = `
-    <div style="margin-bottom:8px;">今日分科定额复习（剩余 ${due.length} 道 · 绝不叠加堆积）</div>
+    <div style="margin-bottom:8px;">今日分科定额复习（今日剩余 ${due.length} 道 · 全部到期 ${totalPool} 道）</div>
     <div class="subj-quota-bar">
       <span style="font-size:12px; color:var(--text-muted); font-weight:600;">每科每日上限：</span>
       ${subjOrder.map(sid => {
@@ -1304,7 +1214,7 @@ function renderReview() {
       <div class="card" style="text-align:center; padding:36px;">
         <div style="font-size:28px; margin-bottom:8px;">🎉</div>
         <div style="font-size:15px; font-weight:700; margin-bottom:4px;">${totalDone > 0 ? `今日各科定额已全部完成（已刷 ${totalDone} 道），可以安心收工！` : '当前各科没有待复习错题！'}</div>
-        <div style="font-size:13px; color:var(--text-muted);">未做的题不会叠加到明天${totalPool > 0 ? `（错题库里还有 ${totalPool} 道排队，可在上方调高某科今日数量）` : ''}。</div>
+        <div style="font-size:13px; color:var(--text-muted);">明天仍按分科限额安排复习${totalPool > 0 ? `（错题库里还有 ${totalPool} 道排队，可在上方调高某科今日数量）` : ''}。</div>
       </div>
     `;
   } else {
@@ -1316,7 +1226,7 @@ function renderReview() {
       const parsedOpts = parseMistakeOptions(m.question, m.solution);
       const pickedKey = reviewPickedChoice[m.id] || '';
       return `
-        <div class="mistake-card">
+        <div class="mistake-card" data-mid="${esc(m.id)}">
           <div class="mistake-head">
             <div>
               <div style="display:flex; gap:6px; align-items:center; margin-bottom:5px;">
@@ -1327,13 +1237,13 @@ function renderReview() {
               <div class="mistake-title">${esc(m.title)}</div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${m.modelId ? `<button class="btn btn-primary btn-sm" onclick="toggleReviewModelInline('${esc(m.id)}')">${reviewModelExpanded.has(m.id) ? '🔼 收起本题配图' : '🖼️ 展开本题配图/模型'}</button>` : ''}
+              ${practiceButton(m)}${m.modelId ? `<button class="btn btn-primary btn-sm" onclick="toggleReviewModelInline('${esc(m.id)}')">${reviewModelExpanded.has(m.id) ? '🔼 收起本题配图' : '🖼️ 展开本题配图/模型'}</button>` : ''}
               <button class="btn btn-sm" onclick="openMistakeModal('${esc(m.id)}')">📷 补图/编辑</button>
             </div>
           </div>
 
           <div class="callout callout-neutral" style="margin-bottom:10px; white-space:pre-wrap;">${esc(m.question)}</div>
-          ${renderMistakeImagesHtml(m.images)}
+          ${renderMistakeImagesHtml(m.images)}${reviewFacts(m)}
           ${m.modelId && reviewModelExpanded.has(m.id) ? (() => {
             const mod = (store.models || []).find(x => x.id === m.modelId);
             return mod ? `<iframe src="${esc(mod.url)}" style="width:100%; height:440px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; background:var(--card);"></iframe>` : '';
@@ -1424,54 +1334,7 @@ window.revealReview = function(id) {
 };
 
 let fcComboStreak = 0;
-let studySfxCtx = null;
-const STUDY_COMBO_SCALE_HZ = [
-  523.25, 587.33, 659.25, 698.46, 783.99,
-  880.00, 987.77, 1046.50, 1174.66, 1318.51,
-  1396.91, 1567.98, 1760.00, 1975.53, 2093.00
-];
-
-function playStudySfx(isCorrect, streak) {
-  if (localStorage.getItem('studyos_sfx_enabled') === 'false') return;
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return;
-  if (!studySfxCtx) studySfxCtx = new Ctx();
-  if (studySfxCtx.state === 'suspended') studySfxCtx.resume().catch(() => {});
-
-  const playNote = (freq, offset, dur, type, peak, lowpassHz) => {
-    const now = studySfxCtx.currentTime + offset;
-    const osc = studySfxCtx.createOscillator();
-    const gain = studySfxCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    if (lowpassHz) {
-      const f = studySfxCtx.createBiquadFilter();
-      f.type = 'lowpass';
-      f.frequency.setValueAtTime(lowpassHz, now);
-      osc.connect(f);
-      f.connect(gain);
-    } else {
-      osc.connect(gain);
-    }
-    gain.connect(studySfxCtx.destination);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(peak, now + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    osc.start(now);
-    osc.stop(now + dur + 0.02);
-  };
-
-  if (isCorrect) {
-    const idx = Math.min(Math.max(0, (streak || 1) - 1), STUDY_COMBO_SCALE_HZ.length - 1);
-    const base = STUDY_COMBO_SCALE_HZ[idx];
-    playNote(base, 0, 0.14, 'triangle', 0.15);
-    playNote(base * 1.25, 0.06, 0.18, 'sine', 0.13);
-    if (streak >= 3) playNote(base * 1.5, 0.12, 0.22, 'sine', 0.10);
-  } else {
-    playNote(220, 0, 0.12, 'triangle', 0.15, 700);
-    playNote(165, 0.09, 0.19, 'sawtooth', 0.09, 650);
-  }
-}
+function playStudySfx(ok,streak){SnySound.play(ok,streak);}
 
 window.gradeReview = async function(id, passed) {
   const m = store.mistakes.find(x => x.id === id);
@@ -1584,7 +1447,7 @@ function renderFlashcards() {
   if (isEmbed) {
     const iframe = document.getElementById('fcEmbedIframe');
     const targetUrl = fcMode === 'abcd'
-      ? '/models/model_vocab_chem_quiz.html?v=grammar4'
+      ? '/models/model_vocab_chem_quiz.html?v=rise33'
       : '/workspace/英语词汇作战包/单词短文与乱序自测_互动网页.html';
     document.getElementById('fcEmbedDesc').textContent = fcMode === 'abcd'
       ? '🎯 全科 ABCD 极速单选（英语50 / 化学25 / 物理15 / 数学15 / 生物15，共120题，每局10题，错题一键重刷）'
@@ -2032,10 +1895,19 @@ window.deleteFcCard = async function(id) {
 
 // ======================== 6. 六科进度与周测成绩 ========================
 function renderProgress() {
+  renderInsights();
+  recoveryG();
   const latest = getLatestTotalScore();
   const target = store.profile.targetTotal;
   const line = store.profile.undergradLine;
-  document.getElementById('scoreGapSummary').textContent = `距本科线(427) ${Math.max(0, line - latest)} 分 · 距目标(450) ${Math.max(0, target - latest)} 分`;
+  el('adjustLine').onclick=async()=>{
+    const raw=prompt('设置历史参考线（0 至 750 分）',line);
+    if(raw===null)return;
+    if(!raw.trim()||!Number.isFinite(Number(raw))||Number(raw)<0||Number(raw)>750)return showToast('请填写 0 至 750 之间的分数');
+    store.profile.undergradLine=Number(raw);
+    renderProgress();await saveData('参考线已更新');
+  };
+  document.getElementById('scoreGapSummary').textContent = `距参考线(${line}) ${Math.max(0, line - latest)} 分 · 距目标(${target}) ${Math.max(0, target - latest)} 分`;
 
   // 历次成绩表
   const tbody = document.getElementById('scoreTableBody');
@@ -2044,7 +1916,7 @@ function renderProgress() {
     <tr>
       <td style="font-variant-numeric:tabular-nums;">${esc(sc.date)}</td>
       <td>
-        <div style="font-weight:600;">${esc(sc.name)}</div>
+        <div style="font-weight:600;">${esc(sc.name)}</div>${sc.note?`<details><summary>查看失分记录</summary>${esc(sc.note)}</details>`:""}
         <div style="font-size:11.5px; color:var(--text-soft);">语${sc.scores.chinese} 数${sc.scores.math} 英${sc.scores.english} 物${sc.scores.physics} 化${sc.scores.chemistry} 生${sc.scores.biology}</div>
       </td>
       <td style="font-weight:800; color:var(--primary); font-variant-numeric:tabular-nums;">${sc.total}</td>
@@ -2154,7 +2026,14 @@ function drawScoreChart() {
   const colGrid = isLight ? '#e2e8f0' : '#25344f';
   const colLine = isLight ? '#2563eb' : '#3b82f6';
 
-  const minY = 250, maxY = 480;
+  const sid=el('chartSubject').value,subject=store.subjects.find(s=>s.id===sid);
+  const line=Number(store.profile.undergradLine),target=Number(subject?.target??store.profile.targetTotal);
+  const pts=store.examScores.map(s=>({...s,total:subject?s.scores[sid]:s.total})).filter(s=>Number.isFinite(s.total));
+  const latest=pts.at(-1)?.total??0;
+  el('scoreGapSummary').textContent=(subject?'':'参考线 '+line+'（'+(latest>=line?'超出 ':'还差 ')+Math.abs(line-latest)+' 分） · ')+(latest>=target?'已达目标 '+target:'距目标 '+target+' 还差 '+ +(target-latest).toFixed(1)+' 分');
+  const values=[...(subject?[]:[line]),target,...pts.map(s=>s.total)];
+  const step=subject?10:50, margin=step*.6;
+  const minY=Math.max(0,Math.floor((Math.min(...values)-margin)/step)*step), maxY=Math.ceil((Math.max(...values)+margin)/step)*step;
   const yOf = val => padT + plotH * (1 - (val - minY) / (maxY - minY));
 
   ctx.clearRect(0, 0, W, H);
@@ -2165,7 +2044,7 @@ function drawScoreChart() {
   ctx.font = '11px system-ui, sans-serif';
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
-  [260, 300, 350, 400, 450].forEach(v => {
+  Array.from({length:(maxY-minY)/step+1},(_,i)=>minY+i*step).forEach(v => {
     const y = yOf(v);
     ctx.beginPath();
     ctx.moveTo(padL, y);
@@ -2174,8 +2053,8 @@ function drawScoreChart() {
     ctx.fillText(String(v), padL - 6, y);
   });
 
-  // 427 河南本科线
-  const yUndergrad = yOf(427);
+  if(!subject){
+  const yUndergrad = yOf(line);
   ctx.save();
   ctx.strokeStyle = '#f59e0b';
   ctx.setLineDash([5, 4]);
@@ -2186,11 +2065,11 @@ function drawScoreChart() {
   ctx.stroke();
   ctx.fillStyle = '#f59e0b';
   ctx.textAlign = 'left';
-  ctx.fillText('本科线 427', padL + 6, yUndergrad - 8);
+  ctx.fillText('参考线 '+line, padL + 6, yUndergrad - 8);
   ctx.restore();
 
-  // 450 目标线
-  const yTarget = yOf(450);
+  }
+  const yTarget = yOf(target);
   ctx.save();
   ctx.strokeStyle = '#22c55e';
   ctx.setLineDash([4, 4]);
@@ -2201,10 +2080,10 @@ function drawScoreChart() {
   ctx.stroke();
   ctx.fillStyle = '#22c55e';
   ctx.textAlign = 'left';
-  ctx.fillText('安全目标 450', padL + 6, yTarget - 8);
+  ctx.fillText('目标 '+target, padL + 6, yTarget - 8);
   ctx.restore();
 
-  const pts = store.examScores || [];
+  
   if (pts.length === 0) return;
 
   const xOf = i => pts.length === 1 ? padL + plotW * 0.25 : padL + (plotW * i) / (pts.length - 1);
@@ -2302,6 +2181,7 @@ function bindEvents() {
 
   // 错题搜索
   document.getElementById('mistakeSearch').addEventListener('input', (e) => {
+    topicOnly=false;
     mistakeSearchQuery = e.target.value;
     renderMistakes();
   });
@@ -2397,7 +2277,7 @@ function bindEvents() {
   document.getElementById('btnNewScore').addEventListener('click', () => {
     document.getElementById('sDate').value = todayStr();
     document.getElementById('sName').value = '';
-    document.getElementById('sNote').value = '';
+    document.getElementById('sNote').value = '';el('lossSubject').value='';
     store.subjects.forEach(s => {
       const cap = s.id.charAt(0).toUpperCase() + s.id.slice(1);
       const inp = document.getElementById('s' + cap);
@@ -2415,19 +2295,23 @@ function bindEvents() {
       chemistry: Number(document.getElementById('sChemistry').value) || 0,
       biology: Number(document.getElementById('sBiology').value) || 0
     };
-    const total = Object.values(scores).reduce((a, b) => a + b, 0);
+    for(const [key,value] of Object.entries(scores)){
+      const field=el('s'+key[0].toUpperCase()+key.slice(1)),max=['chinese','english','math'].includes(key)?150:100;
+      if(!field.value.trim()||value<0||value>max)return showToast(subjectName(key)+'分数应在 0 至 '+max+' 之间');
+    }
+    const total = +Object.values(scores).reduce((a, b) => a + b, 0).toFixed(2);
     const entry = {
       id: `sc_${Date.now()}`,
       date: document.getElementById('sDate').value || todayStr(),
       name: document.getElementById('sName').value.trim() || '周日真题限时周测',
       scores,
       total,
-      note: document.getElementById('sNote').value.trim()
+      lossSubject:el('lossSubject').value,note: document.getElementById('sNote').value.trim()
     };
     store.examScores.push(entry);
     store.examScores.sort((a, b) => a.date.localeCompare(b.date));
     store.subjects.forEach(s => {
-      if (scores[s.id] != null) s.current = scores[s.id];
+      s.current=store.examScores.at(-1).scores[s.id]??s.current;
     });
     closeModal('scoreModal');
     renderCurrentView();
@@ -2519,6 +2403,7 @@ async function init() {
   switchDashPage('tasks');
   try {
     await loadData();
+    celebrate();
     renderCurrentView();
     appInitialized = true;
     // 首屏已秒开，后台静默同步最新云端数据，不阻塞任何点击
@@ -2538,4 +2423,132 @@ async function init() {
   }
 }
 
+
+const el=id=>document.getElementById(id);
+const focusKey='sny-focus-1';
+let run=null;
+try{run=JSON.parse(localStorage.getItem(focusKey));}catch{}
+function cacheRun(){
+  try{localStorage.setItem(focusKey,JSON.stringify(run));}catch{showToast('无法保存计时，请保持页面打开');}
+}
+function remaining(){return run.end?Math.max(0,run.end-Date.now()):run.left;}
+function tick(){
+  if(!run)return;
+  const n=Math.ceil(remaining()/1000);
+  if(!n&&run.auto&&store&&appInitialized){
+    run.auto=false;
+    queueMicrotask(()=>{if(run&&!remaining())el('finishStudy').click()});
+  }
+  const time=[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':');
+  el('studyTime').textContent=time;
+  el('studyRing').style.setProperty('--arc',(1-remaining()/run.total)*360+'deg');
+  el('pauseStudy').disabled=!n;
+  el('pauseStudy').textContent=!n?'时间到':run.end?'暂停':'继续';
+  el('studyStatus').textContent=!n?'本轮结束，确认完成后打卡':run.end?'专注中':'已暂停';
+  if(el('resumeStudy'))el('resumeStudy').textContent=n?'返回专注 '+time:'确认完成';
+}
+function showFocus(){
+  el('studyTitle').textContent=run.title+(run.auto?'（结束自动打卡）':'');
+  tick();el('studyDialog').showModal();
+}
+function focusHome(tasks,log){
+  const open=tasks.filter(t=>!log.completed.includes(t.id));
+  const root=el('studyNext');
+  root.innerHTML=`<div class="snyLine"><strong>今日专注 · ${Math.floor((log.focusSeconds||0)/60)} 分钟</strong><span>${open.length} 项待办</span></div>`;
+  if(run){
+    root.innerHTML+=`<p>${esc(run.title)}</p><button class="btn btn-primary" id="resumeStudy"></button>`;
+    el('resumeStudy').onclick=showFocus;tick();
+  }else if(open.length){
+    root.innerHTML+=`<select aria-label="选择任务" id="studyPick" class="input">${open.map((t,i)=>`<option value="${i}">${esc(t.title)}</option>`).join('')}</select>
+    <div class="snyLine"><select aria-label="专注时长" id="studyLength" class="input">${[5,10,15,20,25,30,40,45,50,60,90].map(n=>`<option value="${n}">${n} 分钟</option>`).join('')}</select><button class="btn btn-primary" id="startStudy">▶ 开始专注</button></div><label class="autoG"><input type="checkbox" id="autoStudy"> 倒计时结束时自动打卡</label>`;
+    const pick=el('studyPick');
+    pick.onchange=()=>{
+      const m=open[pick.value].period?.match(/(\d+)\s*[′'分]/);
+      el('studyLength').value=m?.[1]||25;
+      if(!el('studyLength').value)el('studyLength').value=25;
+    };
+    pick.onchange();
+    el('startStudy').onclick=()=>{
+      const t=open[pick.value],total=Number(el('studyLength').value)*60000;
+      run={id:t.id,title:t.title,date:todayStr(),auto:el('autoStudy').checked,total,left:total,end:Date.now()+total};
+      cacheRun();focusHome(tasks,log);showFocus();
+    };
+  }else root.innerHTML+='<p>今天的任务都完成了，休息一下吧。</p>';
+}
+function setupFocus(){
+  document.body.insertAdjacentHTML('beforeend',`<dialog id="studyDialog" aria-label="专注学习">
+  <div id="studyStatus"></div><h2 id="studyTitle"></h2>
+  <div id="studyRing"><strong id="studyTime"></strong></div>
+  <div class="studyActions"><button class="btn" id="pauseStudy"></button><button class="btn btn-primary" id="finishStudy">完成并打卡</button></div>
+  <div class="studyActions"><button class="btn btn-sm" id="fullStudy">全屏</button><button class="btn btn-sm" id="hideStudy">收起计时</button><button class="btn btn-sm" id="dropStudy">放弃本轮</button></div></dialog>`);
+  el('pauseStudy').onclick=()=>{
+    if(run.end){run.left=remaining();run.end=null;}
+    else run.end=Date.now()+run.left;
+    cacheRun();tick();
+  };
+  el('hideStudy').onclick=()=>el('studyDialog').close();
+  el('dropStudy').onclick=()=>{
+    if(!confirm('放弃本轮计时？本轮不会打卡。'))return;
+    run=null;cacheRun();el('studyDialog').close();renderCurrentView();
+  };
+  el('finishStudy').onclick=()=>{
+    if(!run)return;
+    const log=store.dailyLogs[run.date]??={completed:[],mode:'normal',note:''};
+    if(!log.completed.includes(run.id))log.completed.push(run.id);
+    log.focusSeconds=(log.focusSeconds||0)+Math.floor((run.total-remaining())/1000);
+    run=null;cacheRun();el('studyDialog').close();
+    renderCurrentView();renderSidebarBadges();saveData('本轮已记录，任务已打卡');
+  };
+  setInterval(tick,500);
+  let dateAtRender=todayStr();
+  setInterval(()=>{
+    if(store&&todayStr()!==dateAtRender){
+      dateAtRender=todayStr();selectedTaskWeekday=null;reportDate='';renderCurrentView();
+    }
+  },15000);
+}
+function reviewWeight(m){
+  return daysBetween(m.nextReviewDate,todayStr())+(m.history||[]).slice(-3).filter(h=>h.passed===false).length*3;
+}
+
+function renderInsights(){
+  const scores=store.examScores?.at(-1)?.scores||{};
+  const rows=store.subjects.map(s=>{
+    const value=Number(scores[s.id]??s.current);
+    return {...s,value,gap:Math.max(0,Math.round(10*(s.target-value))/10)};
+  }).sort((a,b)=>b.gap-a.gap);
+  const topics=new Map();
+  for(const m of store.mistakes||[]){
+    if(m.status==='mastered')continue;
+    const name=(m.chapter||'未分类').split('·')[0].trim(),key=m.subject+'|'+name;
+    if(!topics.has(key))topics.set(key,{name,subject:m.subject,n:0,wrong:0,tries:0});
+    const t=topics.get(key);t.n++;
+    for(const h of m.history||[]){t.tries++;if(h.passed===false)t.wrong++;}
+  }
+  const hot=[...topics.values()].sort((a,b)=>b.n-a.n||b.wrong-a.wrong);
+  const days=Array.from({length:28},(_,i)=>addDays(todayStr(),i-27));
+  const count=d=>store.dailyLogs?.[d]?.completed?.length||0;
+  const week=days.slice(-7);
+  const leaders=rows.filter(s=>s.gap&&s.gap===rows[0].gap);
+  const next=leaders.find(s=>s.id===store.examScores.at(-1)?.lossSubject)||leaders[0];
+  const advice={physics:'先做一道基础实验题，核对读数和单位',math:'先练两道基础选填，订正第一处算错的步骤',english:'限时做一篇 A 篇阅读，圈出原文依据',biology:'默写三个教材关键词，再核对原句',chemistry:'练五道基础选择，写下错项理由',chinese:'先默写三句易错古诗文'};
+  el('insights').innerHTML=`<div class="card"><div class="snyLine"><strong>六科提分空间</strong><span>当前 / 目标</span></div>
+  <p class="snyHint">${next?esc(leaders.map(s=>s.name).join('、'))+'距目标'+(leaders.length>1?'均':'')+'差 '+next.gap+' 分。建议从'+esc(next.name)+'开始，'+(advice[next.id]||'复习基础题')+'。':'六科均已达到目标，保持复习节奏。'}</p>
+  ${rows.map(s=>`<div class="gapRow"><b>${esc(s.name)}</b><i><u style="width:${Math.min(100,s.value/Math.max(1,s.target)*100)}%"></u></i><span>${s.value} / ${s.target}</span><b>${s.gap?'差 '+s.gap:'达标'}</b></div>`).join('')}</div>
+  <div class="card"><div class="snyLine"><strong>知识点热力图</strong><span>未掌握题数 · 点击查看</span></div>
+  <div id="heatTopics">${hot.map(t=>`<button style="--heat:${Math.min(32,6+t.n*5)}%" title="复习 ${t.tries} 次，其中未通过 ${t.wrong} 次">${esc(SUBJECT_META[t.subject]?.name||'')} · ${esc(t.name)} <b>${t.n}</b></button>`).join('')||'暂无待复习知识点'}</div>
+  <div class="snyLine"><strong>近 28 天</strong><span>近 7 天完成 ${week.reduce((n,d)=>n+count(d),0)} 项 · 专注 ${Math.floor(week.reduce((n,d)=>n+(store.dailyLogs?.[d]?.focusSeconds||0),0)/60)} 分钟</span></div>
+  <div class="studyDays">${days.map(d=>`<button data-day="${d}" aria-label="${d} · ${count(d)} 项" title="${d} · ${count(d)} 项" style="--active:${Math.min(100,12+count(d)*14)}%"></button>`).join('')}</div></div>`;
+  el('heatTopics').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    mistakeFilterSubject=hot[i].subject;
+    topicOnly=true;
+    mistakeSearchQuery=hot[i].name;
+    el('mistakeSearch').value=mistakeSearchQuery;
+    switchView('mistakes');
+  });
+}
+
+
+setupFocus();
+installGrowth();
 init();

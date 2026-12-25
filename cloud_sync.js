@@ -37,7 +37,16 @@
     return rows[0];
   }
 
-  async function push(id, payload) {
+  async function push(id, payload, expected) {
+    if(expected){
+      const url=ENDPOINT+'?id=eq.'+encodeURIComponent(id)+'&updated_at=eq.'+encodeURIComponent(expected)+'&select=id';
+      const res=await fetchWithTimeout(url,{
+        method:'PATCH',headers:headers({'Prefer':'return=representation'}),
+        body:JSON.stringify({payload,updated_at:new Date().toISOString()})
+      },5000);
+      if(!res.ok)return false;
+      return (await res.json()).length===1;
+    }
     const body = {
       id,
       payload,
@@ -45,7 +54,7 @@
     };
     const res = await fetchWithTimeout(`${ENDPOINT}?on_conflict=id`, {
       method: 'POST',
-      headers: headers({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+      headers: headers({ 'Prefer': 'return=minimal' }),
       body: JSON.stringify(body)
     }, 5000);
     if (!res.ok) throw new Error('Cloud push HTTP ' + res.status);
