@@ -428,11 +428,28 @@ async function loadData() {
 
 // 轻量化无感同步（绝不白屏、绝不清缓存重载，只局部拉最新云端数据并即时重绘）
 // 点状态胶囊即可瞬时无感同步（不重载页面、不卡转圈，最多 4 秒自动收口）
-window.forceRefreshApp = async function() {
+window.forceRefreshApp = async function(hard) {
   const pill = document.getElementById('btnManualRefresh');
-  if (pill) pill.textContent = '☁️ 同步中...';
+  const sideBtn = document.getElementById('sidebarSyncBtn');
+  if (pill) pill.textContent = '☁️ 更新中...';
+  if (sideBtn) sideBtn.textContent = '更新中...';
   const ok = await syncDataInBackground(true);
-  // 顺带在后台悄悄检查是否有新版本代码（不打断当前页面）
+  if (hard) {
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister().catch(() => {})));
+      }
+    } catch (_) {}
+    const u = new URL(window.location.href);
+    u.searchParams.set('_r', String(Date.now()));
+    window.location.replace(u.toString());
+    return;
+  }
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations()
       .then(regs => regs.forEach(r => r.update().catch(() => {})))
@@ -442,6 +459,7 @@ window.forceRefreshApp = async function() {
   setTimeout(() => {
     const p = document.getElementById('btnManualRefresh');
     if (p && p.textContent === '✅ 已最新') p.textContent = '☁️ 已同步';
+    if (sideBtn) sideBtn.textContent = '刷新同步';
   }, 1500);
 };
 
