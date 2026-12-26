@@ -206,33 +206,33 @@
     "planStartDate": "2026-11-27",
     "undergradLine": 427,
     "weeklySchedule": {
-      "0": {
-        "tutor": "周日 · 轻量体检日（上午 90′ 限时单科测，下午彻底放假）",
-        "special": "单周：英语A/B篇+数学选填40′｜双周：理化生基础选择题限时测｜下午不学习，出门放松"
-      },
       "1": {
-        "tutor": "周一 · 下午单点专攻：【物理】5大独立块（原子物理→光学→热学→波→天体）",
-        "special": "看1节25′基础课 + 刷6道该块基础选择（禁碰板块/电磁压轴）｜16:30 河边兜风｜21:40 准时洗漱"
+        "tutor": "物理 · 光电效应与能级｜语文 · 现代文分点",
+        "special": "六科试行 12/28–1/3｜每科留3道基础或中档错题，下次开头10′闭卷，记拿回几分。错题不足就按实数，首次无旧题直接开练。"
       },
       "2": {
-        "tutor": "周二 · 下午单点专攻：【化学】河南卷选择前8题 + 新教材高频方程式",
-        "special": "只刷8道基础选择（生活/实验看图/物质结构/钠铝铁氯）+ 15′订正｜16:30 河边兜风｜21:40 准时洗漱"
+        "tutor": "化学 · 实验操作与物质结构｜语文 · 文言试译",
+        "special": "六科试行 12/28–1/3｜每科留3道基础或中档错题，下次开头10′闭卷，记拿回几分。错题不足就按实数，首次无旧题直接开练。"
       },
       "3": {
-        "tutor": "周三 · 下午单点专攻：【生物】必修一/二核心概念 + 8道基础选择",
-        "special": "过1个小节教材核心概念 + 8道基础选择 + 抄2句规范因果长句｜16:30 河边兜风｜21:40 准时洗漱"
+        "tutor": "生物 · 细胞代谢｜语文 · 诗歌找依据",
+        "special": "六科试行 12/28–1/3｜每科留3道基础或中档错题，下次开头10′闭卷，记拿回几分。错题不足就按实数，首次无旧题直接开练。"
       },
       "4": {
-        "tutor": "周四 · 下午单点专攻：【物理】本周独立送分块二刷巩固 + 常规实验读数",
-        "special": "重刷周一错题 + 再刷6道同类基础选择 + 1道仪器读数/打点计时器实验｜16:30 河边兜风｜21:40 准时洗漱"
+        "tutor": "物理 · 原子物理与实验｜语文 · 文言补主语",
+        "special": "六科试行 12/28–1/3｜每科留3道基础或中档错题，下次开头10′闭卷，记拿回几分。错题不足就按实数，首次无旧题直接开练。"
       },
       "5": {
-        "tutor": "周五 · 下午单点专攻：【化学】元素周期律/离子共存/阿伏伽德罗专项",
-        "special": "只刷8道基础选择 + 在单选台刷15道化学方程式｜16:30 河边兜风｜21:40 准时洗漱"
+        "tutor": "化学 · 实验与离子反应｜语文 · 诗歌与审题",
+        "special": "六科试行 12/28–1/3｜每科留3道基础或中档错题，下次开头10′闭卷，记拿回几分。错题不足就按实数，首次无旧题直接开练。"
       },
       "6": {
-        "tutor": "周六 · 下午单点专攻：【生物】稳态/免疫/生态大题前两问模板",
-        "special": "做2道生物基础大题（只做前两问+用三圈法圈信息）+ 核对采分词｜16:30 河边兜风｜21:40 准时洗漱"
+        "tutor": "生物 · 免疫与生态｜语文 · 限时作文",
+        "special": "六科试行 12/28–1/3｜每科留3道基础或中档错题，下次开头10′闭卷，记拿回几分。错题不足就按实数，首次无旧题直接开练。"
+      },
+      "0": {
+        "tutor": "上午90′单科整卷｜下午彻底休息",
+        "special": "12/27物理，1/3化学，此后每周两科交替。只记真实原始分，跳过压轴。"
       }
     }
   },
@@ -744,7 +744,7 @@
     }
   ],
   "quizSync": {
-    "mastered": 133,
+    "mastered": 162,
     "seenKeys": [
       "travel||旅行",
       "generous||慷慨的，大方的",
@@ -791,7 +791,53 @@
       "argue||争吵，争论",
       "especially||尤其，特别",
       "worried||担心的",
-      "value||价值；v. 重视"
+      "value||价值；v. 重视",
+      "excited||兴奋的",
+      "arrive||到达",
+      "放射性元素的半衰期 T，由什么因素决定？||只由原子核内部自身因素决定，与温度、压强、化合态无关",
+      "perform||表演；表现",
+      "以下题干词眼中，哪一组全部代表【总（真正）光合速率】？||CO₂ 固定/利用量、O₂ 产生量、有机物制造/合成量",
+      "果酒、果醋、泡菜制作对应的菌种与氧气需求分别是？||果酒：酵母菌(兼性厌氧)；果醋：醋酸菌(需氧)；泡菜：乳酸菌(厌氧)",
+      "等比数列前 n 项和公式在解答题中若公比 q 含字母，必做动作是？||分类讨论 q = 1（Sn = na₁）和 q ≠ 1 两种情况",
+      "文言文常见官职变动词中，哪一组全部表示【贬官 / 降职】？||左迁、谪、贬、放、出",
+      "SO₂ 和 Cl₂ 分别通入品红溶液，褪色后加热的现象区别是？||SO₂ 加热恢复红色；Cl₂ 加热不恢复红色",
+      "situation||情况，处境",
+      "actually||事实上，其实",
+      "stress||压力",
+      "Our school offers ______ after-class activities for students. (vary)||various",
+      "overcome||克服",
+      "distance||距离",
+      "celebrate||庆祝",
+      "fresh||新鲜的",
+      "believe||相信，认为",
+      "The students were ______ excited when they heard the good news. (true)||truly",
+      "expensive||昂贵的",
+      "hungry||饥饿的",
+      "exercise||锻炼，运动",
+      "offer||主动提供；n. 提议",
+      "safe||安全的",
+      "hardly||几乎不",
+      "customer||顾客",
+      "national||国家的，民族的",
+      "warmth||温暖",
+      "关于机械波的波速 v = λf，下列说法正确的是？||波速由介质决定，频率由波源决定，质点不随波迁移",
+      "discount||折扣",
+      "screen||屏幕",
+      "foreign||外国的",
+      "effect||效果，影响(n.)",
+      "either||要么；也(否定)",
+      "check||检查",
+      "airport||机场",
+      "animal||动物",
+      "friendly||友好的",
+      "invite||邀请",
+      "challenge||挑战",
+      "waste||浪费；废物",
+      "cancel||取消",
+      "exhibition||展览",
+      "copy||抄写；复制",
+      "To ensure your ______, please wear a seat belt while driving. (safe)||safety",
+      "thirsty||口渴的"
     ],
     "doneKeys": [
       "travel||旅行",
@@ -831,31 +877,217 @@
       "activity||活动",
       "danger||危险",
       "especially||尤其，特别",
-      "worried||担心的"
+      "worried||担心的",
+      "excited||兴奋的",
+      "arrive||到达",
+      "放射性元素的半衰期 T，由什么因素决定？||只由原子核内部自身因素决定，与温度、压强、化合态无关",
+      "actually||事实上，其实",
+      "stress||压力",
+      "distance||距离",
+      "fresh||新鲜的",
+      "believe||相信，认为",
+      "The students were ______ excited when they heard the good news. (true)||truly",
+      "expensive||昂贵的",
+      "hungry||饥饿的",
+      "exercise||锻炼，运动",
+      "offer||主动提供；n. 提议",
+      "hardly||几乎不",
+      "national||国家的，民族的",
+      "warmth||温暖",
+      "screen||屏幕",
+      "foreign||外国的",
+      "effect||效果，影响(n.)",
+      "check||检查",
+      "airport||机场",
+      "animal||动物",
+      "friendly||友好的",
+      "invite||邀请",
+      "challenge||挑战",
+      "waste||浪费；废物",
+      "cancel||取消",
+      "exhibition||展览",
+      "copy||抄写；复制",
+      "thirsty||口渴的"
     ],
     "wrongBank": [
       {
-        "q": "value",
-        "sub": "核心300词 · 观点与选择",
+        "q": "To ensure your ______, please wear a seat belt while driving. (safe)",
+        "sub": "语法填空·词性秒杀",
+        "a": "safety",
+        "d": [
+          "safe",
+          "safely",
+          "save"
+        ],
+        "tip": "口诀：物主代词 your 后接 [名词] → safety（safe 直接加 ty）。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-25"
+      },
+      {
+        "q": "either",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "要么；也(否定)",
+        "d": [
+          "是否",
+          "既不…也不",
+          "尽管，虽然"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>conj./adv. 要么；也(否定)</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">either A or B</span> <span style=\"color:var(--muted);\">（要么A要么B）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>either A or B（就近原则）；否定句句末表示“也”（区分肯定句 too）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-25"
+      },
+      {
+        "q": "discount",
+        "sub": "核心300词 · 购物与饮食",
+        "a": "折扣",
+        "d": [
+          "价格",
+          "品牌",
+          "菜单"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 折扣</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">get a discount</span> <span style=\"color:var(--muted);\">（打折优惠）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>A 篇应用文必考词！at a discount（打折）；a 20% discount（打八折，不是打两折！）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-25"
+      },
+      {
+        "a": "情况，处境",
+        "d": [
+          "机会，时机",
+          "挑战",
+          "问题"
+        ],
+        "q": "situation",
+        "sub": "核心300词 · 问题与解决",
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 情况，处境</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">current situation</span> <span style=\"color:var(--muted);\">（当前处境）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：in this situation（在这种情况下）；win-win situation（双赢局面）。</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "SO₂ 加热恢复红色；Cl₂ 加热不恢复红色",
+        "d": [
+          "SO₂ 加热不恢复红色；Cl₂ 加热恢复红色",
+          "两者加热后均恢复原来的红色",
+          "两者加热后均不恢复原来的红色"
+        ],
+        "q": "SO₂ 和 Cl₂ 分别通入品红溶液，褪色后加热的现象区别是？",
+        "sub": "漂白性对比",
+        "tip": "SO₂ 是化合漂白（可逆），Cl₂/HClO 是氧化漂白（不可逆）；注意写“褪色”不是“退色”！",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "左迁、谪、贬、放、出",
+        "d": [
+          "左迁、谪、除、放、出",
+          "贬、谪、迁、放、补",
+          "左迁、擢、贬、谪、出"
+        ],
+        "q": "文言文常见官职变动词中，哪一组全部表示【贬官 / 降职】？",
+        "sub": "语文·文化常识",
+        "tip": "升官：擢、陟、拔、晋；降官：左迁、谪、贬、放、出；平调/授官：除、拜、授、补。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "分类讨论 q = 1（Sn = na₁）和 q ≠ 1 两种情况",
+        "d": [
+          "分类讨论 q > 1 和 0 < q < 1 两种情况",
+          "分类讨论 q > 0 和 q < 0 两种情况",
+          "直接代入 Sn = a₁(1 - q^n)/(1 - q)，再说明 q ≠ 0"
+        ],
+        "q": "等比数列前 n 项和公式在解答题中若公比 q 含字母，必做动作是？",
+        "sub": "数列·防扣分",
+        "tip": "不讨论 q = 1 直接套分式公式，解答题必扣 1~2 分！",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "表演；表现",
+        "d": [
+          "旅行",
+          "庆祝",
+          "减少"
+        ],
+        "q": "perform",
+        "sub": "核心300词 · 文化与活动",
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 表演；表现</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">perform on stage</span> <span style=\"color:var(--muted);\">（登台表演）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>一词多义：① 表演；② 表现（perform well）；③ 执行（手术/任务）；名词 performance。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：performance (n. 表现；演出) / performer (n.)</div>",
+        "isEnWord": true,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "同化量 = 摄入量 - 粪便量，粪便能量属于上一营养级的同化量",
+        "d": [
+          "同化量 = 摄入量 - 粪便量，粪便能量属于该营养级流向分解者的能量",
+          "同化量 = 摄入量 - 呼吸散失量，粪便能量属于上一营养级的同化量",
+          "同化量 = 摄入量 + 粪便量，粪便能量属于上一营养级流向分解者的能量"
+        ],
+        "q": "生态系统能量流动中，某营养级的【同化量】与粪便能量归属正确的是？",
+        "sub": "选必2·能量流动",
+        "tip": "算相邻营养级传递效率（10%~20%）时，分子分母都必须是同化量！",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "光反应在类囊体薄膜；暗反应在叶绿体基质",
+        "d": [
+          "光反应在叶绿体基质；暗反应在类囊体薄膜",
+          "光反应在叶绿体内膜；暗反应在叶绿体基质",
+          "光反应在类囊体薄膜；暗反应在细胞质基质"
+        ],
+        "q": "光合作用光反应和暗反应（碳反应）的发生场所分别是？",
+        "sub": "必修1·光合作用",
+        "tip": "⚠️ 别写错字：“类囊体”不是“类攘体”！突然停光 → C₃ 增多、C₅ 减少。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "线粒体不能直接分解葡萄糖；O₂ 只参与有氧呼吸第三阶段",
+        "d": [
+          "线粒体可直接分解葡萄糖；O₂ 参与有氧呼吸第三阶段",
+          "线粒体不能直接分解葡萄糖；O₂ 参与有氧呼吸第二、三阶段",
+          "无氧呼吸第一阶段不产生 ATP，第二阶段释放少量能量"
+        ],
+        "q": "关于有氧呼吸和无氧呼吸，下列说法正确的是？",
+        "sub": "必修1·细胞呼吸",
+        "tip": "有氧一阶段和无氧全过程都在细胞质基质；线粒体只能利用丙酮酸；无氧第二阶段不产生 ATP。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
+        "a": "复制和转录主要在细胞核，翻译在核糖体；RNA 聚合酶自带解旋功能",
+        "d": [
+          "复制和转录主要在细胞核，翻译在核糖体；转录须先经解旋酶解旋",
+          "复制主要在细胞核，转录和翻译均在核糖体；RNA 聚合酶自带解旋功能",
+          "复制和转录主要在细胞核，翻译以 tRNA 为模板、mRNA 搬运氨基酸"
+        ],
+        "q": "真核细胞中 DNA 复制、转录、翻译的主要场所及酶的特点是？",
+        "sub": "必修2·基因表达",
+        "tip": "RNA 聚合酶兼具解旋与催化功能；翻译模板是 mRNA，搬运工具是 tRNA。",
+        "isEnWord": false,
+        "wrongDate": "2026-12-24"
+      },
+      {
         "a": "价值；v. 重视",
         "d": [
           "目的",
           "意义，意思",
           "观点，意见"
         ],
+        "q": "value",
+        "sub": "核心300词 · 观点与选择",
         "tip": "<div><strong>📖 词性与完整释义：</strong>n. 价值；v. 重视</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">high value</span> <span style=\"color:var(--muted);\">（高价值）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>v. 重视、珍视；搭配 be of great value = be very valuable（很有价值）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：valuable (adj. 有价值的)</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
       },
       {
-        "q": "argue",
-        "sub": "核心300词 · 家庭与沟通",
         "a": "争吵，争论",
         "d": [
           "尊重",
           "倾听",
           "承诺，答应"
         ],
+        "q": "argue",
+        "sub": "核心300词 · 家庭与沟通",
         "tip": "<div><strong>📖 词性与完整释义：</strong>v. 争吵，争论</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">argue about</span> <span style=\"color:var(--muted);\">（就某事争论）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：argue with sb about sth（就某事与某人争吵）；名词 argument（去e）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：argument (n. 争论；论点)</div>",
         "isEnWord": true,
         "wrongDate": "2026-12-24"
@@ -1212,17 +1444,17 @@
         "wrongDate": "2026-12-24"
       },
       {
+        "q": "关于机械波的波速 v = λf，下列说法正确的是？",
+        "sub": "独立块·机械波",
         "a": "波速由介质决定，频率由波源决定，质点不随波迁移",
         "d": [
           "波速由波源决定，频率由介质决定，质点不随波迁移",
           "波从空气进入水中时，频率和波长都会发生改变",
           "波速由波长和频率共同决定，质点振动速度等于波速"
         ],
-        "q": "关于机械波的波速 v = λf，下列说法正确的是？",
-        "sub": "独立块·机械波",
         "tip": "波速看介质，频率看波源；跨越介质时频率 f 不变，波长 λ 随波速 v 变。",
         "isEnWord": false,
-        "wrongDate": "2026-12-24"
+        "wrongDate": "2026-12-25"
       },
       {
         "a": "累的",
@@ -1280,8 +1512,8 @@
         "a": "CO₂ 固定/利用量、O₂ 产生量、有机物制造/合成量",
         "d": [
           "CO₂ 吸收量、O₂ 释放量、有机物积累量",
-          "黑暗中 CO₂ 释放量、O₂ 吸收量",
-          "净光合速率减去呼吸速率"
+          "CO₂ 固定量、O₂ 释放量、有机物制造量",
+          "CO₂ 吸收量、O₂ 产生量、有机物积累量"
         ],
         "q": "以下题干词眼中，哪一组全部代表【总（真正）光合速率】？",
         "sub": "必修1·光合计算",
@@ -2068,9 +2300,759 @@
         "stage": 0,
         "nextDate": "2026-12-25",
         "lastWrong": true
+      },
+      "arrive||到达": {
+        "a": "到达",
+        "d": [
+          "推迟，延误",
+          "取消",
+          "离开；留下"
+        ],
+        "q": "arrive",
+        "sub": "核心300词 · 交通与出行",
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 到达</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">arrive at the station</span> <span style=\"color:var(--muted);\">（到达车站）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：arrive at（小地点：车站/学校）；arrive in（大地点：城市/国家）；名词 arrival。</div>",
+        "stage": 3,
+        "isEnWord": true,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "excited||兴奋的": {
+        "a": "兴奋的",
+        "d": [
+          "紧张的",
+          "失望的",
+          "自豪的"
+        ],
+        "q": "excited",
+        "sub": "核心300词 · 情绪与心态",
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 兴奋的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">feel excited</span> <span style=\"color:var(--muted);\">（感到兴奋）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>区分：excited（人感到兴奋）；exciting（事物令人兴奋）。</div>",
+        "stage": 3,
+        "isEnWord": true,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "perform||表演；表现": {
+        "a": "表演；表现",
+        "d": [
+          "旅行",
+          "庆祝",
+          "减少"
+        ],
+        "q": "perform",
+        "sub": "核心300词 · 文化与活动",
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 表演；表现</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">perform on stage</span> <span style=\"color:var(--muted);\">（登台表演）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>一词多义：① 表演；② 表现（perform well）；③ 执行（手术/任务）；名词 performance。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：performance (n. 表现；演出) / performer (n.)</div>",
+        "stage": 0,
+        "isEnWord": true,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "situation||情况，处境": {
+        "a": "情况，处境",
+        "d": [
+          "机会，时机",
+          "挑战",
+          "问题"
+        ],
+        "q": "situation",
+        "sub": "核心300词 · 问题与解决",
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 情况，处境</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">current situation</span> <span style=\"color:var(--muted);\">（当前处境）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：in this situation（在这种情况下）；win-win situation（双赢局面）。</div>",
+        "stage": 0,
+        "isEnWord": true,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "文言文常见官职变动词中，哪一组全部表示【贬官 / 降职】？||左迁、谪、贬、放、出": {
+        "a": "左迁、谪、贬、放、出",
+        "d": [
+          "左迁、谪、除、放、出",
+          "贬、谪、迁、放、补",
+          "左迁、擢、贬、谪、出"
+        ],
+        "q": "文言文常见官职变动词中，哪一组全部表示【贬官 / 降职】？",
+        "sub": "语文·文化常识",
+        "tip": "升官：擢、陟、拔、晋；降官：左迁、谪、贬、放、出；平调/授官：除、拜、授、补。",
+        "stage": 0,
+        "isEnWord": false,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "光合作用光反应和暗反应（碳反应）的发生场所分别是？||光反应在类囊体薄膜；暗反应在叶绿体基质": {
+        "a": "光反应在类囊体薄膜；暗反应在叶绿体基质",
+        "d": [
+          "光反应在叶绿体基质；暗反应在类囊体薄膜",
+          "光反应在叶绿体内膜；暗反应在叶绿体基质",
+          "光反应在类囊体薄膜；暗反应在细胞质基质"
+        ],
+        "q": "光合作用光反应和暗反应（碳反应）的发生场所分别是？",
+        "sub": "必修1·光合作用",
+        "tip": "⚠️ 别写错字：“类囊体”不是“类攘体”！突然停光 → C₃ 增多、C₅ 减少。",
+        "stage": 0,
+        "isEnWord": false,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "SO₂ 和 Cl₂ 分别通入品红溶液，褪色后加热的现象区别是？||SO₂ 加热恢复红色；Cl₂ 加热不恢复红色": {
+        "a": "SO₂ 加热恢复红色；Cl₂ 加热不恢复红色",
+        "d": [
+          "SO₂ 加热不恢复红色；Cl₂ 加热恢复红色",
+          "两者加热后均恢复原来的红色",
+          "两者加热后均不恢复原来的红色"
+        ],
+        "q": "SO₂ 和 Cl₂ 分别通入品红溶液，褪色后加热的现象区别是？",
+        "sub": "漂白性对比",
+        "tip": "SO₂ 是化合漂白（可逆），Cl₂/HClO 是氧化漂白（不可逆）；注意写“褪色”不是“退色”！",
+        "stage": 0,
+        "isEnWord": false,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "放射性元素的半衰期 T，由什么因素决定？||只由原子核内部自身因素决定，与温度、压强、化合态无关": {
+        "a": "只由原子核内部自身因素决定，与温度、压强、化合态无关",
+        "d": [
+          "由原子核内部因素和外部温度、压强共同决定",
+          "单质变成化合物后，半衰期会随化学键变化而改变",
+          "质量减小一半后，剩余原子核的半衰期随之减半"
+        ],
+        "q": "放射性元素的半衰期 T，由什么因素决定？",
+        "sub": "独立块·原子物理",
+        "tip": "半衰期剩余质量公式：m = m₀·(1/2)^(t/T)，外部物理化学条件完全不影响 T！",
+        "stage": 3,
+        "isEnWord": false,
+        "nextDate": "2026-12-31",
+        "lastWrong": false
+      },
+      "关于有氧呼吸和无氧呼吸，下列说法正确的是？||线粒体不能直接分解葡萄糖；O₂ 只参与有氧呼吸第三阶段": {
+        "a": "线粒体不能直接分解葡萄糖；O₂ 只参与有氧呼吸第三阶段",
+        "d": [
+          "线粒体可直接分解葡萄糖；O₂ 参与有氧呼吸第三阶段",
+          "线粒体不能直接分解葡萄糖；O₂ 参与有氧呼吸第二、三阶段",
+          "无氧呼吸第一阶段不产生 ATP，第二阶段释放少量能量"
+        ],
+        "q": "关于有氧呼吸和无氧呼吸，下列说法正确的是？",
+        "sub": "必修1·细胞呼吸",
+        "tip": "有氧一阶段和无氧全过程都在细胞质基质；线粒体只能利用丙酮酸；无氧第二阶段不产生 ATP。",
+        "stage": 0,
+        "isEnWord": false,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "等比数列前 n 项和公式在解答题中若公比 q 含字母，必做动作是？||分类讨论 q = 1（Sn = na₁）和 q ≠ 1 两种情况": {
+        "a": "分类讨论 q = 1（Sn = na₁）和 q ≠ 1 两种情况",
+        "d": [
+          "分类讨论 q > 1 和 0 < q < 1 两种情况",
+          "分类讨论 q > 0 和 q < 0 两种情况",
+          "直接代入 Sn = a₁(1 - q^n)/(1 - q)，再说明 q ≠ 0"
+        ],
+        "q": "等比数列前 n 项和公式在解答题中若公比 q 含字母，必做动作是？",
+        "sub": "数列·防扣分",
+        "tip": "不讨论 q = 1 直接套分式公式，解答题必扣 1~2 分！",
+        "stage": 0,
+        "isEnWord": false,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "以下题干词眼中，哪一组全部代表【总（真正）光合速率】？||CO₂ 固定/利用量、O₂ 产生量、有机物制造/合成量": {
+        "a": "CO₂ 固定/利用量、O₂ 产生量、有机物制造/合成量",
+        "d": [
+          "CO₂ 吸收量、O₂ 释放量、有机物积累量",
+          "CO₂ 固定量、O₂ 释放量、有机物制造量",
+          "CO₂ 吸收量、O₂ 产生量、有机物积累量"
+        ],
+        "q": "以下题干词眼中，哪一组全部代表【总（真正）光合速率】？",
+        "sub": "必修1·光合计算",
+        "tip": "核心关系：总光合 = 净光合（吸收/释放/积累）+ 呼吸速率。",
+        "stage": 0,
+        "isEnWord": false,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "果酒、果醋、泡菜制作对应的菌种与氧气需求分别是？||果酒：酵母菌(兼性厌氧)；果醋：醋酸菌(需氧)；泡菜：乳酸菌(厌氧)": {
+        "a": "果酒：酵母菌(兼性厌氧)；果醋：醋酸菌(需氧)；泡菜：乳酸菌(厌氧)",
+        "d": [
+          "果酒：酵母菌(严格厌氧)；果醋：醋酸菌(兼性厌氧)；泡菜：乳酸菌(厌氧)",
+          "果酒：酵母菌(兼性厌氧)；果醋：醋酸菌(厌氧)；泡菜：乳酸菌(需氧)",
+          "果酒：乳酸菌(厌氧)；果醋：醋酸菌(需氧)；泡菜：酵母菌(兼性厌氧)"
+        ],
+        "q": "果酒、果醋、泡菜制作对应的菌种与氧气需求分别是？",
+        "sub": "选必3·发酵工程",
+        "tip": "酵母菌先通气大量繁殖，再密封发酵产酒精；醋酸菌是好氧菌。",
+        "stage": 0,
+        "isEnWord": false,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "真核细胞中 DNA 复制、转录、翻译的主要场所及酶的特点是？||复制和转录主要在细胞核，翻译在核糖体；RNA 聚合酶自带解旋功能": {
+        "a": "复制和转录主要在细胞核，翻译在核糖体；RNA 聚合酶自带解旋功能",
+        "d": [
+          "复制和转录主要在细胞核，翻译在核糖体；转录须先经解旋酶解旋",
+          "复制主要在细胞核，转录和翻译均在核糖体；RNA 聚合酶自带解旋功能",
+          "复制和转录主要在细胞核，翻译以 tRNA 为模板、mRNA 搬运氨基酸"
+        ],
+        "q": "真核细胞中 DNA 复制、转录、翻译的主要场所及酶的特点是？",
+        "sub": "必修2·基因表达",
+        "tip": "RNA 聚合酶兼具解旋与催化功能；翻译模板是 mRNA，搬运工具是 tRNA。",
+        "stage": 0,
+        "isEnWord": false,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "生态系统能量流动中，某营养级的【同化量】与粪便能量归属正确的是？||同化量 = 摄入量 - 粪便量，粪便能量属于上一营养级的同化量": {
+        "a": "同化量 = 摄入量 - 粪便量，粪便能量属于上一营养级的同化量",
+        "d": [
+          "同化量 = 摄入量 - 粪便量，粪便能量属于该营养级流向分解者的能量",
+          "同化量 = 摄入量 - 呼吸散失量，粪便能量属于上一营养级的同化量",
+          "同化量 = 摄入量 + 粪便量，粪便能量属于上一营养级流向分解者的能量"
+        ],
+        "q": "生态系统能量流动中，某营养级的【同化量】与粪便能量归属正确的是？",
+        "sub": "选必2·能量流动",
+        "tip": "算相邻营养级传递效率（10%~20%）时，分子分母都必须是同化量！",
+        "stage": 0,
+        "isEnWord": false,
+        "nextDate": "2026-12-25",
+        "lastWrong": true
+      },
+      "actually||事实上，其实": {
+        "q": "actually",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "事实上，其实",
+        "d": [
+          "此外，除…之外",
+          "否则，不然",
+          "因此，所以"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adv. 事实上，其实</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">actually not hard</span> <span style=\"color:var(--muted);\">（其实并不难）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>阅读常见转折/修正信号（= in fact），常用来推翻前文误解。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：actual (adj. 实际的)</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "stress||压力": {
+        "q": "stress",
+        "sub": "核心300词 · 健康与习惯",
+        "a": "压力",
+        "d": [
+          "健康",
+          "习惯",
+          "饮食"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 压力</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">reduce stress</span> <span style=\"color:var(--muted);\">（减轻压力）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>一词多义：n. 压力 / 重音；v. 强调（= emphasize）；under stress（处于压力下）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：stressful (adj. 有压力的) / stressed (感到焦虑的)</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "Our school offers ______ after-class activities for students. (vary)||various": {
+        "q": "Our school offers ______ after-class activities for students. (vary)",
+        "sub": "语法填空·词性秒杀",
+        "a": "various",
+        "d": [
+          "vary",
+          "variety",
+          "variously"
+        ],
+        "tip": "口诀：修饰后面的复数名词 activities，填 [形容词 -ous] → various（各种各样的）。",
+        "isEnWord": false,
+        "stage": 0,
+        "nextDate": "2026-12-26",
+        "lastWrong": true
+      },
+      "overcome||克服": {
+        "q": "overcome",
+        "sub": "核心300词 · 问题与解决",
+        "a": "克服",
+        "d": [
+          "限制，限度",
+          "处理(with)；n. 交易",
+          "控制"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 克服</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">overcome fear</span> <span style=\"color:var(--muted);\">（克服恐惧）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>不规则变化：overcame — overcome；常搭配 overcome difficulties/fear。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-26",
+        "lastWrong": true
+      },
+      "distance||距离": {
+        "q": "distance",
+        "sub": "核心300词 · 交通与出行",
+        "a": "距离",
+        "d": [
+          "速度",
+          "机场",
+          "车站"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 距离</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">short distance</span> <span style=\"color:var(--muted);\">（短距离）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：in the distance（在远处）；at a distance（隔一段距离）；keep one's distance（保持距离）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "celebrate||庆祝": {
+        "q": "celebrate",
+        "sub": "核心300词 · 文化与活动",
+        "a": "庆祝",
+        "d": [
+          "表演；表现",
+          "旅行",
+          "节约；拯救"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 庆祝</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">celebrate together</span> <span style=\"color:var(--muted);\">（共同庆祝）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>名词 celebration；搭配 in celebration of（为了庆祝……）。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-26",
+        "lastWrong": true
+      },
+      "fresh||新鲜的": {
+        "q": "fresh",
+        "sub": "核心300词 · 健康与习惯",
+        "a": "新鲜的",
+        "d": [
+          "强壮的",
+          "虚弱的",
+          "醒着的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 新鲜的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">fresh fruit</span> <span style=\"color:var(--muted);\">（新鲜的水果）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>熟词生义：① 新鲜的；② 清新的（fresh air）；③ 新的/精力恢复的（a fresh start）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "believe||相信，认为": {
+        "q": "believe",
+        "sub": "核心300词 · 观点与选择",
+        "a": "相信，认为",
+        "d": [
+          "更喜欢",
+          "考虑；认为",
+          "怀疑"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 相信，认为</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">I believe that</span> <span style=\"color:var(--muted);\">（我相信……）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：believe in（信任/信仰）；beyond belief（难以置信）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "The students were ______ excited when they heard the good news. (true)||truly": {
+        "q": "The students were ______ excited when they heard the good news. (true)",
+        "sub": "语法填空·词性秒杀",
+        "a": "truly",
+        "d": [
+          "true",
+          "truth",
+          "truthful"
+        ],
+        "tip": "口诀：修饰形容词 excited，必须用 [副词]；注意 true 去 e 加 ly → truly！",
+        "isEnWord": false,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "expensive||昂贵的": {
+        "q": "expensive",
+        "sub": "核心300词 · 购物与饮食",
+        "a": "昂贵的",
+        "d": [
+          "口渴的",
+          "饥饿的",
+          "美味的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 昂贵的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">too expensive</span> <span style=\"color:var(--muted);\">（太贵了）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>同义词：costly / pricey；注意主语是物品，不说 the price is expensive。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "hungry||饥饿的": {
+        "q": "hungry",
+        "sub": "核心300词 · 购物与饮食",
+        "a": "饥饿的",
+        "d": [
+          "口渴的",
+          "昂贵的",
+          "便宜的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 饥饿的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">feel hungry</span> <span style=\"color:var(--muted);\">（感到饥饿）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>延伸：be hungry for（渴望得到……）；名词 hunger。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "exercise||锻炼，运动": {
+        "q": "exercise",
+        "sub": "核心300词 · 健康与习惯",
+        "a": "锻炼，运动",
+        "d": [
+          "伤害，危害",
+          "恢复，康复",
+          "睡眠，睡觉"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v./n. 锻炼，运动</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">do exercise</span> <span style=\"color:var(--muted);\">（做运动）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>辨析：作“锻炼”不可数（take/do exercise）；作“练习题/体操”可数（do math exercises）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "offer||主动提供；n. 提议": {
+        "q": "offer",
+        "sub": "核心300词 · 朋友与帮助",
+        "a": "主动提供；n. 提议",
+        "d": [
+          "微笑",
+          "表扬，赞扬",
+          "拒绝"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 主动提供；n. 提议</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">offer to help</span> <span style=\"color:var(--muted);\">（主动提出帮忙）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>核心用法：offer to do（主动提出做）；offer sb sth（向某人提供）；n. 录取通知/提议。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "safe||安全的": {
+        "q": "safe",
+        "sub": "核心300词 · 交通与出行",
+        "a": "安全的",
+        "d": [
+          "便宜的",
+          "有礼貌的",
+          "累的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 安全的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">safe trip</span> <span style=\"color:var(--muted);\">（安全的旅行）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：safe and sound（安然无恙）；名词 safety；adv. safely。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：safety (n. 安全) / safely (adv. 安全地)</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-26",
+        "lastWrong": true
+      },
+      "hardly||几乎不": {
+        "q": "hardly",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "几乎不",
+        "d": [
+          "相反，代替",
+          "否则，不然",
+          "最终，终于"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adv. 几乎不</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">hardly ever late</span> <span style=\"color:var(--muted);\">（几乎从不迟到）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>否定副词（几乎不），句中出现 hardly 相当于否定句，别和 hard（努力地）混淆！</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "customer||顾客": {
+        "q": "customer",
+        "sub": "核心300词 · 购物与饮食",
+        "a": "顾客",
+        "d": [
+          "品牌",
+          "现金",
+          "价格"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 顾客</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">every customer</span> <span style=\"color:var(--muted);\">（每一位顾客）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>辨析：customer（商店顾客）；client（律师/机构客户）；guest（酒店/餐馆客人）。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-26",
+        "lastWrong": true
+      },
+      "national||国家的，民族的": {
+        "q": "national",
+        "sub": "核心300词 · 文化与活动",
+        "a": "国家的，民族的",
+        "d": [
+          "当地的",
+          "外国的",
+          "有规律的，定期的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 国家的，民族的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">national treasure</span> <span style=\"color:var(--muted);\">（国宝）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>名词 nation（国家/民族）；international（国际的）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "warmth||温暖": {
+        "q": "warmth",
+        "sub": "核心300词 · 家庭与沟通",
+        "a": "温暖",
+        "d": [
+          "责任",
+          "父母之一",
+          "地球；泥土"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 温暖</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">feel the warmth</span> <span style=\"color:var(--muted);\">（感受温暖）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>形容词 warm 变名词加 -th → warmth（类似 true→truth、grow→growth）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "关于机械波的波速 v = λf，下列说法正确的是？||波速由介质决定，频率由波源决定，质点不随波迁移": {
+        "q": "关于机械波的波速 v = λf，下列说法正确的是？",
+        "sub": "独立块·机械波",
+        "a": "波速由介质决定，频率由波源决定，质点不随波迁移",
+        "d": [
+          "波速由波源决定，频率由介质决定，质点不随波迁移",
+          "波从空气进入水中时，频率和波长都会发生改变",
+          "波速由波长和频率共同决定，质点振动速度等于波速"
+        ],
+        "tip": "波速看介质，频率看波源；跨越介质时频率 f 不变，波长 λ 随波速 v 变。",
+        "isEnWord": false,
+        "stage": 0,
+        "nextDate": "2026-12-26",
+        "lastWrong": true
+      },
+      "discount||折扣": {
+        "q": "discount",
+        "sub": "核心300词 · 购物与饮食",
+        "a": "折扣",
+        "d": [
+          "价格",
+          "品牌",
+          "菜单"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 折扣</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">get a discount</span> <span style=\"color:var(--muted);\">（打折优惠）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>A 篇应用文必考词！at a discount（打折）；a 20% discount（打八折，不是打两折！）。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-26",
+        "lastWrong": true
+      },
+      "screen||屏幕": {
+        "q": "screen",
+        "sub": "核心300词 · 科技与网络",
+        "a": "屏幕",
+        "d": [
+          "消息，信息",
+          "互联网",
+          "机器"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 屏幕</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">look at the screen</span> <span style=\"color:var(--muted);\">（看屏幕）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>熟词生义：n. 屏幕/银幕；v. 筛选、审查（screen out 筛掉）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "foreign||外国的": {
+        "q": "foreign",
+        "sub": "核心300词 · 文化与活动",
+        "a": "外国的",
+        "d": [
+          "国家的，民族的",
+          "当地的",
+          "自豪的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 外国的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">foreign friends</span> <span style=\"color:var(--muted);\">（外国朋友）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>名词 foreigner（外国人）；foreign language（外语）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "effect||效果，影响(n.)": {
+        "q": "effect",
+        "sub": "核心300词 · 变化与结果",
+        "a": "效果，影响(n.)",
+        "d": [
+          "经历，经验",
+          "好处；v. 受益",
+          "结果，成绩"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 效果，影响(n.)</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">good effect</span> <span style=\"color:var(--muted);\">（良好的效果）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>核心搭配：have an effect on（对……有影响）；take effect（生效）；adj. effective。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：effective (adj. 有效的) / effectively (adv. 有效地)</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "either||要么；也(否定)": {
+        "q": "either",
+        "sub": "核心300词 · 逻辑连词与骨架词",
+        "a": "要么；也(否定)",
+        "d": [
+          "是否",
+          "既不…也不",
+          "尽管，虽然"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>conj./adv. 要么；也(否定)</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">either A or B</span> <span style=\"color:var(--muted);\">（要么A要么B）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>either A or B（就近原则）；否定句句末表示“也”（区分肯定句 too）。</div>",
+        "isEnWord": true,
+        "stage": 0,
+        "nextDate": "2026-12-26",
+        "lastWrong": true
+      },
+      "check||检查": {
+        "q": "check",
+        "sub": "核心300词 · 健康与习惯",
+        "a": "检查",
+        "d": [
+          "恢复，康复",
+          "避免",
+          "睡眠，睡觉"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v./n. 检查</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">check your body</span> <span style=\"color:var(--muted);\">（检查身体）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>高频搭配：check in（办理入住/登机）；check out（结账退房/借书/查看）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "airport||机场": {
+        "q": "airport",
+        "sub": "核心300词 · 交通与出行",
+        "a": "机场",
+        "d": [
+          "方向",
+          "路线",
+          "票"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 机场</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">go to the airport</span> <span style=\"color:var(--muted);\">（去机场）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>听力高频搭配：boarding pass（登机牌）、flight（航班）、terminal（航站楼）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "animal||动物": {
+        "q": "animal",
+        "sub": "核心300词 · 自然与环保",
+        "a": "动物",
+        "d": [
+          "空气",
+          "森林",
+          "环境"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 动物</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">protect animals</span> <span style=\"color:var(--muted);\">（保护动物）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：endangered animals（濒危动物）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "friendly||友好的": {
+        "q": "friendly",
+        "sub": "核心300词 · 朋友与帮助",
+        "a": "友好的",
+        "d": [
+          "有帮助的",
+          "慷慨的，大方的",
+          "有礼貌的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 友好的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">a friendly boy</span> <span style=\"color:var(--muted);\">（一个友好的男孩）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>⚠️ 易错词性：以 -ly 结尾但它是【形容词】，不是副词！</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "invite||邀请": {
+        "q": "invite",
+        "sub": "核心300词 · 朋友与帮助",
+        "a": "邀请",
+        "d": [
+          "微笑",
+          "拒绝",
+          "接受"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 邀请</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">invite him to join</span> <span style=\"color:var(--muted);\">（邀请他加入）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：invite sb to do（邀请某人做某事）；名词 invitation。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：invitation (n. 邀请)</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "challenge||挑战": {
+        "q": "challenge",
+        "sub": "核心300词 · 问题与解决",
+        "a": "挑战",
+        "d": [
+          "问题",
+          "机会，时机",
+          "平衡"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 挑战</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">face a challenge</span> <span style=\"color:var(--muted);\">（面对挑战）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：meet/face a challenge（迎接挑战）；adj. challenging（有挑战性的）。</div><div style=\"margin-top:5px; color:var(--primary); font-weight:600;\">🔄 同族词性：challenging (adj. 有挑战性的)</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "waste||浪费；废物": {
+        "q": "waste",
+        "sub": "核心300词 · 自然与环保",
+        "a": "浪费；废物",
+        "d": [
+          "减少",
+          "污染",
+          "种植；n. 植物"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v./n. 浪费；废物</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">don't waste water</span> <span style=\"color:var(--muted);\">（别浪费水）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：a waste of time（浪费时间）；waste time doing（浪费时间做某事）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "cancel||取消": {
+        "q": "cancel",
+        "sub": "核心300词 · 交通与出行",
+        "a": "取消",
+        "d": [
+          "推迟，延误",
+          "到达",
+          "离开；留下"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 取消</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">cancel the train</span> <span style=\"color:var(--muted);\">（取消火车班次）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>听力/A 篇超高频词！同义 call off（取消）；名词 cancellation。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "exhibition||展览": {
+        "q": "exhibition",
+        "sub": "核心300词 · 文化与活动",
+        "a": "展览",
+        "d": [
+          "音乐",
+          "艺术，美术",
+          "博物馆"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>n. 展览</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">art exhibition</span> <span style=\"color:var(--muted);\">（艺术展）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>搭配：on exhibition = on display（正在展出）；动词 exhibit（展览）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "copy||抄写；复制": {
+        "q": "copy",
+        "sub": "核心300词 · 校园与课堂",
+        "a": "抄写；复制",
+        "d": [
+          "解释，讲解",
+          "出席，上(学/课)",
+          "集中注意力"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>v. 抄写；复制</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">copy the sentence</span> <span style=\"color:var(--muted);\">（抄写这个句子）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>一词多义：v. 抄写/模仿；n. 副本、一册（a copy of a book）。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
+      },
+      "To ensure your ______, please wear a seat belt while driving. (safe)||safety": {
+        "q": "To ensure your ______, please wear a seat belt while driving. (safe)",
+        "sub": "语法填空·词性秒杀",
+        "a": "safety",
+        "d": [
+          "safe",
+          "safely",
+          "save"
+        ],
+        "tip": "口诀：物主代词 your 后接 [名词] → safety（safe 直接加 ty）。",
+        "isEnWord": false,
+        "stage": 0,
+        "nextDate": "2026-12-26",
+        "lastWrong": true
+      },
+      "thirsty||口渴的": {
+        "q": "thirsty",
+        "sub": "核心300词 · 购物与饮食",
+        "a": "口渴的",
+        "d": [
+          "昂贵的",
+          "美味的",
+          "饥饿的"
+        ],
+        "tip": "<div><strong>📖 词性与完整释义：</strong>adj. 口渴的</div><div style=\"margin-top:4px;\"><strong>📌 高频搭配：</strong><span style=\"font-family:Consolas,monospace; color:var(--fg);\">feel thirsty</span> <span style=\"color:var(--muted);\">（感到口渴）</span></div><div style=\"margin-top:5px;\"><strong>💡 高考延伸：</strong>延伸：be thirsty for knowledge（求知若渴）；名词 thirst。</div>",
+        "isEnWord": true,
+        "stage": 3,
+        "nextDate": "2027-01-01",
+        "lastWrong": false
       }
     },
-    "updatedAt": "2026-12-24T13:37:58.965Z"
+    "updatedAt": "2026-12-25T11:31:37.710Z"
   },
   "subjects": [
     {
@@ -2118,7 +3100,7 @@
           "status": "todo"
         }
       ],
-      "strategy": "核心300词滚3轮 + 坐姿短对话精听 + 前6周专攻A/B篇与基础语法填空，不碰C篇",
+      "strategy": "核心300词滚三轮，真题A/B篇找定位句、拆干扰项，只补影响判断的词。",
       "tutorHours": "4h/周（周二晚+周六早）"
     },
     {
@@ -2172,7 +3154,7 @@
           "status": "in_progress"
         }
       ],
-      "strategy": "前10周专攻原子/光学/热学/机械波/天体5大独立块 + 7大常规实验，暂不硬刚压轴电磁",
+      "strategy": "原子→光学→热学→波→天体，穿插实验。计分小专题后换题验起步，隔周整卷，跳复杂板块和电磁压轴。",
       "tutorHours": "4h/周（周三/五晚）"
     },
     {
@@ -2214,7 +3196,7 @@
           "status": "todo"
         }
       ],
-      "strategy": "月考失分体检清粗心 + 周三限时选填 + 单选1-7/填空12-13 + 立几/数列/概率大题",
+      "strategy": "真题卷选填和大题基础问计分。同类错两次就做3道专项，换卷验收。跳过18、19题压轴。",
       "tutorHours": "4h/周（周四晚+周六早）"
     },
     {
@@ -2250,7 +3232,7 @@
           "status": "todo"
         }
       ],
-      "strategy": "新教材方程式(Na[Al(OH)4]) + 三张表 + 河南卷选择前8题与大题前两问",
+      "strategy": "前8题和大题前两问分专题计原始分，实验、结构、离子反应优先。新教材用Na[Al(OH)4]。隔周整卷。",
       "tutorHours": "2h/周（周日早）"
     },
     {
@@ -2286,7 +3268,7 @@
           "status": "todo"
         }
       ],
-      "strategy": "校内6节正课打底 + 一对一专攻长题干信息提取（三圈法）与规范因果长句表述",
+      "strategy": "真题找漏洞，只查影响得分的教材原句，订正限15分钟。下次闭卷回测3题，核对采分词。",
       "tutorHours": "2h/周（周一晚）"
     },
     {
@@ -2322,7 +3304,7 @@
           "status": "todo"
         }
       ],
-      "strategy": "睡前5′手写默写 + 主观题强制①②③分点 + 每两周50′限时规范作文交校内批",
+      "strategy": "先减少空题。每天默写2句，文言圈人物动作试译，诗歌用原词说明情感，现代文分点，双周限时作文。",
       "tutorHours": "0h（靠每日微习惯+校内批作文）"
     }
   ],
@@ -2359,9 +3341,21 @@
       "completed": [
         "w4_01"
       ]
+    },
+    "2026-12-25": {
+      "mode": "normal",
+      "note": "",
+      "completed": [
+        "w5_03"
+      ]
+    },
+    "2026-12-26": {
+      "mode": "normal",
+      "completed": [],
+      "note": ""
     }
   },
-  "updatedAt": "2026-12-25 14:23:54",
+  "updatedAt": "2026-12-26 16:54:58",
   "examScores": [
     {
       "id": "sc_baseline",
@@ -3353,363 +4347,393 @@
   "dailyTaskTemplates": {
     "normal": [
       {
-        "id": "t_01_ignite",
-        "title": "打开「单选」：直冲英语核心300词 25 题（不啃课本）+ 语文/化学 10 题 + 清空「🧠 到期抽查」与「🔥 错题」",
-        "period": "09:00–09:30（30′ · 零阻力点火）",
-        "subject": "单选"
+        "id": "trial26_n_0",
+        "period": "按当天时段",
+        "subject": "语数英",
+        "title": "默写2句、文言试译1句、数学真题选填、核心300词与真题A/B篇。"
       },
       {
-        "id": "t_02_math",
-        "title": "禁写整套卷！盯住当前1个薄弱小专题（每3天换1个）：40′做 5 道基础~中档题 + 20′核对计算步骤",
-        "period": "09:40–10:40（60′ · 数学单点突破）",
-        "subject": "数学"
-      },
-      {
-        "id": "t_03_english",
-        "title": "15′读1篇极简短文 + 25′限时精做真题A+B篇（稳准确率一次做对，进阶练C篇二次定位：先划背景/实验/结论再找句）+ 10′查题干选项生词",
-        "period": "14:30–15:20（50′ · 英语头号提分）",
-        "subject": "英语"
-      },
-      {
-        "id": "t_04_science",
-        "title": "按顶部今日科目执行：一四物理独立块(6题)｜二五化学选择前8题(8题)｜三六生物1小节+选择(8题)",
-        "period": "15:30–16:20（50′ · 理化生按日轮换）",
-        "subject": "理化生"
-      },
-      {
-        "id": "t_05_relax",
-        "title": "放下手机，出门开车去河边转一圈 / 散步吹风，彻底给大脑换气（不带愧疚感）",
-        "period": "16:30–17:30（60′ · 正经充电）",
-        "subject": "充电"
-      },
-      {
-        "id": "t_06_review",
-        "title": "20′完成「错题与遗忘复习」今日各科定额 + 10′语文手写默写 2 句高频易错名句",
-        "period": "20:40–21:10（30′ · 错题定额 + 语文）",
-        "subject": "复习"
-      },
-      {
-        "id": "t_07_wrap",
-        "title": "把今天错的 1–2 道基础/中档题拍照入库（难题自动过滤），21:40 准时停笔洗漱",
-        "period": "21:10–21:35（25′ · 轻收尾 → 21:40洗漱）",
-        "subject": "收尾"
-      },
-      {
-        "id": "t_08_sleep",
-        "title": "23:00 手机放客厅充电、准时关灯睡觉（不刷抖音熬夜）",
-        "period": "23:00（作息红线）",
-        "subject": "作息"
+        "id": "trial26_n_1",
+        "period": "按当天时段",
+        "subject": "理科",
+        "title": "一四物理、二五化学、三六生物。每科先闭卷回测3错10′，新题计分。周日只做上午单科90′。"
       }
     ],
     "fallback": [
       {
-        "id": "f_01_abcd",
-        "title": "① 打开「单选」刷 15 道英语300词 + 清掉 2 道「🔥 错题」",
-        "period": "保底 1（10′ · 不归零）",
-        "subject": "英语"
+        "id": "trial26_f_1",
+        "period": "任选一科 · 10′",
+        "subject": "保底",
+        "title": "闭卷回测上次3错，备注记拿回分。周日下午直接休息。"
       },
       {
-        "id": "f_02_math",
-        "title": "② 数学只做 2 道基础选填题，或做 1 道「错题与遗忘复习」",
-        "period": "保底 2（15′ · 保手感）",
-        "subject": "数学"
+        "id": "trial26_f_2",
+        "period": "可选 · 10′",
+        "subject": "语文",
+        "title": "默写2句，文言圈人物和动作并试译一句。周日下午免做。"
       },
       {
-        "id": "f_03_relax",
-        "title": "③ 下午出门去河边兜风透气 + 23:00 前手机放客厅睡觉",
-        "period": "保底 3（稳作息）",
-        "subject": "作息"
+        "id": "trial26_f_3",
+        "period": "21:40",
+        "subject": "作息",
+        "title": "洗漱，23:00关灯。"
       }
     ],
     "byWeekday": {
-      "0": [
-        {
-          "id": "w0_01",
-          "title": "单周：英语A/B篇+数学选填限时40′｜双周：理化生基础选择题限时测（检验本周单点突破）",
-          "period": "09:30–11:00（90′ · 轻量单科体检）",
-          "subject": "体检"
-        },
-        {
-          "id": "w0_02",
-          "title": "核对答案录入真实得分，只把1–2道中档错题入库，难题直接跳过",
-          "period": "11:00–11:30（30′ · 算分与复盘）",
-          "subject": "复盘"
-        },
-        {
-          "id": "w0_03",
-          "title": "周日下午彻底不学习！开车兜风、吃顿好的、好好充电（但尽量少刷麻木短视频）",
-          "period": "下午（彻底放假）",
-          "subject": "放假"
-        },
-        {
-          "id": "w0_04",
-          "title": "23:00 手机放客厅、睡个好觉迎接周一",
-          "period": "23:00（红线）",
-          "subject": "作息"
-        }
-      ],
       "1": [
         {
-          "id": "w1_01",
-          "title": "「单选」直冲英语核心300词 25 题 + 物理公式 10 题 + 清空「🧠 到期抽查」与「🔥 错题」",
-          "period": "09:00–09:30（30′ · 点火）",
-          "subject": "单选"
+          "id": "trial26_1_en",
+          "period": "09:00–09:20 · 20′",
+          "subject": "英语",
+          "title": "10′闭卷回测上次3错，记拿回分。10′核心300词滚动20个，优先错词。"
         },
         {
-          "id": "w1_02",
-          "title": "解三角形专项：40′做 5 道正余弦定理与面积中档题 + 20′查角化边与计算步骤",
-          "period": "09:40–10:40（60′ · 数学·解三角形）",
-          "subject": "数学"
+          "id": "trial26_1_cn",
+          "period": "09:20–09:30 · 10′",
+          "subject": "语文",
+          "title": "闭卷回测上次3个失分点，含手写默写2句。按原答案核分，错字重写一次。"
         },
         {
-          "id": "w1_03",
-          "title": "15′读1篇极简短文跟读 + 25′限时精做真题A+B篇（不赶时间检查、稳准一次做对）+ 10′查生词",
-          "period": "14:30–15:20（50′ · 英语阅读）",
-          "subject": "英语"
+          "id": "trial26_1_math",
+          "period": "09:40–10:40 · 60′",
+          "subject": "数学",
+          "title": "10′闭卷回测3错＋35′做卷＋15′订正留3错。真题卷A，单选1–7、填空12–13，按卷面计分。标出算错和不会起步的题。 跳18、19压轴。"
         },
         {
-          "id": "w1_04",
-          "title": "物理5大独立块（原子/光学/热学/波/天体）：看25′一轮基础课 + 做 6 道基础选择",
-          "period": "15:30–16:20（50′ · 物理独立块）",
-          "subject": "物理"
+          "id": "trial26_1_read",
+          "period": "14:30–15:20 · 50′",
+          "subject": "英语",
+          "title": "5′短对话精听，30′真题A篇，逐栏读完活动信息，圈时间和限制条件。 15′核分，划定位句，写干扰项错因，只补关键生词，留3错。"
         },
         {
-          "id": "w1_05",
-          "title": "放下手机，出门开车去河边转一圈 / 散步吹风",
-          "period": "16:30–17:30（60′ · 放风充电）",
-          "subject": "充电"
+          "id": "trial26_1_sci",
+          "period": "15:30–16:20 · 50′",
+          "subject": "物理",
+          "title": "10′闭卷回测3错，25′计原始分。真题基础选择6道。先判断能否发生，再列能量关系。15′订正，留3错。回测用同类新题，先独立写第一步，再核得分。"
         },
         {
-          "id": "w1_06",
-          "title": "清今日错题定额 + 语文默写2句《劝学/赤壁赋》+ 录1–2道中档错题，21:40准时洗漱",
-          "period": "20:40–21:35（55′ · 收尾 → 21:40洗漱）",
-          "subject": "收尾"
+          "id": "trial26_1_rest",
+          "period": "16:30–17:30 · 60′",
+          "subject": "休息",
+          "title": "河边兜风或散步。"
         },
         {
-          "id": "w1_07",
-          "title": "23:00 手机放客厅、关灯睡觉",
-          "period": "23:00（红线）",
-          "subject": "作息"
+          "id": "trial26_1_write",
+          "period": "20:40–21:00 · 20′",
+          "subject": "语文",
+          "title": "现代文真题1问。划两处原文，按①观点＋依据、②观点＋依据作答，逐点对答案。 记空题数和漏掉的得分点，最多留3处。"
+        },
+        {
+          "id": "trial26_1_log",
+          "period": "21:00–21:05 · 5′",
+          "subject": "收尾",
+          "title": "今日备注按科写「新题得分/满分、拿回分/原失分、下次题号」。理化另记独立起步题数。21:40洗漱。"
+        },
+        {
+          "id": "trial26_1_sleep",
+          "period": "23:00",
+          "subject": "作息",
+          "title": "手机放客厅，关灯睡觉。"
         }
       ],
       "2": [
         {
-          "id": "w2_01",
-          "title": "「单选」直冲英语核心300词 25 题 + 化学方程式 15 题 + 清空「🧠 到期抽查」与「🔥 错题」",
-          "period": "09:00–09:30（30′ · 点火）",
-          "subject": "单选"
+          "id": "trial26_2_en",
+          "period": "09:00–09:20 · 20′",
+          "subject": "英语",
+          "title": "10′闭卷回测上次3错，记拿回分。10′核心300词滚动20个，优先错词。"
         },
         {
-          "id": "w2_02",
-          "title": "立体几何建系专项：做 3 道建系求法向量/线面角大题 + 核对点坐标正负号",
-          "period": "09:40–10:40（60′ · 数学·立体几何）",
-          "subject": "数学"
+          "id": "trial26_2_cn",
+          "period": "09:20–09:30 · 10′",
+          "subject": "语文",
+          "title": "闭卷回测上次3个失分点，含手写默写2句。按原答案核分，错字重写一次。"
         },
         {
-          "id": "w2_03",
-          "title": "20′刷15道语法填空词性秒杀 + 20′读1篇300词短文 + 10′精学1套「五育」应用文万能句型（记句型结构灵活套用，不死背整段）",
-          "period": "14:30–15:20（50′ · 英语词性与短文）",
-          "subject": "英语"
+          "id": "trial26_2_math",
+          "period": "09:40–10:40 · 60′",
+          "subject": "数学",
+          "title": "10′闭卷回测3错＋35′做卷＋15′订正留3错。卷A解三角、数列基础问。重错优先补和差角、二倍角，默公式后做2道变式。 跳18、19压轴。"
         },
         {
-          "id": "w2_04",
-          "title": "河南卷化学选择前8题（生活常识/实验看图/物质结构杂化）：刷 8 道选择 + 15′订正",
-          "period": "15:30–16:20（50′ · 化学送分选择）",
-          "subject": "化学"
+          "id": "trial26_2_read",
+          "period": "14:30–15:20 · 50′",
+          "subject": "英语",
+          "title": "5′短对话精听，30′真题B篇，先找题干对应段，排除原词拼接项。 15′核分，划定位句，写干扰项错因，只补关键生词，留3错。"
         },
         {
-          "id": "w2_05",
-          "title": "放下手机，出门开车去河边转一圈 / 散步吹风",
-          "period": "16:30–17:30（60′ · 放风充电）",
-          "subject": "充电"
+          "id": "trial26_2_sci",
+          "period": "15:30–16:20 · 50′",
+          "subject": "化学",
+          "title": "10′闭卷回测3错，25′计原始分。从真题前8题选6道，查装置、操作顺序、电子式和空间结构。15′订正，留3错。回测用同类新题，先独立写第一步，再核得分。"
         },
         {
-          "id": "w2_06",
-          "title": "清今日错题定额 + 语文默写2句《琵琶行/师说》+ 录1–2道中档错题，21:40准时洗漱",
-          "period": "20:40–21:35（55′ · 收尾 → 21:40洗漱）",
-          "subject": "收尾"
+          "id": "trial26_2_rest",
+          "period": "16:30–17:30 · 60′",
+          "subject": "休息",
+          "title": "河边兜风或散步。"
         },
         {
-          "id": "w2_07",
-          "title": "23:00 手机放客厅、关灯睡觉",
-          "period": "23:00（红线）",
-          "subject": "作息"
+          "id": "trial26_2_write",
+          "period": "20:40–21:00 · 20′",
+          "subject": "语文",
+          "title": "文言真题只译一句。圈人名、框动作，补出谁做了什么，再对照译文标出两个关键词。不会的字先跳过，整句先写完。 记空题数和漏掉的得分点，最多留3处。"
+        },
+        {
+          "id": "trial26_2_log",
+          "period": "21:00–21:05 · 5′",
+          "subject": "收尾",
+          "title": "今日备注按科写「新题得分/满分、拿回分/原失分、下次题号」。理化另记独立起步题数。21:40洗漱。"
+        },
+        {
+          "id": "trial26_2_sleep",
+          "period": "23:00",
+          "subject": "作息",
+          "title": "手机放客厅，关灯睡觉。"
         }
       ],
       "3": [
         {
-          "id": "w3_01",
-          "title": "「单选」直冲英语核心300词 25 题 + 生物核心 10 题 + 清空「🧠 到期抽查」与「🔥 错题」",
-          "period": "09:00–09:30（30′ · 点火）",
-          "subject": "单选"
+          "id": "trial26_3_en",
+          "period": "09:00–09:20 · 20′",
+          "subject": "英语",
+          "title": "10′闭卷回测上次3错，记拿回分。10′核心300词滚动20个，优先错词。"
         },
         {
-          "id": "w3_02",
-          "title": "统计概率专项：做 2 道直方图/独立性检验大题 + 3 道回归/正态基础选填",
-          "period": "09:40–10:40（60′ · 数学·概率统计）",
-          "subject": "数学"
+          "id": "trial26_3_cn",
+          "period": "09:20–09:30 · 10′",
+          "subject": "语文",
+          "title": "闭卷回测上次3个失分点，含手写默写2句。按原答案核分，错字重写一次。"
         },
         {
-          "id": "w3_03",
-          "title": "15′读1篇极简短文 + 25′做1篇B篇+1篇C篇（练二次定位：先划背景/实验/对比结论缩小到1-2段再找句）+ 10′整理同义替换词",
-          "period": "14:30–15:20（50′ · 英语阅读）",
-          "subject": "英语"
+          "id": "trial26_3_math",
+          "period": "09:40–10:40 · 60′",
+          "subject": "数学",
+          "title": "10′闭卷回测3错＋35′做卷＋15′订正留3错。换卷B限时做同一组选填，比较两卷失分。连续错两次的题型标星。 跳18、19压轴。"
         },
         {
-          "id": "w3_04",
-          "title": "翻必修一/二过 1 个小节核心概念（光合/呼吸/调节）+ 做 8 道基础选择 + 抄2句因果长句",
-          "period": "15:30–16:20（50′ · 生物基础概念）",
-          "subject": "生物"
+          "id": "trial26_3_read",
+          "period": "14:30–15:20 · 50′",
+          "subject": "英语",
+          "title": "5′短对话精听，30′真题A篇，核对同义替换。加练词形填空，注意your后名词。 15′核分，划定位句，写干扰项错因，只补关键生词，留3错。"
         },
         {
-          "id": "w3_05",
-          "title": "放下手机，出门开车去河边转一圈 / 散步吹风",
-          "period": "16:30–17:30（60′ · 放风充电）",
-          "subject": "充电"
+          "id": "trial26_3_sci",
+          "period": "15:30–16:20 · 50′",
+          "subject": "生物",
+          "title": "10′闭卷回测3错，25′计原始分。真题选择8道，圈条件和限定词。15′内只订正3道，最多查两处教材，每处写一句采分词。到点停，不逐项翻书。"
         },
         {
-          "id": "w3_06",
-          "title": "清今日错题定额 + 语文刷10道文言实虚词单选 + 录1–2道中档错题，21:40准时洗漱",
-          "period": "20:40–21:35（55′ · 收尾 → 21:40洗漱）",
-          "subject": "收尾"
+          "id": "trial26_3_rest",
+          "period": "16:30–17:30 · 60′",
+          "subject": "休息",
+          "title": "河边兜风或散步。"
         },
         {
-          "id": "w3_07",
-          "title": "23:00 手机放客厅、关灯睡觉",
-          "period": "23:00（红线）",
-          "subject": "作息"
+          "id": "trial26_3_write",
+          "period": "20:40–21:00 · 20′",
+          "subject": "语文",
+          "title": "古诗读题目和注释，圈一个意象，写“从___一词看出诗人___的心情”。对照答案核实依据。 记空题数和漏掉的得分点，最多留3处。"
+        },
+        {
+          "id": "trial26_3_log",
+          "period": "21:00–21:05 · 5′",
+          "subject": "收尾",
+          "title": "今日备注按科写「新题得分/满分、拿回分/原失分、下次题号」。理化另记独立起步题数。21:40洗漱。"
+        },
+        {
+          "id": "trial26_3_sleep",
+          "period": "23:00",
+          "subject": "作息",
+          "title": "手机放客厅，关灯睡觉。"
         }
       ],
       "4": [
         {
-          "id": "w4_01",
-          "title": "「单选」直冲英语核心300词 25 题 + 数学公式 10 题 + 清空「🧠 到期抽查」与「🔥 错题」",
-          "period": "09:00–09:30（30′ · 点火）",
-          "subject": "单选"
+          "id": "trial26_4_en",
+          "period": "09:00–09:20 · 20′",
+          "subject": "英语",
+          "title": "10′闭卷回测上次3错，记拿回分。10′核心300词滚动20个，优先错词。"
         },
         {
-          "id": "w4_02",
-          "title": "数列通项与求和（或函数性质）专项：40′做 5 道基础~中档题 + 20′检查 n=1 检验与错位相减",
-          "period": "09:40–10:40（60′ · 数学·数列/函数）",
-          "subject": "数学"
+          "id": "trial26_4_cn",
+          "period": "09:20–09:30 · 10′",
+          "subject": "语文",
+          "title": "闭卷回测上次3个失分点，含手写默写2句。按原答案核分，错字重写一次。"
         },
         {
-          "id": "w4_03",
-          "title": "20′做 2 篇真题语法填空（套6条词性句位口诀）+ 20′读1篇300词短文 + 10′订正",
-          "period": "14:30–15:20（50′ · 英语语法填空）",
-          "subject": "英语"
+          "id": "trial26_4_math",
+          "period": "09:40–10:40 · 60′",
+          "subject": "数学",
+          "title": "10′闭卷回测3错＋35′做卷＋15′订正留3错。卷B立几、概率前两问。先做标星题型3道，立几先画图、写垂直关系。 跳18、19压轴。"
         },
         {
-          "id": "w4_04",
-          "title": "二刷周一物理独立块错题 + 再刷 6 道同类基础选择 + 1 道千分尺/游标卡尺/打点实验题",
-          "period": "15:30–16:20（50′ · 物理巩固+实验）",
-          "subject": "物理"
+          "id": "trial26_4_read",
+          "period": "14:30–15:20 · 50′",
+          "subject": "英语",
+          "title": "5′短对话精听，30′真题B篇，划转折词，核对上下段人物和态度。 15′核分，划定位句，写干扰项错因，只补关键生词，留3错。"
         },
         {
-          "id": "w4_05",
-          "title": "放下手机，出门开车去河边转一圈 / 散步吹风",
-          "period": "16:30–17:30（60′ · 放风充电）",
-          "subject": "充电"
+          "id": "trial26_4_sci",
+          "period": "15:30–16:20 · 50′",
+          "subject": "物理",
+          "title": "10′闭卷回测3错，25′计原始分。原子物理新题4道＋气垫导轨实验1题，列两物体动能变化，写误差原因。15′订正，留3错。回测用同类新题，先独立写第一步，再核得分。"
         },
         {
-          "id": "w4_06",
-          "title": "清今日错题定额 + 语文默写2句《阿房宫赋/锦瑟》+ 录1–2道中档错题，21:40准时洗漱",
-          "period": "20:40–21:35（55′ · 收尾 → 21:40洗漱）",
-          "subject": "收尾"
+          "id": "trial26_4_rest",
+          "period": "16:30–17:30 · 60′",
+          "subject": "休息",
+          "title": "河边兜风或散步。"
         },
         {
-          "id": "w4_07",
-          "title": "23:00 手机放客厅、关灯睡觉",
-          "period": "23:00（红线）",
-          "subject": "作息"
+          "id": "trial26_4_write",
+          "period": "20:40–21:00 · 20′",
+          "subject": "语文",
+          "title": "换一句文言，先找人物和动作，再补省略的主语。独立译完再核对实词和句意，各找一处得分点。 记空题数和漏掉的得分点，最多留3处。"
+        },
+        {
+          "id": "trial26_4_log",
+          "period": "21:00–21:05 · 5′",
+          "subject": "收尾",
+          "title": "今日备注按科写「新题得分/满分、拿回分/原失分、下次题号」。理化另记独立起步题数。21:40洗漱。"
+        },
+        {
+          "id": "trial26_4_sleep",
+          "period": "23:00",
+          "subject": "作息",
+          "title": "手机放客厅，关灯睡觉。"
         }
       ],
       "5": [
         {
-          "id": "w5_01",
-          "title": "「单选」直冲英语核心300词 25 题 + 化学方程式 15 题 + 清空「🧠 到期抽查」与「🔥 错题」",
-          "period": "09:00–09:30（30′ · 点火）",
-          "subject": "单选"
+          "id": "trial26_5_en",
+          "period": "09:00–09:20 · 20′",
+          "subject": "英语",
+          "title": "10′闭卷回测上次3错，记拿回分。10′核心300词滚动20个，优先错词。"
         },
         {
-          "id": "w5_02",
-          "title": "限时 40′ 只做真题单选 1–7 + 填空 12–13（追求零粗心失误）+ 20′逐题订正",
-          "period": "09:40–10:40（60′ · 数学·选填限时）",
-          "subject": "数学"
+          "id": "trial26_5_cn",
+          "period": "09:20–09:30 · 10′",
+          "subject": "语文",
+          "title": "闭卷回测上次3个失分点，含手写默写2句。按原答案核分，错字重写一次。"
         },
         {
-          "id": "w5_03",
-          "title": "限时 25′ 做真题A+B篇（+选做1篇C篇二次定位，平衡速度与准确率、一次为胜不刻意赶检查）+ 15′核对陷阱 + 10′刷词性秒杀",
-          "period": "14:30–15:20（50′ · 英语A/B篇实战）",
-          "subject": "英语"
+          "id": "trial26_5_math",
+          "period": "09:40–10:40 · 60′",
+          "subject": "数学",
+          "title": "10′闭卷回测3错＋35′做卷＋15′订正留3错。新卷C选填同范围，按卷计分。留10′给重复错的题型做2道同类题。 跳18、19压轴。"
         },
         {
-          "id": "w5_04",
-          "title": "元素周期律 / 离子共存 / 阿伏伽德罗常数：做 8 道基础选择 + 默写3个新教材铝/铁方程式",
-          "period": "15:30–16:20（50′ · 化学三张表专项）",
-          "subject": "化学"
+          "id": "trial26_5_read",
+          "period": "14:30–15:20 · 50′",
+          "subject": "英语",
+          "title": "5′短对话精听，30′真题A＋B篇连做，分篇记得分。 15′核分，划定位句，写干扰项错因，只补关键生词，留3错。"
         },
         {
-          "id": "w5_05",
-          "title": "放下手机，出门开车去河边转一圈 / 散步吹风",
-          "period": "16:30–17:30（60′ · 放风充电）",
-          "subject": "充电"
+          "id": "trial26_5_sci",
+          "period": "15:30–16:20 · 50′",
+          "subject": "化学",
+          "title": "10′闭卷回测3错，25′计原始分。实验操作变式3道＋离子共存3道，默写2条新教材方程式，核电荷与原子。15′订正，留3错。回测用同类新题，先独立写第一步，再核得分。"
         },
         {
-          "id": "w5_06",
-          "title": "清今日错题定额 + 语文现代文主观题练习1道（强制①②③分点）+ 21:40准时洗漱",
-          "period": "20:40–21:35（55′ · 收尾 → 21:40洗漱）",
-          "subject": "收尾"
+          "id": "trial26_5_rest",
+          "period": "16:30–17:30 · 60′",
+          "subject": "休息",
+          "title": "河边兜风或散步。"
         },
         {
-          "id": "w5_07",
-          "title": "23:00 手机放客厅、关灯睡觉",
-          "period": "23:00（红线）",
-          "subject": "作息"
+          "id": "trial26_5_write",
+          "period": "20:40–21:00 · 20′",
+          "subject": "语文",
+          "title": "古诗再练1问。找两处景物或动作，引用原词解释情感。再用5′列明天作文的观点和两个理由。 记空题数和漏掉的得分点，最多留3处。"
+        },
+        {
+          "id": "trial26_5_log",
+          "period": "21:00–21:05 · 5′",
+          "subject": "收尾",
+          "title": "今日备注按科写「新题得分/满分、拿回分/原失分、下次题号」。理化另记独立起步题数。21:40洗漱。"
+        },
+        {
+          "id": "trial26_5_sleep",
+          "period": "23:00",
+          "subject": "作息",
+          "title": "手机放客厅，关灯睡觉。"
         }
       ],
       "6": [
         {
-          "id": "w6_01",
-          "title": "「单选」六科全混刷 25 题 + 清空本周攒下的全部「🔥 错题」",
-          "period": "09:00–09:30（30′ · 点火）",
-          "subject": "全科"
+          "id": "trial26_6_en",
+          "period": "09:00–09:20 · 20′",
+          "subject": "英语",
+          "title": "10′闭卷回测上次3错，记拿回分。10′核心300词滚动20个，优先错词。"
         },
         {
-          "id": "w6_02",
-          "title": "不刷生题！遮住答案白纸重做本周错过的 4 道数学中档错题，彻底消零",
-          "period": "09:40–10:40（60′ · 数学·本周复盘）",
-          "subject": "数学"
+          "id": "trial26_6_cn",
+          "period": "09:20–09:30 · 10′",
+          "subject": "语文",
+          "title": "闭卷回测上次3个失分点，含手写默写2句。按原答案核分，错字重写一次。"
         },
         {
-          "id": "w6_03",
-          "title": "做 2 道生物基础大题（只做前两问，用三圈法圈研究对象/自变量/因变量）+ 对采分词",
-          "period": "14:30–15:20（50′ · 生物大题前两问）",
-          "subject": "生物"
+          "id": "trial26_6_math",
+          "period": "09:40–10:40 · 60′",
+          "subject": "数学",
+          "title": "10′闭卷回测3错＋35′做卷＋15′订正留3错。从三卷挑失分最多的基础题型，做4道同类题，再用新卷2题验收。 跳18、19压轴。"
         },
         {
-          "id": "w6_04",
-          "title": "做 1 篇古诗鉴赏或文言文翻译 + 背 4 句高频易错默写字",
-          "period": "15:30–16:20（50′ · 语文提分块）",
-          "subject": "语文"
+          "id": "trial26_6_read",
+          "period": "14:30–15:20 · 50′",
+          "subject": "英语",
+          "title": "5′短对话精听，30′真题A或B篇，选本周失分较多的一类，换新篇验证。 15′核分，划定位句，写干扰项错因，只补关键生词，留3错。"
         },
         {
-          "id": "w6_05",
-          "title": "出门开车去河边兜风 / 运动放松",
-          "period": "16:30–17:30（60′ · 放风充电）",
-          "subject": "充电"
+          "id": "trial26_6_sci",
+          "period": "15:30–16:20 · 50′",
+          "subject": "生物",
+          "title": "10′闭卷回测3错，25′计原始分。真题各1道只做前两问。圈对象、条件、结果，按因果关系写完整句。15′内只订正3道，最多查两处教材，每处写一句采分词。到点停，不逐项翻书。"
         },
         {
-          "id": "w6_06",
-          "title": "整理本周最容易错的 2 个知识点，21:30 提前下班洗漱",
-          "period": "20:40–21:20（40′ · 轻收尾）",
-          "subject": "收尾"
+          "id": "trial26_6_rest",
+          "period": "16:30–17:30 · 60′",
+          "subject": "休息",
+          "title": "河边兜风或散步。"
         },
         {
-          "id": "w6_07",
-          "title": "23:00 手机放客厅、关灯睡觉",
-          "period": "23:00（红线）",
-          "subject": "作息"
+          "id": "trial26_6_write",
+          "period": "20:40–21:30 · 50′",
+          "subject": "语文",
+          "title": "作文真题限时50′。用昨天的提纲，5′审题、40′写完、5′查扣题。交老师批，未批不估分。隔周改写一段。 记空题数和漏掉的得分点，最多留3处。"
+        },
+        {
+          "id": "trial26_6_log",
+          "period": "21:30–21:35 · 5′",
+          "subject": "收尾",
+          "title": "今日备注按科写「新题得分/满分、拿回分/原失分、下次题号」。理化另记独立起步题数。21:40洗漱。"
+        },
+        {
+          "id": "trial26_6_sleep",
+          "period": "23:00",
+          "subject": "作息",
+          "title": "手机放客厅，关灯睡觉。"
+        }
+      ],
+      "0": [
+        {
+          "id": "trial26_0_1",
+          "period": "09:30–11:00 · 90′",
+          "subject": "单科检测",
+          "title": "12/27物理、1/3化学，之后交替。10′闭卷回测3错＋75′按河南卷整卷计时＋5′检查。先拿基础中档，压轴可空。"
+        },
+        {
+          "id": "trial26_0_2",
+          "period": "11:00–11:20 · 20′",
+          "subject": "复盘",
+          "title": "对答案，备注写单科原始分、拿回分和下次3道题号。对比本周各科拿回分、语文空题数、生物订正用时。"
+        },
+        {
+          "id": "trial26_0_3",
+          "period": "下午至晚上",
+          "subject": "休息",
+          "title": "彻底放假，不补任务。21:40洗漱，23:00睡觉。"
         }
       ]
     }
