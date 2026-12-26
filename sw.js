@@ -1,14 +1,14 @@
 // 三年之约 PWA 离线缓存服务（0ms 秒开 + 后台无感静默更新）
-const CACHE_NAME = 'sannian-zhiyue-v35';
+const CACHE_NAME = 'sannian-zhiyue-v36';
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/styles.css?v=rise35',
-  '/cloud_sync.js?v=rise35',
-  '/feedback.js?v=rise35',
-  '/growth.js?v=rise35',
-  '/retest.js?v=35', '/retest.css?v=35',
-  '/app.js?v=rise35',
+  '/styles.css?v=rise36',
+  '/cloud_sync.js?v=rise36',
+  '/feedback.js?v=rise36',
+  '/growth.js?v=rise36',
+  '/retest.js?v=36', '/retest.css?v=36',
+  '/app.js?v=rise36',
   '/studyos.webmanifest?v=hand2',
   '/manifest.json?v=hand2',
   '/icon-xiaoyan-180.png?v=hand2',
@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname === '/version.json') return;
 
   // 首页和单词页联网优先，断网时回退到相同页面。
   const page = event.request.mode === 'navigate';

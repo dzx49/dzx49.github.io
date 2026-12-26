@@ -463,6 +463,34 @@ window.forceRefreshApp = async function(hard) {
   }, 1500);
 };
 
+// iPhone 准原生版本检测：每次打开/切回前台自动比对云端 version.json，有新版弹窗一键升级
+const APP_CLIENT_VERSION = 'v36';
+window.APP_CLIENT_VERSION = APP_CLIENT_VERSION;
+async function checkAppVersionUpdate() {
+  try {
+    const res = await fetch('/version.json?_t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const remote = await res.json();
+    if (!remote || !remote.version || remote.version === APP_CLIENT_VERSION) return;
+    if (document.getElementById('studyosUpdateBanner')) return;
+    const bar = document.createElement('div');
+    bar.id = 'studyosUpdateBanner';
+    bar.style.cssText = 'position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10000;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(37,99,235,0.35);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;max-width:92vw;';
+    bar.innerHTML = '<span>🚀 发现新版本 ' + remote.version + '</span><button id="studyosUpdateNowBtn" style="background:#fff;color:#1d4ed8;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;">立即更新</button><button id="studyosUpdateCloseBtn" style="background:transparent;color:rgba(255,255,255,0.85);border:none;font-size:16px;line-height:1;cursor:pointer;padding:0 2px;">×</button>';
+    document.body.appendChild(bar);
+    document.getElementById('studyosUpdateNowBtn').onclick = () => window.forceRefreshApp(true);
+    document.getElementById('studyosUpdateCloseBtn').onclick = () => bar.remove();
+  } catch (_) {}
+}
+window.addEventListener('load', () => {
+  const sideBtn = document.getElementById('sidebarSyncBtn');
+  if (sideBtn) sideBtn.textContent = '刷新同步 (' + APP_CLIENT_VERSION + ')';
+  setTimeout(checkAppVersionUpdate, 1200);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') checkAppVersionUpdate();
+});
+
 // 全自动无感同步：切回 App 立刻同步 + 前台每 35 秒静默同步一次，平时完全不用手动点
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && appInitialized) {
