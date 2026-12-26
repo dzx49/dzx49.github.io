@@ -464,7 +464,7 @@ window.forceRefreshApp = async function(hard) {
 };
 
 // iPhone 准原生版本检测：每次打开/切回前台自动比对云端 version.json，有新版弹窗一键升级
-const APP_CLIENT_VERSION = 'v36';
+const APP_CLIENT_VERSION = 'v37';
 window.APP_CLIENT_VERSION = APP_CLIENT_VERSION;
 async function checkAppVersionUpdate() {
   try {

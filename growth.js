@@ -271,7 +271,7 @@ async function syncRound(){
   localOK=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(snapshot)}).then(r=>r.ok?r.json():null).then(r=>!!r?.ok).catch(()=>false);
   if(localOK)setG('sny-base-api',snapshot);
  }
- if(pending&&row!==undefined&&!cloudOK&&(!row||cloud?.profile)){
+ if(row!==undefined&&!cloudOK&&(!row||cloud?.profile)){
   cloudOK=await StudyCloud.push('main_store',snapshot,row?.updated_at??null).catch(()=>false);
   if(cloudOK)setG('sny-base-cloud',snapshot);
  }
@@ -279,7 +279,7 @@ async function syncRound(){
  const state=cloudOK&&(!localHost||localOK)?'已同步':localOK?'本地已存 · 云端待同步':cloudOK?'云端已存 · 桌面待同步':'离线 · 待同步';
  setSyncText(state);
  el('btnManualRefresh').textContent=cloudOK?'已同步':localOK?'本地已存':'待同步';
- el('sidebarSyncBtn').textContent='刷新同步';
+ el('sidebarSyncBtn').textContent='刷新同步 ('+(window.APP_CLIENT_VERSION||'v37')+')';
  return cloudOK&&(!localHost||localOK);
 }
 function syncDataInBackground(force=false){

@@ -30,7 +30,7 @@
       method: 'GET',
       headers: headers(),
       cache: 'no-store'
-    }, 4500);
+    }, 10000);
     if (!res.ok) throw new Error('Cloud pull HTTP ' + res.status);
     const rows = await res.json();
     if (!Array.isArray(rows) || rows.length === 0) return null;
@@ -43,7 +43,7 @@
       const res=await fetchWithTimeout(url,{
         method:'PATCH',headers:headers({'Prefer':'return=representation'}),
         body:JSON.stringify({payload,updated_at:new Date().toISOString()})
-      },5000);
+      },10000);
       if(!res.ok)return false;
       return (await res.json()).length===1;
     }
@@ -56,7 +56,7 @@
       method: 'POST',
       headers: headers({ 'Prefer': 'return=minimal' }),
       body: JSON.stringify(body)
-    }, 5000);
+    }, 10000);
     if (!res.ok) throw new Error('Cloud push HTTP ' + res.status);
     return true;
   }
