@@ -236,6 +236,7 @@ function combineG(local,remote,source){
    const ids=new Set(joined[field].map(x=>x.id));
    joined[field].push(...(other[field]||[]).filter(x=>!ids.has(x.id)));
   }
+  if(other.retests)joined.retests={...other.retests,...winner.retests};
   joined.dailyLogs={...other.dailyLogs,...winner.dailyLogs};
   joined.examScores.sort((a,b)=>a.date.localeCompare(b.date));
   for(const s of joined.subjects)s.current=joined.examScores.at(-1)?.scores?.[s.id]??s.current;

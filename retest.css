@@ -1,0 +1,17 @@
+#retestHome,.rtLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#retestHome{padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:12px}
+.rtGrow{flex:1;min-width:130px}
+#rtDialog{box-sizing:border-box;width:min(620px,96vw);max-height:89dvh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:18px;margin:auto;box-shadow:0 20px 90px #0004;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#rtDialog::backdrop{background:#07142cab}
+#rtDialog section{border-top:1px solid var(--border);padding:12px 0}
+#rtDialog .input{min-width:0;width:100%;box-sizing:border-box;font-size:14px;margin:4px 0}
+#rtDialog input[type=number]{width:86px}
+#rtDialog .rtText{white-space:pre-wrap;margin:8px 0}
+#rtDialog img{width:100%;height:auto}
+#rtDialog summary{cursor:pointer;color:var(--primary);padding:8px 0}
+#rtDialog small,#retestHome small{display:block;color:var(--text-muted);font-size:12px}
+#rtDialog .btn{white-space:normal}
+#rtDialog .rtError{color:var(--danger)}
+#rtDialog .rtTabs{margin:12px 0}
+#rtDialog .rtHead{position:sticky;top:-18px;background:var(--card);z-index:2;padding:8px 0}
+#rtDialog .rtStats{background:color-mix(in srgb,var(--primary) 8%,transparent);padding:10px;border-radius:10px;margin:12px 0}

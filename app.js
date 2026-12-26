@@ -835,7 +835,7 @@ function renderDashboard() {
     grouped[t.period].push(t);
   });
 
-  focusHome(tasks,log);
+  Retest.home(); focusHome(tasks,log);
   dashboardPlus();
   el('dueInfo').textContent=`全部到期 ${getAllDueMistakesPool().length} 道 · 按科限量`;
   el('statModels').textContent=`${store.models.filter(m=>!RECITE_MODEL_IDS.has(m.id)).length} 个`;
@@ -952,7 +952,7 @@ function renderMistakes() {
             <div class="mistake-title">${esc(m.title)}</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            ${practiceButton(m)}${modelBtn}
+            ${Retest.button(m)}${practiceButton(m)}${modelBtn}
             <button class="btn btn-sm" onclick="openMistakeModal('${esc(m.id)}')">编辑</button>
             <button class="btn btn-danger btn-sm" onclick="deleteMistake('${esc(m.id)}')">删除</button>
           </div>
@@ -1237,7 +1237,7 @@ function renderReview() {
               <div class="mistake-title">${esc(m.title)}</div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${practiceButton(m)}${m.modelId ? `<button class="btn btn-primary btn-sm" onclick="toggleReviewModelInline('${esc(m.id)}')">${reviewModelExpanded.has(m.id) ? '🔼 收起本题配图' : '🖼️ 展开本题配图/模型'}</button>` : ''}
+              ${Retest.button(m)}${practiceButton(m)}${m.modelId ? `<button class="btn btn-primary btn-sm" onclick="toggleReviewModelInline('${esc(m.id)}')">${reviewModelExpanded.has(m.id) ? '🔼 收起本题配图' : '🖼️ 展开本题配图/模型'}</button>` : ''}
               <button class="btn btn-sm" onclick="openMistakeModal('${esc(m.id)}')">📷 补图/编辑</button>
             </div>
           </div>
@@ -2468,8 +2468,9 @@ function focusHome(tasks,log){
       if(!el('studyLength').value)el('studyLength').value=25;
     };
     pick.onchange();
-    el('startStudy').onclick=()=>{
+    el('startStudy').onclick=(skip)=>{
       const t=open[pick.value],total=Number(el('studyLength').value)*60000;
+      if(skip!==true&&Retest.remind(t))return;
       run={id:t.id,title:t.title,date:todayStr(),auto:el('autoStudy').checked,total,left:total,end:Date.now()+total};
       cacheRun();focusHome(tasks,log);showFocus();
     };

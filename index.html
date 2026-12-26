@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" href="/icon-xiaoyan-192.png?v=hand2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-xiaoyan-180.png?v=hand2" />
   <title>三年之约 · 冲 500 保 450 高考作战台</title>
-  <link rel="stylesheet" href="/styles.css?v=rise33" />
-  <style>
+  <link rel="stylesheet" href="/styles.css?v=rise34" />
+  <link rel="stylesheet" href="/retest.css?v=34" /><style>
     #nl-badge-frame, iframe[id*="nl-badge"], iframe[src*=".netlify/scripts"] { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
     #splashScreen {
       position: fixed;
@@ -208,10 +208,10 @@
               </div>
             </div>
             <div id="weekdayTaskBar" class="pill-bar" style="margin-bottom:10px; gap:6px;"></div>
-            <div id="studyNext"></div><div id="dailyTaskList"></div>
+            <div id="retestHome"></div><div id="studyNext"></div><div id="dailyTaskList"></div>
             <div style="margin-top:12px;">
               <label class="form-label">今晚复盘一句话（自动保存）</label>
-              <input class="input" id="dailyNoteInput" placeholder="科目｜新题得分/满分｜拿回分/原失分｜下次3题题号" />
+              <input class="input" id="dailyNoteInput" placeholder="新题得分或卡点（回测分由系统统计）" />
             </div>
           </div>
 
@@ -591,14 +591,14 @@
     </button>
   </nav>
 
-  <script src="/cloud_sync.js?v=rise33"></script>
-  <script src="/feedback.js?v=rise33"></script>
-  <script src="/growth.js?v=rise33"></script>
-  <script src="/app.js?v=rise33"></script>
+  <script src="/cloud_sync.js?v=rise34"></script>
+  <script src="/feedback.js?v=rise34"></script>
+  <script src="/growth.js?v=rise34"></script>
+  <script src="/retest.js?v=34"></script><script src="/app.js?v=rise34"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js?v=33', {updateViaCache:'none'}).then(function(reg) {
+        navigator.serviceWorker.register('/sw.js?v=34', {updateViaCache:'none'}).then(function(reg) {
           reg.update().catch(function() {});
         }).catch(function() {});
       });
