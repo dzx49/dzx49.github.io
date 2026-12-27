@@ -62,7 +62,7 @@ function dashboardPlus(){
    const box=el('medalBox');
    box.innerHTML=`<div class="snyLine"><h2>三年之约 · 成长记录</h2><button class="btn" onclick="this.closest('dialog').close()">关闭</button></div><p>跟随最近一次考试总分变化，打卡仅解锁成就。</p>
    <div class="levels">${ranks.map((name,k)=>`<div class="${i===k?'here':i>k?'past':''}">${name}<small>${thresholds[k]} 分</small></div>`).join('')}</div>
-   <div class="badgesG">${medals.map(([name,desc,yes])=>`<div class="${yes?'past':''}"><b>${yes?'✦':'◇'} ${name}</b><small>${desc}</small></div>`).join('')}</div>`;
+   <div class="badgesG">${medals.map(([name,desc,yes])=>`<div class="${yes?'past':''}"><b>${esc(name)}</b><small>${desc}</small></div>`).join('')}</div>`;
    box.showModal();
  };
 }
@@ -75,7 +75,7 @@ function celebrate(){
   const k=now.findIndex((x,j)=>x>prev[j]);
   if(k<0)return;
   const pop=document.createElement('div');pop.className='rewardG';pop.role='status';
-  pop.textContent='✦ '+(k?'解锁成就 · '+g.medals[k-1][0]:'突破至 '+g.level);
+  pop.textContent=k?'解锁成就 · '+g.medals[k-1][0]:'突破至 '+g.level;
   document.body.append(pop);setTimeout(()=>pop.remove(),3300);
  }catch{}
 }
@@ -134,7 +134,7 @@ function linkedModel(m){
 }
 function practiceButton(m){
  if(!exercise(m,0)&&!m.variant)return '';
- return `<button class="btn btn-sm btn-primary" data-practice="${esc(m.id)}">练一道变式</button>`;
+ return `<button class="btn btn-sm" data-practice="${esc(m.id)}">练一道变式</button>`;
 }
 let nextSeed=Math.floor(Math.random()*70);
 function practice(id){
@@ -355,8 +355,8 @@ function installGrowth(){
  const paths=['M3 10 12 3l9 7v11h-6v-7H9v7H3Z','M4 11a8 8 0 1 1 2 7M4 5v6h6M12 8v5l3 2','M13 2 4 14h7l-1 8 10-12h-8Z','M9 3h6M10 3v7L4 20h16l-6-10V3M8 14h8','M4 3v18h17M8 16v-5m5 5V6m5 10V9'];
  for(const selector of ['.nav-left','.mt-ico']){
   document.querySelectorAll(selector).forEach((n,i)=>{
-   const label=n.matches('.nav-left')?n.textContent.trim().split(' ').slice(1).join(' '):'';
-   n.innerHTML=`<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i]}"/></svg>${esc(label)}`;
+   const label=n.matches('.nav-left')?n.textContent.trim().replace(/^[·\s]+/,''):'';
+   n.innerHTML=`<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i]}"/></svg>${esc(label)}`;
   });
  }
 }

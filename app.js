@@ -267,7 +267,7 @@ async function cloudPush() {
       const b64 = await gzipToBase64(JSON.stringify(store));
       const payload = { meta: { tag: CLOUD_TAG, v: 2, updatedAt: store.updatedAt || nowStamp(), expiresAt: doc.expiresAt || '' }, data: b64 };
       await cloudRequest(`/api/json/${encodeURIComponent(doc.ns)}/${encodeURIComponent(doc.id)}`, { method: 'PUT', body: payload });
-      setSyncText(`☁️ 已同步 ${String(store.updatedAt || '').slice(11, 16)}`);
+      setSyncText(`已同步 ${String(store.updatedAt || '').slice(11, 16)}`);
       return true;
     } catch (err) {
       if (err && err.status === 404 && attempt === 0) {
@@ -275,7 +275,7 @@ async function cloudPush() {
         cacheCloudDoc(null);
         continue;
       }
-      setSyncText('☁️ 云端暂不可用 · 已存本机');
+      setSyncText('云端暂不可用 · 已存本机');
       return false;
     }
   }
@@ -317,7 +317,7 @@ async function cloudRenew() {
     if (old.id && old.id !== created.id) {
       await cloudRequest(`/api/json/${encodeURIComponent(old.ns)}/${encodeURIComponent(old.id)}`, { method: 'DELETE' }).catch(() => {});
     }
-    setSyncText('☁️ 已自动续期 · 继续同步');
+    setSyncText('已自动续期 · 继续同步');
   } catch (_) {}
 }
 
@@ -328,7 +328,7 @@ async function cloudSyncNow(initial = false) {
     let doc = await cloudResolveDoc(false);
     if (!doc) {
       await cloudCreateDoc();
-      setSyncText('☁️ 已开启自动云同步');
+      setSyncText('已开启自动云同步');
       return;
     }
     let remote;
@@ -341,7 +341,7 @@ async function cloudSyncNow(initial = false) {
         doc = await cloudResolveDoc(true);
         if (!doc) {
           await cloudCreateDoc();
-          setSyncText('☁️ 已开启自动云同步');
+          setSyncText('已开启自动云同步');
           return;
         }
         remote = await cloudFetchData(doc);
@@ -352,17 +352,17 @@ async function cloudSyncNow(initial = false) {
     const localTime = String(store.updatedAt || '');
     const remoteTime = String(remote.updatedAt || '');
     if (remoteTime > localTime) {
-      applyRemoteStore(remote, `☁️ 已从云端更新 ${remoteTime.slice(11, 16)}`);
+      applyRemoteStore(remote, `已从云端更新 ${remoteTime.slice(11, 16)}`);
       const status = document.getElementById('cloudSyncStatus');
       if (status) status.textContent = '已从云端拉取最新数据';
     } else if (localTime > remoteTime) {
       await cloudPush();
     } else {
-      setSyncText(`☁️ 云端已是最新 ${localTime.slice(11, 16)}`);
+      setSyncText(`云端已是最新 ${localTime.slice(11, 16)}`);
     }
     if (cloudDoc && cloudShouldRenew(cloudDoc)) await cloudRenew();
   } catch (err) {
-    setSyncText('☁️ 云端暂不可用 · 本地照常使用');
+    setSyncText('云端暂不可用 · 本地照常使用');
   } finally {
     cloudSyncing = false;
   }
@@ -379,7 +379,7 @@ window.connectCloudSync = async function() {
 };
 
 window.disconnectCloudSync = function() {
-  setSyncText('☁️ 自动云同步已开启');
+  setSyncText('自动云同步已开启');
   showToast('自动同步已开启');
 };
 
@@ -399,7 +399,7 @@ async function loadData() {
     try {
       store = JSON.parse(cachedRaw);
       isOfflineMode = !isLocalServerHost();
-      setSyncText('⚡ 秒开就绪 · 后台同步云端中...');
+      setSyncText('秒开就绪 · 后台同步云端中...');
       return;
     } catch (_) {}
   }
@@ -423,7 +423,7 @@ async function loadData() {
   if (!resStatic.ok) throw new Error('加载数据失败');
   store = await resStatic.json();
   try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(store)); } catch (_) {}
-  setSyncText('⚡ 已秒开 · 后台同步云端中...');
+  setSyncText('已秒开 · 后台同步云端中...');
 }
 
 // 轻量化无感同步（绝不白屏、绝不清缓存重载，只局部拉最新云端数据并即时重绘）
@@ -431,7 +431,7 @@ async function loadData() {
 window.forceRefreshApp = async function(hard) {
   const pill = document.getElementById('btnManualRefresh');
   const sideBtn = document.getElementById('sidebarSyncBtn');
-  if (pill) pill.textContent = '☁️ 更新中...';
+  if (pill) pill.textContent = '更新中...';
   if (sideBtn) sideBtn.textContent = '更新中...';
   const ok = await syncDataInBackground(true);
   if (hard) {
@@ -455,16 +455,16 @@ window.forceRefreshApp = async function(hard) {
       .then(regs => regs.forEach(r => r.update().catch(() => {})))
       .catch(() => {});
   }
-  if (pill && ok) pill.textContent = '✅ 已最新';
+  if (pill && ok) pill.textContent = '已最新';
   setTimeout(() => {
     const p = document.getElementById('btnManualRefresh');
-    if (p && p.textContent === '✅ 已最新') p.textContent = '☁️ 已同步';
+    if (p && p.textContent === '已最新') p.textContent = '已同步';
     if (sideBtn) sideBtn.textContent = '刷新同步';
   }, 1500);
 };
 
 // iPhone 准原生版本检测：每次打开/切回前台自动比对云端 version.json，有新版弹窗一键升级
-const APP_CLIENT_VERSION = 'v37';
+const APP_CLIENT_VERSION = 'v38';
 window.APP_CLIENT_VERSION = APP_CLIENT_VERSION;
 async function checkAppVersionUpdate() {
   try {
@@ -475,8 +475,8 @@ async function checkAppVersionUpdate() {
     if (document.getElementById('studyosUpdateBanner')) return;
     const bar = document.createElement('div');
     bar.id = 'studyosUpdateBanner';
-    bar.style.cssText = 'position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10000;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(37,99,235,0.35);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;max-width:92vw;';
-    bar.innerHTML = '<span>🚀 发现新版本 ' + remote.version + '</span><button id="studyosUpdateNowBtn" style="background:#fff;color:#1d4ed8;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;">立即更新</button><button id="studyosUpdateCloseBtn" style="background:transparent;color:rgba(255,255,255,0.85);border:none;font-size:16px;line-height:1;cursor:pointer;padding:0 2px;">×</button>';
+    bar.style.cssText = 'position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10000;background:var(--primary);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow-float);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;max-width:92vw;';
+    bar.innerHTML = '<span>发现新版本 ' + remote.version + '</span><button id="studyosUpdateNowBtn" style="background:#fff;color:var(--primary);border:none;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">立即更新</button><button id="studyosUpdateCloseBtn" style="background:transparent;color:rgba(255,255,255,0.85);border:none;font-size:16px;line-height:1;cursor:pointer;padding:0 2px;">×</button>';
     document.body.appendChild(bar);
     document.getElementById('studyosUpdateNowBtn').onclick = () => window.forceRefreshApp(true);
     document.getElementById('studyosUpdateCloseBtn').onclick = () => bar.remove();
@@ -553,7 +553,7 @@ function renderEditImagePreviews() {
   box.innerHTML = editingMistakeImages.map((url, idx) => `
     <div class="mistake-img-wrap">
       <img class="mistake-img-thumb" style="max-height:110px;" src="${esc(url)}" onclick="openImgLightbox('${esc(url)}')" />
-      <button type="button" class="mistake-img-del" onclick="removeEditImage(${idx})">✕</button>
+      <button type="button" class="mistake-img-del" onclick="removeEditImage(${idx})">×</button>
     </div>
   `).join('');
 }
@@ -924,7 +924,7 @@ function renderDashboard() {
   // 今日必刷错题速览
   const dashDueEl = document.getElementById('dashDueList');
   if (due.length === 0) {
-    dashDueEl.innerHTML = `<div style="color:var(--success); font-size:13px; padding:8px 0;">🎉 今天的定额复习已完成！</div>`;
+    dashDueEl.innerHTML = `<div style="color:var(--success); font-size:13px; padding:8px 0;">今天的定额复习已完成。</div>`;
   } else {
     dashDueEl.innerHTML = due.slice(0, 4).map(m => {
       const sm = SUBJECT_META[m.subject] || { name: m.subject, color: '#64748b' };
@@ -982,7 +982,7 @@ function renderMistakes() {
         : `<span class="tag" style="background:var(--primary-soft); color:var(--primary);">下次复习 ${esc(m.nextReviewDate)}</span>`;
 
     const modelBtn = m.modelId
-      ? `<button class="btn btn-primary btn-sm" onclick="openModelPreview('${esc(m.modelId)}')">🔬 打开交互模型</button>`
+      ? `<button class="btn btn-sm" onclick="openModelPreview('${esc(m.modelId)}')">打开交互模型</button>`
       : '';
 
     return `
@@ -1007,12 +1007,12 @@ function renderMistakes() {
         <div style="font-size:13px; color:var(--text-muted); margin-bottom:6px; white-space:pre-wrap;">${esc(m.question)}</div>
         ${renderMistakeImagesHtml(m.images)}${reviewFacts(m)}
 
-        ${m.myMistake ? `<div class="callout callout-danger"><strong>❌ 我的真实错因：</strong>${esc(m.myMistake)}</div>` : ''}
-        ${m.pitfall ? `<div class="callout callout-warning"><strong>💡 避坑口诀：</strong>${esc(m.pitfall)}</div>` : ''}
+        ${m.myMistake ? `<div class="callout callout-danger"><strong>我的真实错因：</strong>${esc(m.myMistake)}</div>` : ''}
+        ${m.pitfall ? `<div class="callout callout-warning"><strong>避坑口诀：</strong>${esc(m.pitfall)}</div>` : ''}
 
         <details style="margin-top:9px;">
-          <summary style="cursor:pointer; font-size:12.5px; color:var(--primary); font-weight:600;">展开规范解法与变式思考题</summary>
-          <div class="callout callout-neutral" style="margin-top:6px;"><strong>✅ 规范解法：</strong>\n${esc(m.solution)}</div>
+          <summary style="cursor:pointer; font-size:12.5px; color:var(--primary); font-weight:500;">展开规范解法与变式思考题</summary>
+          <div class="callout callout-neutral" style="margin-top:6px;"><strong>规范解法：</strong>\n${esc(m.solution)}</div>
           ${m.variant ? `<div class="callout callout-neutral" style="margin-top:6px;">${esc(m.variant)}</div>` : ''}
         </details>
       </div>
@@ -1258,8 +1258,7 @@ function renderReview() {
   if (due.length === 0) {
     dueBox.innerHTML = `
       <div class="card" style="text-align:center; padding:36px;">
-        <div style="font-size:28px; margin-bottom:8px;">🎉</div>
-        <div style="font-size:15px; font-weight:700; margin-bottom:4px;">${totalDone > 0 ? `今日各科定额已全部完成（已刷 ${totalDone} 道），可以安心收工！` : '当前各科没有待复习错题！'}</div>
+        <div style="font-size:15px; font-weight:600; margin-bottom:4px;">${totalDone > 0 ? `今日各科定额已全部完成（已刷 ${totalDone} 道），可以安心收工` : '当前各科没有待复习错题'}</div>
         <div style="font-size:13px; color:var(--text-muted);">明天仍按分科限额安排复习${totalPool > 0 ? `（错题库里还有 ${totalPool} 道排队，可在上方调高某科今日数量）` : ''}。</div>
       </div>
     `;
@@ -1283,8 +1282,8 @@ function renderReview() {
               <div class="mistake-title">${esc(m.title)}</div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${Retest.button(m)}${practiceButton(m)}${m.modelId ? `<button class="btn btn-primary btn-sm" onclick="toggleReviewModelInline('${esc(m.id)}')">${reviewModelExpanded.has(m.id) ? '🔼 收起本题配图' : '🖼️ 展开本题配图/模型'}</button>` : ''}
-              <button class="btn btn-sm" onclick="openMistakeModal('${esc(m.id)}')">📷 补图/编辑</button>
+              ${Retest.button(m)}${practiceButton(m)}${m.modelId ? `<button class="btn btn-sm" onclick="toggleReviewModelInline('${esc(m.id)}')">${reviewModelExpanded.has(m.id) ? '收起本题配图' : '展开本题配图/模型'}</button>` : ''}
+              <button class="btn btn-sm" onclick="openMistakeModal('${esc(m.id)}')">补图 / 编辑</button>
             </div>
           </div>
 
@@ -1316,28 +1315,28 @@ function renderReview() {
           ` : ''}
 
           ${!revealed ? `
-            ${hintShown && m.pitfall ? `<div class="callout callout-warning" style="margin-bottom:10px;"><strong>💡 思路提示：</strong>${esc(m.pitfall)}</div>` : ''}
+            ${hintShown && m.pitfall ? `<div class="callout callout-warning" style="margin-bottom:10px;"><strong>思路提示：</strong>${esc(m.pitfall)}</div>` : ''}
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:4px;">
-              <span style="font-size:12.5px; color:var(--text-muted);">${parsedOpts ? '👆 直接点上面 A / B / C / D 选项自测，立刻判对错' : '📝 先想一下关键起手式，卡壳可先点提示再揭晓'}</span>
+              <span style="font-size:12.5px; color:var(--text-muted);">${parsedOpts ? '直接点上面 A / B / C / D 选项自测，立刻判对错' : '先想一下关键起手式，卡壳可先点提示再揭晓'}</span>
               <div style="display:flex; gap:8px;">
-                ${(!parsedOpts && m.pitfall && !hintShown) ? `<button class="btn btn-sm" onclick="toggleReviewHint('${esc(m.id)}')">💡 先看一步提示</button>` : ''}
+                ${(!parsedOpts && m.pitfall && !hintShown) ? `<button class="btn btn-sm" onclick="toggleReviewHint('${esc(m.id)}')">先看一步提示</button>` : ''}
                 <button class="btn btn-primary" onclick="revealReview('${esc(m.id)}')">揭晓解析与我的错因</button>
               </div>
             </div>
           ` : `
             ${pickedKey && parsedOpts && parsedOpts.correct ? `
               <div class="callout ${pickedKey === parsedOpts.correct ? 'callout-neutral' : 'callout-danger'}" style="margin-bottom:8px;">
-                <strong>${pickedKey === parsedOpts.correct ? `✅ 你选了 ${pickedKey}，答对了！` : `❌ 你选了 ${pickedKey}，正确答案是 ${parsedOpts.correct}`}</strong>
+                <strong>${pickedKey === parsedOpts.correct ? `你选了 ${pickedKey}，答对了` : `你选了 ${pickedKey}，正确答案是 ${parsedOpts.correct}`}</strong>
               </div>
             ` : ''}
-            ${m.myMistake ? `<div class="callout callout-danger"><strong>❌ 上次错因：</strong>${esc(m.myMistake)}</div>` : ''}
-            <div class="callout callout-neutral"><strong>✅ 规范解法：</strong>\n${esc(m.solution)}</div>
-            ${m.pitfall ? `<div class="callout callout-warning"><strong>💡 避坑口诀：</strong>${esc(m.pitfall)}</div>` : ''}
+            ${m.myMistake ? `<div class="callout callout-danger"><strong>上次错因：</strong>${esc(m.myMistake)}</div>` : ''}
+            <div class="callout callout-neutral"><strong>规范解法：</strong>\n${esc(m.solution)}</div>
+            ${m.pitfall ? `<div class="callout callout-warning"><strong>避坑口诀：</strong>${esc(m.pitfall)}</div>` : ''}
             ${m.variant ? `<div class="callout callout-neutral">${esc(m.variant)}</div>` : ''}
             <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:12px;">
-              <button class="btn btn-danger" onclick="gradeReview('${esc(m.id)}', false)">❌ 又卡住了（明天重刷）</button>
+              <button class="btn btn-danger" onclick="gradeReview('${esc(m.id)}', false)">又卡住了（明天重刷）</button>
               <button class="btn btn-success" onclick="gradeReview('${esc(m.id)}', true)">
-                ✅ 闭卷做对（${m.reviewStage + 1 >= EBBINGHAUS_DAYS.length ? '标记彻底攻克' : `推至 +${nextInterval} 天后`}）
+                闭卷做对（${m.reviewStage + 1 >= EBBINGHAUS_DAYS.length ? '标记彻底攻克' : `推至 +${nextInterval} 天后`}）
               </button>
             </div>
           `}
@@ -1368,7 +1367,7 @@ function renderReview() {
     ? `<div style="font-size:12.5px; color:var(--text-muted);">完成 6 轮艾宾浩斯复习后自动归入此处</div>`
     : mastered.map(m => `
         <div class="chapter-row">
-          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">🏆 ${esc(m.title)}</span>
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(m.title)}</span>
           <button class="btn btn-sm" onclick="gradeReview('${esc(m.id)}', false)">重新激活</button>
         </div>
       `).join('');
@@ -1496,8 +1495,8 @@ function renderFlashcards() {
       ? '/models/model_vocab_chem_quiz.html?v=rise33'
       : '/workspace/英语词汇作战包/单词短文与乱序自测_互动网页.html';
     document.getElementById('fcEmbedDesc').textContent = fcMode === 'abcd'
-      ? '🎯 全科 ABCD 极速单选（英语50 / 化学25 / 物理15 / 数学15 / 生物15，共120题，每局10题，错题一键重刷）'
-      : '🔤 英语救命核心 300 词 · 15 篇极简短文 + 乱序自测（已融合当前深浅主题）';
+      ? '全科 ABCD 极速单选（英语50 / 化学25 / 物理15 / 数学15 / 生物15，共120题，每局10题，错题一键重刷）'
+      : '英语救命核心 300 词 · 15 篇极简短文 + 乱序自测';
     document.getElementById('fcEmbedNewTab').href = targetUrl;
     if (iframe.dataset.loadedUrl !== targetUrl) {
       iframe.dataset.loadedUrl = targetUrl;
@@ -1512,7 +1511,7 @@ function renderFlashcards() {
   document.getElementById('btnFcShuffle').classList.toggle('hidden', fcMode !== 'drill');
   const maskBtn = document.getElementById('btnFcMaskToggle');
   maskBtn.classList.toggle('hidden', fcMode !== 'cheat');
-  maskBtn.textContent = fcMaskAll ? '👁️ 显示全部答案' : '🙈 遮挡答案自测';
+  maskBtn.textContent = fcMaskAll ? '显示全部答案' : '遮挡答案自测';
 
   // 学科胶囊
   const pills = [
@@ -1628,11 +1627,11 @@ function buildVirtualKeyboardHtml(blanks) {
   return `
     <div class="vk-panel">
       <div class="vk-row">
-        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">🧩 一键点选词块（免打字）：</span>
+        <span style="font-size:12px; color:var(--text-muted); font-weight:500;">一键点选词块（免打字）：</span>
         ${pool.map(w => `<button type="button" class="vk-chip" onclick="vkFillChip('${esc(w).replace(/'/g, "\\'")}')">${esc(w)}</button>`).join('')}
       </div>
       <div class="vk-row">
-        <span style="font-size:12px; color:var(--text-muted);">⌨️ 鼠标小键盘：</span>
+        <span style="font-size:12px; color:var(--text-muted);">鼠标小键盘：</span>
         ${numsSyms.map(k => `<button type="button" class="vk-key" onclick="vkType('${k}')">${k}</button>`).join('')}
         <button type="button" class="vk-key fn" onclick="vkType('BACK')">⌫ 退格</button>
         <button type="button" class="vk-key fn" onclick="vkType('CLR')">清空</button>
@@ -1689,8 +1688,8 @@ window.checkFcCloze = function() {
   const resEl = document.getElementById('clozeResultMsg');
   if (resEl) {
     resEl.innerHTML = right === inputs.length
-      ? `<span style="color:var(--success); font-weight:700;">🎉 全部 ${inputs.length} 个空全对！</span>`
-      : `<span style="color:var(--warning); font-weight:700;">答对 ${right} / ${inputs.length} 空，红色空旁已标出正确答案</span>`;
+      ? `<span style="color:var(--success); font-weight:600;">全部 ${inputs.length} 个空正确</span>`
+      : `<span style="color:var(--warning); font-weight:600;">答对 ${right} / ${inputs.length} 空，红色空旁已标出正确答案</span>`;
   }
   const actions = document.getElementById('clozeGradeBar');
   if (actions) actions.classList.remove('hidden');
@@ -1713,8 +1712,7 @@ function renderFcDrill() {
   if (fcQueue.length === 0) {
     stage.innerHTML = `
       <div class="drill-card" style="text-align:center; padding:36px;">
-        <div style="font-size:26px; margin-bottom:8px;">✨</div>
-        <div style="font-size:15px; font-weight:700; margin-bottom:6px;">当前筛选条件下没有卡片</div>
+        <div style="font-size:15px; font-weight:600; margin-bottom:6px;">当前筛选条件下没有卡片</div>
         <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">可切换“全部卡片”或换一个学科继续抽默。</div>
         <button class="btn btn-primary" onclick="resetFcFilters()">查看全部卡片</button>
       </div>
@@ -1725,17 +1723,16 @@ function renderFcDrill() {
   if (fcIndex >= fcQueue.length) {
     stage.innerHTML = `
       <div class="drill-card" style="text-align:center; padding:36px;">
-        <div style="font-size:32px; margin-bottom:8px;">🎯</div>
-        <div style="font-size:18px; font-weight:800; margin-bottom:6px;">本轮闭卷抽默完成！</div>
+        <div style="font-size:18px; font-weight:600; margin-bottom:6px;">本轮闭卷抽默完成</div>
         <div style="font-size:14px; color:var(--text-muted); margin-bottom:18px;">
           共抽默 <strong>${fcQueue.length}</strong> 张：
-          <span style="color:var(--success); font-weight:700;">秒默 ${fcSessionPassed} 张</span> ·
-          <span style="color:var(--danger); font-weight:700;">打叉 ${fcSessionMissed} 张</span>
+          <span style="color:var(--success); font-weight:600;">秒默 ${fcSessionPassed} 张</span> ·
+          <span style="color:var(--danger); font-weight:600;">打叉 ${fcSessionMissed} 张</span>
         </div>
         <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-          ${fcSessionMissed > 0 ? `<button class="btn btn-danger" onclick="drillOnlyMissed()">🔥 立即清零打叉红卡</button>` : ''}
-          <button class="btn btn-primary" onclick="restartFcDrill()">🔀 打乱再刷一轮</button>
-          <button class="btn" onclick="switchFcMode('cheat')">📖 切到速查一览表</button>
+          ${fcSessionMissed > 0 ? `<button class="btn btn-danger" onclick="drillOnlyMissed()">立即清零打叉红卡</button>` : ''}
+          <button class="btn btn-primary" onclick="restartFcDrill()">打乱再刷一轮</button>
+          <button class="btn" onclick="switchFcMode('cheat')">切到速查一览表</button>
         </div>
       </div>
     `;
@@ -1782,23 +1779,23 @@ function renderFcDrill() {
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:10px;">
             <span id="clozeResultMsg" style="font-size:12.5px; color:var(--text-soft);">点上方词块或鼠标小键盘就能直接填（不区分大小写与下标）</span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              ${cloze.blanks.length > 0 ? `<button class="btn btn-primary" onclick="checkFcCloze()">✅ 核对填空</button>` : ''}
-              <button class="btn" onclick="revealFcCard()">👁️ 直接看完整答案</button>
+              ${cloze.blanks.length > 0 ? `<button class="btn btn-primary" onclick="checkFcCloze()">核对填空</button>` : ''}
+              <button class="btn" onclick="revealFcCard()">直接看完整答案</button>
             </div>
           </div>
           <div id="clozeGradeBar" class="hidden" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:10px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
-            <button class="btn btn-danger" onclick="gradeFcCard(false)">❌ 没背熟（打叉）</button>
-            <button class="btn btn-success" onclick="gradeFcCard(true)">✅ 已掌握，下一张 →</button>
+            <button class="btn btn-danger" onclick="gradeFcCard(false)">没背熟（打叉）</button>
+            <button class="btn btn-success" onclick="gradeFcCard(true)">已掌握，下一张 →</button>
           </div>
         `;
       })() : `
         <div class="drill-answer">${esc(card.answer)}</div>
-        ${card.tip ? `<div class="callout callout-warning"><strong>⚠️ 阅卷红线 / 避坑：</strong>${esc(card.tip)}</div>` : ''}
+        ${card.tip ? `<div class="callout callout-warning"><strong>阅卷红线 / 避坑：</strong>${esc(card.tip)}</div>` : ''}
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:16px;">
           <span style="font-size:12px; color:var(--text-soft);">核对无误？按 <span class="kbd">1</span> 打叉 / <span class="kbd">2</span> 秒默</span>
           <div style="display:flex; gap:10px;">
-            <button class="btn btn-danger" onclick="gradeFcCard(false)">❌ 没背熟 / 写错了（打叉）</button>
-            <button class="btn btn-success" onclick="gradeFcCard(true)">✅ 秒默无误（已熟）</button>
+            <button class="btn btn-danger" onclick="gradeFcCard(false)">没背熟 / 写错了（打叉）</button>
+            <button class="btn btn-success" onclick="gradeFcCard(true)">秒默无误（已熟）</button>
           </div>
         </div>
       `}
@@ -1850,7 +1847,7 @@ function renderFcCheat() {
                 </div>
               </div>
               <div class="cheat-ans ${isMasked ? 'masked' : ''}" onclick="toggleSingleMask('${esc(c.id)}')" title="${isMasked ? '点击揭晓答案' : ''}">${esc(c.answer)}</div>
-              ${c.tip ? `<div style="font-size:12px; color:var(--warning);">💡 ${esc(c.tip)}</div>` : ''}
+              ${c.tip ? `<div style="font-size:12px; color:var(--warning);">${esc(c.tip)}</div>` : ''}
             </div>
           `;
         }).join('')}
@@ -2067,10 +2064,14 @@ function drawScoreChart() {
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
 
-  const isLight = document.documentElement.classList.contains('light');
-  const colText = isLight ? '#475569' : '#94a3b8';
-  const colGrid = isLight ? '#e2e8f0' : '#25344f';
-  const colLine = isLight ? '#2563eb' : '#3b82f6';
+  const cs = getComputedStyle(document.documentElement);
+  const colText = cs.getPropertyValue('--text-muted').trim() || '#5e554a';
+  const colGrid = cs.getPropertyValue('--border').trim() || 'rgba(31,27,22,0.09)';
+  const colLine = cs.getPropertyValue('--primary').trim() || '#24528a';
+  const colCard = cs.getPropertyValue('--card').trim() || '#fdfbf7';
+  const colPrimaryText = cs.getPropertyValue('--text').trim() || '#1f1b16';
+  const colSuccess = cs.getPropertyValue('--success').trim() || '#2a7d56';
+  const colWarning = cs.getPropertyValue('--warning').trim() || '#b36b19';
 
   const sid=el('chartSubject').value,subject=store.subjects.find(s=>s.id===sid);
   const line=Number(store.profile.undergradLine),target=Number(subject?.target??store.profile.targetTotal);
@@ -2102,14 +2103,14 @@ function drawScoreChart() {
   if(!subject){
   const yUndergrad = yOf(line);
   ctx.save();
-  ctx.strokeStyle = '#f59e0b';
+  ctx.strokeStyle = colWarning;
   ctx.setLineDash([5, 4]);
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(padL, yUndergrad);
   ctx.lineTo(W - padR, yUndergrad);
   ctx.stroke();
-  ctx.fillStyle = '#f59e0b';
+  ctx.fillStyle = colWarning;
   ctx.textAlign = 'left';
   ctx.fillText('参考线 '+line, padL + 6, yUndergrad - 8);
   ctx.restore();
@@ -2117,14 +2118,14 @@ function drawScoreChart() {
   }
   const yTarget = yOf(target);
   ctx.save();
-  ctx.strokeStyle = '#22c55e';
+  ctx.strokeStyle = colSuccess;
   ctx.setLineDash([4, 4]);
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(padL, yTarget);
   ctx.lineTo(W - padR, yTarget);
   ctx.stroke();
-  ctx.fillStyle = '#22c55e';
+  ctx.fillStyle = colSuccess;
   ctx.textAlign = 'left';
   ctx.fillText('目标 '+target, padL + 6, yTarget - 8);
   ctx.restore();
@@ -2137,7 +2138,7 @@ function drawScoreChart() {
   // 折线
   ctx.save();
   ctx.strokeStyle = colLine;
-  ctx.lineWidth = 2.6;
+  ctx.lineWidth = 2.4;
   ctx.beginPath();
   pts.forEach((p, i) => {
     const x = xOf(i), y = yOf(p.total);
@@ -2152,12 +2153,12 @@ function drawScoreChart() {
     ctx.beginPath();
     ctx.arc(x, y, 4.5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = isLight ? '#fff' : '#0b1120';
+    ctx.strokeStyle = colCard;
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = isLight ? '#0f172a' : '#f1f5f9';
-    ctx.font = '700 12px system-ui, sans-serif';
+    ctx.fillStyle = colPrimaryText;
+    ctx.font = '600 12px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(String(p.total), x, y - 12);
 
@@ -2195,7 +2196,7 @@ function bindEvents() {
   document.getElementById('btnTheme').addEventListener('click', () => {
     const isLight = document.documentElement.classList.toggle('light');
     localStorage.setItem('studyos_theme', isLight ? 'light' : 'dark');
-    document.getElementById('themeLabel').textContent = isLight ? '🌙 切换深色护眼' : '☀️ 切换浅色模式';
+    document.getElementById('themeLabel').textContent = isLight ? '切换深色护眼' : '切换浅色模式';
     const iframe = document.getElementById('modelIframe');
     if (iframe) syncIframeTheme(iframe);
     const embedIframe = document.getElementById('fcEmbedIframe');
@@ -2440,10 +2441,10 @@ async function init() {
   // 默认浅色护眼，除非用户主动切过深色模式
   if (localStorage.getItem('studyos_theme') === 'dark') {
     document.documentElement.classList.remove('light');
-    document.getElementById('themeLabel').textContent = '☀️ 切换浅色护眼';
+    document.getElementById('themeLabel').textContent = '切换浅色护眼';
   } else {
     document.documentElement.classList.add('light');
-    document.getElementById('themeLabel').textContent = '🌙 切换深色模式';
+    document.getElementById('themeLabel').textContent = '切换深色模式';
   }
   bindEvents();
   switchDashPage('tasks');

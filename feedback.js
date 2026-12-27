@@ -56,7 +56,7 @@ window.SnySound=(()=>{
  }
  function label(){
   const btn=document.getElementById('btnSfx');
-  if(btn)btn.textContent=enabled()&&level()?'🔔 '+names[style()]+' '+level()+'%':'🔇 音效关';
+  if(btn)btn.textContent=enabled()&&level()?names[style()]+' '+level()+'%':'音效关';
  }
  function settings(){
   let d=document.getElementById('soundPanel');

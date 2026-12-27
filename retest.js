@@ -31,7 +31,7 @@ const Retest=(()=>{
  const due=s=>pending(s).filter(r=>r.date<todayStr()&&(!r.due||r.due<=todayStr()));
  const btn=(action,title,id='',main=false)=>`<button type="button" class="btn btn-sm ${main?'btn-primary':''}" data-rt="${action}" data-key="${esc(id)}">${esc(title)}</button>`;
  function button(m){
-  return btn('pick',pending(m.subject).some(r=>r.mid===m.id)?'已选回测 ✓':'选入回测',m.id);
+  return btn('pick',pending(m.subject).some(r=>r.mid===m.id)?'已选回测':'选入回测',m.id);
  }
  function home(){
   const scheduledNow=store.subjects.filter(s=>scheduled(s.id,todayStr()));

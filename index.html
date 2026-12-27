@@ -6,19 +6,19 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="三年之约" />
-  <meta name="theme-color" content="#f2f2f7" />
+  <meta name="theme-color" content="#f7f4ee" />
   <link rel="manifest" href="/studyos.webmanifest?v=hand2" />
   <link rel="icon" type="image/png" href="/icon-xiaoyan-192.png?v=hand2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-xiaoyan-180.png?v=hand2" />
   <title>三年之约 · 冲 500 保 450 高考作战台</title>
-  <link rel="stylesheet" href="/styles.css?v=rise37" />
-  <link rel="stylesheet" href="/retest.css?v=37" /><style>
+  <link rel="stylesheet" href="/styles.css?v=rise38" />
+  <link rel="stylesheet" href="/retest.css?v=38" /><style>
     #nl-badge-frame, iframe[id*="nl-badge"], iframe[src*=".netlify/scripts"] { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
     #splashScreen {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #ffffff;
+      background: #fcfaf5;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -41,21 +41,21 @@
       max-height: 68vh;
       height: auto;
       object-fit: contain;
-      border-radius: 18px;
+      border-radius: 16px;
       animation: splashUnfold 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .splash-title {
       font-size: 28px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 6px;
-      color: #1c1c1e;
+      color: #1f1b16;
       margin-top: 4px;
       animation: splashPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
     }
     .splash-sub {
       font-size: 14px;
       letter-spacing: 2px;
-      color: #8e8e93;
+      color: #7b7266;
       animation: splashPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
     }
     @keyframes splashUnfold {
@@ -87,7 +87,7 @@
       <div>
         <div class="brand">
           <div class="brand-title">
-            <img src="/icon-xiaoyan-192.png?v=hand2" alt="萧炎" style="width:28px; height:28px; border-radius:7px; object-fit:cover; border:1px solid var(--primary); background:#fff;" />
+            <img src="/icon-xiaoyan-192.png?v=hand2" alt="萧炎" style="width:26px; height:26px; border-radius:6px; object-fit:cover; border:1px solid var(--border); background:#fcfaf5;" />
             <span>三年之约</span>
           </div>
           <div class="brand-sub">
@@ -98,34 +98,36 @@
 
         <nav class="nav-list">
           <button class="nav-btn active" data-view="dashboard">
-            <span class="nav-left">🎯 今日作战台</span>
+            <span class="nav-left">· 今日作战台</span>
             <span class="badge" id="badgeDaily">0/0</span>
           </button>
           <button class="nav-btn" data-view="review">
-            <span class="nav-left">🔁 错题与遗忘复习</span>
+            <span class="nav-left">· 错题与遗忘复习</span>
             <span class="badge alert" id="badgeDue">0</span>
           </button>
           <button class="nav-btn" data-view="flashcards">
-            <span class="nav-left">⚡ 背诵与刷卡中心</span>
+            <span class="nav-left">· 背诵与刷卡中心</span>
             <span class="badge" id="badgeCards">0/68</span>
           </button>
           <button class="nav-btn" data-view="models">
-            <span class="nav-left">🔬 模型实验室</span>
+            <span class="nav-left">· 模型实验室</span>
             <span class="badge" id="badgeModels">0</span>
           </button>
           <button class="nav-btn" data-view="progress">
-            <span class="nav-left">📊 六科进度与周测</span>
+            <span class="nav-left">· 六科进度与周测</span>
             <span class="badge" id="badgeScore">290</span>
           </button>
         </nav>
       </div>
 
       <div class="sidebar-footer">
-        <button class="quick-link-btn" onclick="forceRefreshApp(true)" style="margin-bottom:6px;">
+        <button class="quick-link-btn" onclick="forceRefreshApp(true)">
+          <svg class="ico-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
           <span id="sidebarSyncBtn">刷新同步</span>
         </button>
         <button class="quick-link-btn" id="btnTheme">
-          <span id="themeLabel">☀️ 切换浅色模式</span>
+          <svg class="ico-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="themeLabel">切换浅色模式</span>
         </button>
         <div class="sync-status">
           <span class="sync-dot"></span>
@@ -144,8 +146,8 @@
             <p class="page-desc" id="dashSub"></p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <button class="btn" id="btnManualRefresh" onclick="forceRefreshApp(true)" style="font-size:12px; opacity:0.85;">☁️ 已同步</button>
-            <button class="btn" onclick="switchView('flashcards')">⚡ 四科抽默</button>
+            <button class="btn" id="btnManualRefresh" onclick="forceRefreshApp(true)" style="font-size:12px;">已同步</button>
+            <button class="btn" onclick="switchView('flashcards')">四科抽默</button>
             <button class="btn" id="btnQuickMistake">+ 录入错题</button>
             <button class="btn btn-primary" id="btnGoReview">开始今日复习</button>
           </div>
@@ -153,9 +155,9 @@
 
         <!-- 手机端专用子分页切换条（电脑端隐藏） -->
         <div class="dash-mobile-tabs" id="dashMobileTabs">
-          <button class="dash-mtab active" data-dp="tasks" onclick="switchDashPage('tasks')">✅ 今日打卡</button>
-          <button class="dash-mtab" data-dp="overview" onclick="switchDashPage('overview')">📊 状态概览</button>
-          <button class="dash-mtab" data-dp="tools" onclick="switchDashPage('tools')">🔥 复习与报告</button>
+          <button class="dash-mtab active" data-dp="tasks" onclick="switchDashPage('tasks')">今日打卡</button>
+          <button class="dash-mtab" data-dp="overview" onclick="switchDashPage('overview')">状态概览</button>
+          <button class="dash-mtab" data-dp="tools" onclick="switchDashPage('tools')">复习与报告</button>
         </div>
 
         <!-- 今日安排横幅 -->
@@ -165,9 +167,9 @@
             <div class="hero-tutor" id="heroTutor">--</div>
             <div class="hero-special" id="heroSpecial">--</div>
           </div>
-          <div style="text-align:right;">
-            <div style="font-size:12px; color:var(--text-muted);">距离 2027 高考</div>
-            <div style="font-size:28px; font-weight:800; color:var(--primary); font-variant-numeric:tabular-nums;" id="heroDays">-- 天</div>
+          <div>
+            <div>距离 2027 高考</div>
+            <div id="heroDays">-- 天</div>
           </div>
         </div>
 
@@ -201,7 +203,7 @@
         <div class="grid-main-aside">
           <div class="card dash-block dash-active" data-dash-page="tasks">
             <div class="card-title">
-              <span>✅ 今日任务（23:00 必关灯睡）</span>
+              <span>今日任务 · 23:00 关灯休息</span>
               <div style="display:flex; gap:6px;">
                 <button class="btn btn-sm" id="btnModeNormal">常规作战</button>
                 <button class="btn btn-sm" id="btnModeFallback">崩盘日保底</button>
@@ -215,7 +217,7 @@
             </div>
           </div>
 
-          <div class="dash-block" data-dash-page="tools" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="dash-block dash-tools-col" data-dash-page="tools">
             <div class="card" id="growth"></div>
             <div class="card">
               <div class="card-title">
@@ -256,9 +258,9 @@
             <p class="page-desc">按科限量，优先安排逾期较久、近期反复做错的题；需要查历史错题时一键切换「查看全部错题库」。</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <div style="display:inline-flex; gap:4px; background:var(--card); padding:3px; border-radius:9px; border:1px solid var(--border);">
-              <button class="btn btn-sm btn-primary" id="btnReviewTabDue" onclick="switchReviewSubTab('due')">🔥 今日定额复习</button>
-              <button class="btn btn-sm" id="btnReviewTabAll" style="border:none;" onclick="switchReviewSubTab('all')">📕 查看全部错题库 (<span id="badgeMistakes">0</span>)</button>
+            <div style="display:inline-flex; gap:4px; background:var(--bg-raised); padding:3px; border-radius:8px;">
+              <button class="btn btn-sm btn-primary" id="btnReviewTabDue" onclick="switchReviewSubTab('due')">今日定额复习</button>
+              <button class="btn btn-sm" id="btnReviewTabAll" style="border:none;" onclick="switchReviewSubTab('all')">全部错题库 (<span id="badgeMistakes">0</span>)</button>
             </div>
             <button class="btn btn-sm" onclick="SnySound.settings()">提示音</button><button class="btn btn-primary" id="btnNewMistake">+ 录入新错题</button>
           </div>
@@ -267,16 +269,16 @@
         <!-- 子面板 A：今日定额复习 -->
         <div id="reviewStats"></div><div id="reviewPanelDue" class="grid-main-aside">
           <div>
-            <h2 style="font-size:15px; font-weight:700; margin-bottom:10px;" id="reviewDueHeading">今日必刷队列</h2>
+            <h2 style="font-size:15px; font-weight:600; margin-bottom:10px;" id="reviewDueHeading">今日必刷队列</h2>
             <div id="reviewDueContainer"></div>
           </div>
           <div style="display:flex; flex-direction:column; gap:14px;">
             <div class="card">
-              <div class="card-title"><span>📅 未来 7 天复习预告</span></div>
+              <div class="card-title"><span>未来 7 天复习预告</span></div>
               <div id="reviewUpcomingList"></div>
             </div>
             <div class="card">
-              <div class="card-title"><span>🏆 已彻底攻克</span></div>
+              <div class="card-title"><span>已彻底攻克</span></div>
               <div id="reviewMasteredList"></div>
             </div>
           </div>
@@ -304,9 +306,9 @@
             <p class="page-desc">英语核心 300 词（含音标、真人发音与15篇短文）+ 化学/物理/数学/生物全科 ABCD 极速单选，彻底合二为一。</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <div style="display:inline-flex; gap:4px; background:var(--card); padding:3px; border-radius:9px; border:1px solid var(--border); flex-wrap:wrap;">
-              <button class="btn btn-sm btn-primary" id="btnFcModeAbcd">🎯 全科 ABCD 单选</button>
-              <button class="btn btn-sm" id="btnFcModeCheat" style="border:none;">📖 全科速查一览表</button>
+            <div style="display:inline-flex; gap:4px; background:var(--bg-raised); padding:3px; border-radius:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" id="btnFcModeAbcd">全科 ABCD 单选</button>
+              <button class="btn btn-sm" id="btnFcModeCheat" style="border:none;">全科速查一览表</button>
             </div>
             <button class="btn btn-primary" id="btnNewCard">+ 自定义新卡</button>
           </div>
@@ -338,8 +340,8 @@
                   <option value="known">只看已秒默</option>
                 </select>
                 <input class="input" id="fcSearchInput" placeholder="搜公式/方程式/关键词..." style="width:190px;" />
-                <button class="btn btn-sm" id="btnFcShuffle">🔀 重新乱序</button>
-                <button class="btn btn-sm hidden" id="btnFcMaskToggle">🙈 遮挡答案</button>
+                <button class="btn btn-sm" id="btnFcShuffle">重新乱序</button>
+                <button class="btn btn-sm hidden" id="btnFcMaskToggle">遮挡答案</button>
               </div>
             </div>
           </div>
@@ -374,7 +376,7 @@
             </div>
           </div>
           <div class="card">
-            <div class="card-title"><span>🧾 历次周测 / 模考明细</span></div>
+            <div class="card-title"><span>历次周测 / 模考明细</span></div>
             <div style="max-height:230px; overflow-y:auto;">
               <table class="data-table">
                 <thead>
@@ -397,7 +399,7 @@
     <div class="modal">
       <div class="card-title">
         <span id="mistakeModalTitle">录入新错题</span>
-        <button class="btn btn-sm" onclick="closeModal('mistakeModal')">✕</button>
+        <button class="btn btn-sm" onclick="closeModal('mistakeModal')">×</button>
       </div>
       <input type="hidden" id="fMistakeId" />
       <div class="form-grid">
@@ -432,11 +434,11 @@
         <textarea class="textarea" id="fQuestion" style="min-height:86px;" placeholder="贴完整题干或英语原文段落，方便复习时直接看题重做..."></textarea>
       </div>
       <div class="form-field">
-        <label class="form-label">📷 原题图片 / 几何图 / 实验图（支持拍照选图，或直接按 Ctrl+V 粘贴截图）</label>
+        <label class="form-label">原题图片 / 几何图 / 实验图（支持拍照选图，或直接 Ctrl+V 粘贴截图）</label>
         <div class="img-upload-zone" id="mistakeImgZone">
           <input type="file" id="fImageInput" accept="image/*" multiple style="display:none;" />
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" onclick="document.getElementById('fImageInput').click()">📷 选择/拍摄原题图</button>
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('fImageInput').click()">选择 / 拍摄原题图</button>
             <span style="font-size:12px; color:var(--text-muted);">电脑端可直接 Ctrl+V 粘贴截图（支持多图）</span>
           </div>
           <div id="fImagePreviewList" class="mistake-img-grid" style="margin-top:8px;"></div>
@@ -478,7 +480,7 @@
     <div class="modal">
       <div class="card-title">
         <span>录入周测 / 模考成绩</span>
-        <button class="btn btn-sm" onclick="closeModal('scoreModal')">✕</button>
+        <button class="btn btn-sm" onclick="closeModal('scoreModal')">×</button>
       </div>
       <div class="form-grid">
         <div class="form-field">
@@ -514,7 +516,7 @@
     <div class="modal">
       <div class="card-title">
         <span>新增核心公式 / 方程式 / 记忆卡</span>
-        <button class="btn btn-sm" onclick="closeModal('cardModal')">✕</button>
+        <button class="btn btn-sm" onclick="closeModal('cardModal')">×</button>
       </div>
       <div class="form-grid">
         <div class="form-field">
@@ -557,7 +559,7 @@
         <span id="previewModelTitle">交互模型预览</span>
         <div style="display:flex; gap:8px;">
           <a class="btn btn-sm" id="previewModelLink" href="#" target="_blank" style="text-decoration:none;">新窗口打开 ↗</a>
-          <button class="btn btn-sm" onclick="closeModal('modelPreviewModal')">✕</button>
+          <button class="btn btn-sm" onclick="closeModal('modelPreviewModal')">×</button>
         </div>
       </div>
       <iframe id="previewModelIframe" class="model-iframe" style="height:500px; border-radius:8px; border:1px solid var(--border);" src="about:blank"></iframe>
@@ -575,26 +577,26 @@
   <!-- 手机端底部固定 App 导航栏（电脑端隐藏） -->
   <nav class="mobile-tabbar" id="mobileTabbar">
     <button class="mobile-tab-btn active" data-view="dashboard" onclick="switchView('dashboard')">
-      <span class="mt-ico">🎯</span><span>作战</span>
+      <span class="mt-ico"></span><span>作战</span>
     </button>
     <button class="mobile-tab-btn" data-view="review" onclick="switchView('review')">
-      <span class="mt-ico">🔁</span><span>错题</span>
+      <span class="mt-ico"></span><span>错题</span>
     </button>
     <button class="mobile-tab-btn" data-view="flashcards" onclick="switchView('flashcards')">
-      <span class="mt-ico">⚡</span><span>单选</span>
+      <span class="mt-ico"></span><span>单选</span>
     </button>
     <button class="mobile-tab-btn" data-view="models" onclick="switchView('models')">
-      <span class="mt-ico">🔬</span><span>模型</span>
+      <span class="mt-ico"></span><span>模型</span>
     </button>
     <button class="mobile-tab-btn" data-view="progress" onclick="switchView('progress')">
-      <span class="mt-ico">📊</span><span>进度</span>
+      <span class="mt-ico"></span><span>进度</span>
     </button>
   </nav>
 
-  <script src="/cloud_sync.js?v=rise37"></script>
-  <script src="/feedback.js?v=rise37"></script>
-  <script src="/growth.js?v=rise37"></script>
-  <script src="/retest.js?v=37"></script><script src="/app.js?v=rise37"></script>
+  <script src="/cloud_sync.js?v=rise38"></script>
+  <script src="/feedback.js?v=rise38"></script>
+  <script src="/growth.js?v=rise38"></script>
+  <script src="/retest.js?v=38"></script><script src="/app.js?v=rise38"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       let swReloading = false;
@@ -604,7 +606,7 @@
         window.location.reload();
       });
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js?v=37', {updateViaCache:'none'}).then(function(reg) {
+        navigator.serviceWorker.register('/sw.js?v=38', {updateViaCache:'none'}).then(function(reg) {
           reg.update().catch(function() {});
         }).catch(function() {});
       });
