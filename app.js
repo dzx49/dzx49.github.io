@@ -464,7 +464,7 @@ window.forceRefreshApp = async function(hard) {
 };
 
 // iPhone 准原生版本检测：每次打开/切回前台自动比对云端 version.json，有新版弹窗一键升级
-const APP_CLIENT_VERSION = 'v40';
+const APP_CLIENT_VERSION = 'v41';
 window.APP_CLIENT_VERSION = APP_CLIENT_VERSION;
 async function checkAppVersionUpdate() {
   try {
@@ -1501,7 +1501,7 @@ function renderFlashcards() {
   if (isEmbed) {
     const iframe = document.getElementById('fcEmbedIframe');
     const targetUrl = fcMode === 'abcd'
-      ? '/models/model_vocab_chem_quiz.html?v=rise40'
+      ? '/models/model_vocab_chem_quiz.html?v=rise41'
       : '/workspace/英语词汇作战包/单词短文与乱序自测_互动网页.html';
     document.getElementById('fcEmbedDesc').textContent = fcMode === 'abcd'
       ? '全科 ABCD 极速单选（英语50 / 化学25 / 物理15 / 数学15 / 生物15，共120题，每局10题，错题一键重刷）'

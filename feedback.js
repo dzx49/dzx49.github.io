@@ -5,7 +5,28 @@ window.SnySound=(()=>{
  const enabled=()=>localStorage.getItem('studyos_sfx_enabled')!=='false';
  const level=()=>Math.max(0,Math.min(100,Number(get('level')??72)));
  const style=()=>names[+get('style')]?+get('style'):0;
- let ctx,active;
+ let ctx,active,activeSrc,playToken=0,unlocked=false;
+ function ensureCtx(){
+  ctx??=new (window.AudioContext||window.webkitAudioContext)();
+  return ctx;
+ }
+ function unbindUnlock(){
+  ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>window.removeEventListener(ev,unlockAudio,true));
+ }
+ function unlockAudio(){
+  if(unlocked&&ctx&&ctx.state==='running'){unbindUnlock();return;}
+  try{
+   const c=ensureCtx();
+   if(c.state==='running'){unlocked=true;unbindUnlock();return;}
+   const b=c.createBuffer(1,1,22050),s=c.createBufferSource();
+   s.buffer=b;s.connect(c.destination);
+   try{s.start(0);}catch(_){}
+   Promise.resolve(c.resume()).then(()=>{
+    if(c.state==='running'){unlocked=true;unbindUnlock();}
+   }).catch(()=>{});
+  }catch(_){}
+ }
+ ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>window.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
  function samples(rate,ok,mode,combo=0){
   const data=new Float32Array(Math.ceil(rate*.42));
   const tau=2*Math.PI;
@@ -38,20 +59,26 @@ window.SnySound=(()=>{
   for(const v of data)peak=Math.max(peak,Math.abs(v));
   return data.map(v=>v*.84/peak);
  }
- function play(ok,combo=0){
+ async function play(ok,combo=0){
   if(!enabled()||!level())return;
+  const myToken=++playToken;
   try{
-   ctx??=new (window.AudioContext||window.webkitAudioContext)();
-   if(ctx.state==='suspended')ctx.resume().catch(()=>{});
-   const data=samples(ctx.sampleRate,ok,style(),combo);
-   const buffer=ctx.createBuffer(1,data.length,ctx.sampleRate);
+   const c=ensureCtx();
+   if(c.state!=='running'){
+    await c.resume().catch(()=>{});
+    if(myToken!==playToken||c.state!=='running')return;
+   }
+   unlocked=true;unbindUnlock();
+   const data=samples(c.sampleRate,ok,style(),combo);
+   const buffer=c.createBuffer(1,data.length,c.sampleRate);
    buffer.copyToChannel(data,0);
-   const src=ctx.createBufferSource(),gain=ctx.createGain();
+   const src=c.createBufferSource(),gain=c.createGain();
    src.buffer=buffer;gain.gain.value=level()/100;
-   if(active)active.gain.setTargetAtTime(0,ctx.currentTime,.005);
-   active=gain;src.connect(gain).connect(ctx.destination);
-   src.onended=()=>{src.disconnect();gain.disconnect();if(active===gain)active=null;};
-   src.start();
+   if(active)active.gain.setTargetAtTime(0,c.currentTime,.005);
+   if(activeSrc){try{activeSrc.stop(c.currentTime+.02);}catch(_){}}
+   active=gain;activeSrc=src;src.connect(gain).connect(c.destination);
+   src.onended=()=>{src.disconnect();gain.disconnect();if(active===gain)active=null;if(activeSrc===src)activeSrc=null;};
+   src.start(0);
   }catch(e){console.warn('提示音不可用',e);}
  }
  function label(){

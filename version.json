@@ -1,5 +1,5 @@
 {
-  "version": "v40",
-  "updatedAt": "2026-12-27 22:34",
-  "note": "手机端背诵C位主卡与Warm Paper答题卡对齐，彻底融入纸墨备考台"
+  "version": "v41",
+  "updatedAt": "2026-12-27 22:43",
+  "note": "修复手机端首次选答案提示音被吞的 iOS WebAudio suspended 竞态 bug（首次手势预解锁 + await resume 后触发）"
 }
