@@ -870,14 +870,6 @@ function renderDashboard() {
     }).join('');
   }
 
-  const cardsList = store.flashcards || [];
-  const knownCnt = cardsList.filter(c => c.status === 'known').length;
-  const missedCnt = cardsList.filter(c => c.status === 'missed').length;
-  const mrhStat = document.getElementById('mobileReciteStat');
-  if (mrhStat) {
-    mrhStat.textContent = missedCnt > 0 ? `已熟 ${knownCnt}/${cardsList.length} · 叉 ${missedCnt}` : `已熟 ${knownCnt}/${cardsList.length}`;
-  }
-
   // 模式按钮高亮
   document.getElementById('btnModeNormal').className = `btn btn-sm ${log.mode === 'normal' ? 'btn-primary' : ''}`;
   document.getElementById('btnModeFallback').className = `btn btn-sm ${log.mode === 'fallback' ? 'btn-primary' : ''}`;
@@ -1501,7 +1493,7 @@ function renderFlashcards() {
   if (isEmbed) {
     const iframe = document.getElementById('fcEmbedIframe');
     const targetUrl = fcMode === 'abcd'
-      ? '/models/model_vocab_chem_quiz.html?v=rise41'
+      ? '/models/model_vocab_chem_quiz.html?v=rise42'
       : '/workspace/英语词汇作战包/单词短文与乱序自测_互动网页.html';
     document.getElementById('fcEmbedDesc').textContent = fcMode === 'abcd'
       ? '全科 ABCD 极速单选（英语50 / 化学25 / 物理15 / 数学15 / 生物15，共120题，每局10题，错题一键重刷）'
@@ -2616,3 +2608,7 @@ function renderInsights(){
 setupFocus();
 installGrowth();
 init();
+setTimeout(() => {
+  fetch('/models/model_vocab_chem_quiz.html?v=rise42').catch(() => {});
+  fetch('/models/vocab300_data.js?v=rich1').catch(() => {});
+}, 800);

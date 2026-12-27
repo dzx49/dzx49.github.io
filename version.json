@@ -1,5 +1,5 @@
 {
-  "version": "v41",
-  "updatedAt": "2026-12-27 22:43",
-  "note": "修复手机端首次选答案提示音被吞的 iOS WebAudio suspended 竞态 bug（首次手势预解锁 + await resume 后触发）"
+  "version": "v42",
+  "updatedAt": "2026-12-27 23:12",
+  "note": "1) 背诵页改为缓存优先秒开（解决空白卡顿）；2) 删掉作战台多余背诵快捷入口；3) 提示音改用媒体通道 WAV 同步播放（解决 iOS 静音/异步不响）"
 }

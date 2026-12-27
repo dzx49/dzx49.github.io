@@ -1,30 +1,63 @@
-// 三年之约 · 轻触反馈。所有声音离线合成，和朗读音量相互独立。
+// 三年之约 · 轻触反馈。所有声音离线合成，走媒体通道确保 iPhone 静音键下也可出声，和朗读音量相互独立。
 window.SnySound=(()=>{
  const names=['水晶铃','木琴','气泡'];
  const get=k=>localStorage.getItem('sny-audio-'+k);
  const enabled=()=>localStorage.getItem('studyos_sfx_enabled')!=='false';
  const level=()=>Math.max(0,Math.min(100,Number(get('level')??72)));
  const style=()=>names[+get('style')]?+get('style'):0;
- let ctx,active,activeSrc,playToken=0,unlocked=false;
+ const wavCache=new Map();
+ const pool=Array.from({length:3},()=>{
+  const a=new Audio();
+  a.preload='auto';
+  try{a.playsInline=true;a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','');}catch(_){}
+  return a;
+ });
+ let poolIdx=0,ctx,active,activeSrc,unlocked=false,silentUrl='';
+ function setMediaSession(){
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch(_){}
+ }
  function ensureCtx(){
   ctx??=new (window.AudioContext||window.webkitAudioContext)();
   return ctx;
+ }
+ function encodeWavUrl(floatSamples,rate,volScale){
+  const len=floatSamples.length,buf=new ArrayBuffer(44+len*2),v=new DataView(buf);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVE');
+  w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+  w(36,'data');v.setUint32(40,len*2,true);
+  for(let i=0;i<len;i++){
+   const x=Math.max(-1,Math.min(1,floatSamples[i]*volScale));
+   v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true);
+  }
+  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+ }
+ function getSilentUrl(){
+  if(!silentUrl)silentUrl=encodeWavUrl(new Float32Array(256),22050,0);
+  return silentUrl;
  }
  function unbindUnlock(){
   ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>window.removeEventListener(ev,unlockAudio,true));
  }
  function unlockAudio(){
-  if(unlocked&&ctx&&ctx.state==='running'){unbindUnlock();return;}
+  if(unlocked)return;
+  unlocked=true;
+  setMediaSession();
+  try{
+   const a=pool[0];
+   if(!a.src){a.src=getSilentUrl();const p=a.play();if(p&&p.catch)p.catch(()=>{});}
+  }catch(_){}
   try{
    const c=ensureCtx();
-   if(c.state==='running'){unlocked=true;unbindUnlock();return;}
-   const b=c.createBuffer(1,1,22050),s=c.createBufferSource();
-   s.buffer=b;s.connect(c.destination);
-   try{s.start(0);}catch(_){}
-   Promise.resolve(c.resume()).then(()=>{
-    if(c.state==='running'){unlocked=true;unbindUnlock();}
-   }).catch(()=>{});
+   if(c.state!=='running'){
+    const b=c.createBuffer(1,1,22050),s=c.createBufferSource();
+    s.buffer=b;s.connect(c.destination);
+    try{s.start(0);}catch(_){}
+    Promise.resolve(c.resume()).catch(()=>{});
+   }
   }catch(_){}
+  unbindUnlock();
  }
  ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>window.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
  function samples(rate,ok,mode,combo=0){
@@ -59,27 +92,55 @@ window.SnySound=(()=>{
   for(const v of data)peak=Math.max(peak,Math.abs(v));
   return data.map(v=>v*.84/peak);
  }
- async function play(ok,combo=0){
-  if(!enabled()||!level())return;
-  const myToken=++playToken;
+ function getToneUrl(ok,mode,combo,lvl){
+  const key=`${ok?1:0}:${mode}:${Math.min(21,Math.max(0,combo))}:${lvl}`;
+  if(wavCache.has(key)){
+   const url=wavCache.get(key);
+   wavCache.delete(key);wavCache.set(key,url);
+   return url;
+  }
+  const url=encodeWavUrl(samples(22050,ok,mode,combo),22050,lvl/100);
+  wavCache.set(key,url);
+  if(wavCache.size>48){
+   const oldKey=wavCache.keys().next().value;
+   try{URL.revokeObjectURL(wavCache.get(oldKey));}catch(_){}
+   wavCache.delete(oldKey);
+  }
+  return url;
+ }
+ function playWebAudioFallback(ok,mode,combo,lvl){
   try{
    const c=ensureCtx();
-   if(c.state!=='running'){
-    await c.resume().catch(()=>{});
-    if(myToken!==playToken||c.state!=='running')return;
-   }
-   unlocked=true;unbindUnlock();
-   const data=samples(c.sampleRate,ok,style(),combo);
+   if(c.state!=='running')c.resume().catch(()=>{});
+   const data=samples(c.sampleRate,ok,mode,combo);
    const buffer=c.createBuffer(1,data.length,c.sampleRate);
    buffer.copyToChannel(data,0);
    const src=c.createBufferSource(),gain=c.createGain();
-   src.buffer=buffer;gain.gain.value=level()/100;
+   src.buffer=buffer;gain.gain.value=lvl/100;
    if(active)active.gain.setTargetAtTime(0,c.currentTime,.005);
    if(activeSrc){try{activeSrc.stop(c.currentTime+.02);}catch(_){}}
    active=gain;activeSrc=src;src.connect(gain).connect(c.destination);
    src.onended=()=>{src.disconnect();gain.disconnect();if(active===gain)active=null;if(activeSrc===src)activeSrc=null;};
    src.start(0);
   }catch(e){console.warn('提示音不可用',e);}
+ }
+ function play(ok,combo=0){
+  const lvl=level();
+  if(!enabled()||!lvl)return;
+  const mode=style();
+  setMediaSession();
+  try{
+   const a=pool[poolIdx++%pool.length];
+   const url=getToneUrl(ok,mode,combo,lvl);
+   a.pause();
+   a.src=url;
+   try{a.currentTime=0;}catch(_){}
+   a.volume=1;
+   const p=a.play();
+   if(p&&p.catch)p.catch(()=>playWebAudioFallback(ok,mode,combo,lvl));
+  }catch(_){
+   playWebAudioFallback(ok,mode,combo,lvl);
+  }
  }
  function label(){
   const btn=document.getElementById('btnSfx');
@@ -139,4 +200,3 @@ window.SnySound=(()=>{
  window.addEventListener('storage',label);
  return {play,label,settings,samples};
 })();
-

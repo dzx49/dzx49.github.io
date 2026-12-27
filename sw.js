@@ -1,14 +1,14 @@
 // 三年之约 PWA 离线缓存服务（0ms 秒开 + 后台无感静默更新）
-const CACHE_NAME = 'sannian-zhiyue-v41';
+const CACHE_NAME = 'sannian-zhiyue-v42';
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/styles.css?v=rise41',
-  '/cloud_sync.js?v=rise41',
-  '/feedback.js?v=rise41',
-  '/growth.js?v=rise41',
-  '/retest.js?v=41', '/retest.css?v=41',
-  '/app.js?v=rise41',
+  '/styles.css?v=rise42',
+  '/cloud_sync.js?v=rise42',
+  '/feedback.js?v=rise42',
+  '/growth.js?v=rise42',
+  '/retest.js?v=42', '/retest.css?v=42',
+  '/app.js?v=rise42',
   '/studyos.webmanifest?v=hand2',
   '/manifest.json?v=hand2',
   '/icon-xiaoyan-180.png?v=hand2',
@@ -16,7 +16,7 @@ const CORE_ASSETS = [
   '/icon-xiaoyan-512.png?v=hand2',
   '/splash-xiaoyan.png?v=hand2',
   '/data/study_data.json',
-  '/models/model_vocab_chem_quiz.html?v=rise41',
+  '/models/model_vocab_chem_quiz.html?v=rise42',
   '/models/vocab300_data.js?v=rich1'
 ];
 
@@ -44,16 +44,15 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname === '/version.json') return;
 
-  // 首页和单词页联网优先，断网时回退到相同页面。
   const page = event.request.mode === 'navigate';
   const home = url.pathname === '/' || url.pathname === '/index.html';
   const cachedResponse = caches.open(CACHE_NAME).then(async cache => {
     const hit = await cache.match(event.request);
     if (hit) return hit;
     if (home) return cache.match('/index.html');
-    if (page) return cache.match(event.request, {ignoreSearch:true});
+    if (page) return cache.match(event.request, { ignoreSearch: true });
   });
-  const network = fetch(event.request, {cache:'no-cache'}).then(async response => {
+  const network = fetch(event.request, { cache: 'no-cache' }).then(async response => {
     if (response.ok) {
       try {
         const cache = await caches.open(CACHE_NAME);
@@ -62,14 +61,26 @@ self.addEventListener('fetch', (event) => {
       } catch (_) {}
     }
     return response;
-  }).catch(()=>null);
-  event.waitUntil(network.then(()=>{}));
+  }).catch(() => null);
+
+  event.waitUntil(network.then(() => {}));
   event.respondWith((async () => {
-    if (page || home) {
-      const fresh = await network;
+    // 首页：优先联网更新，但最多等 800ms，超时立即用本地缓存防止空白卡顿
+    if (home) {
+      const cached = await cachedResponse;
+      if (!cached) {
+        const fresh = await network;
+        return fresh || Response.error();
+      }
+      const fastNet = Promise.race([
+        network,
+        new Promise((resolve) => setTimeout(() => resolve(null), 800))
+      ]);
+      const fresh = await fastNet;
       if (fresh?.ok) return fresh;
-      return await cachedResponse || fresh || Response.error();
+      return cached;
     }
-    return await cachedResponse || await network || Response.error();
+    // 背诵页 iframe 及带版本静态资源：缓存优先秒开 + 后台静默刷新
+    return (await cachedResponse) || (await network) || Response.error();
   })());
 });
