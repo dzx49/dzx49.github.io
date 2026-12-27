@@ -231,12 +231,15 @@
         text-align: center;
         white-space: nowrap;
       }
+      .wrap { gap: 8px; }
       .meta { justify-content: space-between; font-size: 11.5px; }
-      .card { padding: 12px; gap: 9px; }
+      .card { padding: 11px; gap: 8px; }
       .q-title { font-size: 16px !important; }
       .q-sub { font-size: 12px; }
-      .opt-btn { padding: 9px 10px; font-size: 13px; }
+      .opt-btn { padding: 8px 10px; font-size: 13px; }
       .options { grid-template-columns: 1fr; gap: 6px; }
+      .kbd-hint { display: none; }
+      .actions-btns { width: 100%; justify-content: space-between; }
     }
     .opt-btn {
       display: flex;
@@ -394,17 +397,9 @@
     <div class="progress-bar"><div id="progressFill" class="progress-fill" style="width:10%"></div></div>
 
     <div id="quizCard" class="card"></div>
-
-    <div class="actions">
-      <span class="kbd-hint">零打字：直接点 A/B/C/D（电脑可按 1-4，回车下一题）</span>
-      <div style="display:flex; gap:8px;">
-        <button class="btn" onclick="startRound(false)">重新打乱</button>
-        <button id="nextBtn" class="btn primary" onclick="nextQuestion()" style="display:none;">下一题 →</button>
-      </div>
-    </div>
   </div>
 
-  <script src="/cloud_sync.js?v=rise43"></script>
+  <script src="/cloud_sync.js?v=rise44"></script>
   <script src="/models/vocab300_data.js?v=rich1"></script>
   <script>
     window.addEventListener('message', (e) => {
@@ -1560,16 +1555,15 @@ window.SnySound=(()=>{
       };
     }
 
-    function notifyParentNext(show, text) {
+    function requestParentScrollTop() {
       try {
         if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ type: 'studyos-quiz-next', show: !!show, text: text || '下一题 →' }, '*');
+          window.parent.postMessage({ type: 'studyos-quiz-scroll-top' }, '*');
         }
       } catch (_) {}
     }
 
     function switchMode(newMode) {
-      notifyParentNext(false);
       if (newMode === mode && roundQuestions.length > 0) return;
       // 切换前先保存当前学科的现场状态
       if (roundQuestions.length > 0) {
@@ -1663,8 +1657,8 @@ window.SnySound=(()=>{
       const total = roundQuestions.length;
 
       if (mode === 'ebbinghaus' && total === 0) {
-        notifyParentNext(false);
-        document.getElementById('nextBtn').style.display = 'none';
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.style.display = 'none';
         document.getElementById('roundStat').textContent = '今日到期抽查：0';
         document.getElementById('progressFill').style.width = '100%';
         document.getElementById('quizCard').innerHTML = `
@@ -1678,8 +1672,8 @@ window.SnySound=(()=>{
       }
 
       if (mode === 'wrong' && total === 0) {
-        notifyParentNext(false);
-        document.getElementById('nextBtn').style.display = 'none';
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.style.display = 'none';
         document.getElementById('roundStat').textContent = '待复习错题：0';
         document.getElementById('progressFill').style.width = '0%';
         document.getElementById('quizCard').innerHTML = `
@@ -1708,8 +1702,6 @@ window.SnySound=(()=>{
         lastFeedbackHtml = '';
       }
       const nextText = currentIndex === roundQuestions.length - 1 ? '查看本轮结果 →' : '下一题 →';
-      document.getElementById('nextBtn').style.display = answered ? 'inline-block' : 'none';
-      notifyParentNext(answered, nextText);
 
       if (mode === 'wrong' || mode === 'ebbinghaus') {
         const pct = total ? Math.round((currentIndex / total) * 100) : 0;
@@ -1750,6 +1742,13 @@ window.SnySound=(()=>{
               <span>${o.text}</span>
             </button>
           `).join('')}
+        </div>
+        <div class="actions" style="margin-top:2px;">
+          <span class="kbd-hint">零打字：直接点 A/B/C/D（电脑可按 1-4，回车下一题）</span>
+          <div class="actions-btns" style="display:flex; gap:8px; align-items:center;">
+            <button class="btn" style="padding:7px 14px;" onclick="startRound(false)">重新打乱</button>
+            <button id="nextBtn" class="btn primary" onclick="nextQuestion()" style="padding:7px 16px; display:${answered ? 'inline-block' : 'none'};">${nextText}</button>
+          </div>
         </div>
         <div id="fbBox" class="feedback"></div>
       `;
@@ -1863,9 +1862,10 @@ window.SnySound=(()=>{
       fb.classList.add('show');
       const nextBtn = document.getElementById('nextBtn');
       const nextLabel = currentIndex === roundQuestions.length - 1 ? '查看本轮结果 →' : '下一题 →';
-      nextBtn.style.display = 'inline-block';
-      nextBtn.textContent = nextLabel;
-      notifyParentNext(true, nextLabel);
+      if (nextBtn) {
+        nextBtn.style.display = 'inline-block';
+        nextBtn.textContent = nextLabel;
+      }
       saveCurrentSessionSnapshot();
     }
 
@@ -1887,11 +1887,12 @@ window.SnySound=(()=>{
       if (!answered) return;
       currentIndex++;
       renderQuestion();
+      requestParentScrollTop();
     }
 
     function renderSummary(allMasteredAlready) {
-      notifyParentNext(false);
-      document.getElementById('nextBtn').style.display = 'none';
+      const nb = document.getElementById('nextBtn');
+      if (nb) nb.style.display = 'none';
       const card = document.getElementById('quizCard');
       const order = ['english', 'grammar', 'chinese', 'chemistry', 'physics', 'math', 'biology', 'all'];
       const nextMode = order[(order.indexOf(mode) + 1) % order.length];

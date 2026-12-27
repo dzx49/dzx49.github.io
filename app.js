@@ -464,7 +464,7 @@ window.forceRefreshApp = async function(hard) {
 };
 
 // iPhone 准原生版本检测：每次打开/切回前台自动比对云端 version.json，有新版弹窗一键升级
-const APP_CLIENT_VERSION = 'v43';
+const APP_CLIENT_VERSION = 'v44';
 window.APP_CLIENT_VERSION = APP_CLIENT_VERSION;
 async function checkAppVersionUpdate() {
   try {
@@ -733,8 +733,6 @@ window.switchView = function(view) {
   document.querySelectorAll('.view-section').forEach(sec => {
     sec.classList.toggle('hidden', sec.id !== `view-${view}`);
   });
-  const floatNext = document.getElementById('fcFloatingNextBtn');
-  if (floatNext && view !== 'flashcards') floatNext.classList.add('hidden');
   window.scrollTo({ top: 0, behavior: 'instant' });
   renderCurrentView();
 };
@@ -1508,7 +1506,7 @@ function renderFlashcards() {
   if (isEmbed) {
     const iframe = document.getElementById('fcEmbedIframe');
     const targetUrl = fcMode === 'abcd'
-      ? '/models/model_vocab_chem_quiz.html?v=rise43'
+      ? '/models/model_vocab_chem_quiz.html?v=rise44'
       : '/workspace/英语词汇作战包/单词短文与乱序自测_互动网页.html';
     document.getElementById('fcEmbedDesc').textContent = fcMode === 'abcd'
       ? '全科 ABCD 极速单选（英语50 / 化学25 / 物理15 / 数学15 / 生物15，共120题，每局10题，错题一键重刷）'
@@ -2624,27 +2622,11 @@ setupFocus();
 installGrowth();
 init();
 window.addEventListener('message', (e) => {
-  if (!e.data || e.data.type !== 'studyos-quiz-next') return;
-  const floatNext = document.getElementById('fcFloatingNextBtn');
-  if (!floatNext) return;
-  const shouldShow = Boolean(e.data.show) && currentView === 'flashcards';
-  floatNext.classList.toggle('hidden', !shouldShow);
-  if (e.data.text) floatNext.textContent = e.data.text;
+  if (e.data && e.data.type === 'studyos-quiz-scroll-top' && currentView === 'flashcards') {
+    if (window.scrollY > 8) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 });
-(function bindFloatingNext() {
-  const floatNext = document.getElementById('fcFloatingNextBtn');
-  if (!floatNext) return;
-  floatNext.addEventListener('click', () => {
-    const iframe = document.getElementById('fcEmbedIframe');
-    floatNext.classList.add('hidden');
-    try {
-      if (iframe && iframe.contentWindow && typeof iframe.contentWindow.nextQuestion === 'function') {
-        iframe.contentWindow.nextQuestion();
-      }
-    } catch (_) {}
-  });
-})();
 setTimeout(() => {
-  fetch('/models/model_vocab_chem_quiz.html?v=rise43').catch(() => {});
+  fetch('/models/model_vocab_chem_quiz.html?v=rise44').catch(() => {});
   fetch('/models/vocab300_data.js?v=rich1').catch(() => {});
 }, 800);

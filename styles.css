@@ -1539,12 +1539,18 @@ body {
     order: -1;
   }
   #view-flashcards .page-header {
-    gap: 8px;
-    margin-bottom: 10px;
-    padding-bottom: 10px;
+    gap: 6px;
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+  }
+  #view-flashcards .page-title {
+    font-size: 17px;
   }
   #view-flashcards .page-desc {
     display: none;
+  }
+  #fcEmbedStage > div:first-child {
+    margin-bottom: 4px !important;
   }
   .mobile-tab-btn.active { color: var(--primary); font-weight: 600; }
 
@@ -1562,30 +1568,6 @@ body {
     border-radius: 16px 16px 0 0;
     padding-bottom: calc(18px + env(safe-area-inset-bottom));
     animation: iosSheetUp 0.28s var(--ease) both;
-  }
-}
-
-.fc-floating-next {
-  position: fixed;
-  right: 16px;
-  bottom: 24px;
-  z-index: 950;
-  padding: 12px 22px;
-  border-radius: 999px;
-  border: none;
-  background: var(--primary);
-  color: #fff;
-  font-size: 14.5px;
-  font-weight: 700;
-  box-shadow: 0 8px 24px rgba(36, 82, 138, 0.36);
-  cursor: pointer;
-}
-.fc-floating-next:active {
-  transform: scale(0.96);
-}
-@media (max-width: 900px) {
-  .fc-floating-next {
-    bottom: calc(74px + env(safe-area-inset-bottom));
   }
 }
 
