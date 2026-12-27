@@ -1148,7 +1148,7 @@ body {
 .rankBar {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(125deg, #1b2f45, #233d57);
+  background: #1b2f45;
   color: #f6f2e9;
   display: flex;
   align-items: center;
