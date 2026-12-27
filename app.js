@@ -464,21 +464,34 @@ window.forceRefreshApp = async function(hard) {
 };
 
 // iPhone 准原生版本检测：每次打开/切回前台自动比对云端 version.json，有新版弹窗一键升级
-const APP_CLIENT_VERSION = 'v41';
+const APP_CLIENT_VERSION = 'v43';
 window.APP_CLIENT_VERSION = APP_CLIENT_VERSION;
 async function checkAppVersionUpdate() {
   try {
     const res = await fetch('/version.json?_t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
     const remote = await res.json();
-    if (!remote || !remote.version || remote.version === APP_CLIENT_VERSION) return;
+    if (!remote || !remote.version || remote.version === APP_CLIENT_VERSION) {
+      try { sessionStorage.removeItem('studyos_updating_to'); } catch (_) {}
+      return;
+    }
+    try {
+      const tried = sessionStorage.getItem('studyos_updating_to');
+      if (tried === remote.version) {
+        showToast('新版 ' + remote.version + ' 云端正在生效，1 分钟后刷新即可');
+        return;
+      }
+    } catch (_) {}
     if (document.getElementById('studyosUpdateBanner')) return;
     const bar = document.createElement('div');
     bar.id = 'studyosUpdateBanner';
     bar.style.cssText = 'position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10000;background:var(--primary);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow-float);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;max-width:92vw;';
     bar.innerHTML = '<span>发现新版本 ' + remote.version + '</span><button id="studyosUpdateNowBtn" style="background:#fff;color:var(--primary);border:none;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">立即更新</button><button id="studyosUpdateCloseBtn" style="background:transparent;color:rgba(255,255,255,0.85);border:none;font-size:16px;line-height:1;cursor:pointer;padding:0 2px;">×</button>';
     document.body.appendChild(bar);
-    document.getElementById('studyosUpdateNowBtn').onclick = () => window.forceRefreshApp(true);
+    document.getElementById('studyosUpdateNowBtn').onclick = () => {
+      try { sessionStorage.setItem('studyos_updating_to', remote.version); } catch (_) {}
+      window.forceRefreshApp(true);
+    };
     document.getElementById('studyosUpdateCloseBtn').onclick = () => bar.remove();
   } catch (_) {}
 }
@@ -720,6 +733,8 @@ window.switchView = function(view) {
   document.querySelectorAll('.view-section').forEach(sec => {
     sec.classList.toggle('hidden', sec.id !== `view-${view}`);
   });
+  const floatNext = document.getElementById('fcFloatingNextBtn');
+  if (floatNext && view !== 'flashcards') floatNext.classList.add('hidden');
   window.scrollTo({ top: 0, behavior: 'instant' });
   renderCurrentView();
 };
@@ -1493,7 +1508,7 @@ function renderFlashcards() {
   if (isEmbed) {
     const iframe = document.getElementById('fcEmbedIframe');
     const targetUrl = fcMode === 'abcd'
-      ? '/models/model_vocab_chem_quiz.html?v=rise42'
+      ? '/models/model_vocab_chem_quiz.html?v=rise43'
       : '/workspace/英语词汇作战包/单词短文与乱序自测_互动网页.html';
     document.getElementById('fcEmbedDesc').textContent = fcMode === 'abcd'
       ? '全科 ABCD 极速单选（英语50 / 化学25 / 物理15 / 数学15 / 生物15，共120题，每局10题，错题一键重刷）'
@@ -2608,7 +2623,28 @@ function renderInsights(){
 setupFocus();
 installGrowth();
 init();
+window.addEventListener('message', (e) => {
+  if (!e.data || e.data.type !== 'studyos-quiz-next') return;
+  const floatNext = document.getElementById('fcFloatingNextBtn');
+  if (!floatNext) return;
+  const shouldShow = Boolean(e.data.show) && currentView === 'flashcards';
+  floatNext.classList.toggle('hidden', !shouldShow);
+  if (e.data.text) floatNext.textContent = e.data.text;
+});
+(function bindFloatingNext() {
+  const floatNext = document.getElementById('fcFloatingNextBtn');
+  if (!floatNext) return;
+  floatNext.addEventListener('click', () => {
+    const iframe = document.getElementById('fcEmbedIframe');
+    floatNext.classList.add('hidden');
+    try {
+      if (iframe && iframe.contentWindow && typeof iframe.contentWindow.nextQuestion === 'function') {
+        iframe.contentWindow.nextQuestion();
+      }
+    } catch (_) {}
+  });
+})();
 setTimeout(() => {
-  fetch('/models/model_vocab_chem_quiz.html?v=rise42').catch(() => {});
+  fetch('/models/model_vocab_chem_quiz.html?v=rise43').catch(() => {});
   fetch('/models/vocab300_data.js?v=rich1').catch(() => {});
 }, 800);

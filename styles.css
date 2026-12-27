@@ -1565,6 +1565,30 @@ body {
   }
 }
 
+.fc-floating-next {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 950;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(36, 82, 138, 0.36);
+  cursor: pointer;
+}
+.fc-floating-next:active {
+  transform: scale(0.96);
+}
+@media (max-width: 900px) {
+  .fc-floating-next {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+}
+
 /* 隐藏第三方托管平台注入的右下角黑色悬浮徽章 */
 #nl-badge-frame, iframe[id*="nl-badge"], iframe[src*=".netlify/scripts"], [class*="netlify-badge"] {
   display: none !important;

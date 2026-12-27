@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" href="/icon-xiaoyan-192.png?v=hand2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-xiaoyan-180.png?v=hand2" />
   <title>三年之约 · 冲 500 保 450 高考作战台</title>
-  <link rel="stylesheet" href="/styles.css?v=rise42" />
-  <link rel="stylesheet" href="/retest.css?v=42" /><style>
+  <link rel="stylesheet" href="/styles.css?v=rise43" />
+  <link rel="stylesheet" href="/retest.css?v=43" /><style>
     #nl-badge-frame, iframe[id*="nl-badge"], iframe[src*=".netlify/scripts"] { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
     #splashScreen {
       position: fixed;
@@ -321,6 +321,7 @@
             <a class="btn btn-sm" id="fcEmbedNewTab" href="/models/model_vocab_chem_quiz.html?v=sfx2" target="_blank" style="text-decoration:none;">新窗口全屏 ↗</a>
           </div>
           <iframe id="fcEmbedIframe" scrolling="no" style="width:100%; min-height:620px; border:none; border-radius:12px; background:transparent; overflow:hidden;" src="about:blank"></iframe>
+          <button id="fcFloatingNextBtn" class="fc-floating-next hidden" type="button">下一题 →</button>
         </div>
 
         <!-- 四科公式区（挖空填空 + 速查一览共用顶部筛选） -->
@@ -593,10 +594,10 @@
     </button>
   </nav>
 
-  <script src="/cloud_sync.js?v=rise42"></script>
-  <script src="/feedback.js?v=rise42"></script>
-  <script src="/growth.js?v=rise42"></script>
-  <script src="/retest.js?v=42"></script><script src="/app.js?v=rise42"></script>
+  <script src="/cloud_sync.js?v=rise43"></script>
+  <script src="/feedback.js?v=rise43"></script>
+  <script src="/growth.js?v=rise43"></script>
+  <script src="/retest.js?v=43"></script><script src="/app.js?v=rise43"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       let swReloading = false;
@@ -606,7 +607,7 @@
         window.location.reload();
       });
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js?v=42', {updateViaCache:'none'}).then(function(reg) {
+        navigator.serviceWorker.register('/sw.js?v=43', {updateViaCache:'none'}).then(function(reg) {
           reg.update().catch(function() {});
         }).catch(function() {});
       });

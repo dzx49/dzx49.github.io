@@ -215,24 +215,28 @@
       body { padding: 4px 2px 14px; }
       .topbar { flex-direction: column; align-items: stretch; gap: 6px; }
       .tabs {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 5px;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
       }
+      .tabs::-webkit-scrollbar { display: none; }
       .tab-btn {
-        padding: 6px 2px;
-        font-size: 11.5px;
+        flex: 0 0 auto;
+        padding: 6px 11px;
+        font-size: 12px;
         text-align: center;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
       .meta { justify-content: space-between; font-size: 11.5px; }
-      .card { padding: 12px; gap: 10px; }
+      .card { padding: 12px; gap: 9px; }
       .q-title { font-size: 16px !important; }
       .q-sub { font-size: 12px; }
       .opt-btn { padding: 9px 10px; font-size: 13px; }
-      .options { grid-template-columns: 1fr; gap: 7px; }
+      .options { grid-template-columns: 1fr; gap: 6px; }
     }
     .opt-btn {
       display: flex;
@@ -400,7 +404,7 @@
     </div>
   </div>
 
-  <script src="/cloud_sync.js?v=rise42"></script>
+  <script src="/cloud_sync.js?v=rise43"></script>
   <script src="/models/vocab300_data.js?v=rich1"></script>
   <script>
     window.addEventListener('message', (e) => {
@@ -1556,7 +1560,16 @@ window.SnySound=(()=>{
       };
     }
 
+    function notifyParentNext(show, text) {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'studyos-quiz-next', show: !!show, text: text || '下一题 →' }, '*');
+        }
+      } catch (_) {}
+    }
+
     function switchMode(newMode) {
+      notifyParentNext(false);
       if (newMode === mode && roundQuestions.length > 0) return;
       // 切换前先保存当前学科的现场状态
       if (roundQuestions.length > 0) {
@@ -1650,6 +1663,7 @@ window.SnySound=(()=>{
       const total = roundQuestions.length;
 
       if (mode === 'ebbinghaus' && total === 0) {
+        notifyParentNext(false);
         document.getElementById('nextBtn').style.display = 'none';
         document.getElementById('roundStat').textContent = '今日到期抽查：0';
         document.getElementById('progressFill').style.width = '100%';
@@ -1664,6 +1678,7 @@ window.SnySound=(()=>{
       }
 
       if (mode === 'wrong' && total === 0) {
+        notifyParentNext(false);
         document.getElementById('nextBtn').style.display = 'none';
         document.getElementById('roundStat').textContent = '待复习错题：0';
         document.getElementById('progressFill').style.width = '0%';
@@ -1692,7 +1707,9 @@ window.SnySound=(()=>{
         pickedIdx = -1;
         lastFeedbackHtml = '';
       }
+      const nextText = currentIndex === roundQuestions.length - 1 ? '查看本轮结果 →' : '下一题 →';
       document.getElementById('nextBtn').style.display = answered ? 'inline-block' : 'none';
+      notifyParentNext(answered, nextText);
 
       if (mode === 'wrong' || mode === 'ebbinghaus') {
         const pct = total ? Math.round((currentIndex / total) * 100) : 0;
@@ -1845,8 +1862,10 @@ window.SnySound=(()=>{
       updateHeaderStatsOnly();
       fb.classList.add('show');
       const nextBtn = document.getElementById('nextBtn');
+      const nextLabel = currentIndex === roundQuestions.length - 1 ? '查看本轮结果 →' : '下一题 →';
       nextBtn.style.display = 'inline-block';
-      nextBtn.textContent = currentIndex === roundQuestions.length - 1 ? '查看本轮结果 →' : '下一题 →';
+      nextBtn.textContent = nextLabel;
+      notifyParentNext(true, nextLabel);
       saveCurrentSessionSnapshot();
     }
 
@@ -1871,6 +1890,7 @@ window.SnySound=(()=>{
     }
 
     function renderSummary(allMasteredAlready) {
+      notifyParentNext(false);
       document.getElementById('nextBtn').style.display = 'none';
       const card = document.getElementById('quizCard');
       const order = ['english', 'grammar', 'chinese', 'chemistry', 'physics', 'math', 'biology', 'all'];
