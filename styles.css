@@ -602,6 +602,39 @@ body {
 }
 
 /* ==================== Mistake Cards & Callouts (短竖线替代套框) ==================== */
+.mistakes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.review-aside-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+@media (min-width: 961px) {
+  .mistakes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .mistakes-grid .mistake-card {
+    margin-bottom: 0;
+    min-width: 0;
+  }
+  .mistakes-grid .is-span-full {
+    grid-column: 1 / -1;
+  }
+  .review-aside-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+}
+
 .mistake-card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -1326,7 +1359,40 @@ body {
   .btn { height: 32px; padding: 0 11px; font-size: 12.5px; }
   .btn-sm { height: 28px; padding: 0 9px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
 
-  .mistake-card { padding: 14px; }
+  .mistakes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.review-aside-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+@media (min-width: 961px) {
+  .mistakes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .mistakes-grid .mistake-card {
+    margin-bottom: 0;
+    min-width: 0;
+  }
+  .mistakes-grid .is-span-full {
+    grid-column: 1 / -1;
+  }
+  .review-aside-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+}
+
+.mistake-card { padding: 14px; }
   .mistake-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .mistake-head > div { width: 100%; min-width: 0; }
   .mistake-title { white-space: normal; line-height: 1.45; }
@@ -1420,6 +1486,17 @@ body {
     font-weight: 500;
     padding: 4px 0;
     cursor: pointer;
+  }
+  .mobile-tabbar .mobile-tab-btn[data-view="flashcards"] {
+    order: -1;
+  }
+  #view-flashcards .page-header {
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+  #view-flashcards .page-desc {
+    display: none;
   }
   .mobile-tab-btn.active { color: var(--primary); font-weight: 600; }
 

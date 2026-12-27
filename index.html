@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" href="/icon-xiaoyan-192.png?v=hand2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-xiaoyan-180.png?v=hand2" />
   <title>三年之约 · 冲 500 保 450 高考作战台</title>
-  <link rel="stylesheet" href="/styles.css?v=rise38" />
-  <link rel="stylesheet" href="/retest.css?v=38" /><style>
+  <link rel="stylesheet" href="/styles.css?v=rise39" />
+  <link rel="stylesheet" href="/retest.css?v=39" /><style>
     #nl-badge-frame, iframe[id*="nl-badge"], iframe[src*=".netlify/scripts"] { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
     #splashScreen {
       position: fixed;
@@ -267,12 +267,13 @@
         </div>
 
         <!-- 子面板 A：今日定额复习 -->
-        <div id="reviewStats"></div><div id="reviewPanelDue" class="grid-main-aside">
+        <div id="reviewStats"></div>
+        <div id="reviewPanelDue">
           <div>
             <h2 style="font-size:15px; font-weight:600; margin-bottom:10px;" id="reviewDueHeading">今日必刷队列</h2>
-            <div id="reviewDueContainer"></div>
+            <div id="reviewDueContainer" class="mistakes-grid"></div>
           </div>
-          <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="review-aside-grid">
             <div class="card">
               <div class="card-title"><span>未来 7 天复习预告</span></div>
               <div id="reviewUpcomingList"></div>
@@ -294,7 +295,7 @@
               </div>
             </div>
           </div>
-          <div id="mistakeList"></div>
+          <div id="mistakeList" class="mistakes-grid"></div>
         </div>
       </section>
 
@@ -583,7 +584,7 @@
       <span class="mt-ico"></span><span>错题</span>
     </button>
     <button class="mobile-tab-btn" data-view="flashcards" onclick="switchView('flashcards')">
-      <span class="mt-ico"></span><span>单选</span>
+      <span class="mt-ico"></span><span>背诵</span>
     </button>
     <button class="mobile-tab-btn" data-view="models" onclick="switchView('models')">
       <span class="mt-ico"></span><span>模型</span>
@@ -593,10 +594,10 @@
     </button>
   </nav>
 
-  <script src="/cloud_sync.js?v=rise38"></script>
-  <script src="/feedback.js?v=rise38"></script>
-  <script src="/growth.js?v=rise38"></script>
-  <script src="/retest.js?v=38"></script><script src="/app.js?v=rise38"></script>
+  <script src="/cloud_sync.js?v=rise39"></script>
+  <script src="/feedback.js?v=rise39"></script>
+  <script src="/growth.js?v=rise39"></script>
+  <script src="/retest.js?v=39"></script><script src="/app.js?v=rise39"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       let swReloading = false;
@@ -606,7 +607,7 @@
         window.location.reload();
       });
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js?v=38', {updateViaCache:'none'}).then(function(reg) {
+        navigator.serviceWorker.register('/sw.js?v=39', {updateViaCache:'none'}).then(function(reg) {
           reg.update().catch(function() {});
         }).catch(function() {});
       });

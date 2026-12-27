@@ -464,7 +464,7 @@ window.forceRefreshApp = async function(hard) {
 };
 
 // iPhone 准原生版本检测：每次打开/切回前台自动比对云端 version.json，有新版弹窗一键升级
-const APP_CLIENT_VERSION = 'v38';
+const APP_CLIENT_VERSION = 'v39';
 window.APP_CLIENT_VERSION = APP_CLIENT_VERSION;
 async function checkAppVersionUpdate() {
   try {
@@ -967,7 +967,7 @@ function renderMistakes() {
 
   const listEl = document.getElementById('mistakeList');
   if (filtered.length === 0) {
-    listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); padding:32px;">暂无匹配的错题，点击右上角“+ 录入新错题”或在 Antigravity 对话里发题照让我自动帮你入库！</div>`;
+    listEl.innerHTML = `<div class="card is-span-full" style="text-align:center; color:var(--text-muted); padding:32px;">暂无匹配的错题，点击右上角“+ 录入新错题”或在 Antigravity 对话里发题照让我自动帮你入库！</div>`;
     return;
   }
 
@@ -1257,7 +1257,7 @@ function renderReview() {
 
   if (due.length === 0) {
     dueBox.innerHTML = `
-      <div class="card" style="text-align:center; padding:36px;">
+      <div class="card is-span-full" style="text-align:center; padding:36px;">
         <div style="font-size:15px; font-weight:600; margin-bottom:4px;">${totalDone > 0 ? `今日各科定额已全部完成（已刷 ${totalDone} 道），可以安心收工` : '当前各科没有待复习错题'}</div>
         <div style="font-size:13px; color:var(--text-muted);">明天仍按分科限额安排复习${totalPool > 0 ? `（错题库里还有 ${totalPool} 道排队，可在上方调高某科今日数量）` : ''}。</div>
       </div>
@@ -1270,8 +1270,9 @@ function renderReview() {
       const nextInterval = EBBINGHAUS_DAYS[Math.min(m.reviewStage + 1, EBBINGHAUS_DAYS.length - 1)];
       const parsedOpts = parseMistakeOptions(m.question, m.solution);
       const pickedKey = reviewPickedChoice[m.id] || '';
+      const spanFull = (m.modelId && reviewModelExpanded.has(m.id)) ? 'is-span-full' : '';
       return `
-        <div class="mistake-card" data-mid="${esc(m.id)}">
+        <div class="mistake-card ${spanFull}" data-mid="${esc(m.id)}">
           <div class="mistake-head">
             <div>
               <div style="display:flex; gap:6px; align-items:center; margin-bottom:5px;">
@@ -2446,6 +2447,13 @@ async function init() {
     document.documentElement.classList.add('light');
     document.getElementById('themeLabel').textContent = '切换深色模式';
   }
+  const validViews = new Set(['dashboard', 'review', 'flashcards', 'models', 'progress']);
+  const qView = new URLSearchParams(location.search).get('view') || location.hash.replace(/^#/, '');
+  const initialView = validViews.has(qView) ? qView : (window.innerWidth <= 768 ? 'flashcards' : 'dashboard');
+  currentView = initialView;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === initialView));
+  document.querySelectorAll('.mobile-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === initialView));
+  document.querySelectorAll('.view-section').forEach(sec => sec.classList.toggle('hidden', sec.id !== `view-${initialView}`));
   bindEvents();
   switchDashPage('tasks');
   try {
