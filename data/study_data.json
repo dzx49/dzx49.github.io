@@ -1,6 +1,20 @@
 {
   "models": [
     {
+      "id": "mod_grind_whiteboard",
+      "url": "/models/model_grind_whiteboard.html",
+      "tags": [
+        "白板私教",
+        "圈一下追问",
+        "费曼挑错",
+        "Grind模式"
+      ],
+      "title": "反重力 · Grind 理科白板私教（摸底+手绘白板+圈画追问+费曼挑错）",
+      "subject": "physics",
+      "createdAt": "2026-12-28",
+      "description": "移植 DSH-Grind 核心玩法的反重力第一版：内置物理氢原子能级、化学新教材 Na[Al(OH)4] 铝三角、数学错位相减 3 节高三高频课，支持课前摸底、逐笔白板动画+语音朗读、红笔圈一下定点追问、换你来讲费曼复述挑错。"
+    },
+    {
       "id": "mod_vocab_chem_abcd",
       "url": "/models/model_vocab_chem_quiz.html",
       "tags": [

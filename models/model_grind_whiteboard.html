@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>反重力 · Grind 理科白板私教</title>
+  <style>
+    :root {
+      --bg: #161513;
+      --card: #1d1b18;
+      --card-2: #25221e;
+      --border: rgba(239, 233, 222, 0.11);
+      --fg: #efe9de;
+      --muted: #a8a095;
+      --primary: #5b8fd9;
+      --primary-soft: rgba(91, 143, 217, 0.16);
+      --ok: #4cc38a;
+      --ok-soft: rgba(76, 195, 138, 0.14);
+      --bad: #e56368;
+      --bad-soft: rgba(229, 99, 104, 0.14);
+      --warn: #d99b3c;
+      --board-bg: #141311;
+      --board-grid: rgba(239, 233, 222, 0.05);
+      --ink: #f1ece3;
+      --ink-accent: #7ab3ff;
+      --ink-green: #5ad49a;
+      --ink-red: #ff7a7f;
+      --ink-gold: #f0b85b;
+    }
+    html.light {
+      --bg: #f6f2ea;
+      --card: #fdfbf7;
+      --card-2: #f1ebe0;
+      --border: rgba(31, 27, 22, 0.10);
+      --fg: #1f1b16;
+      --muted: #655c50;
+      --primary: #24528a;
+      --primary-soft: rgba(36, 82, 138, 0.10);
+      --ok: #267a52;
+      --ok-soft: rgba(38, 122, 82, 0.11);
+      --bad: #b83b3b;
+      --bad-soft: rgba(184, 59, 59, 0.10);
+      --warn: #b36b19;
+      --board-bg: #fffdf9;
+      --board-grid: rgba(36, 82, 138, 0.06);
+      --ink: #1e1a15;
+      --ink-accent: #24528a;
+      --ink-green: #1f7a50;
+      --ink-red: #c23636;
+      --ink-gold: #b56812;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 12px;
+      line-height: 1.5;
+    }
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    .brand-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .course-tabs, .phase-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .course-tabs::-webkit-scrollbar, .phase-tabs::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.circle-on {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(290px, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .board-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 260px;
+      background: var(--board-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #drawLayer { cursor: default; }
+    #drawLayer.circling { cursor: crosshair; }
+    .circle-hint {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(194, 54, 54, 0.92);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      pointer-events: none;
+      display: none;
+    }
+    .circle-hint.show { display: inline-block; }
+    .qa-popup {
+      display: none;
+      background: var(--card-2);
+      border: 1px solid var(--primary);
+      border-left: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      gap: 6px;
+      flex-direction: column;
+    }
+    .qa-popup.show { display: flex; }
+    .step-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .step-dot {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .step-dot.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .lecture-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .lecture-body {
+      font-size: 13.5px;
+      color: var(--fg);
+      line-height: 1.7;
+    }
+    .pitfall-box {
+      background: var(--bad-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--bad);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+    .formula-box {
+      background: var(--primary-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .step-nav {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .diag-card, .feynman-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .opt-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .opt {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--fg);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .opt.ok { background: var(--ok-soft); border-color: var(--ok); }
+    .opt.bad { background: var(--bad-soft); border-color: var(--bad); }
+    textarea {
+      width: 100%;
+      min-height: 105px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--board-bg);
+      color: var(--fg);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .k-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .k-chip.hit { background: var(--ok-soft); color: var(--ok); }
+    .k-chip.miss { background: var(--bad-soft); color: var(--bad); }
+    .hidden { display: none !important; }
+    @media (max-width: 780px) {
+      body { padding: 6px; }
+      .stage-grid { grid-template-columns: 1fr; }
+      .opt-list { grid-template-columns: 1fr; }
+      .board-wrap { aspect-ratio: 4 / 3; min-height: 230px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <span>反重力 · 理科白板私教</span>
+        <span class="brand-tag">Grind 模式 v1</span>
+      </div>
+      <div class="course-tabs" id="courseTabs"></div>
+      <div class="phase-tabs" id="phaseTabs">
+        <button class="pill active" data-phase="diag">1. 先摸底</button>
+        <button class="pill" data-phase="board">2. 白板开讲</button>
+        <button class="pill" data-phase="feynman">3. 换你来讲</button>
+      </div>
+    </div>
+
+    <!-- 阶段 1：先摸底 -->
+    <section id="phaseDiag" class="diag-card"></section>
+
+    <!-- 阶段 2：白板边画边讲 + 圈一下追问 -->
+    <section id="phaseBoard" class="stage-grid hidden">
+      <div class="panel">
+        <div class="board-tools">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn primary" id="btnReplay">重画本步</button>
+            <button class="btn" id="btnCircle">圈一下追问</button>
+            <button class="btn" id="btnClearInk">清红圈</button>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn" id="btnSpeak">朗读本步</button>
+            <label style="font-size:12px; color:var(--muted); display:inline-flex; align-items:center; gap:4px;">
+              <input type="checkbox" id="chkAutoVoice" /> 自动配音
+            </label>
+          </div>
+        </div>
+        <div class="board-wrap" id="boardWrap">
+          <canvas id="boardCanvas"></canvas>
+          <canvas id="drawLayer"></canvas>
+          <div class="circle-hint" id="circleHint">用手指/鼠标在白板上圈出没听懂的地方</div>
+        </div>
+        <div class="qa-popup" id="qaPopup">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="qaTitle" style="color:var(--primary);">定点答疑</strong>
+            <button class="btn" style="padding:2px 8px; font-size:11.5px;" onclick="closeQa()">关闭</button>
+          </div>
+          <div id="qaBody" style="line-height:1.6;"></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn" id="btnCopyAsk" style="font-size:11.5px;">复制追问发给反重力深挖</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="step-pills" id="stepPills"></div>
+        <div class="lecture-title" id="lectureTitle"></div>
+        <div class="formula-box" id="formulaBox"></div>
+        <div class="lecture-body" id="lectureBody"></div>
+        <div class="pitfall-box" id="pitfallBox"></div>
+        <div class="step-nav">
+          <button class="btn" id="btnPrevStep">← 上一步</button>
+          <span id="stepCounter" style="font-size:12px; color:var(--muted);"></span>
+          <button class="btn primary" id="btnNextStep">下一步 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 阶段 3：换你来讲（费曼复述挑错） -->
+    <section id="phaseFeynman" class="feynman-card hidden"></section>
+  </div>
+
+  <script>
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'studyos-theme') {
+        document.documentElement.classList.toggle('light', e.data.theme === 'light');
+        drawStep(false);
+      }
+    });
+
+    const COURSES = [
+      {
+        id: 'physics_bohr',
+        name: '物理 · 氢原子能级',
+        sub: '河南高考必拿基础块 · 6分稳拿',
+        diag: [
+          {
+            q: '一群处于 n=3 能级的氢原子向低能级跃迁，最多能发出几种频率的光子？',
+            opts: ['2 种', '3 种', '6 种', '1 种'],
+            ok: 1,
+            tip: '「一群」用组合数 C(3,2)=3 种；如果是「一个」氢原子，最多只发 3-1=2 种！'
+          },
+          {
+            q: '氢原子从 n=2 跃迁到 n=1 时，关于能量变化说法正确的是？',
+            opts: ['吸收光子，动能减小', '放出光子，动能增大', '放出光子，电势能增大', '吸收光子，总能量不变'],
+            ok: 1,
+            tip: '向低能级跃迁（轨道变近）：库仑力做正功，动能 Ek 变大，电势能 Ep 变小，总能量 E 减小并放出光子。'
+          }
+        ],
+        steps: [
+          {
+            title: '第 1 步：先背熟 4 条能级梯子（上密下疏）',
+            formula: 'E1 = -13.6 eV | E2 = -3.4 eV | E3 = -1.51 eV | E4 = -0.85 eV',
+            body: '氢原子能量全是负数，越往上越靠近 0，而且相邻两层间距越来越窄（上密下疏）。注意 n=1 到 n=2 这一步跨度最大（10.2 eV），后面全都是小碎步。',
+            pitfall: '高频坑：E = -13.6 / n²，电离能是把电子拉到 E=0 所需最小能量，所以 n=2 电离只需要 3.4 eV！',
+            voice: '第一步，先把氢原子的四层能级梯子记牢。最低层 n 等于 1 是负 13.6 电子伏，n 等于 2 是负 3.4 电子伏。越往上越密，一到二跨度最大，整整 10.2 电子伏。',
+            hotspots: [
+              { x: 0.45, y: 0.80, r: 0.16, title: 'n=1 基态（-13.6 eV）', text: '基态能量最低但绝对值最大。要把基态电子彻底电离，至少给 13.6 eV 的能量（光子或实物粒子撞击都行）。' },
+              { x: 0.45, y: 0.36, r: 0.16, title: 'n=2 激发态（-3.4 eV）', text: 'n=2 到 n=1 差值高达 10.2 eV，这是氢原子跃迁里除电离外最常考的一个数，一眼记住！' },
+              { x: 0.45, y: 0.17, r: 0.15, title: '上密下疏规律', text: '因为 En = -13.6/n²，n 越大间距越小，到 n=∞ 能量变成 0，电子就脱离原子核电离了。' }
+            ]
+          },
+          {
+            title: '第 2 步：跃迁发光 —— 分清「一群」还是「一个」',
+            formula: '一群：C(n, 2) = n(n-1)/2 种 ｜ 一个：最多 n - 1 种',
+            body: '高能级往低能级跳，能量差 ΔE = E高 - E低 全变成光子飞出去。n=3 时，一群原子每条路都有人走（3→2、2→1、3→1 共 3 种）；单个原子只能走一条折线（3→2→1 最多 2 种）。',
+            pitfall: '高频坑：吸收光子必须「严丝合缝」等于能级差（除非直接电离）；但电子撞击吸收能量只要 ≥ 能级差就行，多的能量电子自己带走！',
+            voice: '第二步，跃迁发光一定看清题干是一群还是一个。一群用组合数，n 等于 3 发出 3 种光；一个原子最多一级一级往下跳，只能发 n 减 1 也就是 2 种光。',
+            hotspots: [
+              { x: 0.32, y: 0.56, r: 0.16, title: '3→1 直接跃迁（12.09 eV）', text: '跨度最大，所以发出光子能量最大、频率 ν 最高、波长 λ 最短！' },
+              { x: 0.62, y: 0.28, r: 0.15, title: '3→2 跃迁（1.89 eV）', text: '能量差最小，发出的光子频率最低、波长最长（属于可见光里的红光）。' },
+              { x: 0.62, y: 0.60, r: 0.15, title: '2→1 跃迁（10.2 eV）', text: '属于紫外线区域，能量足够打穿很多金属的逸出功引发光电效应。' }
+            ]
+          },
+          {
+            title: '第 3 步：跃迁顺带考的 Ek、Ep 变化（用口诀秒杀）',
+            formula: '轨道半径 r ↓  ⇒  Ek ↑（变大）｜ Ep ↓（变小）｜ E总 ↓（放光子）',
+            body: '把电子想成绕地球转的卫星：轨道越低（r 变小），飞得越快（动能 Ek 变大），但重力势能/电势能 Ep 变小，而且势能减得比动能增得还多，所以总能量变小并放出光子。',
+            pitfall: '高频坑：千万别凭直觉以为「放出光子 = 动能变小」！放出光子是总能量变小，动能反而是增大的！',
+            voice: '第三步，记卫星类比口诀：电子往低轨道跳，离核越近跑得越快，所以动能变大，电势能变小，总能量减小放出光子。千万别把总能量减小错当成动能减小。',
+            hotspots: [
+              { x: 0.28, y: 0.50, r: 0.22, title: '向低轨道跃迁（r 变小）', text: '由 kq²/r² = mv²/r 得 Ek = kq²/(2r)，r 越小 Ek 越大！' },
+              { x: 0.72, y: 0.50, r: 0.22, title: '能量账本：|ΔEp| = 2|ΔEk|', text: '电势能减少量是动能增加量的 2 倍，所以总能量净减少并放出光子 hν。' }
+            ]
+          }
+        ],
+        feynman: {
+          prompt: '现在换你当老师！用自己的大白话讲清楚：① 一群和一个 n=4 氢原子跃迁最多各发几种光？② 电子从高能级跳到低能级时，动能、电势能和总能量分别怎么变？③ 吸收光子和电子碰撞有什么区别？',
+          checks: [
+            { label: '一群用 C(n,2)（n=4 发 6 种）', keys: ['6', '组合', 'c(4', '一群'] },
+            { label: '一个最多发 n-1（n=4 发 3 种）', keys: ['3', 'n-1', '一个'] },
+            { label: '低轨道动能变大、电势能变小', keys: ['动能变大', '动能增', 'ek大', '电势能小', '电势能减'] },
+            { label: '光子要刚好等于能级差（电离除外），碰撞大于等于就行', keys: ['刚好', '等于', '碰撞', '撞', '电离'] }
+          ],
+          standard: '参考满分口述：n=4 时一群氢原子最多发 C(4,2)=6 种光，一个最多发 4-1=3 种；高能级跳向低能级时半径变小，动能增大、电势能减小、总能量减小并放出光子；吸收光子能量必须刚好等于能级差（或大于电离能直接电离），实物粒子碰撞只要大于等于能级差就能吸收。'
+        }
+      },
+      {
+        id: 'chem_al',
+        name: '化学 · 新教材铝三角',
+        sub: '新教材 Na[Al(OH)4] · 禁用旧写法',
+        diag: [
+          {
+            q: '按 2027 河南高考新教材规范，Al(OH)3 溶于 NaOH 溶液生成的溶质应写成？',
+            opts: ['NaAlO2', 'Na[Al(OH)4]', 'Al2(OH)3', 'Na3AlO3'],
+            ok: 1,
+            tip: '新教材统一写成四羟基合铝酸钠 Na[Al(OH)4]，写 NaAlO2 可能丢分！'
+          },
+          {
+            q: '向 AlCl3 溶液中逐滴加入过量 NaOH 溶液，沉淀量与 NaOH 体积的图像比例是？',
+            opts: ['1 : 1', '1 : 3', '3 : 1', '1 : 4'],
+            ok: 2,
+            tip: '先 3 份 OH- 生成 Al(OH)3 沉淀，再 1 份 OH- 把沉淀溶成 [Al(OH)4]-，所以上升段与下降段横坐标之比是 3 : 1！'
+          }
+        ],
+        steps: [
+          {
+            title: '第 1 步：新教材铝三角（记住主角 [Al(OH)4]-）',
+            formula: 'Al3+  <== OH- / H+ ==>  Al(OH)3 ↓  <== OH- / H+ ==>  [Al(OH)4]-',
+            body: '铝的三种存在形态像一条数轴：强酸性里是 Al3+，中间弱酸弱碱区间是白色胶状沉淀 Al(OH)3，强碱性里是 [Al(OH)4]-。注意 Al(OH)3 只溶于强酸强碱，不溶于氨水和碳酸！',
+            pitfall: '死红线：考试大题必须写 Na[Al(OH)4] 和 [Al(OH)4]-，不要再写老教材的 AlO2-！',
+            voice: '第一步，把铝的三种形态记成一条数轴。酸性区是铝离子，中间是氢氧化铝沉淀，强碱区是四羟基合铝酸根。记住氢氧化铝不溶于氨水，也不溶于碳酸。',
+            hotspots: [
+              { x: 0.20, y: 0.50, r: 0.16, title: 'Al3+（强酸环境）', text: 'Al3+ 与过量氨水反应只生成 Al(OH)3 沉淀且不溶解，是实验室制取 Al(OH)3 的最佳方法。' },
+              { x: 0.50, y: 0.50, r: 0.16, title: 'Al(OH)3 两性氢氧化物', text: '遇强酸成 Al3+，遇强碱成 [Al(OH)4]-，写方程式配平超简单：Al(OH)3 + OH- = [Al(OH)4]-。' },
+              { x: 0.80, y: 0.50, r: 0.16, title: '[Al(OH)4]-（强碱环境）', text: '通入过量 CO2 会生成 Al(OH)3 沉淀和 HCO3-，因为碳酸酸性比 Al(OH)3 强但溶不了沉淀。' }
+            ]
+          },
+          {
+            title: '第 2 步：互滴图像秒杀 —— 记住 3:1 和 1:3',
+            formula: 'NaOH 滴入 AlCl3：3 : 1 ｜ HCl 滴入 Na[Al(OH)4]：1 : 3',
+            body: '向 AlCl3 里滴 NaOH：先花 3 份 OH- 堆出沉淀，再花 1 份 OH- 溶掉，山峰偏右（3:1）。反过来向 Na[Al(OH)4] 里滴盐酸：先花 1 份 H+ 出沉淀，再花 3 份 H+ 溶掉，山峰偏左（1:3）。',
+            pitfall: '高频坑：如果题干是「向盐酸和 AlCl3 混合液滴 NaOH」，开头会先有一段贴着横轴的 0 沉淀平线（先中和 H+）！',
+            voice: '第二步，看互滴沉淀图像。碱滴进铝盐，先三份长沉淀、后一份溶解，比例三比一；酸滴进四羟基合铝酸钠，先一份长沉淀、后三份溶解，比例一比三。',
+            hotspots: [
+              { x: 0.35, y: 0.55, r: 0.18, title: '上升段（3 份 OH-）', text: 'Al3+ + 3OH- = Al(OH)3 ↓，沉淀线性增加到最高点。' },
+              { x: 0.75, y: 0.55, r: 0.18, title: '下降段（1 份 OH-）', text: 'Al(OH)3 + OH- = [Al(OH)4]-，沉淀迅速溶清，所以右边斜坡特别陡！' }
+            ]
+          }
+        ],
+        feynman: {
+          prompt: '换你来讲！请复述：① 新教材里 Al(OH)3 溶于 NaOH 的离子方程式怎么写？② 实验室制 Al(OH)3 为什么用氨水不用 NaOH？③ NaOH 滴入 AlCl3 的图像比例是多少？',
+          checks: [
+            { label: '写出新教材 [Al(OH)4]-', keys: ['al(oh)4', '四羟基'] },
+            { label: '氨水是弱碱，不溶解 Al(OH)3', keys: ['氨水', '弱碱', '不溶'] },
+            { label: '图像横坐标比例 3:1', keys: ['3:1', '3：1', '三比一'] }
+          ],
+          standard: '参考满分口述：离子方程式为 Al(OH)3 + OH- = [Al(OH)4]-；实验室用氨水是因为氨水是弱碱，过量也不会溶解 Al(OH)3 沉淀；向 AlCl3 中滴加 NaOH 时，生成沉淀和溶解沉淀消耗 NaOH 的体积比为 3:1。'
+        }
+      },
+      {
+        id: 'math_seq',
+        name: '数学 · 错位相减通法',
+        sub: '数列大题稳拿 10~12 分模板',
+        diag: [
+          {
+            q: '看到通项 cn = (2n - 1) · 2^n 求前 n 项和 Tn，应该立刻用哪种方法？',
+            opts: ['裂项相消', '错位相减', '分组求和', '倒序相加'],
+            ok: 1,
+            tip: '「等差 × 等比」型通项（一次函数乘指数函数），100% 用错位相减！'
+          },
+          {
+            q: '用错位相减时，两边同乘公比 q 后相减，最容易漏掉或算错哪两项？',
+            opts: ['首项和末项符号', '中间项公差', '只有第一项', '不会错'],
+            ok: 0,
+            tip: '错位相减 90% 的扣分都在两处：最后一项前面忘了加负号，以及中间等比求和的项数是 n-1 项错写成 n 项！'
+          }
+        ],
+        steps: [
+          {
+            title: '第 1 步：识别模型 + 四步对齐写法',
+            formula: 'Tn = Σ (an + b)·q^n  ⇒  写 Tn，写 q·Tn，错位对齐相减，除 (1-q)',
+            body: '只要通项长得像「等差 × 等比」，立刻写出 Tn 和 q·Tn，把相同次幂 q^k 上下对齐。相减后：第一项孤零零留下来，中间 n-1 项变成纯等比数列，最后一项带负号孤零零留下来。',
+            pitfall: '死记防错：中间那串等比数列永远是 (n-1) 项！最后一项前面永远是减号！',
+            voice: '第一步，认准等差乘等比模型。写出 T n 和 q 倍的 T n，按 q 的次幂上下对齐再相减。记住头尾各剩一项，中间刚好是 n 减 1 项等比数列。',
+            hotspots: [
+              { x: 0.25, y: 0.32, r: 0.18, title: '首项保留', text: 'Tn 的第一项没有对齐项，直接照抄下来。' },
+              { x: 0.55, y: 0.54, r: 0.20, title: '中间 n-1 项纯等比', text: '系数全变成等差公差 d，套用等比求和公式，注意项数是 n-1 不是 n！' },
+              { x: 0.80, y: 0.72, r: 0.16, title: '末项带负号', text: '这是 q·Tn 多出来的尾巴，上减下一定带负号！' }
+            ]
+          },
+          {
+            title: '第 2 步：5 秒验算绝招（代 n=1 和 n=2）',
+            formula: '算完 Tn 后立刻把 n=1 代入，必须等于 c1；再代 n=2 等于 c1+c2',
+            body: '错位相减最后化简成 (An + B)·q^n + C 的形式，极易在去括号、除以 (1-q) 时算错正负号。考场上花 5 秒把 n=1 和 n=2 代进你的最终答案验算，只要全对，这道大题 12 分稳稳落袋！',
+            pitfall: '铁律：不代 n=1, n=2 验算就交卷，等于白白把 4 分送给阅卷老师！',
+            voice: '第二步，考场必杀验算。化简完 T n 以后，花五秒把 n 等于 1 和 n 等于 2 代进去，只要跟前两项和完全一致，这题就绝对拿满分。',
+            hotspots: [
+              { x: 0.50, y: 0.45, r: 0.24, title: '终极形式 (An+B)q^n + C', text: '所有等差乘等比错位相减的最终答案一定长成这个结构，且常数项 C = -B（因为 n=0 时 T0=0）。' }
+            ]
+          }
+        ],
+        feynman: {
+          prompt: '换你来讲！请用大白话讲清楚错位相减的 3 个关键点：① 什么题型用错位相减？② 上下相减后中间等比数列有几项、最后一项注意什么？③ 算完怎么 5 秒查错？',
+          checks: [
+            { label: '等差乘等比型通项', keys: ['等差', '等比'] },
+            { label: '中间 n-1 项 + 末项负号', keys: ['n-1', '负号', '减号'] },
+            { label: '代入 n=1 和 n=2 验算', keys: ['n=1', 'n=2', '代入', '验算'] }
+          ],
+          standard: '参考满分口述：看到等差乘等比通项就用错位相减；两边同乘公比 q 对齐相减后，中间是 n-1 项等比数列、最后一项一定带负号；最后化简完一定代入 n=1 和 n=2 核对是否等于 c1 和 c1+c2。'
+        }
+      }
+    ];
+
+    let curCourseIdx = 0;
+    let curPhase = 'diag';
+    let curStepIdx = 0;
+    let circleMode = false;
+    let drawing = false;
+    let strokePts = [];
+    let animProgress = 1;
+    let animFrame = null;
+    let diagState = {};
+    let lastQaText = '';
+
+    const boardCanvas = document.getElementById('boardCanvas');
+    const drawLayer = document.getElementById('drawLayer');
+    const bCtx = boardCanvas.getContext('2d');
+    const dCtx = drawLayer.getContext('2d');
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function curCourse() { return COURSES[curCourseIdx]; }
+    function curStep() { return curCourse().steps[curStepIdx]; }
+
+    function stopSpeak() {
+      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) {}
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      stopSpeak();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 1.05;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderCourseTabs() {
+      const box = document.getElementById('courseTabs');
+      box.innerHTML = COURSES.map((c, i) => `
+        <button class="pill ${i === curCourseIdx ? 'active' : ''}" onclick="selectCourse(${i})">${c.name}</button>
+      `).join('');
+    }
+
+    window.selectCourse = function(idx) {
+      stopSpeak();
+      curCourseIdx = idx;
+      curStepIdx = 0;
+      closeQa();
+      clearInk();
+      renderCourseTabs();
+      renderAllPhases();
+    };
+
+    function setPhase(phase) {
+      stopSpeak();
+      curPhase = phase;
+      document.querySelectorAll('#phaseTabs .pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.phase === phase);
+      });
+      document.getElementById('phaseDiag').classList.toggle('hidden', phase !== 'diag');
+      document.getElementById('phaseBoard').classList.toggle('hidden', phase !== 'board');
+      document.getElementById('phaseFeynman').classList.toggle('hidden', phase !== 'feynman');
+      if (phase === 'board') {
+        requestAnimationFrame(() => { resizeCanvases(); drawStep(true); });
+      }
+    }
+
+    document.querySelectorAll('#phaseTabs .pill').forEach(b => {
+      b.addEventListener('click', () => setPhase(b.dataset.phase));
+    });
+
+    function renderDiag() {
+      const c = curCourse();
+      const box = document.getElementById('phaseDiag');
+      const keyPrefix = c.id + '_';
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-size:16px; font-weight:700;">${c.name} · 课前 2 题摸底</div>
+            <div style="font-size:12.5px; color:var(--muted);">${c.sub}（先测基础，测完直奔白板开讲）</div>
+          </div>
+          <button class="btn primary" onclick="setPhase('board')">跳过摸底，直接听白板讲课 →</button>
+        </div>
+        ${c.diag.map((item, qi) => {
+          const picked = diagState[keyPrefix + qi];
+          return `
+            <div style="border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+              <div style="font-weight:600; font-size:14px;">摸底 ${qi + 1}：${item.q}</div>
+              <div class="opt-list">
+                ${item.opts.map((o, oi) => {
+                  let cls = 'opt';
+                  if (picked !== undefined) {
+                    if (oi === item.ok) cls += ' ok';
+                    else if (oi === picked) cls += ' bad';
+                  }
+                  return `<button class="${cls}" onclick="pickDiag(${qi},${oi})">${['A','B','C','D'][oi]}. ${o}</button>`;
+                }).join('')}
+              </div>
+              ${picked !== undefined ? `<div style="font-size:12.5px; color:${picked === item.ok ? 'var(--ok)' : 'var(--bad)'}; font-weight:600;">${picked === item.ok ? '✓ 答对了！' : '✕ 踩坑了！'}${item.tip}</div>` : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    window.pickDiag = function(qi, oi) {
+      diagState[curCourse().id + '_' + qi] = oi;
+      renderDiag();
+    };
+
+    function renderBoardPanel() {
+      const c = curCourse();
+      const s = curStep();
+      document.getElementById('stepPills').innerHTML = c.steps.map((st, i) => `
+        <button class="step-dot ${i === curStepIdx ? 'active' : ''}" onclick="goStep(${i})">第 ${i + 1} 步</button>
+      `).join('');
+      document.getElementById('lectureTitle').textContent = s.title;
+      document.getElementById('formulaBox').textContent = s.formula;
+      document.getElementById('lectureBody').textContent = s.body;
+      document.getElementById('pitfallBox').textContent = s.pitfall;
+      document.getElementById('stepCounter').textContent = `步骤 ${curStepIdx + 1} / ${c.steps.length}`;
+      document.getElementById('btnPrevStep').disabled = curStepIdx === 0;
+      const nextBtn = document.getElementById('btnNextStep');
+      nextBtn.textContent = curStepIdx === c.steps.length - 1 ? '讲完了 → 换你来讲' : '下一步 →';
+    }
+
+    window.goStep = function(idx) {
+      stopSpeak();
+      curStepIdx = idx;
+      closeQa();
+      clearInk();
+      renderBoardPanel();
+      drawStep(true);
+      if (document.getElementById('chkAutoVoice').checked) speakText(curStep().voice);
+    };
+
+    document.getElementById('btnPrevStep').onclick = () => { if (curStepIdx > 0) goStep(curStepIdx - 1); };
+    document.getElementById('btnNextStep').onclick = () => {
+      if (curStepIdx < curCourse().steps.length - 1) goStep(curStepIdx + 1);
+      else setPhase('feynman');
+    };
+    document.getElementById('btnReplay').onclick = () => drawStep(true);
+    document.getElementById('btnSpeak').onclick = () => speakText(curStep().voice);
+
+    function setCircleMode(on) {
+      circleMode = on;
+      const btn = document.getElementById('btnCircle');
+      btn.classList.toggle('circle-on', on);
+      btn.textContent = on ? '正在圈画（画完松手答疑）' : '圈一下追问';
+      drawLayer.classList.toggle('circling', on);
+      document.getElementById('circleHint').classList.toggle('show', on);
+      if (on) stopSpeak();
+    }
+    document.getElementById('btnCircle').onclick = () => setCircleMode(!circleMode);
+    document.getElementById('btnClearInk').onclick = () => { clearInk(); closeQa(); };
+
+    function clearInk() {
+      dCtx.clearRect(0, 0, drawLayer.width, drawLayer.height);
+    }
+
+    window.closeQa = function() {
+      document.getElementById('qaPopup').classList.remove('show');
+    };
+
+    function resizeCanvases() {
+      const rect = document.getElementById('boardWrap').getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(220, Math.floor(rect.height));
+      [boardCanvas, drawLayer].forEach(cv => {
+        cv.width = Math.floor(w * dpr);
+        cv.height = Math.floor(h * dpr);
+      });
+      bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawGrid(ctx, w, h) {
+      ctx.fillStyle = cssVar('--board-bg');
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = cssVar('--board-grid');
+      ctx.lineWidth = 1;
+      for (let x = 24; x < w; x += 24) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 24; y < h; y += 24) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, prog = 1) {
+      const ex = x1 + (x2 - x1) * prog;
+      const ey = y1 + (y2 - y1) * prog;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(ex, ey); ctx.stroke();
+      if (prog > 0.85) {
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - 9 * Math.cos(ang - 0.4), ey - 9 * Math.sin(ang - 0.4));
+        ctx.lineTo(ex - 9 * Math.cos(ang + 0.4), ey - 9 * Math.sin(ang + 0.4));
+        ctx.closePath(); ctx.fill();
+      }
+    }
+
+    function renderBoardFrame(p) {
+      const rect = document.getElementById('boardWrap').getBoundingClientRect();
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(220, Math.floor(rect.height));
+      drawGrid(bCtx, w, h);
+
+      const ink = cssVar('--ink');
+      const acc = cssVar('--ink-accent');
+      const grn = cssVar('--ink-green');
+      const red = cssVar('--ink-red');
+      const gld = cssVar('--ink-gold');
+      const cid = curCourse().id;
+
+      bCtx.font = '600 13px system-ui, sans-serif';
+      bCtx.textBaseline = 'middle';
+
+      if (cid === 'physics_bohr') {
+        if (curStepIdx <= 1) {
+          const levels = [
+            { n: 'n=∞', e: '0 eV', y: h * 0.12 },
+            { n: 'n=4', e: '-0.85 eV', y: h * 0.20 },
+            { n: 'n=3', e: '-1.51 eV', y: h * 0.28 },
+            { n: 'n=2', e: '-3.40 eV', y: h * 0.42 },
+            { n: 'n=1', e: '-13.6 eV', y: h * 0.82 }
+          ];
+          levels.forEach((lv, i) => {
+            const lp = Math.max(0, Math.min(1, p * 2.2 - i * 0.2));
+            if (lp <= 0) return;
+            bCtx.strokeStyle = i === 0 ? gld : ink;
+            bCtx.lineWidth = i === 4 ? 2.6 : 1.8;
+            bCtx.setLineDash(i === 0 ? [6, 5] : []);
+            bCtx.beginPath();
+            bCtx.moveTo(w * 0.16, lv.y);
+            bCtx.lineTo(w * 0.16 + w * 0.62 * lp, lv.y);
+            bCtx.stroke();
+            bCtx.setLineDash([]);
+            if (lp > 0.6) {
+              bCtx.fillStyle = ink;
+              bCtx.fillText(lv.n, w * 0.04, lv.y);
+              bCtx.fillStyle = acc;
+              bCtx.fillText(lv.e, w * 0.80, lv.y);
+            }
+          });
+          if (curStepIdx === 1 && p > 0.45) {
+            const ap = Math.min(1, (p - 0.45) / 0.55);
+            drawArrow(bCtx, w * 0.30, h * 0.28, w * 0.30, h * 0.81, red, ap);
+            drawArrow(bCtx, w * 0.56, h * 0.28, w * 0.56, h * 0.41, grn, ap);
+            drawArrow(bCtx, w * 0.64, h * 0.42, w * 0.64, h * 0.81, acc, ap);
+            if (ap > 0.8) {
+              bCtx.fillStyle = red; bCtx.fillText('12.09eV', w * 0.32, h * 0.56);
+              bCtx.fillStyle = grn; bCtx.fillText('1.89eV', w * 0.58, h * 0.34);
+              bCtx.fillStyle = acc; bCtx.fillText('10.2eV', w * 0.66, h * 0.62);
+            }
+          }
+        } else {
+          const cx = w * 0.28, cy = h * 0.52;
+          bCtx.fillStyle = red;
+          bCtx.beginPath(); bCtx.arc(cx, cy, 8, 0, Math.PI * 2); bCtx.fill();
+          bCtx.fillStyle = ink; bCtx.fillText('+核', cx - 10, cy + 20);
+          [0.14, 0.24].forEach((rr, idx) => {
+            bCtx.strokeStyle = idx === 0 ? grn : acc;
+            bCtx.lineWidth = 2;
+            bCtx.beginPath(); bCtx.arc(cx, cy, Math.min(w, h) * rr * p, 0, Math.PI * 2); bCtx.stroke();
+          });
+          drawArrow(bCtx, cx + Math.min(w, h) * 0.24, cy - 8, cx + Math.min(w, h) * 0.14, cy - 4, red, p);
+          if (p > 0.5) {
+            bCtx.fillStyle = ink;
+            bCtx.font = '700 14px system-ui, sans-serif';
+            bCtx.fillText('高轨道 → 低轨道（r 减小）', w * 0.54, h * 0.28);
+            bCtx.fillStyle = grn; bCtx.fillText('• 动能 Ek 增大（跑更快）', w * 0.54, h * 0.46);
+            bCtx.fillStyle = acc; bCtx.fillText('• 电势能 Ep 减小', w * 0.54, h * 0.60);
+            bCtx.fillStyle = red; bCtx.fillText('• 总能量 E 减小 → 放光子', w * 0.54, h * 0.74);
+          }
+        }
+      } else if (cid === 'chem_al') {
+        if (curStepIdx === 0) {
+          const nodes = [
+            { x: w * 0.18, y: h * 0.50, t: 'Al3+', sub: '强酸区', c: acc },
+            { x: w * 0.50, y: h * 0.50, t: 'Al(OH)3 ↓', sub: '两性沉淀', c: grn },
+            { x: w * 0.82, y: h * 0.50, t: '[Al(OH)4]-', sub: '强碱(新教材)', c: red }
+          ];
+          nodes.forEach((nd, i) => {
+            if (p < i * 0.25) return;
+            bCtx.strokeStyle = nd.c; bCtx.lineWidth = 2.2;
+            bCtx.strokeRect(nd.x - 52, nd.y - 26, 104, 52);
+            bCtx.fillStyle = nd.c; bCtx.font = '700 14px Consolas, sans-serif';
+            bCtx.textAlign = 'center';
+            bCtx.fillText(nd.t, nd.x, nd.y - 4);
+            bCtx.font = '500 11.5px system-ui, sans-serif';
+            bCtx.fillStyle = ink;
+            bCtx.fillText(nd.sub, nd.x, nd.y + 15);
+            bCtx.textAlign = 'left';
+          });
+          if (p > 0.55) {
+            const ap = Math.min(1, (p - 0.55) / 0.45);
+            drawArrow(bCtx, w * 0.29, h * 0.43, w * 0.39, h * 0.43, grn, ap);
+            drawArrow(bCtx, w * 0.39, h * 0.57, w * 0.29, h * 0.57, acc, ap);
+            drawArrow(bCtx, w * 0.61, h * 0.43, w * 0.71, h * 0.43, red, ap);
+            drawArrow(bCtx, w * 0.71, h * 0.57, w * 0.61, h * 0.57, grn, ap);
+            bCtx.font = '600 12px system-ui';
+            bCtx.fillStyle = grn; bCtx.fillText('+OH-/氨水', w * 0.29, h * 0.35);
+            bCtx.fillStyle = acc; bCtx.fillText('+H+', w * 0.32, h * 0.65);
+            bCtx.fillStyle = red; bCtx.fillText('+过量OH-', w * 0.61, h * 0.35);
+            bCtx.fillStyle = grn; bCtx.fillText('+CO2/少量H+', w * 0.60, h * 0.65);
+          }
+        } else {
+          const ox = w * 0.14, oy = h * 0.80, ax = w * 0.86, ay = h * 0.16;
+          drawArrow(bCtx, ox, oy, ax, oy, ink, 1);
+          drawArrow(bCtx, ox, oy, ox, ay, ink, 1);
+          bCtx.fillStyle = ink;
+          bCtx.fillText('n(沉淀)', ox + 8, ay + 6);
+          bCtx.fillText('V(NaOH)', ax - 54, oy + 18);
+          const px = ox + (ax - ox) * 0.62, py = h * 0.28, ex = ox + (ax - ox) * 0.82;
+          bCtx.strokeStyle = acc; bCtx.lineWidth = 3;
+          bCtx.beginPath(); bCtx.moveTo(ox, oy);
+          if (p <= 0.7) {
+            const t = p / 0.7;
+            bCtx.lineTo(ox + (px - ox) * t, oy + (py - oy) * t);
+          } else {
+            const t = (p - 0.7) / 0.3;
+            bCtx.lineTo(px, py);
+            bCtx.lineTo(px + (ex - px) * t, py + (oy - py) * t);
+          }
+          bCtx.stroke();
+          if (p > 0.75) {
+            bCtx.setLineDash([4, 4]); bCtx.strokeStyle = gld; bCtx.lineWidth = 1.4;
+            bCtx.beginPath(); bCtx.moveTo(px, py); bCtx.lineTo(px, oy); bCtx.stroke();
+            bCtx.setLineDash([]);
+            bCtx.fillStyle = grn; bCtx.fillText('上升段 3 份', ox + (px - ox) * 0.35, oy - 16);
+            bCtx.fillStyle = red; bCtx.fillText('溶解 1 份', px + 8, oy - 16);
+          }
+        }
+      } else {
+        bCtx.font = '700 14px Consolas, sans-serif';
+        const lines = curStepIdx === 0 ? [
+          { t: '  Tn  = 1·2¹ + 3·2² + 5·2³ + ... + (2n-1)·2ⁿ', c: ink },
+          { t: '2 Tn  =        1·2² + 3·2³ + ... + (2n-3)·2ⁿ + (2n-1)·2ⁿ⁺¹', c: acc },
+          { t: '──────────────────────────────────────────────', c: gld },
+          { t: '-Tn   = 2 + [ 2·2² + 2·2³ + ... + 2·2ⁿ ] - (2n-1)·2ⁿ⁺¹', c: grn },
+          { t: '             ↑ 永远是 (n-1) 项等比 ↑     ↑ 末项带负号！', c: red }
+        ] : [
+          { t: '化简终态：Tn = (An + B)·qⁿ + C', c: acc },
+          { t: '验算第 1 步：代 n = 1  ⇒  核对是否等于 c₁', c: grn },
+          { t: '验算第 2 步：代 n = 2  ⇒  核对是否等于 c₁ + c₂', c: grn },
+          { t: '隐藏彩蛋：通常 C = -B（因为 T₀ = 0）', c: gld }
+        ];
+        lines.forEach((ln, i) => {
+          if (p < i * 0.18) return;
+          bCtx.fillStyle = ln.c;
+          bCtx.fillText(ln.t, w * 0.06, h * (0.20 + i * 0.15));
+        });
+      }
+    }
+
+    function drawStep(animate) {
+      cancelAnimationFrame(animFrame);
+      if (!animate) {
+        animProgress = 1;
+        renderBoardFrame(1);
+        return;
+      }
+      animProgress = 0;
+      const start = performance.now();
+      const dur = 900;
+      function tick(now) {
+        animProgress = Math.min(1, (now - start) / dur);
+        renderBoardFrame(animProgress);
+        if (animProgress < 1) animFrame = requestAnimationFrame(tick);
+      }
+      animFrame = requestAnimationFrame(tick);
+    }
+
+    function getPos(e) {
+      const rect = drawLayer.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      return { x: pt.clientX - rect.left, y: pt.clientY - rect.top, w: rect.width, h: rect.height };
+    }
+
+    function onStart(e) {
+      if (!circleMode) return;
+      e.preventDefault();
+      drawing = true;
+      strokePts = [];
+      clearInk();
+      const p = getPos(e);
+      strokePts.push(p);
+      dCtx.strokeStyle = '#e5484d';
+      dCtx.lineWidth = 3;
+      dCtx.lineCap = 'round';
+      dCtx.beginPath();
+      dCtx.moveTo(p.x, p.y);
+    }
+
+    function onMove(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      strokePts.push(p);
+      dCtx.lineTo(p.x, p.y);
+      dCtx.stroke();
+    }
+
+    function onEnd() {
+      if (!drawing) return;
+      drawing = false;
+      if (strokePts.length < 3) return;
+      const cx = strokePts.reduce((s, p) => s + p.x, 0) / strokePts.length / strokePts[0].w;
+      const cy = strokePts.reduce((s, p) => s + p.y, 0) / strokePts.length / strokePts[0].h;
+      const hs = curStep().hotspots || [];
+      let best = hs[0], bestDist = 999;
+      hs.forEach(h => {
+        const d = Math.hypot(cx - h.x, cy - h.y);
+        if (d < bestDist) { bestDist = d; best = h; }
+      });
+      const title = best ? `你圈中了：${best.title}` : '定点追问';
+      const body = best ? best.text : curStep().body;
+      document.getElementById('qaTitle').textContent = title;
+      document.getElementById('qaBody').textContent = body;
+      document.getElementById('qaPopup').classList.add('show');
+      lastQaText = `我在「${curCourse().name} · ${curStep().title}」里圈中了「${best ? best.title : '这一步'}」没完全听懂，请用大白话加一道高考基础例题给我再讲透！`;
+      setCircleMode(false);
+    }
+
+    drawLayer.addEventListener('pointerdown', onStart);
+    drawLayer.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onEnd);
+
+    document.getElementById('btnCopyAsk').onclick = () => {
+      if (!lastQaText) return;
+      navigator.clipboard?.writeText(lastQaText).then(() => {
+        document.getElementById('btnCopyAsk').textContent = '✓ 已复制，直接粘贴给反重力！';
+        setTimeout(() => { document.getElementById('btnCopyAsk').textContent = '复制追问发给反重力深挖'; }, 1800);
+      }).catch(() => {});
+    };
+
+    function renderFeynman() {
+      const f = curCourse().feynman;
+      const box = document.getElementById('phaseFeynman');
+      box.innerHTML = `
+        <div style="font-size:16px; font-weight:700;">换你来讲 · 费曼复述挑错</div>
+        <div style="font-size:13.5px; color:var(--muted);">${f.prompt}</div>
+        <textarea id="feynmanInput" placeholder="用自己的大白话打字或点手机键盘语音输入讲一遍，哪怕只记得一半也先写出来..."></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn primary" onclick="checkFeynman()">AI 立即挑错点评</button>
+          <button class="btn" onclick="showStandardFeynman()">看参考满分口述</button>
+          <button class="btn" onclick="setPhase('board')">返回白板再看一遍</button>
+        </div>
+        <div id="feynmanResult" style="display:flex; flex-direction:column; gap:8px;"></div>
+      `;
+    }
+
+    window.checkFeynman = function() {
+      const txt = (document.getElementById('feynmanInput').value || '').toLowerCase();
+      const f = curCourse().feynman;
+      const res = document.getElementById('feynmanResult');
+      if (!txt.trim()) {
+        res.innerHTML = '<div style="color:var(--bad); font-size:13px;">先随便讲两句再点挑错，哪怕写几个关键词也行！</div>';
+        return;
+      }
+      let hitCount = 0;
+      const chips = f.checks.map(chk => {
+        const hit = chk.keys.some(k => txt.includes(k.toLowerCase()));
+        if (hit) hitCount++;
+        return `<span class="k-chip ${hit ? 'hit' : 'miss'}">${hit ? '✓ 讲对了：' : '✕ 漏讲/待补：'}${chk.label}</span>`;
+      }).join('');
+      const pct = Math.round((hitCount / f.checks.length) * 100);
+      res.innerHTML = `
+        <div style="font-weight:700; color:${pct >= 75 ? 'var(--ok)' : 'var(--warn)'};">复述覆盖度：${hitCount}/${f.checks.length}（${pct}%）</div>
+        <div class="tag-row">${chips}</div>
+        <div style="font-size:12.5px; background:var(--card-2); padding:10px; border-radius:8px;">${f.standard}</div>
+      `;
+    };
+
+    window.showStandardFeynman = function() {
+      const f = curCourse().feynman;
+      document.getElementById('feynmanResult').innerHTML = `
+        <div style="font-size:13px; background:var(--card-2); padding:10px 12px; border-radius:8px; border-left:3px solid var(--primary);">${f.standard}</div>
+      `;
+    };
+
+    function renderAllPhases() {
+      renderDiag();
+      renderBoardPanel();
+      renderFeynman();
+      if (curPhase === 'board') {
+        resizeCanvases();
+        drawStep(true);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (curPhase === 'board') { resizeCanvases(); drawStep(false); }
+    });
+
+    renderCourseTabs();
+    renderAllPhases();
+    setPhase('board');
+  </script>
+</body>
+</html>
