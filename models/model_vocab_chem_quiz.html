@@ -9,38 +9,38 @@
   <title>英语核心词 & 化学方程式 · ABCD 极速单选台</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-hover: #273449;
-      --border: #334155;
-      --fg: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-soft: rgba(59, 130, 246, 0.16);
-      --chem: #10b981;
-      --chem-soft: rgba(16, 185, 129, 0.16);
-      --success: #22c55e;
-      --success-soft: rgba(34, 197, 94, 0.16);
-      --error: #ef4444;
-      --error-soft: rgba(239, 68, 68, 0.16);
-      --warn: #eab308;
+      --bg: #161513;
+      --card: #1c1a18;
+      --card-hover: #262421;
+      --border: rgba(239, 233, 222, 0.10);
+      --fg: #efe9de;
+      --muted: #aaa398;
+      --primary: #5b8fd9;
+      --primary-soft: rgba(91, 143, 217, 0.14);
+      --chem: #4cc38a;
+      --chem-soft: rgba(76, 195, 138, 0.13);
+      --success: #4cc38a;
+      --success-soft: rgba(76, 195, 138, 0.13);
+      --error: #e56368;
+      --error-soft: rgba(229, 99, 104, 0.13);
+      --warn: #d99b3c;
     }
     html.light {
-      --bg: #f2f2f7;
-      --card: #ffffff;
-      --card-hover: #f2f2f7;
-      --border: rgba(60, 60, 67, 0.12);
-      --fg: #1c1c1e;
-      --muted: #6e6e73;
-      --primary: #007aff;
-      --primary-soft: rgba(0, 122, 255, 0.11);
-      --chem: #34c759;
-      --chem-soft: rgba(52, 199, 89, 0.12);
-      --success: #34c759;
-      --success-soft: rgba(52, 199, 89, 0.14);
-      --error: #ff3b30;
-      --error-soft: rgba(255, 59, 48, 0.11);
-      --warn: #ff9500;
+      --bg: #f7f4ee;
+      --card: #fdfbf7;
+      --card-hover: #efe9df;
+      --border: rgba(31, 27, 22, 0.09);
+      --fg: #1f1b16;
+      --muted: #5e554a;
+      --primary: #24528a;
+      --primary-soft: rgba(36, 82, 138, 0.09);
+      --chem: #2a7d56;
+      --chem-soft: rgba(42, 125, 86, 0.10);
+      --success: #2a7d56;
+      --success-soft: rgba(42, 125, 86, 0.10);
+      --error: #b83b3b;
+      --error-soft: rgba(184, 59, 59, 0.10);
+      --warn: #b36b19;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -349,31 +349,31 @@
     <div class="topbar">
       <div class="tabs">
         <button id="tabEn" class="tab-btn active-en" onclick="switchMode('english')">英语300词</button>
-        <button id="tabGr" class="tab-btn" onclick="switchMode('grammar')">✍️ 语法填空</button>
+        <button id="tabGr" class="tab-btn" onclick="switchMode('grammar')">语法填空</button>
         <button id="tabCn" class="tab-btn" onclick="switchMode('chinese')">语文核心</button>
         <button id="tabCh" class="tab-btn" onclick="switchMode('chemistry')">化学方程</button>
         <button id="tabPh" class="tab-btn" onclick="switchMode('physics')">物理公式</button>
         <button id="tabMa" class="tab-btn" onclick="switchMode('math')">数学公式</button>
         <button id="tabBi" class="tab-btn" onclick="switchMode('biology')">生物核心</button>
         <button id="tabAll" class="tab-btn" onclick="switchMode('all')">六科全混</button>
-        <button id="tabEbbinghaus" class="tab-btn" onclick="switchMode('ebbinghaus')">🧠 到期抽查(0)</button>
-        <button id="tabWrong" class="tab-btn" onclick="switchMode('wrong')">🔥 错题(0)</button>
+        <button id="tabEbbinghaus" class="tab-btn" onclick="switchMode('ebbinghaus')">到期抽查(0)</button>
+        <button id="tabWrong" class="tab-btn" onclick="switchMode('wrong')">错题(0)</button>
       </div>
       <div class="meta">
-        <span id="comboBadge" style="display:none; padding:2px 8px; border-radius:999px; background:rgba(245,158,11,0.16); color:#f59e0b; font-weight:700; font-size:12px;">🔥 2 连击</span>
+        <span id="comboBadge" style="display:none; padding:2px 8px; border-radius:6px; background:rgba(179,107,25,0.12); color:var(--warn); font-weight:600; font-size:12px;">2 连击</span>
         <span id="masteredCount">累计答对：0</span>
         <span id="roundStat">进度：1 / 10</span>
-        <button class="btn" id="btnSfx" onclick="SnySound.settings()" style="padding:3px 9px; font-size:12px;">🔔 音效开</button>
+        <button class="btn" id="btnSfx" onclick="SnySound.settings()" style="padding:3px 9px; font-size:12px;">音效开</button>
       </div>
     </div>
 
     <!-- 英语发音与短文控制条（已取消繁琐分局，全部混成一个池子直接连刷） -->
     <div id="enSubBar" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:12px;">
-      <button class="btn" id="btnAccent" onclick="toggleAccent()" style="padding:4px 9px; font-size:12px;">🔊 美音</button>
+      <button class="btn" id="btnAccent" onclick="toggleAccent()" style="padding:4px 9px; font-size:12px;">美音</button>
       <label style="display:inline-flex; align-items:center; gap:4px; color:var(--muted); cursor:pointer;">
         <input type="checkbox" id="chkAutoSpeak" checked style="accent-color:var(--primary);" /> 自动读音
       </label>
-      <button class="btn" id="btnTogglePassage" onclick="togglePassageBox()" style="padding:4px 9px; font-size:12px; margin-left:auto;">📖 随机极简短文</button>
+      <button class="btn" id="btnTogglePassage" onclick="togglePassageBox()" style="padding:4px 9px; font-size:12px; margin-left:auto;">随机极简短文</button>
     </div>
 
     <div id="passagePanel" class="card" style="display:none; gap:8px; font-size:13.5px; line-height:1.8;"></div>
@@ -394,7 +394,7 @@
     <div class="actions">
       <span class="kbd-hint">零打字：直接点 A/B/C/D（电脑可按 1-4，回车下一题）</span>
       <div style="display:flex; gap:8px;">
-        <button class="btn" onclick="startRound(false)">🔀 重新打乱</button>
+        <button class="btn" onclick="startRound(false)">重新打乱</button>
         <button id="nextBtn" class="btn primary" onclick="nextQuestion()" style="display:none;">下一题 →</button>
       </div>
     </div>
@@ -852,14 +852,14 @@
           }
           const fam = WORD_FAMILY[item.word.toLowerCase()];
           const tipLines = [
-            `<div><strong>📖 词性与完整释义：</strong>${item.cn}</div>`,
-            `<div style="margin-top:4px;"><strong>📌 高频搭配：</strong><span style="font-family:Consolas,monospace; color:var(--fg);">${item.col}</span>${item.colCn ? ` <span style="color:var(--muted);">（${item.colCn}）</span>` : ''}</div>`
+            `<div><strong>词性与完整释义：</strong>${item.cn}</div>`,
+            `<div style="margin-top:4px;"><strong>高频搭配：</strong><span style="font-family:Consolas,monospace; color:var(--fg);">${item.col}</span>${item.colCn ? ` <span style="color:var(--muted);">（${item.colCn}）</span>` : ''}</div>`
           ];
           if (item.ext) {
-            tipLines.push(`<div style="margin-top:5px;"><strong>💡 高考延伸：</strong>${item.ext}</div>`);
+            tipLines.push(`<div style="margin-top:5px;"><strong>高考延伸：</strong>${item.ext}</div>`);
           }
           if (fam) {
-            tipLines.push(`<div style="margin-top:5px; color:var(--primary); font-weight:600;">🔄 同族词性：${fam}</div>`);
+            tipLines.push(`<div style="margin-top:5px; color:var(--primary); font-weight:600;">同族词性：${fam}</div>`);
           }
           vocabList.push({
             q: item.word,
@@ -925,7 +925,7 @@
 
     function toggleAccent() {
       enAccent = enAccent === 'US' ? 'UK' : 'US';
-      document.getElementById('btnAccent').textContent = enAccent === 'US' ? '🔊 美音' : '🔊 英音';
+      document.getElementById('btnAccent').textContent = enAccent === 'US' ? '美音' : '英音';
       const cur = roundQuestions[currentIndex];
       if (cur && cur.isEnWord) speakWord(cur.q);
     }
@@ -945,10 +945,10 @@
       const enHtml = d.en.replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--primary); cursor:pointer;" onclick="speakWord(\'$1\')">$1</strong>').replace(/\n/g, '<br/>');
       panel.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong>📖 短文 ${d.day}/15 · ${d.title}（${d.cn_title}）</strong>
+          <strong>短文 ${d.day}/15 · ${d.title}（${d.cn_title}）</strong>
           <div style="display:flex; gap:6px;">
             <button class="btn" style="padding:3px 9px; font-size:12px;" onclick="currentPassageDay=${nextDay}; renderPassagePanel();">换一篇</button>
-            <button class="btn" style="padding:3px 9px; font-size:12px;" onclick="speakWord(window.VOCAB300_DATA.find(x=>x.day===${d.day}).en.replace(/\\*\\*/g,''))">🔊 朗读</button>
+            <button class="btn" style="padding:3px 9px; font-size:12px;" onclick="speakWord(window.VOCAB300_DATA.find(x=>x.day===${d.day}).en.replace(/\\*\\*/g,''))">朗读</button>
             <button class="btn" style="padding:3px 9px; font-size:12px;" onclick="togglePassageBox()">收起</button>
           </div>
         </div>
@@ -1026,7 +1026,7 @@
       const btn = document.getElementById('tabEbbinghaus');
       if (!btn) return;
       const dueCount = getDueEbbinghausBank().length;
-      btn.textContent = `🧠 到期抽查(${dueCount})`;
+      btn.textContent = `到期抽查(${dueCount})`;
       btn.classList.toggle('has-due', dueCount > 0 && mode !== 'ebbinghaus');
     }
 
@@ -1230,7 +1230,7 @@
       const btn = document.getElementById('tabWrong');
       if (!btn) return;
       const bank = loadWrongBank();
-      btn.textContent = `🔥 错题(${bank.length})`;
+      btn.textContent = `错题(${bank.length})`;
       btn.classList.toggle('has-wrong', bank.length > 0 && mode !== 'wrong');
     }
 
@@ -1245,7 +1245,7 @@
 
     const MODE_META = {
       english:   { label: '英语(300词+词性)', tabId: 'tabEn', activeCls: 'active-en', color: 'var(--primary)', bank: () => getEnVocabBank() },
-      grammar:   { label: '✍️ 语法填空',     tabId: 'tabGr', activeCls: 'active-gr', color: '#f59e0b',        bank: () => GRAMMAR_BANK },
+      grammar:   { label: '语法填空',     tabId: 'tabGr', activeCls: 'active-gr', color: '#f59e0b',        bank: () => GRAMMAR_BANK },
       chinese:   { label: '语文核心',        tabId: 'tabCn', activeCls: 'active-cn', color: '#ec4899',        bank: () => CHINESE_BANK },
       chemistry: { label: '化学方程式',      tabId: 'tabCh', activeCls: 'active-ch', color: 'var(--chem)',    bank: () => CHEM_BANK },
       physics:   { label: '物理公式',        tabId: 'tabPh', activeCls: 'active-ph', color: '#f97316',        bank: () => PHYSICS_BANK },
@@ -1328,7 +1328,7 @@ window.SnySound=(()=>{
  }
  function label(){
   const btn=document.getElementById('btnSfx');
-  if(btn)btn.textContent=enabled()&&level()?'🔔 '+names[style()]+' '+level()+'%':'🔇 音效关';
+  if(btn)btn.textContent=enabled()&&level()?names[style()]+' '+level()+'%':'音效关';
  }
  function settings(){
   let d=document.getElementById('soundPanel');
@@ -1393,7 +1393,7 @@ window.SnySound=(()=>{
       if (!badge) return;
       if (comboStreak >= 2) {
         badge.style.display = 'inline-block';
-        badge.textContent = `🔥 ${comboStreak} 连击`;
+        badge.textContent = `${comboStreak} 连击`;
       } else {
         badge.style.display = 'none';
       }
@@ -1567,8 +1567,7 @@ window.SnySound=(()=>{
         document.getElementById('progressFill').style.width = '100%';
         document.getElementById('quizCard').innerHTML = `
           <div class="summary">
-            <div style="font-size:28px;">🧠</div>
-            <div style="font-size:15px; font-weight:700;">今日防遗忘抽查已全部清零！</div>
+            <div style="font-size:15px; font-weight:600;">今日防遗忘抽查已全部清零</div>
             <div style="font-size:13px; color:var(--muted);">一次秒对的词会在第 7 天轻度抽查一次（再对永久免检）；错题和「蒙对的词」会在明天优先抽查，不让你白白重背。</div>
             <button class="btn primary" onclick="switchMode('english')">继续刷英语新词</button>
           </div>
@@ -1582,8 +1581,7 @@ window.SnySound=(()=>{
         document.getElementById('progressFill').style.width = '0%';
         document.getElementById('quizCard').innerHTML = `
           <div class="summary">
-            <div style="font-size:28px;">🎉</div>
-            <div style="font-size:15px; font-weight:700;">当前没有错题！</div>
+            <div style="font-size:15px; font-weight:600;">当前没有错题</div>
             <div style="font-size:13px; color:var(--muted);">平时刷题只要点错，系统会自动存到这里；随时自由复习，无定时限制。</div>
             <button class="btn primary" onclick="switchMode('all')">去刷六科全混</button>
           </div>
@@ -1635,7 +1633,7 @@ window.SnySound=(()=>{
             <div class="q-title" style="font-size:${item.q.length > 18 ? '17px' : '24px'};">${item.q}</div>
             ${item.isEnWord ? `
               <span id="${ipaId}" style="font-family:Consolas,monospace; font-size:14px; color:var(--primary); font-weight:600;">${ipaCache[item.q] || ''}</span>
-              <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="speakWord('${item.q.replace(/'/g, "\\'")}')">🔊 读音</button>
+              <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="speakWord('${item.q.replace(/'/g, "\\'")}')">读音</button>
             ` : ''}
           </div>
           <div class="q-sub">${item.sub}</div>
@@ -1741,7 +1739,7 @@ window.SnySound=(()=>{
           pushQuizSync();
           const uncertainBtn = mode === 'ebbinghaus'
             ? ''
-            : `<div><button class="btn" id="btnUncertain" onclick="markUncertainCurrent()" style="margin-top:6px; padding:3px 9px; font-size:12px;">🤔 刚才蒙对的 · 明天优先再测</button></div>`;
+            : `<div><button class="btn" id="btnUncertain" onclick="markUncertainCurrent()" style="margin-top:6px; padding:3px 9px; font-size:12px;">刚才蒙对的 · 明天优先再测</button></div>`;
           fb.innerHTML = `<div class="fb-status ok">${srsMsg}</div><div>${item.tip}</div>${uncertainBtn}`;
         }
       } else {
@@ -1753,7 +1751,7 @@ window.SnySound=(()=>{
         wrongList.push(item);
         recordWrongItem(item);
         pushQuizSync();
-        fb.innerHTML = `<div class="fb-status bad">✕ 选错了（已计入已背进度，并收入「🔥 错题本」明天重测）· 正确答案：${item.a}</div><div>${item.tip}</div>`;
+        fb.innerHTML = `<div class="fb-status bad">✕ 选错了（已计入已背进度，并收入「错题本」明天重测）· 正确答案：${item.a}</div><div>${item.tip}</div>`;
       }
       lastFeedbackHtml = fb.innerHTML;
       updateHeaderStatsOnly();
@@ -1803,8 +1801,7 @@ window.SnySound=(()=>{
       if (mode === 'ebbinghaus') {
         card.innerHTML = `
           <div class="summary">
-            <div style="font-size:32px;">🧠</div>
-            <div style="font-size:17px; font-weight:800; color:#10b981;">本轮防遗忘抽查完成（答对 ${score} 题，重测 ${wrongList.length} 题）</div>
+            <div style="font-size:17px; font-weight:600; color:var(--chem);">本轮防遗忘抽查完成（答对 ${score} 题，重测 ${wrongList.length} 题）</div>
             <div style="font-size:13px; color:var(--muted);">已按你的作答表现自动排好下次抽查时间，不重复打扰。</div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
               ${getDueEbbinghausBank().length > 0 ? `<button class="btn primary" onclick="startRound(false)">继续刷剩余到期题</button>` : ''}
@@ -1818,8 +1815,7 @@ window.SnySound=(()=>{
       if (mode === 'wrong') {
         card.innerHTML = `
           <div class="summary">
-            <div style="font-size:32px;">✅</div>
-            <div style="font-size:17px; font-weight:800; color:var(--success);">本轮错题已过完（答对 ${score} 题，仍错 ${wrongList.length} 题）</div>
+            <div style="font-size:17px; font-weight:600; color:var(--success);">本轮错题已过完（答对 ${score} 题，仍错 ${wrongList.length} 题）</div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
               ${wrongList.length > 0 ? `<button class="btn primary" onclick="startRound(false)">继续刷剩余错题</button>` : ''}
               <button class="btn" onclick="switchMode('all')">去刷六科全混</button>
@@ -1832,21 +1828,20 @@ window.SnySound=(()=>{
       const remaining = bank.length - doneInMode;
       card.innerHTML = `
         <div class="summary">
-          <div style="font-size:32px;">${remaining === 0 ? '🎉' : '✅'}</div>
-          <div style="font-size:17px; font-weight:800; color:var(--success);">
+          <div style="font-size:17px; font-weight:600; color:var(--success);">
             ${remaining === 0
-              ? `${meta.label}已全部掌握（${doneInMode} / ${bank.length}）！`
+              ? `${meta.label}已全部掌握（${doneInMode} / ${bank.length}）`
               : `${meta.label}本轮已过完 · 累计掌握 ${doneInMode} / ${bank.length} 题`}
           </div>
           <div style="font-size:13px; color:var(--muted);">
             ${remaining === 0
               ? '进度已永久保存在云端，切换其他科目再切回来不会清零。'
-              : `还有 ${remaining} 道之前选错的题在「🔥 错题本」里，去错题本里专门攻克即可。`}
+              : `还有 ${remaining} 道之前选错的题在「错题本」里，去错题本里专门攻克即可。`}
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
-            ${remaining > 0 ? `<button class="btn primary" onclick="switchMode('wrong')">去「🔥 错题本」攻克错题</button>` : ''}
+            ${remaining > 0 ? `<button class="btn primary" onclick="switchMode('wrong')">去错题本攻克错题</button>` : ''}
             <button class="btn ${remaining === 0 ? 'primary' : ''}" onclick="switchMode('${nextMode}')">切换到${nextLabel}</button>
-            <button class="btn" onclick="resetCurrentModeProgress()">🔄 重置本科进度重刷</button>
+            <button class="btn" onclick="resetCurrentModeProgress()">重置本科进度重刷</button>
           </div>
         </div>
       `;
