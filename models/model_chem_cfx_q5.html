@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>石墨与 (CF)x · 第5题</title><style>
+    :root,html[data-theme="dark"] {color-scheme:dark;--secondary:#334155;--secondary-foreground:#f1f5f9;
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light,html[data-theme="light"] {color-scheme:light;--secondary:#e2e8f0;--secondary-foreground:#1e293b;
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    
+*{box-sizing:border-box;border:0 solid var(--card-border);min-width:0}
+body{margin:0;padding:8px;background:var(--background);color:var(--foreground);font:14px/1.5 system-ui,sans-serif}
+button,input{font:inherit;color:inherit;cursor:pointer;margin:0;padding:0;background:transparent;accent-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:var(--secondary)}
+canvas{display:block;height:auto;max-height:320px;object-fit:contain}
+.grid{display:grid;grid-template-columns:1fr}.grid-cols-2{grid-template-columns:repeat(2,1fr)}.grid-cols-3{grid-template-columns:repeat(3,1fr)}
+.flex{display:flex}.flex-col{flex-direction:column}.items-start{align-items:start}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.w-full{width:100%}.w-2{width:8px;height:8px;flex:none}.inline-block{display:inline-block}.rounded-full{border-radius:50%}.rounded{border-radius:5px}.rounded-lg{border-radius:9px}
+.border{border-width:1px}.border-t{border-top-width:1px}.border-b{border-bottom-width:1px}
+.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.step-tab{flex:none}
+.text-xs{font-size:12px}.text-sm{font-size:14px}.text-center{text-align:center}.font-bold,.font-semibold{font-weight:650}.font-medium{font-weight:500}.font-mono{font-family:monospace}.leading-relaxed{line-height:1.625}
+.space-y-1>*+*{margin-top:4px}.space-y-2>*+*{margin-top:8px}
+@media(min-width:768px){.grid-cols-1{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.grid-cols-1>div:last-child{padding:0 0 0 12px;border-top:0;border-left-width:1px}}
+@media(max-width:410px){.overflow-x-auto{flex-wrap:wrap}.step-tab{flex:1 0 45%}#resetBtn{flex:none}}
+[class~="gap-0.5"]{gap:2px}
+[class~="gap-1"]{gap:4px}
+[class~="gap-1.5"]{gap:6px}
+[class~="gap-2"]{gap:8px}
+[class~="gap-2.5"]{gap:10px}
+[class~="gap-3"]{gap:12px}
+[class~="p-0.5"]{padding:2px}
+[class~="p-1"]{padding:4px}
+[class~="p-1.5"]{padding:6px}
+[class~="p-2"]{padding:8px}
+[class~="p-2.5"]{padding:10px}
+[class~="p-3"]{padding:12px}
+[class~="px-0.5"]{padding-inline:2px}
+[class~="px-1"]{padding-inline:4px}
+[class~="px-1.5"]{padding-inline:6px}
+[class~="px-2"]{padding-inline:8px}
+[class~="px-2.5"]{padding-inline:10px}
+[class~="px-3"]{padding-inline:12px}
+[class~="py-0.5"]{padding-block:2px}
+[class~="py-1"]{padding-block:4px}
+[class~="py-1.5"]{padding-block:6px}
+[class~="py-2"]{padding-block:8px}
+[class~="py-2.5"]{padding-block:10px}
+[class~="py-3"]{padding-block:12px}
+[class~="pt-0.5"]{padding-top:2px}
+[class~="pt-1"]{padding-top:4px}
+[class~="pt-1.5"]{padding-top:6px}
+[class~="pt-2"]{padding-top:8px}
+[class~="pt-2.5"]{padding-top:10px}
+[class~="pt-3"]{padding-top:12px}
+[class~="pb-0.5"]{padding-bottom:2px}
+[class~="pb-1"]{padding-bottom:4px}
+[class~="pb-1.5"]{padding-bottom:6px}
+[class~="pb-2"]{padding-bottom:8px}
+[class~="pb-2.5"]{padding-bottom:10px}
+[class~="pb-3"]{padding-bottom:12px}
+[class~="mx-0.5"]{margin-inline:2px}
+[class~="mx-1"]{margin-inline:4px}
+[class~="mx-1.5"]{margin-inline:6px}
+[class~="mx-2"]{margin-inline:8px}
+[class~="mx-2.5"]{margin-inline:10px}
+[class~="mx-3"]{margin-inline:12px}
+[class~="text-[var(--muted-foreground)]"]{color:var(--muted-foreground)}
+[class~="text-[var(--success)]"]{color:var(--success)}
+[class~="text-[var(--secondary-foreground)]"]{color:var(--secondary-foreground)}
+[class~="text-[var(--foreground)]"]{color:var(--foreground)}
+[class~="text-[var(--error)]"]{color:var(--error)}
+[class~="text-[var(--primary-foreground)]"]{color:var(--primary-foreground)}
+[class~="bg-[var(--primary)]"]{background:var(--primary)}
+[class~="bg-[var(--chart-1)]"]{background:var(--chart-1)}
+[class~="bg-[var(--card)]"]{background:var(--card)}
+[class~="bg-[var(--secondary)]"]{background:var(--secondary)}
+[class~="bg-[var(--chart-2)]"]{background:var(--chart-2)}
+[class~="border-[var(--card-border)]"]{border-color:var(--card-border)}
+[class~="border-[var(--border)]"]{border-color:var(--border)}
+button[class~="bg-[var(--primary)]"]:hover{background:var(--primary);opacity:.9}</style>
+<script>
+(() => {
+ const root=document.documentElement;
+ function setTheme(theme){
+   root.dataset.theme=theme;
+   root.classList.toggle('light',theme==='light');
+   window.dispatchEvent(new Event('themechange'));
+ }
+ setTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ window.addEventListener('message',event=>{
+   const msg=event.data;
+   if(event.source===window.parent && msg?.type==='studyos-theme' && ['light','dark'].includes(msg.theme)) setTheme(msg.theme);
+ });
+})();
+</script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-1 min-w-0">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+      <!-- 左侧：动态交互画布 -->
+      <div class="md:col-span-7 flex flex-col gap-2 min-w-0">
+        <div class="flex items-center justify-between gap-2 pb-1 border-b border-[var(--card-border)] text-xs">
+          <span id="canvasTitle" class="font-semibold">① 纯石墨：蜂窝平面（1个C只连3个C）</span>
+          <span id="badge" class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">自由电子：可导电</span>
+        </div>
+
+        <div class="w-full rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+          <canvas id="chemCanvas" width="460" height="320" class="w-full block"></canvas>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-0.5">
+          <span>💡 盯住正中间标红/加粗的那个 <b>中心 C 原子</b></span>
+          <span id="bottomHint" class="font-mono font-semibold text-[var(--foreground)]">3根C-C + 1个自由电子</span>
+        </div>
+      </div>
+
+      <!-- 右侧：分步讲解 -->
+      <div class="md:col-span-5 flex flex-col justify-between gap-2.5 min-w-0 border-t md:border-t-0 md:border-l border-[var(--card-border)] pt-2 md:pt-0 md:pl-3">
+        <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--card-border)] text-xs">
+          <button data-step="0" class="step-tab px-2 py-1 rounded cursor-pointer">① 只连3个C</button>
+          <button data-step="1" class="step-tab px-2 py-1 rounded cursor-pointer">② 加F不导电</button>
+          <button data-step="2" class="step-tab px-2 py-1 rounded cursor-pointer">③ 2.5根键</button>
+          <button data-step="3" class="step-tab px-2 py-1 rounded cursor-pointer">④ 键长对比</button>
+        </div>
+
+        <div id="stepBody" class="text-xs leading-relaxed space-y-2 min-h-[235px]"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+          <button id="prevBtn" class="px-3 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer disabled:opacity-40">
+            ← 上一步
+          </button>
+          <span id="stepCounter" class="text-[var(--muted-foreground)] font-mono">1 / 4</span>
+          <button id="nextBtn" class="px-3 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer disabled:opacity-40">
+            下一步 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('chemCanvas');
+    const ctx = canvas.getContext('2d');
+    const canvasTitle = document.getElementById('canvasTitle');
+    const badge = document.getElementById('badge');
+    const bottomHint = document.getElementById('bottomHint');
+    const stepBody = document.getElementById('stepBody');
+    const stepCounter = document.getElementById('stepCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const tabs = Array.from(document.querySelectorAll('.step-tab'));
+
+    let step = 0;
+    let animT = 0;
+
+    function getColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const pick = (v, fb) => (cs.getPropertyValue(v).trim() || fb);
+      const isLight = document.documentElement.classList.contains('light');
+      return {
+        fg: pick('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: pick('--muted-foreground', isLight ? '#71717a' : '#a1a1aa'),
+        border: isLight ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.22)',
+        cMain: pick('--chart-1', '#3b82f6'),
+        fCol: pick('--success', '#10b981'),
+        elec: pick('--warning', '#f59e0b'),
+        red: pick('--error', '#ef4444'),
+        purple: pick('--chart-2', '#8b5cf6'),
+        bgDot: isLight ? '#e4e4e7' : '#27272a',
+      };
+    }
+
+    function drawAtom(x, y, r, fill, stroke, label, textColor = '#ffffff') {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (stroke) {
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = stroke;
+        ctx.stroke();
+      }
+      ctx.fillStyle = textColor;
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, x, y);
+      ctx.restore();
+    }
+
+    function drawHexNet(col, cx, cy, R, wavy = false) {
+      // 画出中心 C 和周围 3 个直连 C，以及外围蜂窝辅助线
+      const angles = [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6]; // 奔驰车标 120°
+      const dy = wavy ? 14 : 0;
+      const neighbors = angles.map(a => ({
+        x: cx + Math.cos(a) * R,
+        y: cy + Math.sin(a) * R + dy,
+        a
+      }));
+
+      // 外围淡色蜂窝延长线（体现无穷延伸的六边形层）
+      ctx.save();
+      ctx.strokeStyle = col.border;
+      ctx.lineWidth = 2;
+      neighbors.forEach(n => {
+        const a1 = n.a + Math.PI / 3;
+        const a2 = n.a - Math.PI / 3;
+        [a1, a2].forEach(aa => {
+          const ex = n.x + Math.cos(aa) * (R * 0.72);
+          const ey = n.y + Math.sin(aa) * (R * 0.72) - dy * 0.7;
+          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(ex, ey); ctx.stroke();
+          ctx.fillStyle = col.bgDot;
+          ctx.beginPath(); ctx.arc(ex, ey, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.stroke();
+        });
+      });
+      ctx.restore();
+      return neighbors;
+    }
+
+    function draw() {
+      const col = getColors();
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W / 2, cy = 185, R = 82;
+
+      if (step === 0) {
+        // ① 纯石墨：1个C连3个C + 第4个自由电子到处跑
+        const nb = drawHexNet(col, cx, cy, R, false);
+        // 画 3 根 C-C 键
+        ctx.save();
+        ctx.strokeStyle = col.cMain;
+        ctx.lineWidth = 4;
+        nb.forEach(n => {
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(n.x, n.y); ctx.stroke();
+        });
+        ctx.restore();
+
+        nb.forEach((n, idx) => drawAtom(n.x, n.y, 14, col.bgDot, col.fg, `C${idx+1}`, col.fg));
+        drawAtom(cx, cy, 18, col.cMain, col.fg, 'C');
+
+        // 标注 3 根键（用掉3个电子）
+        ctx.fillStyle = col.cMain;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('120° 蜂窝平面', cx - 185, 34);
+        ctx.fillStyle = col.muted;
+        ctx.font = '12px sans-serif';
+        ctx.fillText('手①', cx + 10, cy - 42);
+        ctx.fillText('手②', cx + 32, cy + 36);
+        ctx.fillText('手③', cx - 54, cy + 36);
+
+        // 第 4 个电子：自由移动动画
+        const orbitX = cx + Math.cos(animT * 1.8) * 115;
+        const orbitY = 68 + Math.sin(animT * 3.6) * 14;
+        ctx.save();
+        ctx.strokeStyle = col.elec;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 18);
+        ctx.quadraticCurveTo(cx, 85, orbitX, orbitY);
+        ctx.stroke();
+        ctx.restore();
+
+        drawAtom(orbitX, orbitY, 11, col.elec, '#ffffff', 'e⁻', '#18181b');
+        ctx.fillStyle = col.elec;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('第4个电子没人拉，在上面到处跑 → 导电！', cx - 125, 34);
+      }
+      else if (step === 1) {
+        // ② 插入 F：自由电子被 F 抓走形成 C-F 键
+        const nb = drawHexNet(col, cx, cy + 12, R, true);
+        ctx.save();
+        ctx.strokeStyle = col.cMain;
+        ctx.lineWidth = 4;
+        nb.forEach(n => {
+          ctx.beginPath(); ctx.moveTo(cx, cy + 12); ctx.lineTo(n.x, n.y); ctx.stroke();
+        });
+        // 竖直 C-F 单键
+        ctx.strokeStyle = col.fCol;
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(cx, cy + 12); ctx.lineTo(cx, 78); ctx.stroke();
+        ctx.restore();
+
+        nb.forEach((n, idx) => drawAtom(n.x, n.y, 14, col.bgDot, col.fg, `C${idx+1}`, col.fg));
+        drawAtom(cx, cy + 12, 18, col.cMain, col.fg, 'C');
+        drawAtom(cx, 78, 16, col.fCol, col.fg, 'F');
+
+        // 标注电子被锁死
+        ctx.fillStyle = col.fCol;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('第4只手被 F 牢牢抓住！', cx + 26, 82);
+        ctx.fillStyle = col.red;
+        ctx.fillText('✘ 自由电子消失 → 导电性变差（A错）', cx - 115, 32);
+        ctx.fillStyle = col.muted;
+        ctx.font = '12px sans-serif';
+        ctx.fillText('被拉成锯齿折线（这就是卷子上的图！）', cx - 110, 305);
+      }
+      else if (step === 2) {
+        // ③ 均摊法数 2.5 根键：1 根完整 C-F + 3 根各劈一半的 C-C
+        const nb = drawHexNet(col, cx, cy + 12, R, true);
+
+        // 画 3 根 C-C 键：前一半蓝色（归中心C），后一半灰色（归隔壁C），中间画虚线劈开
+        nb.forEach(n => {
+          const mx = (cx + n.x) / 2;
+          const my = (cy + 12 + n.y) / 2;
+
+          ctx.save();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = col.cMain;
+          ctx.beginPath(); ctx.moveTo(cx, cy + 12); ctx.lineTo(mx, my); ctx.stroke();
+
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = col.border;
+          ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(n.x, n.y); ctx.stroke();
+
+          // 中分切割线
+          const vx = -(n.y - (cy + 12)), vy = n.x - cx;
+          const len = Math.hypot(vx, vy) || 1;
+          const ux = (vx / len) * 10, uy = (vy / len) * 10;
+          ctx.strokeStyle = col.red;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(mx - ux, my - uy); ctx.lineTo(mx + ux, my + uy); ctx.stroke();
+          ctx.restore();
+
+          // 标 0.5
+          ctx.fillStyle = col.cMain;
+          ctx.font = 'bold 12px sans-serif';
+          ctx.fillText('½根', (cx + mx) / 2 + 8, (cy + 12 + my) / 2 - 4);
+        });
+
+        // 竖直完整 1 根 C-F 键
+        ctx.save();
+        ctx.strokeStyle = col.red;
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(cx, cy + 12); ctx.lineTo(cx, 78); ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = col.red;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('完整归你 = 1 根', cx + 16, 136);
+
+        nb.forEach((n, idx) => drawAtom(n.x, n.y, 13, col.bgDot, col.muted, `C${idx+1}`, col.muted));
+        drawAtom(cx, cy + 12, 17, col.cMain, col.fg, 'C');
+        drawAtom(cx, 78, 15, col.fCol, col.fg, 'F');
+
+        // 顶部总账公式
+        ctx.fillStyle = col.fg;
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('1个CF单元 = 1 + 0.5 + 0.5 + 0.5 = 2.5 根单键！', 72, 32);
+      }
+      else if (step === 3) {
+        // ④ 键长对比：胖子C-C vs 胖子C-瘦子F
+        ctx.fillStyle = col.fg;
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('同周期越往右原子越小：C 原子半径 > F 原子半径', 70, 36);
+
+        // 上排：C — C
+        const y1 = 125;
+        ctx.strokeStyle = col.cMain;
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(130, y1); ctx.lineTo(310, y1); ctx.stroke();
+        drawAtom(130, y1, 30, col.cMain, col.fg, 'C (大)');
+        drawAtom(310, y1, 30, col.cMain, col.fg, 'C (大)');
+        ctx.fillStyle = col.cMain;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('C—C 键长更长（约 154 pm）', 142, y1 - 42);
+
+        // 下排：C — F
+        const y2 = 235;
+        ctx.strokeStyle = col.fCol;
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(130, y2); ctx.lineTo(265, y2); ctx.stroke();
+        drawAtom(130, y2, 30, col.cMain, col.fg, 'C (大)');
+        drawAtom(265, y2, 19, col.fCol, col.fg, 'F(小)');
+        ctx.fillStyle = col.fCol;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('C—F 键长更短（约 138 pm）', 142, y2 - 42);
+
+        // 结论标红
+        ctx.fillStyle = col.red;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('✘ 所以 C 选项说“C—C 键长比 C—F 短”是反的！', 95, 295);
+      }
+    }
+
+    function updatePanel() {
+      const meta = [
+        { title: '① 纯石墨：蜂窝平面（1个C只连3个C）', badge: '自由电子：可导电', hint: '3根C-C + 1个自由电子' },
+        { title: '② 插进 F：第4个电子被 F 抓走', badge: '无自由电子：不导电', hint: 'A选项错 / B选项抗氧化强对' },
+        { title: '③ 均摊法：为啥是 2.5 根而不是 2 根', badge: '每CF占 2.5 根键', hint: '1 + 3×½ = 2.5x（D选项错）' },
+        { title: '④ 键长对比：胖子 C vs 瘦子 F', badge: '半径 C > F', hint: 'C—C 长于 C—F（C选项错）' },
+      ][step];
+
+      canvasTitle.textContent = meta.title;
+      badge.textContent = meta.badge;
+      bottomHint.textContent = meta.hint;
+
+      tabs.forEach((t, i) => {
+        if (i === step) {
+          t.className = 'step-tab px-2 py-1 rounded cursor-pointer font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
+        } else {
+          t.className = 'step-tab px-2 py-1 rounded cursor-pointer text-[var(--muted-foreground)] hover:bg-[var(--secondary)]';
+        }
+      });
+
+      const contents = [
+        `<p class="font-semibold">解答你的疑问：为什么 4 个电子只连 3 个 C？</p>
+         <p class="text-[var(--muted-foreground)]">碳原子确实有 <b>4 个最外层电子</b>，可以伸出 4 只手：</p>
+         <div class="rounded bg-[var(--card)] border border-[var(--card-border)] p-2 space-y-1">
+           <div>• <b>金刚石</b>：立体空间里，4 只手全用来拉 4 个 C（所以绝缘不导电）。</div>
+           <div>• <b>石墨</b>：被压成了<b>扁平的六边形蜂窝纸</b>！看左图，平面上每个路口只有 <b>3 条路</b>（120° 奔驰车标），所以每个 C 只能用 <b>3 只手</b>拉旁边 3 个 C。</div>
+           <div>• <b>多出来的第 4 个电子</b>没地方连，就跑到平面上方变成<b>自由电子</b>到处乱跑 → 这就是石墨能导电的原因！</div>
+         </div>`,
+
+        `<p class="font-semibold">加了 F 之后发生了什么？（看左图）</p>
+         <div class="rounded bg-[var(--card)] border border-[var(--card-border)] p-2 space-y-1">
+           <div>• F 原子从天而降，把每个 C 原本闲着的<b>第 4 个电子抓走</b>，竖着连成一根 <b>C—F 单键</b>！</div>
+           <div>• 现在 4 只手全占满了（3 个 C + 1 个 F），<b>自由电子没了</b> → 导电性大幅下降（<b>A 错</b>）。</div>
+           <div>• 同时 C—F 键非常结实，氧气很难再抢走电子 → <b>抗氧化性增强（B 对！）</b></div>
+         </div>`,
+
+        `<p class="font-semibold">为什么 1 mol (CF)ₓ 是 2.5x 根键，不是 2x？</p>
+         <p class="text-[var(--muted-foreground)]">看左图的<b>红剪刀</b>，把每根共用的 C—C 键从正中间剪开平分：</p>
+         <div class="rounded bg-[var(--card)] border border-[var(--card-border)] p-2 font-mono space-y-1">
+           <div>• 竖着 1 根 C—F：只归你这 1 个 CF → <b>+1</b></div>
+           <div>• 旁边 3 根 C—C：和隔壁 C 平分 → <b>3 × ½ = +1.5</b></div>
+           <div class="text-[var(--error)] font-bold">• 合计 = 1 + 1.5 = 2.5 根！</div>
+         </div>
+         <p class="text-[var(--muted-foreground)]">所以 1 mol (CF)ₓ 含 <b>2.5x mol</b> 共价单键，D 写成 2x 是故意挖坑！</p>`,
+
+        `<p class="font-semibold">怎么 1 秒判断 C—C 和 C—F 谁长？</p>
+         <div class="rounded bg-[var(--card)] border border-[var(--card-border)] p-2 space-y-1">
+           <div>• 背一条口诀：<b>同周期从左到右，原子越来越小</b>（C → N → O → F）。</div>
+           <div>• 所以 <b>C 比 F 胖</b>！两个胖子拉手（C—C）肯定比一胖一瘦拉手（C—F）<b>更长</b>。</div>
+           <div>• 选项 C 说“C—C 键长比 C—F 短”，刚好说反了 → <b>C 错</b>！</div>
+         </div>`
+      ];
+
+      stepBody.innerHTML = contents[step];
+      stepCounter.textContent = `${step + 1} / 4`;
+      prevBtn.disabled = step === 0;
+      nextBtn.disabled = step === 3;
+      draw();
+    }
+
+    function loop() {
+      animT += 0.025;
+      if (step === 0) draw();
+      requestAnimationFrame(loop);
+    }
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => { step = i; updatePanel(); }));
+    prevBtn.addEventListener('click', () => { if (step > 0) { step--; updatePanel(); } });
+    nextBtn.addEventListener('click', () => { if (step < 3) { step++; updatePanel(); } });
+    window.addEventListener('themechange', draw);
+
+    updatePanel();
+    loop();
+  </script>
+</body>
+</html>

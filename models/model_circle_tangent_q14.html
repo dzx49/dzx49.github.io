@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>两圆公切线 · 第14题</title><style>
+    :root,html[data-theme="dark"] {color-scheme:dark;--secondary:#334155;--secondary-foreground:#f1f5f9;
+      --background: #0f172a; --card: #1e293b; --card-border: #334155; --border: #334155;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #3b82f6; --primary-foreground: #ffffff;
+      --success: #22c55e; --warning: #eab308; --error: #ef4444;
+      --chart-1: #38bdf8; --chart-2: #fb923c;
+    }
+    html.light,html[data-theme="light"] {color-scheme:light;--secondary:#e2e8f0;--secondary-foreground:#1e293b;
+      --background: #f8fafc; --card: #ffffff; --card-border: #e2e8f0; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --success: #16a34a; --warning: #ca8a04; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #ea580c;
+    }
+    
+*{box-sizing:border-box;border:0 solid var(--card-border);min-width:0}
+body{margin:0;padding:8px;background:var(--background);color:var(--foreground);font:14px/1.5 system-ui,sans-serif}
+button,input{font:inherit;color:inherit;cursor:pointer;margin:0;padding:0;background:transparent;accent-color:var(--primary)}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:var(--secondary)}
+canvas{display:block;height:auto;max-height:320px;object-fit:contain}
+.grid{display:grid;grid-template-columns:1fr}.grid-cols-2{grid-template-columns:repeat(2,1fr)}.grid-cols-3{grid-template-columns:repeat(3,1fr)}
+.flex{display:flex}.flex-col{flex-direction:column}.items-start{align-items:start}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.w-full{width:100%}.w-2{width:8px;height:8px;flex:none}.inline-block{display:inline-block}.rounded-full{border-radius:50%}.rounded{border-radius:5px}.rounded-lg{border-radius:9px}
+.border{border-width:1px}.border-t{border-top-width:1px}.border-b{border-bottom-width:1px}
+.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.step-tab{flex:none}
+.text-xs{font-size:12px}.text-sm{font-size:14px}.text-center{text-align:center}.font-bold,.font-semibold{font-weight:650}.font-medium{font-weight:500}.font-mono{font-family:monospace}.leading-relaxed{line-height:1.625}
+.space-y-1>*+*{margin-top:4px}.space-y-2>*+*{margin-top:8px}
+@media(min-width:768px){.grid-cols-1{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.grid-cols-1>div:last-child{padding:0 0 0 12px;border-top:0;border-left-width:1px}}
+@media(max-width:410px){.overflow-x-auto{flex-wrap:wrap}.step-tab{flex:1 0 45%}#resetBtn{flex:none}}
+[class~="gap-0.5"]{gap:2px}
+[class~="gap-1"]{gap:4px}
+[class~="gap-1.5"]{gap:6px}
+[class~="gap-2"]{gap:8px}
+[class~="gap-2.5"]{gap:10px}
+[class~="gap-3"]{gap:12px}
+[class~="p-0.5"]{padding:2px}
+[class~="p-1"]{padding:4px}
+[class~="p-1.5"]{padding:6px}
+[class~="p-2"]{padding:8px}
+[class~="p-2.5"]{padding:10px}
+[class~="p-3"]{padding:12px}
+[class~="px-0.5"]{padding-inline:2px}
+[class~="px-1"]{padding-inline:4px}
+[class~="px-1.5"]{padding-inline:6px}
+[class~="px-2"]{padding-inline:8px}
+[class~="px-2.5"]{padding-inline:10px}
+[class~="px-3"]{padding-inline:12px}
+[class~="py-0.5"]{padding-block:2px}
+[class~="py-1"]{padding-block:4px}
+[class~="py-1.5"]{padding-block:6px}
+[class~="py-2"]{padding-block:8px}
+[class~="py-2.5"]{padding-block:10px}
+[class~="py-3"]{padding-block:12px}
+[class~="pt-0.5"]{padding-top:2px}
+[class~="pt-1"]{padding-top:4px}
+[class~="pt-1.5"]{padding-top:6px}
+[class~="pt-2"]{padding-top:8px}
+[class~="pt-2.5"]{padding-top:10px}
+[class~="pt-3"]{padding-top:12px}
+[class~="pb-0.5"]{padding-bottom:2px}
+[class~="pb-1"]{padding-bottom:4px}
+[class~="pb-1.5"]{padding-bottom:6px}
+[class~="pb-2"]{padding-bottom:8px}
+[class~="pb-2.5"]{padding-bottom:10px}
+[class~="pb-3"]{padding-bottom:12px}
+[class~="mx-0.5"]{margin-inline:2px}
+[class~="mx-1"]{margin-inline:4px}
+[class~="mx-1.5"]{margin-inline:6px}
+[class~="mx-2"]{margin-inline:8px}
+[class~="mx-2.5"]{margin-inline:10px}
+[class~="mx-3"]{margin-inline:12px}
+[class~="text-[var(--muted-foreground)]"]{color:var(--muted-foreground)}
+[class~="text-[var(--success)]"]{color:var(--success)}
+[class~="text-[var(--secondary-foreground)]"]{color:var(--secondary-foreground)}
+[class~="text-[var(--foreground)]"]{color:var(--foreground)}
+[class~="text-[var(--error)]"]{color:var(--error)}
+[class~="text-[var(--primary-foreground)]"]{color:var(--primary-foreground)}
+[class~="bg-[var(--primary)]"]{background:var(--primary)}
+[class~="bg-[var(--chart-1)]"]{background:var(--chart-1)}
+[class~="bg-[var(--card)]"]{background:var(--card)}
+[class~="bg-[var(--secondary)]"]{background:var(--secondary)}
+[class~="bg-[var(--chart-2)]"]{background:var(--chart-2)}
+[class~="border-[var(--card-border)]"]{border-color:var(--card-border)}
+[class~="border-[var(--border)]"]{border-color:var(--border)}
+button[class~="bg-[var(--primary)]"]:hover{background:var(--primary);opacity:.9}</style>
+<script>
+(() => {
+ const root=document.documentElement;
+ function setTheme(theme){
+   root.dataset.theme=theme;
+   root.classList.toggle('light',theme==='light');
+   window.dispatchEvent(new Event('themechange'));
+ }
+ setTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ window.addEventListener('message',event=>{
+   const msg=event.data;
+   if(event.source===window.parent && msg?.type==='studyos-theme' && ['light','dark'].includes(msg.theme)) setTheme(msg.theme);
+ });
+})();
+</script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-1 min-w-0">
+    <!-- 主体：左右同屏（移动端自动上下堆叠） -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+      <!-- 左侧：画布 + 顶部快捷重置 + 底部滑块 -->
+      <div class="md:col-span-7 flex flex-col gap-2 min-w-0">
+        <div class="flex items-center justify-between gap-2 pb-1 border-b border-[var(--card-border)] text-xs">
+          <div class="flex items-center gap-1.5 font-medium">
+            <span class="inline-block w-2 h-2 rounded-full bg-[var(--chart-1)]"></span>
+            <span>小圆 C₁(0,0) r₁=1</span>
+            <span class="mx-1 text-[var(--muted-foreground)]">|</span>
+            <span class="inline-block w-2 h-2 rounded-full bg-[var(--chart-2)]"></span>
+            <span id="c2Label">大圆 C₂(3,4) r₂=4</span>
+          </div>
+          <button id="resetBtn" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] text-xs cursor-pointer">
+            还原第14题
+          </button>
+        </div>
+
+        <div class="w-full rounded-lg border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+          <canvas id="board" width="460" height="310" class="w-full block"></canvas>
+        </div>
+
+        <!-- 紧凑滑块控制 -->
+        <div class="grid grid-cols-2 gap-3 text-xs pt-0.5">
+          <label class="flex flex-col gap-1 min-w-0">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">大圆圆心横坐标 x₂</span>
+              <span id="x2Val" class="font-mono font-semibold">3.0</span>
+            </div>
+            <input id="x2Slider" type="range" min="-1" max="6" step="0.5" value="3" class="accent-[var(--primary)] w-full cursor-pointer" />
+          </label>
+          <label class="flex flex-col gap-1 min-w-0">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">大圆半径 r₂</span>
+              <span id="r2Val" class="font-mono font-semibold">4.0</span>
+            </div>
+            <input id="r2Slider" type="range" min="1" max="5" step="0.5" value="4" class="accent-[var(--primary)] w-full cursor-pointer" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 右侧：分步讲解面板 -->
+      <div class="md:col-span-5 flex flex-col justify-between gap-2.5 min-w-0 border-t md:border-t-0 md:border-l border-[var(--card-border)] pt-2 md:pt-0 md:pl-3">
+        <!-- 步骤标签页 -->
+        <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--card-border)] text-xs" id="stepTabs">
+          <button data-step="0" class="step-tab px-2 py-1 rounded cursor-pointer font-medium">① 读圆心</button>
+          <button data-step="1" class="step-tab px-2 py-1 rounded cursor-pointer font-medium">② 判外切</button>
+          <button data-step="2" class="step-tab px-2 py-1 rounded cursor-pointer font-medium">③ 秒看x=-1</button>
+          <button data-step="3" class="step-tab px-2 py-1 rounded cursor-pointer font-medium">④ d=r算斜线</button>
+        </div>
+
+        <!-- 实时数值状态条 -->
+        <div class="grid grid-cols-3 gap-1.5 text-center text-xs">
+          <div class="rounded bg-[var(--card)] border border-[var(--card-border)] py-1.5 px-1">
+            <div class="text-[var(--muted-foreground)]">圆心距 d</div>
+            <div id="statD" class="font-mono font-bold text-sm">5.00</div>
+          </div>
+          <div class="rounded bg-[var(--card)] border border-[var(--card-border)] py-1.5 px-1">
+            <div class="text-[var(--muted-foreground)]">r₁ + r₂</div>
+            <div id="statR" class="font-mono font-bold text-sm">5.00</div>
+          </div>
+          <div class="rounded bg-[var(--card)] border border-[var(--card-border)] py-1.5 px-1">
+            <div class="text-[var(--muted-foreground)]">两圆关系</div>
+            <div id="statRel" class="font-bold text-sm text-[var(--success)]">外切</div>
+          </div>
+        </div>
+
+        <!-- 动态讲解文案 -->
+        <div id="stepBody" class="text-xs leading-relaxed space-y-2 min-h-[185px]"></div>
+
+        <!-- 上一步 / 下一步 -->
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+          <button id="prevBtn" class="px-3 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer disabled:opacity-40">
+            ← 上一步
+          </button>
+          <span id="stepCounter" class="text-[var(--muted-foreground)] font-mono">1 / 4</span>
+          <button id="nextBtn" class="px-3 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer disabled:opacity-40">
+            下一步 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('board');
+    const ctx = canvas.getContext('2d');
+    const x2Slider = document.getElementById('x2Slider');
+    const r2Slider = document.getElementById('r2Slider');
+    const x2Val = document.getElementById('x2Val');
+    const r2Val = document.getElementById('r2Val');
+    const c2Label = document.getElementById('c2Label');
+    const statD = document.getElementById('statD');
+    const statR = document.getElementById('statR');
+    const statRel = document.getElementById('statRel');
+    const stepBody = document.getElementById('stepBody');
+    const stepCounter = document.getElementById('stepCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const tabs = Array.from(document.querySelectorAll('.step-tab'));
+
+    let step = 0;
+    const c1 = { x: 0, y: 0, r: 1 };
+    const c2 = { x: 3, y: 4, r: 4 };
+
+    // 坐标系映射：x in [-3.5, 9.5], y in [-2.5, 9.5]
+    const X_MIN = -3.2, X_MAX = 9.2, Y_MIN = -2.2, Y_MAX = 9.2;
+    function toPx(x, y) {
+      const W = canvas.width, H = canvas.height;
+      const sx = W / (X_MAX - X_MIN);
+      const sy = H / (Y_MAX - Y_MIN);
+      const s = Math.min(sx, sy);
+      const ox = (W - s * (X_MAX - X_MIN)) / 2 - X_MIN * s;
+      const oy = (H + s * (Y_MAX - Y_MIN)) / 2 + Y_MIN * s;
+      return { px: ox + x * s, py: oy - y * s, s };
+    }
+
+    function getColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const pick = (v, fb) => (cs.getPropertyValue(v).trim() || fb);
+      const isLight = document.documentElement.classList.contains('light');
+      return {
+        fg: pick('--foreground', isLight ? '#18181b' : '#f4f4f5'),
+        muted: pick('--muted-foreground', isLight ? '#71717a' : '#a1a1aa'),
+        grid: isLight ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.08)',
+        axis: isLight ? 'rgba(0,0,0,0.35)' : 'rgba(255,255,255,0.35)',
+        c1: pick('--chart-1', '#3b82f6'),
+        c2: pick('--chart-2', '#8b5cf6'),
+        red: pick('--error', '#ef4444'),
+        green: pick('--success', '#10b981'),
+        amber: pick('--warning', '#f59e0b'),
+      };
+    }
+
+    function getRelation(d, r1, r2) {
+      const sum = r1 + r2, diff = Math.abs(r1 - r2);
+      if (Math.abs(d - sum) < 0.05) return { text: '外切 (3条)', color: 'var(--success)' };
+      if (d > sum) return { text: '相离 (4条)', color: 'var(--chart-1)' };
+      if (Math.abs(d - diff) < 0.05) return { text: '内切 (1条)', color: 'var(--warning)' };
+      if (d > diff) return { text: '相交 (2条)', color: 'var(--warning)' };
+      return { text: '内含 (0条)', color: 'var(--error)' };
+    }
+
+    function draw() {
+      const col = getColors();
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const { s } = toPx(0, 0);
+
+      // 1. 网格
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = col.grid;
+      for (let x = -3; x <= 9; x++) {
+        const a = toPx(x, Y_MIN), b = toPx(x, Y_MAX);
+        ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke();
+      }
+      for (let y = -2; y <= 9; y++) {
+        const a = toPx(X_MIN, y), b = toPx(X_MAX, y);
+        ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke();
+      }
+
+      // 2. 坐标轴
+      ctx.strokeStyle = col.axis;
+      ctx.lineWidth = 1.4;
+      const xL = toPx(X_MIN, 0), xR = toPx(X_MAX, 0);
+      const yB = toPx(0, Y_MIN), yT = toPx(0, Y_MAX);
+      ctx.beginPath(); ctx.moveTo(xL.px, xL.py); ctx.lineTo(xR.px, xR.py); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(yB.px, yB.py); ctx.lineTo(yT.px, yT.py); ctx.stroke();
+
+      // 坐标刻度
+      ctx.fillStyle = col.muted;
+      ctx.font = '12px sans-serif';
+      for (let x = -2; x <= 8; x += 2) {
+        if (x === 0) continue;
+        const p = toPx(x, 0);
+        ctx.fillText(String(x), p.px - 4, p.py + 14);
+      }
+      for (let y = 2; y <= 8; y += 2) {
+        const p = toPx(0, y);
+        ctx.fillText(String(y), p.px - 15, p.py + 4);
+      }
+      const orig = toPx(0, 0);
+      ctx.fillText('O', orig.px - 13, orig.py + 13);
+
+      // 3. 画两个圆
+      const p1 = toPx(c1.x, c1.y);
+      const p2 = toPx(c2.x, c2.y);
+
+      ctx.save();
+      ctx.strokeStyle = col.c1;
+      ctx.lineWidth = step === 0 ? 2.8 : 2.2;
+      ctx.fillStyle = col.c1 + '1a';
+      ctx.beginPath(); ctx.arc(p1.px, p1.py, c1.r * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.strokeStyle = col.c2;
+      ctx.lineWidth = step === 0 ? 2.8 : 2.2;
+      ctx.fillStyle = col.c2 + '18';
+      ctx.beginPath(); ctx.arc(p2.px, p2.py, c2.r * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // 圆心点
+      const drawDot = (pt, color, label, dx, dy) => {
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(pt.px, pt.py, 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(label, pt.px + dx, pt.py + dy);
+      };
+      drawDot(p1, col.c1, 'C₁(0,0)', 6, 14);
+      drawDot(p2, col.c2, `C₂(${c2.x},${c2.y})`, 8, -6);
+
+      // 步骤 0：画半径箭头
+      if (step === 0) {
+        const drawR = (c, pt, color, txt) => {
+          const end = toPx(c.x + c.r, c.y);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(pt.px, pt.py); ctx.lineTo(end.px, end.py); ctx.stroke();
+          ctx.fillStyle = color;
+          ctx.font = 'bold 12px sans-serif';
+          ctx.fillText(txt, (pt.px + end.px) / 2 - 10, pt.py - 6);
+        };
+        drawR(c1, p1, col.c1, 'r₁=1');
+        drawR(c2, p2, col.c2, `r₂=${c2.r}`);
+      }
+
+      // 步骤 1 或 3：画圆心连线 d
+      const d = Math.hypot(c2.x - c1.x, c2.y - c1.y);
+      if (step === 1 || step === 3) {
+        ctx.save();
+        ctx.strokeStyle = col.amber;
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(p1.px, p1.py); ctx.lineTo(p2.px, p2.py); ctx.stroke();
+        ctx.restore();
+
+        const mid = toPx((c1.x + c2.x) / 2, (c1.y + c2.y) / 2);
+        ctx.fillStyle = col.amber;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(`d=${d.toFixed(2)}`, mid.px + 6, mid.py + 12);
+      }
+
+      // 步骤 2：画竖直最左边界线与 x = -1
+      if (step === 2) {
+        const left1 = c1.x - c1.r; // -1
+        const left2 = c2.x - c2.r;
+        const matched = Math.abs(left1 - left2) < 0.05;
+
+        // 竖线 x = left1 (-1)
+        const t1 = toPx(left1, Y_MAX), b1 = toPx(left1, Y_MIN);
+        ctx.save();
+        ctx.strokeStyle = col.red;
+        ctx.lineWidth = matched ? 2.8 : 2;
+        ctx.beginPath(); ctx.moveTo(t1.px, t1.py); ctx.lineTo(b1.px, b1.py); ctx.stroke();
+        ctx.fillStyle = col.red;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('x = -1', t1.px - 42, t1.py + 16);
+
+        // 小圆到 x=-1 距离线段
+        const foot1 = toPx(left1, c1.y);
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = col.c1;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(p1.px, p1.py); ctx.lineTo(foot1.px, foot1.py); ctx.stroke();
+
+        // 大圆到自身最左边界线
+        if (!matched) {
+          const t2 = toPx(left2, Y_MAX), b2 = toPx(left2, Y_MIN);
+          ctx.strokeStyle = col.c2;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(t2.px, t2.py); ctx.lineTo(b2.px, b2.py); ctx.stroke();
+          ctx.fillStyle = col.c2;
+          ctx.fillText(`x=${left2}`, t2.px + 4, t2.py + 16);
+        } else {
+          const foot2 = toPx(left1, c2.y);
+          ctx.strokeStyle = col.c2;
+          ctx.beginPath(); ctx.moveTo(p2.px, p2.py); ctx.lineTo(foot2.px, foot2.py); ctx.stroke();
+          ctx.fillStyle = col.red;
+          ctx.beginPath(); ctx.arc(foot1.px, foot1.py, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(foot2.px, foot2.py, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillText('两圆最左边重合！', foot2.px + 8, foot2.py - 8);
+        }
+        ctx.restore();
+      }
+
+      // 步骤 3：若外切，画中间内公切线 (3x+4y-5=0 通用形式)
+      if (step === 3 && Math.abs(d - (c1.r + c2.r)) < 0.08 && d > 0.01) {
+        const ux = (c2.x - c1.x) / d, uy = (c2.y - c1.y) / d;
+        const tx = c1.x + ux * c1.r, ty = c1.y + uy * c1.r; // 切点
+        // 垂直方向 (-uy, ux)
+        const px1 = tx - uy * 8, py1 = ty + ux * 8;
+        const px2 = tx + uy * 8, py2 = ty - ux * 8;
+        const a = toPx(px1, py1), b = toPx(px2, py2);
+        const tp = toPx(tx, ty);
+
+        ctx.save();
+        ctx.strokeStyle = col.green;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke();
+        ctx.fillStyle = col.green;
+        ctx.beginPath(); ctx.arc(tp.px, tp.py, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 12px sans-serif';
+        const isOrig = Math.abs(c2.x - 3) < 0.01 && Math.abs(c2.r - 4) < 0.01;
+        ctx.fillText(isOrig ? '3x+4y-5=0 (垂直连心线)' : '内公切线 (d₁=r₁, d₂=r₂)', tp.px + 8, tp.py - 10);
+        ctx.restore();
+      }
+    }
+
+    function updatePanel() {
+      const d = Math.hypot(c2.x - c1.x, c2.y - c1.y);
+      const sumR = c1.r + c2.r;
+      const rel = getRelation(d, c1.r, c2.r);
+      const left2 = c2.x - c2.r;
+      const matched = Math.abs(left2 - (-1)) < 0.05;
+
+      x2Val.textContent = c2.x.toFixed(1);
+      r2Val.textContent = c2.r.toFixed(1);
+      c2Label.textContent = `大圆 C₂(${c2.x}, ${c2.y}) r₂=${c2.r}`;
+      statD.textContent = d.toFixed(2);
+      statR.textContent = sumR.toFixed(2);
+      statRel.textContent = rel.text;
+      statRel.style.color = rel.color;
+
+      tabs.forEach((t, i) => {
+        if (i === step) {
+          t.className = 'step-tab px-2 py-1 rounded cursor-pointer font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
+        } else {
+          t.className = 'step-tab px-2 py-1 rounded cursor-pointer text-[var(--muted-foreground)] hover:bg-[var(--secondary)]';
+        }
+      });
+
+      const contents = [
+        `<p class="font-semibold text-[var(--foreground)]">把圆的方程直接翻译成“圆心 + 半径”：</p>
+         <div class="rounded bg-[var(--card)] border border-[var(--card-border)] p-2 font-mono space-y-1">
+           <div>小圆 x² + y² = 1 → 圆心 (0, 0)，r₁ = √1 = <b>1</b></div>
+           <div>大圆 (x-${c2.x})² + (y-4)² = ${(c2.r*c2.r).toFixed(0)} → 圆心 (${c2.x}, 4)，r₂ = <b>${c2.r}</b></div>
+         </div>
+         <p class="text-[var(--muted-foreground)]">看左边图：<b>括号里反着号读圆心，等号右边开根号就是半径</b>，把两个圆画到坐标系里，一切就变直观了。</p>`,
+
+        `<p class="font-semibold text-[var(--foreground)]">用两点距离算圆心距 d，和 r₁+r₂ 比大小：</p>
+         <div class="rounded bg-[var(--card)] border border-[var(--card-border)] p-2 font-mono space-y-1">
+           <div>d = √[(${c2.x}-0)² + (4-0)²] = <b>${d.toFixed(2)}</b></div>
+           <div>r₁ + r₂ = 1 + ${c2.r} = <b>${sumR.toFixed(2)}</b></div>
+         </div>
+         <p class="text-[var(--muted-foreground)]">试着拖动左下角滑块：当 <b>d = r₁ + r₂</b> 时（原题 d=5），两圆刚好贴在一起叫<b>外切</b>，有 3 条公切线。</p>`,
+
+        `<p class="font-semibold text-[var(--foreground)]">1 秒瞪答案：看两个圆的最左边界！</p>
+         <div class="rounded bg-[var(--card)] border border-[var(--card-border)] p-2 font-mono space-y-1">
+           <div>小圆最左：0 - 1 = <b class="text-[var(--error)]">-1</b></div>
+           <div>大圆最左：${c2.x} - ${c2.r} = <b class="${matched ? 'text-[var(--error)]' : ''}">${left2.toFixed(1)}</b></div>
+         </div>
+         <p class="text-[var(--muted-foreground)]">${
+           matched
+             ? '<b>完全重合！</b> 竖直线 <b class="text-[var(--error)]">x = -1</b> 左边同时刚好擦着两个圆，不用列方程直接写 <b>x = -1</b> 拿满 5 分！'
+             : '当前拖动后两圆最左边错开了（看左图虚线）。点“还原第14题”立刻看到它们都在 <b>x = -1</b> 对齐！'
+         }</p>`,
+
+        `<p class="font-semibold text-[var(--foreground)]">用 d = r 算夹在中间的内公切线：</p>
+         <div class="rounded bg-[var(--card)] border border-[var(--card-border)] p-2 font-mono space-y-1">
+           <div>连心线斜率 k = 4/3 → 切线斜率 k = <b>-3/4</b></div>
+           <div>设 3x + 4y + C = 0，代圆心 (0,0) 到线距离=1：</div>
+           <div>|C| / √(3²+4²) = 1 ⇒ C = -5 ⇒ <b class="text-[var(--success)]">3x+4y-5=0</b></div>
+         </div>
+         <p class="text-[var(--muted-foreground)]">绿色线刚好从两圆贴合处垂直穿过，圆心到绿线距离分别等于 r₁ 和 r₂（若拖动后不再外切，点“还原第14题”可见绿线）。</p>`
+      ];
+
+      stepBody.innerHTML = contents[step];
+      stepCounter.textContent = `${step + 1} / 4`;
+      prevBtn.disabled = step === 0;
+      nextBtn.disabled = step === 3;
+    }
+
+    function renderAll() {
+      updatePanel();
+      draw();
+    }
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => { step = i; renderAll(); }));
+    prevBtn.addEventListener('click', () => { if (step > 0) { step--; renderAll(); } });
+    nextBtn.addEventListener('click', () => { if (step < 3) { step++; renderAll(); } });
+    x2Slider.addEventListener('input', () => { c2.x = parseFloat(x2Slider.value); renderAll(); });
+    r2Slider.addEventListener('input', () => { c2.r = parseFloat(r2Slider.value); renderAll(); });
+    resetBtn.addEventListener('click', () => {
+      c2.x = 3; c2.r = 4;
+      x2Slider.value = '3'; r2Slider.value = '4';
+      renderAll();
+    });
+    window.addEventListener('themechange', draw);
+
+    renderAll();
+  </script>
+</body>
+</html>
