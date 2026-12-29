@@ -253,6 +253,49 @@
   "version": "1.0",
   "mistakes": [
     {
+      "id": "m_20261229_eng_2022gk1_grammar",
+      "subject": "english",
+      "chapter": "语法填空·无翻译信号秒杀",
+      "title": "2022新高考I卷语法填空（56-65）：大熊猫国家公园（不认识生词也能靠信号拿8空）",
+      "source": "2022年全国新高考I卷英语 语法填空（56-65题）",
+      "question": "【完整原文】The Chinese government recently finalized a plan to set up a Giant Panda National Park (GPNP). 56____ (cover) an area about three times 57____ size of Yellowstone National Park, the GPNP will be one of the first national parks in the country. The plan will extend protection to a significant number of areas that 58____ (be) previously unprotected, bringing many of the existing protected areas for giant pandas under one authority 59____ (increase) effectiveness and reduce inconsistencies in management.\nAfter a three-year pilot period, the GPNP will be officially set up next year. The GPNP 60____ (design) to reflect the guiding principle of \"protecting the authenticity and integrity of natural ecosystems, preserving biological diversity, protecting ecological buffer zones, 61____ leaving behind precious natural assets for future generations\". The GPNP's main goal is to improve connectivity between separate 62____ (population) and homes of giant pandas, and 63____ (eventual) achieve a desired level of population in the wild.\nGiant pandas also serve 64____ an umbrella species, bringing protection to a host of plants and animals in the southwestern and northwestern parts of China. The GPNP is intended to provide stronger protection for all the species 65____ live within the Giant Panda Range and significantly improve the health of the ecosystem in the area.",
+      "images": [
+        "/images/2026-12-29_eng_2022gk1_gram.jpg"
+      ],
+      "myMistake": "58题填 were 做对了！56填Cover、57填of/with、59填increased、60填designed，61-65因生词多未填。",
+      "solution": "56. Covering（后半句有谓语 will be → 非谓语；公园主动覆盖面积，句首大写）\n57. the（固定句型：倍数 + the size of ...）\n58. were ✅（复数 areas + previously 过去时）\n59. to increase（已有谓语 will extend，表目的“为了提高效率”用 to do）\n60. is designed（整句缺谓语！主语单数+被动“被设计用来……”）\n61. and（A, B, C, and D 并列结构，不认识单词也能秒填！）\n62. populations（separate“分开的”+ and homes 复数并列 → 加 s）\n63. eventually（修饰动词 achieve → 形容词直接加 -ly！）\n64. as（高考超高频固定搭配 serve as 充当/作为）\n65. that（定语从句指物缺主语，先行词前有 all → 必用 that）",
+      "pitfall": "语法填空绝对不要被大长难词吓住！先抓 5 个“不认识词也能拿分”的纯形式空：① A, B, C, ___ D → and；② 修饰动词的括号词 → 加 -ly；③ and + 复数名词并列 → 加 s；④ 倍数 + ___ size of → the；⑤ 句首逗号+主句已有谓语 → 填 doing/done。",
+      "variant": "【10秒自测】看到 `protecting water, saving forests, ____ helping animals` 秒填啥？看到 `____ (final) reach the goal` 秒填啥？（答案：and / finally）",
+      "modelId": "",
+      "createdAt": "2026-12-29",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-30",
+      "status": "reviewing",
+      "history": []
+    },
+    {
+      "id": "m_20261229_eng_2022gk1_reading_a",
+      "subject": "english",
+      "chapter": "阅读理解·A篇应用文",
+      "title": "2022新高考I卷英语阅读A篇（21-23）：课程评分细则（漏读后句+数错部分）",
+      "source": "2022年全国新高考I卷英语 阅读A篇（21-23题）",
+      "question": "【完整原文】Grading Policies for Introduction to Literature\nGrading Scale: 90–100, A; 80–89, B; 70–79, C; 60–69, D; Below 60, E.\nEssays (60%): Your four major essays will combine to form the main part of the grade for this course: Essay 1=10%; Essay 2=15%; Essay 3=15%; Essay 4=20%.\nGroup Assignments (30%): Students will work in groups to complete four assignments during the course. All the assignments will be submitted by the assigned date through Blackboard, our online learning and course management system.\nDaily Work/In-Class Writings and Tests/Group Work/Homework (10%): Class activities will vary from day to day...\nLate Work: An essay not submitted in class on the due date will lose a letter grade for each class period it is late. If it is not turned in by the 4th day after the due date, it will earn a zero.\n\n21. Where is this text probably taken from? (A. A textbook. B. An exam paper. C. A course plan. D. An academic article.)\n22. How many parts is a student's final grade made up of? (A. Two. B. Three. C. Four. D. Five.)\n23. What will happen if you submit an essay one week after the due date? (A. You will receive a zero. B. You will lose a letter grade. C. You will be given a test. D. You will have to rewrite it.)",
+      "images": [
+        "/images/2026-12-29_eng_2022gk1_a1.jpg",
+        "/images/2026-12-29_eng_2022gk1_a2.jpg"
+      ],
+      "myMistake": "21选D（正解C）、22选D（正解B）、23选B（正解A）。主要原因：没认出 course/grade/due date，且23题只读了第一句漏看了紧跟在后面的“超过第4天得0分”。",
+      "solution": "• 21 选 C：标题 Grading Policies for Introduction to Literature（《文学导论》课程评分政策），全文讲课程作业占比和迟交规定，必出自课程计划（A course plan）。\n• 22 选 B：只看带百分比的 3 项——Essays (60%) + Group Assignments (30%) + Daily Work (10%) = 100%，共 3 部分（Three）！Grading Scale 和 Late Work 是规则不是分数块。\n• 23 选 A：题干问 one week（7天）后交；原文 Late Work 第二句写明：not turned in by the 4th day after the due date, it will earn a zero（超4天得0分），7天>4天，故得零分！",
+      "pitfall": "A篇防坑3招：① 问出处看大标题和粗体小标题；② 问“由几部分组成”只数加起来等于 100% 的项；③ 定位到原句后务必多往后读 1 句，出题人最爱把转折/极端情况藏在第二句！",
+      "variant": "【变式追问】若某同学在截止日期后第 2 天（迟了 1 节课）交 Essay，会怎样？（答案：lose a letter grade，降一个等级）",
+      "modelId": "",
+      "createdAt": "2026-12-29",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-30",
+      "status": "reviewing",
+      "history": []
+    },
+    {
       "id": "m_20261229_math_2022gk1_q5",
       "subject": "math",
       "chapter": "概率与古典概型",
@@ -3491,21 +3534,16 @@
     },
     "2026-12-26": {
       "mode": "normal",
-      "completed": [],
-      "note": ""
-    },
-    "2026-12-28": {
-      "mode": "normal",
-      "completed": [],
-      "note": ""
+      "note": "",
+      "completed": []
     },
     "2026-12-29": {
       "mode": "normal",
-      "completed": [],
-      "note": ""
+      "note": "",
+      "completed": []
     }
   },
-  "updatedAt": "2026-12-29 13:02:20",
+  "updatedAt": "2026-12-29 14:49:51",
   "examScores": [
     {
       "id": "sc_baseline",
@@ -4518,6 +4556,15 @@
       "prompt": "对于 f(x) = A sin(ωx + φ) + b (ω > 0)，最小正周期 T、对称中心 (x₀, b) 和对称轴 x = x₀ 分别满足什么方程？",
       "answer": "① 最小正周期：T = 2π / ω\n② 对称中心 (x₀, b)：纵坐标直接等于常数 b，且 ωx₀ + φ = kπ（k ∈ Z）\n③ 对称轴 x = x₀：ωx₀ + φ = kπ + π/2（k ∈ Z）",
       "tip": "做题步骤：先用周期不等式卡出 ω 的范围（如 2 < ω < 3），再把对称中心/对称轴代入求整数 k，立刻锁定唯一 ω！",
+      "status": "unseen"
+    },
+    {
+      "id": "fc_en_2022gk1_01",
+      "subject": "english",
+      "category": "真题高频词·2022新课标I卷",
+      "prompt": "3秒说出这 8 个真题高频词/短语的意思：course / grade / submit / due date / cover / increase / design / serve as",
+      "answer": "• course：课程（course plan 课程计划）\n• grade：分数、等级（final grade 期末成绩）\n• submit：提交（同义词 turn in）\n• due date：截止日期\n• cover：覆盖、占（面积）\n• increase：增加、提高\n• design：设计（be designed to 被设计用来……）\n• serve as：充当、作为（语法填空常考填 as！）",
+      "tip": "语法填空里的 authenticity / ecological 这种大词不用背，先死背上面这 8 个每次考试都见面的高频词！",
       "status": "unseen"
     }
   ],
